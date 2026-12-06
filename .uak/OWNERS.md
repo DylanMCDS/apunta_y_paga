@@ -5,17 +5,23 @@ An owner is not a prerequisite for everyone: consumers work on published contrac
 
 | Pattern | Owner task |
 |---|---|
-| pyproject.toml | HACK-001 |
-| uv.lock | HACK-001 |
-| package.json | HACK-001 |
-| package-lock.json | HACK-001 |
-| web/package.json | HACK-001 |
-| web/package-lock.json | HACK-001 |
-| app/main.py | HACK-001 |
-| web/src/App.tsx | HACK-001 |
-| app/schemas/ | HACK-002 |
-| web/DESIGN.md | HACK-002 |
-| .github/workflows/ | HACK-001 |
-| .uak/PROJECT.md | HACK-001 |
+| pyproject.toml | APY-001 |
+| uv.lock | APY-001 |
+| web/package.json | APY-001 |
+| web/package-lock.json | APY-001 |
+| app/main.py | APY-001 |
+| app/config.py | APY-001 |
+| .env.example | APY-001 |
+| render.yaml | APY-001 |
+| Dockerfile | APY-001 |
+| .github/workflows/ | APY-001 |
+| .uak/PROJECT.md | APY-001 |
+| app/schemas/ | APY-002 |
+| app/db.py | APY-002 |
+| app/fixtures/ | APY-002 |
+| app/services/realtime.py | APY-002 |
+| web/DESIGN.md | APY-003 |
+| web/src/lib/ui/ | APY-003 |
+| web/public/design-lock/ | APY-003 |
 
-Delete rows for technologies you don't use. `/uak-plan` creates HACK-001 (setup) and HACK-002 (contract).
+`web/src/App.tsx` and `web/src/index.css` have no row: APY-001 creates the STACK.md placeholders, then APY-003 (design lock) owns them; `uak plan --check` shows that one WAIT on purpose.
