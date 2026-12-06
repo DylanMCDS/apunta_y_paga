@@ -1,5 +1,19 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796599947	start	-	1	-	3502	-	cursor
 1796599960	doctor	-	1	-	2825	-	cursor
 1796600478	clock	-	0	-	68	-	cursor
 1796600540	register-reviewer	-	0	-	1999	Dylan	cursor
+1796600559	hook-digest	-	0	-	326	-	claude-code
+1796600575	hook-digest	-	0	-	362	-	claude-code
+1796600583	hook-digest	-	0	-	343	-	claude-code
+1796600678	hook-digest	-	0	-	377	-	claude-code
+1796601087	graph	-	0	-	239	-	claude-code
+1796601088	lint	-	0	-	648	-	claude-code
+1796601096	lint	-	0	-	748	-	claude-code
+1796601096	plan	-	2	no-identity	72	-	claude-code
+1796601105	graph	-	0	-	188	-	claude-code
+1796601106	graph	-	0	-	194	-	claude-code
+1796601143	plan	APY-022	0	-	1449	Dylan	cursor
+1796601148	plan	APY-022	0	-	1470	Dylan	cursor
+1796601157	plan	APY-022	0	-	1420	Dylan	cursor
