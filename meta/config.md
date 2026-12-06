@@ -1,7 +1,7 @@
 # Verifiable config
-Config-Source: 2ed8030a29f0b58c983dff52ff727e0c3a80ea80
+Config-Source: ba30c8b4bf16a0da7acd54e28f49654456cd7eb6
 Backlog-Proposed-Epoch: 1796600538
-Backlog-Approved: no
+Backlog-Approved: yes
 Autonomy: yes
 Auto-Merge: yes
 Freeze-Epoch: 1797076800
