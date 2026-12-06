@@ -13,7 +13,7 @@
 | Clean rehearsal / plan B | Sat 2026-12-12 10:00 America/Mexico_City |
 | Internal submission | Sat 2026-12-12 11:00 America/Mexico_City (the Portal still accepts until 23:59, but the team deadline is 12:00) |
 | Humans | Dylan (GitHub DylanMCDS), Fernando (FerVarg24), David (devmoraless), Sebastian (Seebaastiaan) · submission owner: Dylan (DylanMCDS) (starts at T−8 h) |
-| Agents | Dylan-cc (Dylan, Claude Code), Dylan-cx (Dylan, Codex), Fernando, David, Sebastian (each teammate's agent uses their own name; tool not yet stated) |
+| Agents | Dylan-cc, Dylan-cc2, Dylan-cc3 (Dylan, Claude Code), Dylan-cx, Dylan-cx2 (Dylan, Codex); Fernando, David, Sebastian (each teammate's agent uses their own name; tool not yet stated). Dylan runs extra agents on purpose (5 on one machine, Max-Worktree-Agents 6) |
 | Machines | each person's own laptop (details not provided) · ports already taken: none known (doctor: common ports free) |
 
 ## Official rubric (weights sum to 100)
