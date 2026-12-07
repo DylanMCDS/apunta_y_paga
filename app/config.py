@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     pey_base_url: str = ""
     database_url: str = "sqlite:///./apunta.db"
     demo_mode: bool = False
+    seed_demo: bool = False
     whatsapp_token: str = ""
     whatsapp_phone_number_id: str = ""
     whatsapp_verify_token: str = ""
