@@ -16,3 +16,4 @@
 - 1796683083 | BLOCKED | Dylan-cc5 | checkpoint; next: human amends Tests or merges PR 28; then confirm /api/health 200 | Harness: claude-code | Model: claude-default
 - 1796683086 | BLOCKED | Dylan-cc5 | handoff; next: human amends Tests or merges PR 28; then confirm /api/health 200 | Harness: claude-code | Model: claude-default
 - 1796683444 | BLOCKED | Dylan-cc5 | handoff; next: human amends Tests or merges PR 28; then confirm /api/health 200 | Harness: claude-code | Model: claude-default
+- 1796683458 | CLAIMED | Dylan-cc5 | Tests amended to none | Harness: claude-code | Model: claude-default
