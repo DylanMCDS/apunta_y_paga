@@ -1,6 +1,6 @@
 # Demo video
 
-**Status: PENDING (human).** No video exists yet. It cannot be recorded until a real CoDi charge works (APY-015 evidence is PENDING; pey production access, APY-006, is Dylan's).
+**Status: PENDING (human).** No video exists yet. A real CoDi charge already works in pey production (APY-015 integrated, `docs/evidence/codi-charge.md`); the video waits for the screens of steps 1-4 to ship.
 
 | Item | Value |
 |---|---|

@@ -1,6 +1,6 @@
 # Apunta y Cobra: project description
 
-**Status: DRAFT.** The real-charge claims below become true only when Dylan records the real CoDi charge (APY-015 evidence, `docs/evidence/codi-charge.md`, currently PENDING). Do not submit before then.
+**Status: DRAFT.** A real CoDi charge through pey production is recorded (APY-015, integrated: `docs/evidence/codi-charge.md`, 0.10 MXN, 2026-12-06). Steps 1-4 below describe screens still in progress; rewrite anything that does not ship.
 
 Small on-site businesses (fondas, taquerías, barbershops, workshops, bars) lose staff minutes at every table to the card terminal, split bills and change. Apunta y Cobra lets the owner point a phone at a table and charge it with a CoDi request that lands in the customer's bank app, confirmed live.
 

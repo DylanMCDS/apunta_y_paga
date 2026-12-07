@@ -4,7 +4,7 @@
 
 ## Access
 
-- Public demo URL: **PENDING (Dylan: deploy, then paste the URL here).** It must open without an invitation.
+- Public demo URL: **https://apunta-y-paga.onrender.com** (opens without an invitation; free hosting sleeps when idle, so the first load can take up to a minute).
 - Test credentials: none needed. The demo opens on the seeded business "El Fogón" (demo data).
 - Use a phone with a camera and a modern browser (Chrome or Safari). Allow camera access when asked.
 - Interface language: Spanish (es-MX).
