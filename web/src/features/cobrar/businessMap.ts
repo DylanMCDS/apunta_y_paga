@@ -1,6 +1,6 @@
 import demoBill from "../../../../app/fixtures/cuenta.json";
 import demoMap from "../../../../app/fixtures/mapa.json";
-import { estadoDeSesion, type MesaEnMapa, type Parte } from "../../lib/ui";
+import { estadoDeSesion, pesos, type MesaEnMapa, type Parte } from "../../lib/ui";
 
 export type Table = MesaEnMapa & {
   marker_id: number | null;
@@ -62,6 +62,12 @@ export function displayAmounts(table: Table): number[] {
     table.participantes.every((person) => person.monto_cents === 0 && person.cobro_estado === null && !person.pagado);
   if (!beforeFirstCobro) return table.participantes.map((person) => person.monto_cents);
   return splitBillCents(table.total_cents, PRE_CHARGE_TIP_PCT, table.participantes.length);
+}
+
+/** Card header: total = sum of the people's rows; the secondary line keeps the subtotal from total_cents. */
+export function chargeSummary(table: Table): { total_cents: number; nota: string } {
+  const total_cents = displayAmounts(table).reduce((sum, cents) => sum + cents, 0);
+  return { total_cents, nota: `Subtotal ${pesos(table.total_cents)} · Propina ${PRE_CHARGE_TIP_PCT}%` };
 }
 
 export function chargeParts(table: Table): Parte[] {

@@ -2,7 +2,7 @@ import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { api } from "../../lib/api";
 import { Button, ChargeCard, Chip, DemoBadge, PageHeader, PageLayout, Surface, VenueMap } from "../../lib/ui";
-import { chargeParts, sampleMap, type BusinessMap } from "./businessMap";
+import { chargeParts, chargeSummary, sampleMap, type BusinessMap } from "./businessMap";
 import { watchFrames } from "./camera";
 import { resolveDetection, type DetectionFrame } from "./detection";
 
@@ -151,7 +151,7 @@ export function Cobrar() {
       panel={table?.participantes.length ? (
         <div className="space-y-3">
           <fieldset disabled={!canCharge || Object.values(charges).includes("pending")}>
-            <ChargeCard mesa={table.nombre} partes={chargeParts(table)} total_cents={table.total_cents} onCobrar={chargeTable} />
+            <ChargeCard mesa={table.nombre} partes={chargeParts(table)} total_cents={chargeSummary(table).total_cents} nota={chargeSummary(table).nota} onCobrar={chargeTable} />
           </fieldset>
           {chargeStatus && <p role="status" className="text-text-2">{chargeMessage[chargeStatus]}</p>}
         </div>
