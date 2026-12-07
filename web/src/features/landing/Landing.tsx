@@ -58,31 +58,33 @@ export function Landing() {
 
   return (
     <div className="bg-bg text-text">
-      <section className="mx-auto grid max-w-[1200px] gap-8 px-6 pt-8 pb-12 md:grid-cols-5 md:items-center md:pt-12">
-        <div className="md:col-span-2">
-          <h1 className="text-2xl font-semibold tracking-tight">Apunta tu celular a la mesa. Cobra.</h1>
-          <p className="mt-4 text-lg text-text-2">
+      {/* Mobile order: headline, capture, lead, CTA. Desktop: headline, lead, CTA, then the capture at 1040 px. */}
+      <section className="mx-auto flex max-w-[1200px] flex-col gap-4 px-6 pt-8 pb-12 md:pt-8">
+        <h1 className="order-1 text-2xl font-semibold tracking-tight">Apunta tu celular a la mesa. Cobra.</h1>
+        <div className="order-3 md:order-2">
+          <p className="text-lg text-text-2">
             Cobra a toda la mesa con un CoDi que llega a la app del banco de cada cliente.
           </p>
-          <div className="mt-8">
+          <p className="mt-2 text-base">Para fondas, taquerías y bares.</p>
+          <div className="mt-5">
             <Button variant="primary" size="md" onClick={irADemo}>
               Probar la demo
             </Button>
           </div>
         </div>
-        <figure className="m-0 md:col-span-3">
+        <figure className="order-2 m-0 md:order-3">
           <picture>
             <source media="(max-width: 767px)" srcSet="/landing/cobrar-mesa4-390.png" />
             <img
               src="/landing/cobrar-mesa4-1024.png"
-              width={976}
-              height={504}
+              width={1024}
+              height={528}
               alt="Pantalla de Cobrar: la cámara detecta el letrero de la Mesa 4 con un marco morado. La tarjeta de cobro muestra a Ana con $101.20, a Luis con $101.20, con subtotal $184.00, propina $18.40 y el total de $202.40."
               className="block h-auto w-full rounded-[var(--radius-lg)] border border-line"
             />
           </picture>
           <figcaption className="mt-3 text-sm text-text-2">
-            Captura real de la app con datos de demostración. Caso de la mesa 4 con dos personas (IDEA.md §3).
+            Captura real de la app con datos de demostración: la mesa 4 con dos personas.
           </figcaption>
         </figure>
       </section>
@@ -93,7 +95,7 @@ export function Landing() {
           <p className="mt-4 max-w-[760px] text-lg leading-relaxed">
             Para fondas, taquerías, barberías, talleres y bares que pierden minutos de personal por mesa con la terminal, la
             cuenta y el cambio, y pagan comisiones de tarjeta, Apunta y Cobra les permite apuntar el celular a una mesa y
-            enviar un cobro CoDi que llega a la app del banco del cliente, confirmado en vivo por webhook.
+            enviar un cobro CoDi que llega a la app del banco del cliente, confirmado al instante.
           </p>
           <p className="mt-4 max-w-[760px] text-base leading-relaxed text-text-2">
             A diferencia de las apps de pago por QR en la mesa (sunday, Qlub, SumUp Table Pay, Toast Pay), que se centran en
