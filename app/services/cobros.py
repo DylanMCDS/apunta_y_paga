@@ -1,6 +1,8 @@
 """Step 5: one cobro per verified active participant, pey ladder CoDi push -> QR."""
 
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from zoneinfo import ZoneInfo
 
 from sqlmodel import Session, select
 
@@ -30,6 +32,11 @@ class Result:
     fallidos: list[int] = field(default_factory=list)
 
 
+def _local_day(naive_utc: datetime):
+    aware = naive_utc if naive_utc.tzinfo else naive_utc.replace(tzinfo=UTC)
+    return aware.astimezone(ZoneInfo("America/Mexico_City")).date()
+
+
 def _key(sesion_id: int, participante_id: int) -> str:
     return f"sesion-{sesion_id}-participante-{participante_id}"
 
@@ -42,16 +49,22 @@ def charge_session(
         raise CobroRefused(404, "sesión no encontrada")
     if sesion.estado not in ("CUENTA_PEDIDA", "COBRANDO"):
         raise CobroRefused(409, "la cuenta aún no fue pedida")
+    if sesion.abierta_en is None or _local_day(sesion.abierta_en) != _local_day(
+        datetime.now(UTC)
+    ):
+        raise CobroRefused(409, "la sesión no se abrió hoy")
     lugar = session.get(db.LugarT, sesion.lugar_id)
 
-    # Anti-abuse: only active participants of this open session (joining requires the
-    # verified number, APY-010). Anything else is refused before pey is called.
+    # Anti-abuse: only active participants of this open session whose phone passed the OTP.
+    # Anything else is refused before pey is called.
     activos = {
         p.id: p
-        for p in session.exec(
-            select(db.ParticipanteT).where(
+        for p, c in session.exec(
+            select(db.ParticipanteT, db.ClienteT).where(
                 db.ParticipanteT.sesion_id == sesion_id,
                 db.ParticipanteT.estado == "activo",
+                db.ParticipanteT.cliente_id == db.ClienteT.id,
+                db.ClienteT.verificado_en != None,
             )
         )
     }
@@ -107,8 +120,17 @@ def charge_session(
         session.refresh(c)
     ledger.publish_all(
         [
-            (lugar.negocio_id, sesion_id, "ENVIADO", "cobro.actualizado",
-             {"cobro_id": c.id, "participante_id": c.participante_id, "metodo": c.metodo})
+            (
+                lugar.negocio_id,
+                sesion_id,
+                "ENVIADO",
+                "cobro.actualizado",
+                {
+                    "cobro_id": c.id,
+                    "participante_id": c.participante_id,
+                    "metodo": c.metodo,
+                },
+            )
             for c in result.cobros
         ]
     )
@@ -121,7 +143,10 @@ def _charge_one(pey: PeyPort, key: str, amount: int, phone: str) -> db.CobroT | 
         try:
             charge = pey.create_charge(
                 ChargeRequest(
-                    idempotency_key=key, amount_cents=amount, metodo=metodo, phone_e164=phone
+                    idempotency_key=key,
+                    amount_cents=amount,
+                    metodo=metodo,
+                    phone_e164=phone,
                 )
             )
         except PeyUncertain:
