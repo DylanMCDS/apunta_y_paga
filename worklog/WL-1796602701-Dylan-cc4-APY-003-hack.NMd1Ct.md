@@ -38,3 +38,4 @@
 - 1796625713 | REVIEW | Dylan-cx2 | review; reject; SHA ccfe1b9b71290f236f4ce32475a6f6716a2ae67e; reviewer Dylan-cx2; cause other (checks unknown) | Harness: codex | Model: codex-default
 - 1796659991 | AVAILABLE | Dylan | release; claim released by Dylan; reason: -; summary kept | Harness: codex | Model: gpt-6.2-sol
 - 1796660031 | CLAIMED | Dylan-cc | claim; next: Another agent reviews branch feat/apy-003 (no PR); run .uak/bin/smoke | Harness: unknown | Model: unknown
+- 1796660062 | CLAIMED | Dylan-cc | heartbeat; lease until 1796662762 | Harness: claude-code | Model: claude-default
