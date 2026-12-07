@@ -1,12 +1,12 @@
 # worklog/WL-1796666004-Dylan-cx2-APY-014-hack.J63SGH.md · APY-014
 
 ## Live summary
-- Done: Verified ecbe0cd (= origin/feat/apy-014): cobrar tests pass, web build OK; no new commits
-- Decision: Did not re-implement: cobrar already has the 4 named tests, worker, map and fallback; TDD red step not applicable to existing passing code
-- Why: Duplicating APY-003/Dylan-cx2 work would break the reuse rule and rewrite passing code
-- Failing: APY-011 origin/feat/apy-011 2240b77 app/services/mapa.py:64 monto_cents sums Cobro rows, so pre-charge participant amounts are 0; request #241 unanswered
-- Commands: npm --prefix web test -- src/features/cobrar: pass; npm --prefix web run build: OK exit=0
-- Next: Blocked on APY-011 map contract (#241). Re-check GET /negocio/mapa amounts, then recapture .uak-shots/APY-014 (missing in this worktree), critic, PR, uak done
+- Done: split workaround + named test shows_split_amounts_before_first_cobro (red recorded at ecbe0cd)
+- Decision: no server endpoint returns pre-charge per-person amounts (mi-cobro needs a cobro, ticket needs paid, cuenta is fixture-only); client split in businessMap.ts displayAmounts
+- Why: human decision: stop waiting for APY-011 #241
+- Failing: none
+- Commands: q npm --prefix web test -- src/features/cobrar && npm --prefix web run build: OK; design-lint --changed: PASS
+- Next: screenshots into .uak-shots/APY-014, then PR
 
 ## History
 - 1796666004 | CLAIMED | Dylan-cx2 | claim; next: port the APY-005 worker into `web/src/features/cobrar/`, mock `/negocio/mapa` from the APY-002 fixture. | Harness: codex | Model: codex-default
@@ -31,3 +31,4 @@
 - 1796671344 | CLAIMED | sebastian-2 | claim; next: Wait for upstream resolution to request #241 before resuming. Verify live GET /negocio/mapa supplies authoritative pre-charge amounts and check the real route end to end. If a code change is required, get a fresh critic for its new SHA. Then open PR and run uak done. | Harness: unknown | Model: unknown
 - 1796671440 | CLAIMED | sebastian-2 | checkpoint; next: Blocked on APY-011 map contract (#241). Re-check GET /negocio/mapa amounts, then recapture .uak-shots/APY-014 (missing in this worktree), critic, PR, uak done | Harness: unknown | Model: unknown
 - 1796673597 | CLAIMED | sebastian-2 | heartbeat; lease until 1796676297 | Harness: unknown | Model: unknown
+- 1796673795 | CLAIMED | sebastian-2 | checkpoint; next: screenshots into .uak-shots/APY-014, then PR | Harness: unknown | Model: unknown
