@@ -70,3 +70,22 @@ def test_second_request_is_refused(env):
     assert pedir({"propina_pct": 10}).status_code == 200
     assert pedir({"propina_pct": 10}).status_code == 409
     assert pedir(sesion=99).status_code == 404
+
+
+def test_por_consumo_charges_match_the_bill(env):
+    from sqlmodel import select
+
+    from app.services.cobros import charge_session
+    from app.services.pey.fake import FakePey
+
+    with Session(env) as s:
+        cargo = s.exec(select(db.CargoT)).first()
+        cargo.asignado_a = [1]
+        s.add(cargo)
+        s.commit()
+    body = pedir({"propina_pct": 10, "modo": "por_consumo"}).json()
+    assert body["partes"] == {"1": 20240, "2": 0}
+    pey = FakePey()
+    with Session(env) as s:
+        charge_session(s, 1, pey, None)
+    assert sorted(c.amount_cents for c in pey.charges.values()) == [20240]

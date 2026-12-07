@@ -9,7 +9,7 @@ from sqlmodel import Session, select
 from app import db
 from app.schemas import Metodo
 from app.services import ledger
-from app.services.money import split
+from app.services.cuenta import shares as split_shares
 from app.services.pey.client import PeyError, PeyUncertain
 from app.services.pey.port import ChargeRequest, PeyPort
 from app.services.states import transition_cobro, transition_sesion
@@ -85,11 +85,13 @@ def charge_session(
             )
         )
     )
-    total = sum(
-        c.cantidad * c.precio_unitario_congelado
-        for c in session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id))
+    cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id)))
+    shares = split_shares(
+        cargos,
+        sesion.propina_pct,
+        [str(i) for i in todos],
+        por_consumo=sesion.modo_division == "por_consumo",
     )
-    shares = split(total, sesion.propina_pct, [str(i) for i in todos], str(todos[0]))
 
     result = Result()
     existing = {
@@ -98,6 +100,8 @@ def charge_session(
     }
     for pid, part in activos.items():
         key = _key(sesion_id, pid)
+        if shares[str(pid)] <= 0:  # por consumo: nothing to charge this person
+            continue
         if key in existing:  # same key: never call pey twice
             result.cobros.append(existing[key])
             continue

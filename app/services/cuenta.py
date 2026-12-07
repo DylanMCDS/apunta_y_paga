@@ -30,6 +30,14 @@ def _por_consumo(cargos: list, propina_pct: int, keys: list[str]) -> dict[str, i
     return out
 
 
+def shares(cargos: list, propina_pct: int, keys: list[str], *, por_consumo: bool) -> dict[str, int]:
+    """Per-person amounts; cobros uses the same function so the bill and the charge match."""
+    if por_consumo:
+        return _por_consumo(cargos, propina_pct, keys)
+    total = sum(c.cantidad * c.precio_unitario_congelado for c in cargos)
+    return split(total, propina_pct, keys, keys[0])
+
+
 def pedir_cuenta(session: Session, sesion_id: int, propina_pct: int, modo: str = "partes_iguales") -> dict:
     sesion = session.get(db.SesionT, sesion_id)
     if sesion is None:
@@ -50,11 +58,7 @@ def pedir_cuenta(session: Session, sesion_id: int, propina_pct: int, modo: str =
     cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id)))
     total = sum(c.cantidad * c.precio_unitario_congelado for c in cargos)
     keys = [str(i) for i in ids]
-    # Same host rule as cobros (first participant takes leftover cents) so amounts match.
-    if modo == "por_consumo":
-        partes = _por_consumo(cargos, propina_pct, keys)
-    else:
-        partes = split(total, propina_pct, keys, keys[0])
+    partes = shares(cargos, propina_pct, keys, por_consumo=modo == "por_consumo")
     sesion.estado = transition_sesion(sesion.estado, "CUENTA_PEDIDA")
     sesion.propina_pct = propina_pct
     sesion.modo_division = "por_consumo" if modo == "por_consumo" else "partes_iguales"
