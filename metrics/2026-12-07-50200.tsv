@@ -1,26 +1,26 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	157
+#sum		fail	158
 #sum	plan	ok	3
 #sum	lint	ok	2
-#sum	next	ok	10
+#sum	next	ok	11
 #sum	start	ok	1
 #sum	hook-digest	ok	1
 #sum	register-reviewer	ok	1
 #sum	claim	ok	4
-#sum	inbox	ok	8
+#sum	inbox	ok	9
 #sum	hook-next	ok	5
-#sum	hook-inbox	ok	36
+#sum	hook-inbox	ok	39
 #sum	hook-pr-sync	ok	4
 #sum	hook-status	ok	8
 #sum	hook-heartbeat	ok	4
 #sum	map	ok	2
 #sum	red	fail	2
-#sum	status	ok	10
+#sum	status	ok	11
 #sum	bb	ok	4
 #sum	red	ok	1
 #sum	decision	ok	1
 #sum	done	ok	5
-#sum	wait	ok	6
+#sum	wait	ok	7
 #sum	review	ok	7
 #sum	checkpoint	ok	3
 #sum	merge	fail	2
@@ -28,22 +28,13 @@
 #sum	init-smoke	fail	1
 #sum	init-smoke	ok	2
 #sum	merge	ok	1
-#sum	msg	ok	5
+#sum	msg	ok	7
 #sum	review	fail	4
 #sum	done	fail	1
 #sum	status	fail	1
 #sum	timeline	fail	1
 #sum	log	fail	1
 #sum	board	ok	1
-1796601957	msg	-	0	-	1679	Dylan	cursor
-1796601960	msg	-	0	-	1915	Dylan-cx	codex
-1796601961	status	APY-004	0	-	449	Dylan-cc	claude-code
-1796601961	next	-	0	-	482	Dylan-cx2	codex
-1796601962	inbox	-	0	-	2137	Dylan-cx	codex
-1796601965	wait	-	0	-	16364	Dylan-cc3	claude-code
-1796601965	hook-inbox	-	0	-	362	Dylan-cc3	claude-code
-1796601966	hook-inbox	-	0	-	360	Dylan-cc	claude-code
-1796601967	hook-inbox	-	0	-	378	Dylan-cx	cursor
 1796601969	inbox	-	0	-	2095	Dylan-cc3	claude-code
 1796601969	review	APY-004	3	review-locked	715	Dylan-cc3	claude-code
 1796601970	status	APY-004	0	-	560	Dylan-cc3	claude-code
@@ -5035,3 +5026,12 @@
 1796677216	dash	-	0	-	2606	-	cursor
 1796677262	pace	-	0	-	32	-	cursor
 1796677382	pace	-	0	-	30	-	cursor
+1796678103	board	-	0	-	1497	-	cursor
+1796678105	digest	-	0	-	1328	Dylan	cursor
+1796678107	dash	-	0	-	2500	-	cursor
+1796678182	pace	-	0	-	38	-	cursor
+1796678302	pace	-	0	-	27	-	cursor
+1796678402	board	-	0	-	1198	-	cursor
+1796678403	digest	-	0	-	1275	Dylan	cursor
+1796678405	dash	-	0	-	2357	-	cursor
+1796678487	pace	-	0	-	40	-	cursor
