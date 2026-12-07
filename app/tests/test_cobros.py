@@ -1,0 +1,172 @@
+"""APY-015: POST /sesiones/{id}/cobrar through the pey port. Fake data only (demo_data)."""
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.pool import StaticPool
+from sqlmodel import Session, SQLModel, create_engine, select
+
+from app import db
+from app.config import get_settings
+from app.main import app
+from app.routers import cobros
+from app.services.pey.fake import FakePey
+from app.services.pey.client import PeyError
+
+
+class PushDownPey(FakePey):
+    """Fake whose CoDi push always fails, to exercise the ladder."""
+
+    def create_charge(self, req):
+        if req.metodo == "codi_push":
+            raise PeyError("push rechazado")
+        return super().create_charge(req)
+
+
+def build(engine, estado="CUENTA_PEDIDA"):
+    with Session(engine) as s:
+        s.add(db.NegocioT(id=1, nombre="El Fogón", giro="taqueria"))
+        s.add(db.LugarT(id=4, negocio_id=1, nombre="Mesa 4", plano_x=1, plano_y=1))
+        s.add(db.SesionT(id=1, lugar_id=4, estado=estado, propina_pct=10))
+        s.add(db.ProductoT(id=1, negocio_id=1, nombre="Taco", tipo="plato", precio_base=9200))
+        for i, tel in ((1, "+5215500000001"), (2, "+5215500000002"), (3, "+5215500000003")):
+            s.add(db.ClienteT(id=i, telefono_e164=tel))
+        s.commit()
+        s.add(db.ParticipanteT(id=1, sesion_id=1, cliente_id=1))
+        s.add(db.ParticipanteT(id=2, sesion_id=1, cliente_id=2))
+        s.add(db.ParticipanteT(id=3, sesion_id=1, cliente_id=3, estado="inactivo"))
+        s.add(db.CargoT(sesion_id=1, producto_id=1, cantidad=2, precio_unitario_congelado=9200))
+        s.commit()
+
+
+@pytest.fixture
+def env():
+    get_settings.cache_clear()
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+    SQLModel.metadata.create_all(engine)
+    build(engine)
+
+    def override():
+        with Session(engine) as s:
+            yield s
+
+    fake = FakePey()
+    app.dependency_overrides[cobros.get_session] = override
+    app.dependency_overrides[cobros.get_pey] = lambda: fake
+    yield engine, fake
+    app.dependency_overrides.clear()
+    get_settings.cache_clear()
+
+
+def cobrar(body=None, sesion=1):
+    return TestClient(app).post(f"/sesiones/{sesion}/cobrar", json=body)
+
+
+def rows(engine):
+    with Session(engine) as s:
+        return s.exec(select(db.CobroT)).all(), s.get(db.SesionT, 1).estado
+
+
+def test_creates_one_cobro_per_verified_participant(env):
+    engine, fake = env
+    r = cobrar()
+    assert r.status_code == 200
+    cs, estado = rows(engine)
+    assert sorted(c.participante_id for c in cs) == [1, 2]  # the inactive one is skipped
+    assert estado == "COBRANDO"
+    assert all(c.estado == "ENVIADO" and c.metodo == "codi_push" for c in cs)
+    assert all(c.pey_referencia for c in cs)
+    assert len({c.idempotency_key for c in cs}) == 2
+    # 2 x $92.00 + 10% tip = $202.40 split in two
+    assert sum(c.monto for c in cs) == 20240
+    assert len(fake.charges) == 2
+
+
+def test_refuses_charge_to_unverified_number(env):
+    engine, fake = env
+    r = cobrar({"participante_ids": [1, 3]})  # 3 is not an active participant
+    assert r.status_code == 422
+    cs, estado = rows(engine)
+    assert cs == [] and estado == "CUENTA_PEDIDA" and fake.charges == {}
+    assert cobrar({"participante_ids": [99]}).status_code == 422
+
+
+def test_refuses_session_not_asked_for_bill(env):
+    engine, _ = env
+    with Session(engine) as s:
+        sesion = s.get(db.SesionT, 1)
+        sesion.estado = "ABIERTA"
+        s.add(sesion)
+        s.commit()
+    assert cobrar().status_code == 409
+
+
+def test_same_idempotency_key_does_not_call_pey_twice(env):
+    engine, fake = env
+    assert cobrar().status_code == 200
+    assert cobrar().status_code == 200  # retry (double tap, network replay)
+    cs, _ = rows(engine)
+    assert len(cs) == 2 and len(fake.charges) == 2
+
+
+def test_falls_back_to_qr_link_when_push_fails(env):
+    engine, _ = env
+    down = PushDownPey()
+    app.dependency_overrides[cobros.get_pey] = lambda: down
+    assert cobrar().status_code == 200
+    cs, estado = rows(engine)
+    assert all(c.metodo == "codi_qr" and c.estado == "ENVIADO" for c in cs)
+    assert estado == "COBRANDO"
+
+
+def test_all_methods_failing_returns_502_and_keeps_state(env):
+    engine, _ = env
+
+    class Dead(FakePey):
+        def create_charge(self, req):
+            raise PeyError("caído")
+
+    app.dependency_overrides[cobros.get_pey] = lambda: Dead()
+    assert cobrar().status_code == 502
+    cs, estado = rows(engine)
+    assert cs == [] and estado == "CUENTA_PEDIDA"
+
+
+def test_real_client_sends_bearer_and_maps_push_response():
+    import httpx
+
+    from app.services.pey.client import PeyClient
+    from app.services.pey.port import ChargeRequest
+
+    seen = {}
+
+    def handler(request):
+        seen["auth"] = request.headers["authorization"]
+        seen["path"] = request.url.path
+        seen["body"] = request.read().replace(b" ", b"")
+        return httpx.Response(200, json={"transactionId": "01TX", "codiId": "1"})
+
+    client = PeyClient("test-key", transport=httpx.MockTransport(handler))
+    charge = client.create_charge(
+        ChargeRequest(
+            idempotency_key="k",
+            amount_cents=10120,
+            metodo="codi_push",
+            phone_e164="+5215500000001",
+        )
+    )
+    assert charge.reference == "01TX"
+    assert seen["auth"] == "Bearer test-key" and seen["path"] == "/codi/pn"
+    assert b'"phoneNumber":"5500000001"' in seen["body"]
+    assert b'"amount":101.2' in seen["body"]
+
+
+def test_without_api_key_answers_503_not_a_fake_success(monkeypatch):
+    monkeypatch.setenv("PEY_API_KEY", "")
+    get_settings.cache_clear()
+    app.dependency_overrides.clear()
+    r = cobrar()
+    assert r.status_code == 503
+    assert r.json()["detail"] == "pey no configurado"
+    get_settings.cache_clear()

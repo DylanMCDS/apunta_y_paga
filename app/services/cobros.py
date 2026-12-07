@@ -1,0 +1,141 @@
+"""Step 5: one cobro per verified active participant, pey ladder CoDi push -> QR."""
+
+from dataclasses import dataclass, field
+
+from sqlmodel import Session, select
+
+from app import db
+from app.schemas import Metodo
+from app.services import ledger
+from app.services.money import split
+from app.services.pey.client import PeyError, PeyUncertain
+from app.services.pey.port import ChargeRequest, PeyPort
+from app.services.states import transition_cobro, transition_sesion
+
+LADDER = (Metodo.codi_push, Metodo.codi_qr)
+
+
+class CobroRefused(Exception):
+    def __init__(self, status: int, detail: str):
+        self.status, self.detail = status, detail
+
+
+class PeyUnavailable(Exception):
+    pass
+
+
+@dataclass
+class Result:
+    cobros: list[db.CobroT] = field(default_factory=list)
+    fallidos: list[int] = field(default_factory=list)
+
+
+def _key(sesion_id: int, participante_id: int) -> str:
+    return f"sesion-{sesion_id}-participante-{participante_id}"
+
+
+def charge_session(
+    session: Session, sesion_id: int, pey: PeyPort, participante_ids: list[int] | None
+) -> Result:
+    sesion = session.get(db.SesionT, sesion_id)
+    if sesion is None:
+        raise CobroRefused(404, "sesión no encontrada")
+    if sesion.estado not in ("CUENTA_PEDIDA", "COBRANDO"):
+        raise CobroRefused(409, "la cuenta aún no fue pedida")
+    lugar = session.get(db.LugarT, sesion.lugar_id)
+
+    # Anti-abuse: only active participants of this open session (joining requires the
+    # verified number, APY-010). Anything else is refused before pey is called.
+    activos = {
+        p.id: p
+        for p in session.exec(
+            select(db.ParticipanteT).where(
+                db.ParticipanteT.sesion_id == sesion_id,
+                db.ParticipanteT.estado == "activo",
+            )
+        )
+    }
+    if participante_ids is not None:
+        if not participante_ids or any(i not in activos for i in participante_ids):
+            raise CobroRefused(422, "número no verificado o fuera de esta sesión")
+        activos = {i: activos[i] for i in participante_ids}
+    if not activos:
+        raise CobroRefused(422, "no hay participantes verificados")
+
+    # Shares come from the whole active table so a retry or a subset keeps the same amounts.
+    todos = sorted(
+        i
+        for i in session.exec(
+            select(db.ParticipanteT.id).where(
+                db.ParticipanteT.sesion_id == sesion_id,
+                db.ParticipanteT.estado == "activo",
+            )
+        )
+    )
+    total = sum(
+        c.cantidad * c.precio_unitario_congelado
+        for c in session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id))
+    )
+    shares = split(total, sesion.propina_pct, [str(i) for i in todos], str(todos[0]))
+
+    result = Result()
+    existing = {
+        c.idempotency_key: c
+        for c in session.exec(select(db.CobroT).where(db.CobroT.sesion_id == sesion_id))
+    }
+    for pid, part in activos.items():
+        key = _key(sesion_id, pid)
+        if key in existing:  # same key: never call pey twice
+            result.cobros.append(existing[key])
+            continue
+        cliente = session.get(db.ClienteT, part.cliente_id)
+        cobro = _charge_one(pey, key, shares[str(pid)], cliente.telefono_e164)
+        if cobro is None:
+            result.fallidos.append(pid)
+            continue
+        cobro.sesion_id, cobro.participante_id = sesion_id, pid
+        session.add(cobro)
+        result.cobros.append(cobro)
+
+    if any(c.id is None for c in result.cobros) and sesion.estado == "CUENTA_PEDIDA":
+        sesion.estado = transition_sesion(sesion.estado, "COBRANDO")
+        session.add(sesion)
+    elif not result.cobros:
+        return result
+    session.commit()
+    for c in result.cobros:
+        session.refresh(c)
+    ledger.publish_all(
+        [
+            (lugar.negocio_id, sesion_id, "ENVIADO", "cobro.actualizado",
+             {"cobro_id": c.id, "participante_id": c.participante_id, "metodo": c.metodo})
+            for c in result.cobros
+        ]
+    )
+    return result
+
+
+def _charge_one(pey: PeyPort, key: str, amount: int, phone: str) -> db.CobroT | None:
+    """Walk the ladder. A timeout is uncertain (pey may have sent it): stop, do not fall back."""
+    for metodo in LADDER:
+        try:
+            charge = pey.create_charge(
+                ChargeRequest(
+                    idempotency_key=key, amount_cents=amount, metodo=metodo, phone_e164=phone
+                )
+            )
+        except PeyUncertain:
+            return None
+        except PeyError:
+            continue
+        cobro = db.CobroT(
+            sesion_id=0,
+            participante_id=0,
+            monto=amount,
+            metodo=charge.metodo.value,
+            estado=transition_cobro("CREADO", "ENVIADO"),
+            pey_referencia=charge.reference,
+            idempotency_key=key,
+        )
+        return cobro
+    return None
