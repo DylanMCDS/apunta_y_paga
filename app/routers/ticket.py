@@ -9,6 +9,7 @@ from app.services import ticket
 router = APIRouter(tags=["ticket"])
 
 
+@router.get("/api/sesiones/{sesion_id}/ticket", include_in_schema=False)  # the web client calls /api/*
 @router.get("/sesiones/{sesion_id}/ticket")
 def get_ticket(sesion_id: int, session: Annotated[Session, Depends(get_session)]) -> dict:
     try:

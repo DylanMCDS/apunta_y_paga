@@ -73,5 +73,10 @@ def test_ticket_refused_before_pagado(env, sesion_id):
     assert "referencias" not in r.json()
 
 
+def test_ticket_also_served_under_api_prefix_for_the_web(env):
+    assert env.get("/api/sesiones/1/ticket").json()["total_cents"] == 22000
+    assert env.get("/api/sesiones/2/ticket").status_code == 403
+
+
 def test_ticket_unknown_sesion_is_404(env):
     assert env.get("/sesiones/99/ticket").status_code == 404
