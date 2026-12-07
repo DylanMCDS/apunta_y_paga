@@ -6,7 +6,7 @@
 - Why: .uak is not mine to edit; three dep is required
 - Failing: none
 - Commands: uak lint; python3 .vite/apy3_shots.py
-- Next: Humano: New file outside Paths: .uak/design/rounds/R2/OVERRIDE.md. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
+- Next: Integrated in main: 13417c5384557b9a855569af263c682836e257f9 (recorded by Dylan-cc)
 
 ## History
 - 1796602701 | CLAIMED | Dylan-cc4 | claim; next: run `/uak-design-lock` and send Dylan the 3 direction screenshots. | Harness: unknown | Model: unknown
@@ -62,3 +62,4 @@
 - 1796662888 | REVIEW | Dylan-cc | checkpoint; next: uak next: take other work; fix any reject | Harness: claude-code | Model: claude-default
 - 1796662919 | REVIEW | Dylan-cc2 | review; approve; SHA 8e11b72ee7582ce6cdc4ee06927bd4051f0619f1; reviewer Dylan-cc2 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1796663240 | REVIEW | Dylan-cx2 | merge rechazado; New file outside Paths: .uak/design/rounds/R2/OVERRIDE.md. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation) | Harness: codex | Model: codex-default
+- 1796663983 | INTEGRATED | Dylan-cc | integrate; recorded by Dylan-cc; PR https://github.com/DylanMCDS/apunta_y_paga/pull/18; merged 13417c5384557b9a855569af263c682836e257f9; proof ancestry | Harness: claude-code | Model: claude-default
