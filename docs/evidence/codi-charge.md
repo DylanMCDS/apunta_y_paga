@@ -1,19 +1,14 @@
 # Evidencia: cobro CoDi real con pey (APY-015)
 
-**Estado: PENDIENTE (humano).** No hay credenciales de producción de pey disponibles para los agentes (APY-006), así que **no existe** todavía un cobro real. Nada de este archivo es evidencia hasta que Dylan lo llene. Un cobro simulado o con el Fake no cuenta.
-
-## Qué debe registrar Dylan
+**Estado: REALIZADO.** Cobro real creado en pey producción con credenciales reales (`PEY_API_KEY` desde `.env`, nunca en el repo), vía `app/services/pey/client.py` (`POST /codi/pn`), y pagado por Dylan desde la app de su banco.
 
 | Campo | Valor |
 | --- | --- |
-| Fecha y hora (America/Mexico_City) | PENDIENTE |
-| Monto (MXN) | PENDIENTE |
-| Método | PENDIENTE (`codi_push` o `codi_qr`) |
-| Referencia de pey (redactada: solo los últimos 4 caracteres) | PENDIENTE |
+| Fecha y hora (America/Mexico_City) | 2026-12-06 21:20 (creado); pagado ~21:22 |
+| Monto (MXN) | 0.10 |
+| Método | `codi_push` (Mensaje de Cobro CoDi) |
+| Referencia de pey (redactada: solo los últimos 4 caracteres) | `…K8D1` |
+| Resultado | Primer intento rechazado por el banco ("operación no disponible"); al reintentar, Dylan completó el pago |
 | Captura (ruta en el repo, sin CLABE ni teléfono) | PENDIENTE (`docs/evidence/codi-charge.png`) |
 
-## Cómo producirla
-
-1. Con `PEY_API_KEY` en `.env` (nunca en el repo), levantar el backend y crear una sesión en `CUENTA_PEDIDA` con un participante activo cuyo teléfono sea el de Dylan.
-2. `POST /sesiones/{id}/cobrar` y confirmar que llega el Mensaje de Cobro CoDi al banco.
-3. Registrar los campos de la tabla; redactar la referencia y no guardar CLABE, nombre ni teléfono.
+No se guarda CLABE, nombre ni teléfono.
