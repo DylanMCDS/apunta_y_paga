@@ -1,0 +1,76 @@
+from pathlib import Path
+from typing import Annotated
+
+from fastapi import APIRouter, Cookie, Depends, HTTPException, Request, Response
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
+from sqlmodel import Session
+
+from app.routers.webhooks import get_session
+from app.services import mesa
+
+router = APIRouter(tags=["mesa"])
+
+INDEX = Path(__file__).resolve().parents[2] / "web" / "dist" / "index.html"
+
+
+class Verificar(BaseModel):
+    qr_token: str
+    telefono: str
+    codigo: str
+    consentimiento: bool = False
+
+
+@router.get("/api/l/{qr_token}")
+def open_table(
+    qr_token: str,
+    session: Annotated[Session, Depends(get_session)],
+    apy_cliente: Annotated[str | None, Cookie()] = None,
+) -> dict:
+    letrero = mesa.active_letrero(session, qr_token)
+    if letrero is None:
+        raise HTTPException(status_code=404, detail="Letrero no válido")
+    return mesa.table_info(session, letrero, mesa.read_cookie(apy_cliente))
+
+
+@router.get("/l/{qr_token}", include_in_schema=False)
+def table_page(
+    qr_token: str,
+    request: Request,
+    session: Annotated[Session, Depends(get_session)],
+    apy_cliente: Annotated[str | None, Cookie()] = None,
+):
+    """A browser gets the web app; an API client asking for JSON gets the table."""
+    if "text/html" in request.headers.get("accept", "") and INDEX.is_file():
+        return FileResponse(INDEX)
+    return open_table(qr_token, session, apy_cliente)
+
+
+@router.post("/api/auth/otp/verificar")
+def verify_otp(
+    body: Verificar, response: Response, session: Annotated[Session, Depends(get_session)]
+) -> dict:
+    letrero = mesa.active_letrero(session, body.qr_token)
+    if letrero is None:
+        raise HTTPException(status_code=404, detail="Letrero no válido")
+    if not body.consentimiento:
+        raise HTTPException(status_code=400, detail="Acepta el aviso de privacidad")
+    phone = mesa.normalize_phone(body.telefono)
+    if phone is None:
+        raise HTTPException(status_code=400, detail="Número no válido")
+    if body.codigo != mesa.OTP_DEMO_CODE:
+        raise HTTPException(status_code=400, detail="Código incorrecto")
+    cliente, participante = mesa.join(session, letrero, phone)
+    response.set_cookie(
+        mesa.COOKIE,
+        mesa.sign_cookie(cliente.id),
+        max_age=60 * 60 * 12,
+        httponly=True,
+        samesite="lax",
+    )
+    return {
+        **mesa.table_info(session, letrero, cliente.id),
+        "participante_id": participante.id,
+        "verificado": True,
+        "demo_data": True,  # the OTP is simulated
+    }

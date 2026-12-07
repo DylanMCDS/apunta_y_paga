@@ -1,0 +1,141 @@
+"""Step 1 of IDEA.md §4: a customer scans the table QR and joins (simulated OTP)."""
+
+import hashlib
+import hmac
+import re
+from datetime import UTC, datetime
+
+from sqlmodel import Session, col, select
+
+from app import db
+from app.config import get_settings
+from app.services import realtime
+
+# demo_data: the OTP is simulated, any phone verifies with this code.
+OTP_DEMO_CODE = "123456"
+COOKIE = "apy_cliente"
+
+
+def normalize_phone(raw: str) -> str | None:
+    """Mexican numbers: 10 digits (or +52 / 52 prefixed). Returns E.164 or None."""
+    digits = re.sub(r"\D", "", raw)
+    if len(digits) == 10:
+        return "+52" + digits
+    if len(digits) == 12 and digits.startswith("52"):
+        return "+" + digits
+    return None
+
+
+def active_letrero(session: Session, token: str) -> db.LetreroT | None:
+    letrero = session.get(db.LetreroT, token)
+    return letrero if letrero is not None and letrero.revocado_en is None else None
+
+
+def _secret() -> bytes:
+    s = get_settings()
+    return (s.pey_webhook_secret or s.whatsapp_app_secret or "demo-cookie-key").encode()
+
+
+def sign_cookie(cliente_id: int) -> str:
+    mac = hmac.new(_secret(), str(cliente_id).encode(), hashlib.sha256).hexdigest()[:32]
+    return f"{cliente_id}.{mac}"
+
+
+def read_cookie(value: str | None) -> int | None:
+    if not value or "." not in value:
+        return None
+    raw, _, _ = value.partition(".")
+    if raw.isdigit() and hmac.compare_digest(sign_cookie(int(raw)), value):
+        return int(raw)
+    return None
+
+
+def open_sesion(session: Session, lugar_id: int) -> db.SesionT | None:
+    return session.exec(
+        select(db.SesionT)
+        .where(db.SesionT.lugar_id == lugar_id, db.SesionT.estado == "ABIERTA")
+        .order_by(col(db.SesionT.id))
+    ).first()
+
+
+def participante_of(session: Session, sesion_id: int | None, cliente_id: int | None):
+    if sesion_id is None or cliente_id is None:
+        return None
+    return session.exec(
+        select(db.ParticipanteT).where(
+            db.ParticipanteT.sesion_id == sesion_id,
+            db.ParticipanteT.cliente_id == cliente_id,
+        )
+    ).first()
+
+
+def table_info(session: Session, letrero: db.LetreroT, cliente_id: int | None = None) -> dict:
+    lugar = session.get(db.LugarT, letrero.lugar_id)
+    negocio = session.get(db.NegocioT, lugar.negocio_id)
+    sesion = open_sesion(session, lugar.id)
+    participante = participante_of(session, sesion.id if sesion else None, cliente_id)
+    return {
+        "negocio": negocio.nombre,
+        "lugar": lugar.nombre,
+        "sesion_id": sesion.id if sesion else None,
+        "estado": sesion.estado if sesion else None,
+        "participante_id": participante.id if participante else None,
+        "demo_data": bool((negocio.config_json or {}).get("demo_data")),
+        "cuenta": bill(session, sesion.id) if sesion else None,
+    }
+
+
+def bill(session: Session, sesion_id: int) -> dict:
+    rows = session.exec(
+        select(db.CargoT, db.ProductoT)
+        .join(db.ProductoT, col(db.ProductoT.id) == col(db.CargoT.producto_id))
+        .where(db.CargoT.sesion_id == sesion_id)
+        .order_by(col(db.CargoT.id))
+    ).all()
+    lineas = [
+        {
+            "producto_id": p.id,
+            "nombre": p.nombre,
+            "cantidad": c.cantidad,
+            "precio_unitario_cents": c.precio_unitario_congelado,
+            "subtotal_cents": c.cantidad * c.precio_unitario_congelado,
+        }
+        for c, p in rows
+    ]
+    return {"lineas": lineas, "subtotal_cents": sum(x["subtotal_cents"] for x in lineas)}
+
+
+def join(session: Session, letrero: db.LetreroT, phone: str) -> tuple[db.ClienteT, db.ParticipanteT]:
+    """Verify the phone, open or reuse the table session and add an active participant."""
+    cliente = session.exec(
+        select(db.ClienteT).where(db.ClienteT.telefono_e164 == phone)
+    ).first()
+    if cliente is None:
+        cliente = db.ClienteT(telefono_e164=phone)
+        session.add(cliente)
+    if cliente.verificado_en is None:
+        cliente.verificado_en = datetime.now(UTC)
+    sesion = open_sesion(session, letrero.lugar_id)
+    if sesion is None:
+        sesion = db.SesionT(lugar_id=letrero.lugar_id, abierta_en=datetime.now(UTC))
+        session.add(sesion)
+    session.flush()
+    participante = participante_of(session, sesion.id, cliente.id)
+    created = participante is None
+    if created:
+        participante = db.ParticipanteT(sesion_id=sesion.id, cliente_id=cliente.id)
+        session.add(participante)
+    session.commit()
+    if created:
+        lugar = session.get(db.LugarT, letrero.lugar_id)
+        realtime.publish(
+            f"negocio:{lugar.negocio_id}",
+            {
+                "tipo": "participante_unido",
+                "topic": f"negocio:{lugar.negocio_id}",
+                "sesion_id": sesion.id,
+                "estado": sesion.estado,
+                "detalle": {"lugar_id": lugar.id, "participante_id": participante.id},
+            },
+        )
+    return cliente, participante
