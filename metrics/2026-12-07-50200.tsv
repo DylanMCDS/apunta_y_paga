@@ -59,6 +59,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -2238,3 +2239,31 @@
 1796625567	claim	APY-017	2	error	82	Dylan-cc2	claude-code
 1796625567	status	APY-008	0	-	147	Dylan-cx	codex
 1796625567	next	-	0	-	158	Dylan-cx	codex
+1796625568	inbox	-	0	-	942	Dylan-cx	codex
+1796625569	claim	APY-010	0	-	9706	Dylan-cc5	claude-code
+1796625569	board	-	0	-	1068	Dylan-cx	codex
+1796625570	hook-inbox	-	0	-	936	Dylan-cc	claude-code
+1796625570	inbox	-	0	-	924	Dylan-cc5	claude-code
+1796625571	hook-inbox	-	0	-	936	Dylan-cx	codex
+1796625572	hook-inbox	-	0	-	1028	Dylan-cc5	claude-code
+1796625573	bb	-	0	-	5822	Dylan-cx2	codex
+1796625574	pace	-	0	-	33	Dylan-cx	codex
+1796625575	status	APY-008	0	-	1086	Dylan-cx	codex
+1796625577	inbox	-	0	-	3803	Dylan-cx2	codex
+1796625577	next	-	0	-	187	Dylan-cx2	codex
+1796625578	board	-	0	-	1170	Dylan-cx2	codex
+1796625578	pace	-	0	-	33	Dylan-cx2	codex
+1796625579	hook-pr-sync	APY-010	0	-	1560	Dylan-cc5	claude-code
+1796625579	hook-inbox	-	0	-	1105	Dylan-cc5	claude-code
+1796625579	hook-status	-	0	-	134	Dylan-cc5	claude-code
+1796625580	hook-inbox	-	0	-	1045	Dylan-cx2	codex
+1796625581	hook-heartbeat	APY-010	0	-	2964	Dylan-cc5	claude-code
+1796625581	hook-status	-	0	-	130	Dylan-cc5	claude-code
+1796625584	msg	-	0	-	2765	Dylan-cx	codex
+1796625587	claim	APY-017	0	-	18605	Dylan-cc2	claude-code
+1796625589	map	-	0	-	22	Dylan-cx2	codex
+1796625589	hook-inbox	-	0	-	1258	Dylan-cc2	claude-code
+1796625590	inbox	-	0	-	6287	Dylan-cx	codex
+1796625592	hook-inbox	-	0	-	1019	Dylan-cx	codex
+1796625595	review	APY-003	0	-	22384	Dylan-cc	claude-code
+1796625596	hook-inbox	-	0	-	1005	Dylan-cc	claude-code
