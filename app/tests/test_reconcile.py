@@ -1,6 +1,6 @@
 """APY-017: reconciliation of ENVIADO cobros against pey. Fake data only (demo_data)."""
 
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from fastapi.testclient import TestClient
@@ -32,10 +32,12 @@ def env():
         s.commit()
         s.add(db.ParticipanteT(id=1, sesion_id=1, cliente_id=1))
         s.commit()
-        old = datetime.utcnow() - timedelta(minutes=10)
+        old = datetime.now(UTC) - timedelta(minutes=10)
         for i in (1, 2, 3):
             ch = fake.create_charge(
-                ChargeRequest(idempotency_key=f"k-{i}", amount_cents=10120, metodo="codi_push")
+                ChargeRequest(
+                    idempotency_key=f"k-{i}", amount_cents=10120, metodo="codi_push"
+                )
             )
             s.add(
                 db.CobroT(
@@ -47,7 +49,7 @@ def env():
                     estado="ENVIADO",
                     pey_referencia=ch.reference,
                     idempotency_key=f"k-{i}",
-                    enviado_en=old if i < 3 else datetime.utcnow(),
+                    enviado_en=old if i < 3 else datetime.now(UTC),
                 )
             )
         s.commit()
@@ -88,7 +90,9 @@ def test_reconciles_enviado_cobro_paid_at_pey_without_webhook(env):
 
 def test_leaves_pending_cobro_unchanged(env):
     engine, fake = env
-    fake.charges["k-3"].estado = CobroEstado.PAGADO  # paid but younger than the threshold
+    fake.charges[
+        "k-3"
+    ].estado = CobroEstado.PAGADO  # paid but younger than the threshold
     assert run().status_code == 200
     assert estado(engine, 2) == "ENVIADO"  # still pending at pey
     assert estado(engine, 3) == "ENVIADO"  # too recent to ask
