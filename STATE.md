@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796615876
+Updated: 1796615884
 AVAILABLE: APY-010 APY-011 APY-012 APY-013 APY-014 APY-018 APY-020 APY-021 
 CLAIMED: APY-003 APY-022 
 BLOCKED: APY-017 
@@ -10,18 +10,18 @@ INTEGRATED: APY-001 APY-002 APY-004 APY-005 APY-006 APY-007 APY-008 APY-009 APY-
 CANCELLED: -
 
 Claims (first 24; status --task ID shows detail):
-APY-003 | CLAIMED | Dylan-cc4 | until 1796615943
+APY-003 | CLAIMED | Dylan-cc4 | until 1796618584
 APY-015 | REVIEW | Dylan-cc | until 1796627101
 APY-017 | BLOCKED | Dylan-cc2 | until 1796615097 (EXPIRED: release --expired --read-summary TOKEN)
 APY-022 | CLAIMED | Dylan-cc5 | until 1796615772 (EXPIRED: release --expired --read-summary TOKEN)
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796609728 | APY-003 | 2 variants not 4 (conserve pace) | Why: token budget
 - 1796612619 | plan | Dylan/Dylan | tasks added: APY-024 | Why: backlog without PR (Plan-Channel: claims)
 - 1796613243 | APY-003 | wait for human pick; no guessing | Why: design pick is human-only
 - 1796615202 | deadline lease/APY-017/1796615097 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1796615785 | deadline lease/APY-022/1796615772 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1796615884 | APY-003 | One design system, two themes: claro=R3 v1 Paper & ink, oscuro=R3 v2 Night ledger. Same layout and isometric 3D venue map (three.js). Only color tokens cha
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

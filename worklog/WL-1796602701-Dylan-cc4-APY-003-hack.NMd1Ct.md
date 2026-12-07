@@ -1,12 +1,12 @@
 # worklog/WL-1796602701-Dylan-cc4-APY-003-hack.NMd1Ct.md · APY-003
 
 ## Live summary
-- Done: R3 built, gallery :8794, pick requested from Dylan (msg #111)
-- Decision: wait for human pick; no guessing
-- Why: design pick is human-only
-- Failing: none
-- Commands: uak design pick R3 --k 1
-- Next: when .uak/design/rounds/R3/picks.json exists: DESIGN.md, tokens, kit, App.tsx, 3 locked screens
+- Done: R3 variants built (v1 Paper & ink, v2 Night ledger). Dylan picked both as one design system with light/dark themes. Decision files committed and pushed to feat/apy-003 at 6e387a2 (.uak/design/rounds/R3/{picks.json,OVERRIDE.md,brief.md} and R2 picks.json/OVERRIDE.md).
+- Decision: One design system, two themes: claro=R3 v1 Paper & ink, oscuro=R3 v2 Night ledger. Same layout and isometric 3D venue map (three.js). Only color tokens change. Toggle respects prefers-color-scheme.
+- Why: Dylan chose both R3 variants as themes on 6 Dec 2026 (America/Mexico_City).
+- Failing: -
+- Commands: When Claude quota returns (~00:30 America/Mexico_City): lock web/DESIGN.md, light+dark tokens in web/src/index.css, AppShell+NavBar in web/src/lib/ui/, wrap routes in web/src/App.tsx, 3 locked screens at 1280 and 390 in web/public/design-lock/screens/.
+- Next: Lock DESIGN.md, light+dark tokens, UI kit/shell, and 3 screens (owner map, Cobrar camera, customer table) at 1280 and 390; then uak done. Decision is already in .uak/design/rounds/R3/picks.json on feat/apy-003 (6e387a2).
 
 ## History
 - 1796602701 | CLAIMED | Dylan-cc4 | claim; next: run `/uak-design-lock` and send Dylan the 3 direction screenshots. | Harness: unknown | Model: unknown
@@ -26,3 +26,4 @@
 - 1796613233 | CLAIMED | Dylan-cc4 | heartbeat; lease until 1796615933 | Harness: claude-code | Model: claude-default
 - 1796613243 | CLAIMED | Dylan-cc4 | checkpoint; next: when .uak/design/rounds/R3/picks.json exists: DESIGN.md, tokens, kit, App.tsx, 3 locked screens | Harness: claude-code | Model: claude-default
 - 1796615876 | CLAIMED | Dylan | pending decision APY-003-1796615876; option: Un solo sistema de diseño con dos temas: claro = R3 v1 (Paper & ink) y oscuro = R3 v2 (Night ledger); mismo layout y mismo mapa 3D isométrico; solo cambian tokens de color; toggle respeta prefers-color-scheme; Why: Dylan eligió las dos variantes de R3 como temas claro/oscuro el 6 dic 2026 (America/Mexico_City). | Harness: claude-code | Model: unknown
+- 1796615884 | CLAIMED | Dylan-cc4 | checkpoint; next: Lock DESIGN.md, light+dark tokens, UI kit/shell, and 3 screens (owner map, Cobrar camera, customer table) at 1280 and 390; then uak done. Decision is already in .uak/design/rounds/R3/picks.json on feat/apy-003 (6e387a2). | Harness: claude-code | Model: claude-default

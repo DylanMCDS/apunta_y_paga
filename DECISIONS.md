@@ -28,3 +28,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796613243 | APY-003 | wait for human pick; no guessing | Why: design pick is human-only
 - 1796615202 | deadline lease/APY-017/1796615097 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1796615785 | deadline lease/APY-022/1796615772 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1796615884 | APY-003 | One design system, two themes: claro=R3 v1 Paper & ink, oscuro=R3 v2 Night ledger. Same layout and isometric 3D venue map (three.js). Only color tokens change. Toggle respects prefers-color-scheme. | Why: Dylan chose both R3 variants as themes on 6 Dec 2026 (America/Mexico_City).
