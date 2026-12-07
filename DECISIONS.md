@@ -26,3 +26,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796609728 | APY-003 | 2 variants not 4 (conserve pace) | Why: token budget
 - 1796612619 | plan | Dylan/Dylan | tasks added: APY-024 | Why: backlog without PR (Plan-Channel: claims)
 - 1796613243 | APY-003 | wait for human pick; no guessing | Why: design pick is human-only
+- 1796615202 | deadline lease/APY-017/1796615097 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
