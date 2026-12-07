@@ -47,7 +47,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Propina">
           {PROPINAS.map((p) => (
-            <Button key={p} size="sm" variant={propina === p ? "primary" : "secondary"} aria-pressed={propina === p} disabled={!!cuenta} className={propina === p ? "disabled:border-transparent disabled:bg-accent disabled:text-accent-ink" : undefined} onClick={() => setPropina(p)}>
+            <Button key={p} size="sm" variant={propina === p ? "primary" : "secondary"} aria-pressed={propina === p} aria-disabled={!!cuenta} onClick={() => !cuenta && setPropina(p)}>
               {p}%
             </Button>
           ))}
@@ -62,14 +62,15 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
       {cuenta && (
         <Surface>
           <SectionHeader title="Tu cuenta" aside={<Chip tone="ok">Pedida</Chip>} />
+          <p className="text-4xl font-bold" data-testid="total">{pesos(cuenta.total + cuenta.propina)}</p>
           <p className="text-text-2">
             Consumo {pesos(cuenta.total)} · Propina {pesos(cuenta.propina)}
           </p>
           <ul className="mt-3 flex flex-col gap-2" aria-label="Monto por persona">
             {Object.entries(cuenta.partes).map(([id, monto], i) => (
-              <li key={id} className="flex items-center justify-between">
+              <li key={id} className="flex items-center justify-between text-lg">
                 <span>Persona {i + 1}</span>
-                <span className="font-semibold" data-testid="parte">{pesos(monto)}</span>
+                <span className="text-xl font-bold" data-testid="parte">{pesos(monto)}</span>
               </li>
             ))}
           </ul>
