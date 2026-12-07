@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796674599
+Updated: 1796674635
 AVAILABLE: APY-020 APY-021 
 CLAIMED: APY-011 APY-013 APY-022 APY-026 
 BLOCKED: -
@@ -17,15 +17,15 @@ APY-013 | CLAIMED | Dylan-cc5 | until 1796681801
 APY-014 | REVIEW | sebastian-2 | until 1796688424
 APY-018 | REVIEW | sebastian-1 | until 1796687978
 APY-022 | CLAIMED | David | until 1796624860 (EXPIRED: release --expired --read-summary TOKEN)
-APY-026 | CLAIMED | fer-1 | until 1796677229
+APY-026 | CLAIMED | fer-1 | until 1796677335
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796673301 | APY-018 | red still not recorded (logged); no uak done | Why: awaiting design-critic re-review and human decision on red
 - 1796673471 | APY-018 | red still not recorded (logged); no uak done | Why: awaiting design-critic and human decision on red
 - 1796673708 | deadline decision/APY-018-1796672772/1796673672 | BLOCKED_OTHER_TASK | Option: Red not recorded: APY-018 implementation (3161161, 2849a71) predates any red; do not s
 - 1796673795 | APY-014 | no server endpoint returns pre-charge per-person amounts (mi-cobro needs a cobro, ticket needs paid, cuenta is fixture-only); client split in businessMap.t
 - 1796673860 | APY-014 | client split as fallback, server wins when non-zero | Why: human: stop waiting on APY-011 #241
+- 1796674635 | APY-026 | SPAStaticFiles falls back to index.html on 404 except api/ and assets/ | Why: deep links 404'd on built app; missing chunks must not get HTML
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
