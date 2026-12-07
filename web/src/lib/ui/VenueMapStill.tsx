@@ -116,7 +116,7 @@ export function VenueMapStill({
   };
 
   return (
-    <svg viewBox={viewBox} role="group" aria-label="Mapa del local" className={className} style={{ width: "100%", height: "auto", maxHeight: "calc(100svh - 330px)", minHeight: 260 }}>
+    <svg viewBox={viewBox} role="group" aria-label="Mapa del local" className={className} style={{ width: "100%", height: "auto", maxHeight: "calc(100svh - 255px)", minHeight: 260 }}>
       <polygon points={floor} fill="var(--floor)" stroke="var(--line)" strokeWidth={1} />
       {/* low cut-away walls on the two back edges, the door on the left wall */}
       <Box x={0} y={-2} w={W} d={2} h={6} fill="var(--wall)" />
@@ -158,20 +158,20 @@ export function VenueMapStill({
             <Stool x={x + TW - 3} y={y + TD + 3} />
             {sel && (
               <polygon
-                points={pts([iso(x - 1.5, y - 1.5, 5), iso(x + TW + 1.5, y - 1.5, 5), iso(x + TW + 1.5, y + TD + 1.5, 5), iso(x - 1.5, y + TD + 1.5, 5)])}
+                points={pts([iso(x - 2.5, y - 2.5, 5), iso(x + TW + 2.5, y - 2.5, 5), iso(x + TW + 2.5, y + TD + 2.5, 5), iso(x - 2.5, y + TD + 2.5, 5)])}
                 fill="none"
                 stroke="var(--text)"
-                strokeWidth={2}
+                strokeWidth={3}
               />
             )}
             {/* wide: name + detail label (sizes in viewBox units, ≈12px rendered at 1280) */}
             <g className="hidden md:inline">
-              <rect x={lx - 58} y={ly - 22} width={116} height={m.detalle ? 46 : 28} rx={8} fill="var(--surface)" stroke="var(--line)" />
-              <text x={lx} y={ly - 2} fontSize={16} fontWeight={600} fill="var(--text)" textAnchor="middle">
+              <rect x={lx - 66} y={ly - 24} width={132} height={m.detalle ? 52 : 32} rx={8} fill="var(--surface)" stroke="var(--line)" />
+              <text x={lx} y={ly - 2} fontSize={18} fontWeight={600} fill="var(--text)" textAnchor="middle">
                 {m.nombre}
               </text>
               {m.detalle && (
-                <text x={lx} y={ly + 16} fontSize={14} fill="var(--text-2)" textAnchor="middle" className="tnum">
+                <text x={lx} y={ly + 18} fontSize={16} fill="var(--text-2)" textAnchor="middle" className="tnum">
                   {m.detalle}
                 </text>
               )}
