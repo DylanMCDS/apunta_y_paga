@@ -60,6 +60,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -2267,3 +2268,52 @@
 1796625592	hook-inbox	-	0	-	1019	Dylan-cx	codex
 1796625595	review	APY-003	0	-	22384	Dylan-cc	claude-code
 1796625596	hook-inbox	-	0	-	1005	Dylan-cc	claude-code
+1796625599	bb	-	0	-	2840	Dylan-cx	codex
+1796625600	hook-inbox	-	0	-	945	Dylan-cc	claude-code
+1796625602	hook-inbox	-	0	-	1054	Dylan-cc5	claude-code
+1796625602	checkpoint	APY-008	0	-	3085	Dylan-cx	codex
+1796625603	wait	-	0	-	18695	Dylan-cx2	codex
+1796625605	hook-inbox	-	0	-	1048	Dylan-cx2	codex
+1796625605	handoff	APY-008	0	-	2920	Dylan-cx	codex
+1796625606	next	-	0	-	1021	Dylan-cx2	codex
+1796625609	msg	-	0	-	5263	Dylan-cc	claude-code
+1796625610	hook-inbox	-	0	-	1005	Dylan-cx	codex
+1796625613	inbox	-	0	-	3798	Dylan-cc	claude-code
+1796625616	done	APY-017	0	-	16478	Dylan-cc2	claude-code
+1796625617	hook-inbox	-	0	-	950	Dylan-cc2	claude-code
+1796625618	hook-away	-	0	-	2937	Dylan-cc	claude-code
+1796625623	red	APY-010	0	-	3885	Dylan-cc5	claude-code
+1796625623	review	APY-003	0	-	15390	Dylan-cx2	codex
+1796625624	hook-inbox	-	0	-	1065	Dylan-cc5	claude-code
+1796625626	status	APY-003	0	-	3114	Dylan-cx2	codex
+1796625628	hook-inbox	-	0	-	960	Dylan-cx2	codex
+1796625631	hook-inbox	-	0	-	931	Dylan-cc2	claude-code
+1796625633	map	-	0	-	106	Dylan-cx2	codex
+1796625634	lint	-	0	-	1752	Dylan-cx2	codex
+1796625636	msg	-	0	-	2812	Dylan-cc2	claude-code
+1796625640	inbox	-	0	-	3933	Dylan-cc2	claude-code
+1796625641	hook-inbox	-	0	-	1019	Dylan-cc2	claude-code
+1796625645	hook-away	-	0	-	2702	Dylan-cc2	claude-code
+1796625648	hook-inbox	-	0	-	942	Dylan-cc5	claude-code
+1796625652	hook-inbox	-	0	-	906	Dylan-cx2	codex
+1796625656	pace	-	0	-	31	-	cursor
+1796625700	checkpoint	APY-010	0	-	2938	Dylan-cc5	claude-code
+1796625702	hook-inbox	-	0	-	981	Dylan-cc5	claude-code
+1796625705	board	-	0	-	1034	-	cursor
+1796625717	review	APY-003	0	-	4329	Dylan-cx2	codex
+1796625721	next	-	0	-	149	Dylan-cx2	codex
+1796625722	hook-inbox	-	0	-	1031	Dylan-cx2	codex
+1796625728	hook-inbox	-	0	-	949	Dylan-cc5	claude-code
+1796625738	checkpoint	APY-019	0	-	3050	Dylan-cx2	codex
+1796625741	handoff	APY-019	0	-	2845	Dylan-cx2	codex
+1796625742	hook-inbox	-	0	-	1008	Dylan-cx2	codex
+1796625748	hook-inbox	-	0	-	924	Dylan-cc5	claude-code
+1796625776	pace	-	0	-	28	-	cursor
+1796625777	board	-	0	-	1167	-	cursor
+1796625777	pace	-	0	-	24	Dylan-cx2	codex
+1796625778	next	-	0	-	1149	Dylan-cx2	codex
+1796625780	hook-next	-	0	-	113	Dylan-cx2	codex
+1796625781	hook-inbox	-	0	-	921	Dylan-cx2	codex
+1796625783	next	-	0	-	127	Dylan-cx2	codex
+1796625788	review	APY-017	3	conflict	2081	Dylan-cx2	codex
+1796625796	status	APY-017	0	-	1036	Dylan-cx2	codex
