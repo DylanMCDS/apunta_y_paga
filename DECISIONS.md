@@ -5,3 +5,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796601757 | APY-007 | Portal actions and proof stay pending for Dylan | Why: Scope is documentation only; status remains unverified until Dylan confirms it
 - 1796601861 | APY-004 | Use published schemas and leave live payment to Dylan after APY-006 | Why: Production credentials unavailable
 - 1796601863 | APY-007 | Used writable temporary Git metadata with repository hooks to publish the docs branch | Why: Assigned worktree Git metadata is read-only; original worktree still points to 8474861
+- 1796601977 | APY-001 | done --no-ui (placeholder) | Why: APY-003 restyles
