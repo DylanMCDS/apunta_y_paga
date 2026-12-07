@@ -135,6 +135,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -4741,3 +4742,38 @@
 1796665110	next	-	0	-	1090	Dylan-cc5	claude-code
 1796665110	next	-	0	-	1582	Dylan-cx2	codex
 1796665110	done	APY-010	0	-	10174	Dylan-cc5	claude-code
+1796665112	hook-next	-	0	-	1412	Dylan-cc	claude-code
+1796665112	hook-inbox	-	0	-	962	Dylan-cc5	claude-code
+1796665112	hook-inbox	-	0	-	923	Dylan-cx	codex
+1796665112	hook-inbox	-	0	-	947	Dylan-cx	codex
+1796665112	hook-next	-	0	-	1219	Dylan-cc5	claude-code
+1796665113	hook-inbox	-	0	-	1130	Dylan-cc	claude-code
+1796665115	hook-next	-	0	-	1523	Dylan-cx2	codex
+1796665115	status	APY-010	1	-	215	Dylan-cc5	claude-code
+1796665115	next	-	0	-	1371	Dylan-cx	codex
+1796665116	next	-	0	-	236	Dylan-cc	claude-code
+1796665116	hook-inbox	-	0	-	924	Dylan-cx2	codex
+1796665117	status	APY-003	1	-	162	Dylan-cc	claude-code
+1796665117	hook-inbox	-	0	-	1143	Dylan-cc	claude-code
+1796665117	next	-	0	-	242	Dylan-cx2	codex
+1796665118	next	-	0	-	292	Dylan-cc5	claude-code
+1796665118	hook-inbox	-	0	-	1041	Dylan-cc	claude-code
+1796665118	checkpoint	APY-010	0	-	6077	Dylan-cc5	claude-code
+1796665119	hook-pr-sync	APY-012	0	-	1653	Dylan-cx2	codex
+1796665120	board	-	0	-	1094	Dylan-cc5	claude-code
+1796665120	hook-status	-	0	-	1144	Dylan-cx2	codex
+1796665122	handoff	APY-010	0	-	3259	Dylan-cc5	claude-code
+1796665122	status	APY-011	0	-	1046	Dylan-cc	claude-code
+1796665125	status	APY-013	0	-	1190	Dylan-cc5	claude-code
+1796665125	hook-away	-	0	-	3008	Dylan-cc	claude-code
+1796665127	hook-inbox	-	0	-	890	Dylan-cc5	claude-code
+1796665129	inbox	-	0	-	9618	Dylan-cc	claude-code
+1796665132	map	-	0	-	36	Dylan-cx2	codex
+1796665132	hook-away	-	0	-	2971	Dylan-cc	claude-code
+1796665132	map	-	0	-	24	Dylan-cx2	codex
+1796665132	status	APY-012	0	-	127	Dylan-cx2	codex
+1796665134	hook-inbox	-	0	-	943	Dylan-cx	codex
+1796665137	claim	APY-013	0	-	10913	Dylan-cc5	claude-code
+1796665137	board	-	0	-	1084	Dylan-cx2	codex
+1796665138	inbox	-	0	-	1005	Dylan-cc5	claude-code
+1796665139	hook-inbox	-	0	-	1240	Dylan-cx2	codex
