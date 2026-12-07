@@ -54,6 +54,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -2128,3 +2129,21 @@
 1796619134	pace	-	0	-	32	-	cursor
 1796619359	board	-	0	-	1151	-	cursor
 1796619429	pace	-	0	-	31	-	cursor
+1796620292	dash	-	0	-	2116	-	cursor
+1796620299	pace	-	0	-	32	-	cursor
+1796620419	pace	-	0	-	32	-	cursor
+1796620577	status	APY-017	0	-	1793	-	cursor
+1796620578	status	APY-015	0	-	1255	-	cursor
+1796620589	handover	APY-017	0	-	3234	Dylan	cursor
+1796620592	msg	-	0	-	2960	Dylan	cursor
+1796620592	status	APY-017	1	-	152	-	cursor
+1796620645	pace	-	0	-	34	-	cursor
+1796620774	board	-	0	-	1322	-	cursor
+1796620779	status	APY-022	0	-	1229	-	cursor
+1796620780	handover	APY-022	3	conflict	1055	Dylan	cursor
+1796620787	pace	-	0	-	43	-	cursor
+1796620792	release	APY-022	3	read-token	1027	Dylan	cursor
+1796620799	status	APY-022	0	-	1178	Dylan	cursor
+1796620802	release	APY-022	0	-	3266	Dylan	cursor
+1796620802	status	APY-022	1	-	142	-	cursor
+1796620816	msg	-	0	-	2907	Dylan	cursor
