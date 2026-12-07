@@ -1,12 +1,12 @@
 # worklog/WL-1796602701-Dylan-cc4-APY-003-hack.NMd1Ct.md · APY-003
 
 ## Live summary
-- Done: three declared (f9b0bad); web test+build green
-- Decision: cannot recapture: npx vite and python/playwright need approval, denied non-interactive
-- Why: shots at 10:14 predate 215fddb 10:18, stale as evidence
-- Failing: Bash: 'requires approval' for npx vite --port 8131 and python3 playwright
-- Commands: vite on 8131; Playwright 1280x720 + 390x844 reduced motion to .uak-shots/APY-003/; design-critic; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18
-- Next: session with vite/playwright permitted: recapture, critic SHIP, uak done
+- Done: three declared f9b0bad; shots recaptured on current code (vite 8131 + python playwright now permitted)
+- Decision: design-critic said REVISE, no SHIP, no uak done
+- Why: P1: 1280 map frame/legend cut at 720 fold; table labels cover tabletops; Mesa 4 selection outline is a misregistered diamond
+- Failing: critic REVISE (cobrar-1280 frame also cut at 720)
+- Commands: vite web 8131; python3 -c playwright to .uak-shots/APY-003; design-critic; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18
+- Next: fix VenueStage: cap stage height to viewport, offset labels beside tables, outline from table footprint; recapture; critic SHIP -> critic.txt; uak done
 
 ## History
 - 1796602701 | CLAIMED | Dylan-cc4 | claim; next: run `/uak-design-lock` and send Dylan the 3 direction screenshots. | Harness: unknown | Model: unknown
@@ -54,3 +54,4 @@
 - 1796661948 | CLAIMED | Dylan-cc | checkpoint; next: session with vite/playwright permitted: recapture, critic SHIP, uak done | Harness: claude-code | Model: claude-default
 - 1796661951 | CLAIMED | Dylan-cc | handoff; next: session with vite/playwright permitted: recapture, critic SHIP, uak done | Harness: claude-code | Model: claude-default
 - 1796662087 | CLAIMED | Dylan-cc | heartbeat; lease until 1796664787 | Harness: claude-code | Model: claude-default
+- 1796662143 | CLAIMED | Dylan-cc | checkpoint; next: fix VenueStage: cap stage height to viewport, offset labels beside tables, outline from table footprint; recapture; critic SHIP -> critic.txt; uak done | Harness: claude-code | Model: claude-default
