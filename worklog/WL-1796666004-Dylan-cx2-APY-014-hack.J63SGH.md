@@ -6,7 +6,7 @@
 - Why: human: stop waiting on APY-011 #241
 - Failing: none
 - Commands: q verify OK; design-lint PASS; playwright shots x4
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/21; run .uak/bin/smoke
+- Next: Integrated in main: 5140f86913e3388a85d3114f0b54abf4171e0e19
 
 ## History
 - 1796666004 | CLAIMED | Dylan-cx2 | claim; next: port the APY-005 worker into `web/src/features/cobrar/`, mock `/negocio/mapa` from the APY-002 fixture. | Harness: codex | Model: codex-default
@@ -36,3 +36,4 @@
 - 1796674024 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/21; evidence: ae9c45d: vitest src/features/cobrar 11 passed; web build OK; design-lint PASS; design-critic SHIP ae9c45d. Pre-charge per-person split computed client-side in web/src/features/cobrar/businessMap.ts (displayAmounts/splitBillCents, 10% demo tip, mirrors APY-009 split) until APY-011 mapa returns it (#241, informed #248); server amounts win when non-zero. Card total = sum of people, tip shown as amount. · red at bc920fa: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: unknown | Model: unknown
 - 1796674798 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/21; evidence: 022146c: vitest src/features/cobrar 17 passed; web build OK; design-lint PASS; design-critic SHIP 022146c · red at 45f4edc: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: unknown | Model: unknown
 - 1796674855 | REVIEW | fer-1 | review; approve; SHA 022146c4e44c213eed24d6c00d784646784fdedd; reviewer fer-1 (checks unknown) | Harness: claude-code | Model: claude-opus-5-5
+- 1796674948 | INTEGRATED | sebastian-2 | merge; smoke and Verify PASS (smoke: full); commit 5140f86913e3388a85d3114f0b54abf4171e0e19; reviewer fer-1 | Harness: unknown | Model: unknown
