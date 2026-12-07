@@ -1,0 +1,11 @@
+{
+  "demo_data": true,
+  "sesion_id": 1,
+  "estado": "COBRANDO",
+  "cobros": [
+    {"id": 1, "sesion_id": 1, "participante_id": 1, "monto": 9200, "propina": 920, "metodo": "codi_push", "estado": "ENVIADO", "pey_referencia": "demo-ref-1", "idempotency_key": "demo-1-1"},
+    {"id": 2, "sesion_id": 1, "participante_id": 2, "monto": 9200, "propina": 920, "metodo": "codi_push", "estado": "ENVIADO", "pey_referencia": "demo-ref-2", "idempotency_key": "demo-1-2"}
+  ],
+  "qr_url": null,
+  "link_url": null
+}

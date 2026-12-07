@@ -1,0 +1,20 @@
+{
+  "demo_data": true,
+  "sesion_id": 1,
+  "estado": "CUENTA_PEDIDA",
+  "lineas": [
+    {"producto_id": 1, "nombre": "Taco al pastor", "cantidad": 4, "precio_unitario_cents": 2800, "subtotal_cents": 11200},
+    {"producto_id": 2, "nombre": "Taco de suadero", "cantidad": 2, "precio_unitario_cents": 3000, "subtotal_cents": 6000},
+    {"producto_id": 3, "nombre": "Horchata grande", "cantidad": 1, "precio_unitario_cents": 800, "subtotal_cents": 800},
+    {"producto_id": 4, "nombre": "Jarrito", "cantidad": 1, "precio_unitario_cents": 400, "subtotal_cents": 400}
+  ],
+  "subtotal_cents": 18400,
+  "propina_pct": 10,
+  "propina_cents": 1840,
+  "total_cents": 20240,
+  "modo_division": "partes_iguales",
+  "partes": [
+    {"participante_id": 1, "nombre": "Ana", "monto_cents": 9200, "propina_cents": 920},
+    {"participante_id": 2, "nombre": "Luis", "monto_cents": 9200, "propina_cents": 920}
+  ]
+}

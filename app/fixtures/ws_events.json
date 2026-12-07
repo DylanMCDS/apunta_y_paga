@@ -1,0 +1,9 @@
+{
+  "demo_data": true,
+  "eventos": [
+    {"tipo": "mesa.actualizada", "topic": "negocio:1", "sesion_id": 1, "estado": "CUENTA_PEDIDA", "detalle": {"lugar_id": 4, "personas": ["Ana", "Luis"], "total_cents": 18400, "division": 2}},
+    {"tipo": "cuenta.actualizada", "topic": "sesion:1", "sesion_id": 1, "estado": "ABIERTA", "detalle": {"total_cents": 18400}},
+    {"tipo": "cobro.actualizado", "topic": "sesion:1", "sesion_id": 1, "estado": "PAGADO", "detalle": {"cobro_id": 1, "participante": "Ana", "metodo": "codi_push"}},
+    {"tipo": "sesion.cerrada", "topic": "negocio:1", "sesion_id": 1, "estado": "PAGADA", "detalle": {}}
+  ]
+}

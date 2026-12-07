@@ -1,0 +1,12 @@
+{
+  "demo_data": true,
+  "negocio_id": 1,
+  "lugares": [
+    {"lugar_id": 1, "nombre": "Mesa 1", "plano_x": 10, "plano_y": 10, "marker_id": 1, "estado": null, "sesion_id": null, "personas": [], "total_cents": 0, "division": null},
+    {"lugar_id": 2, "nombre": "Mesa 2", "plano_x": 40, "plano_y": 10, "marker_id": 2, "estado": null, "sesion_id": null, "personas": [], "total_cents": 0, "division": null},
+    {"lugar_id": 3, "nombre": "Mesa 3", "plano_x": 70, "plano_y": 10, "marker_id": 3, "estado": null, "sesion_id": null, "personas": [], "total_cents": 0, "division": null},
+    {"lugar_id": 4, "nombre": "Mesa 4", "plano_x": 10, "plano_y": 50, "marker_id": 4, "estado": "CUENTA_PEDIDA", "sesion_id": 1, "personas": ["Ana", "Luis"], "total_cents": 18400, "division": 2},
+    {"lugar_id": 5, "nombre": "Mesa 5", "plano_x": 40, "plano_y": 50, "marker_id": 5, "estado": null, "sesion_id": null, "personas": [], "total_cents": 0, "division": null},
+    {"lugar_id": 6, "nombre": "Mesa 6", "plano_x": 70, "plano_y": 50, "marker_id": 6, "estado": null, "sesion_id": null, "personas": [], "total_cents": 0, "division": null}
+  ]
+}
