@@ -1,0 +1,26 @@
+{
+  "demo_data": true,
+  "negocio": {"nombre": "El Fogón", "giro": "taquería"},
+  "mesas": [
+    {"numero": 1, "nombre": "Mesa 1", "plano_x": 10, "plano_y": 10, "marker_id": 1, "qr_token": "demo-fogon-mesa-1"},
+    {"numero": 2, "nombre": "Mesa 2", "plano_x": 40, "plano_y": 10, "marker_id": 2, "qr_token": "demo-fogon-mesa-2"},
+    {"numero": 3, "nombre": "Mesa 3", "plano_x": 70, "plano_y": 10, "marker_id": 3, "qr_token": "demo-fogon-mesa-3"},
+    {"numero": 4, "nombre": "Mesa 4", "plano_x": 10, "plano_y": 50, "marker_id": 4, "qr_token": "demo-fogon-mesa-4"},
+    {"numero": 5, "nombre": "Mesa 5", "plano_x": 40, "plano_y": 50, "marker_id": 5, "qr_token": "demo-fogon-mesa-5"},
+    {"numero": 6, "nombre": "Mesa 6", "plano_x": 70, "plano_y": 50, "marker_id": 6, "qr_token": "demo-fogon-mesa-6"}
+  ],
+  "menu": [
+    {"clave": "pastor", "nombre": "Taco al pastor", "tipo": "comida", "precio_base": 2800, "alias": ["al pastor", "pastor"]},
+    {"clave": "suadero", "nombre": "Taco de suadero", "tipo": "comida", "precio_base": 3000, "alias": ["suadero"]},
+    {"clave": "horchata", "nombre": "Horchata grande", "tipo": "bebida", "precio_base": 800, "alias": ["horchata", "agua de horchata"]},
+    {"clave": "jarrito", "nombre": "Jarrito", "tipo": "bebida", "precio_base": 400, "alias": ["jarritos"]}
+  ],
+  "sesion": {
+    "mesa": 4,
+    "clientes": [
+      {"nombre_opcional": "Ana", "telefono_e164": "+12025550101"},
+      {"nombre_opcional": "Luis", "telefono_e164": "+12025550102"}
+    ],
+    "pedido": {"pastor": 4, "suadero": 2, "horchata": 1, "jarrito": 1}
+  }
+}
