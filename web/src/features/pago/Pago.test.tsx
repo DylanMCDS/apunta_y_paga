@@ -141,3 +141,36 @@ test("labels_sample_qr_as_demo", async () => {
   expect(await screen.findByText("Código de muestra")).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Copiar enlace" })).toBeInTheDocument();
 });
+
+function mockRoutes(routes: Record<string, { status: number; body: unknown }>) {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) => {
+      const hit = Object.entries(routes).find(([path]) => url.includes(path));
+      const r = hit ? hit[1] : { status: 404, body: {} };
+      return { ok: r.status < 400, status: r.status, statusText: "x", json: async () => r.body };
+    }),
+  );
+}
+
+test("waiting_hero_reads_amount_from_server", async () => {
+  mockRoutes({
+    "/ticket": { status: 403, body: { detail: "x" } },
+    "/mi-cobro": {
+      status: 200,
+      body: {
+        participante_id: 41, estado: "ENVIADO", metodo: "codi_qr",
+        monto_cents: 10120, propina_cents: 0, negocio: "El Fogón",
+      },
+    },
+  });
+  render(<Pago sesionId="1" participanteId="41" />);
+  expect(await screen.findByText(/Revisa tu app del banco: cobro de \$101\.20 de El Fogón/)).toBeInTheDocument();
+});
+
+test("ticket_hero_uses_server_paid_share", async () => {
+  mockFetch(200, { ...TICKET, mi_parte: { participante_id: 41, monto_cents: 10120, propina_cents: 0 } });
+  render(<Pago sesionId="1" participanteId="41" />);
+  expect(await screen.findByText("Total de la mesa")).toBeInTheDocument();
+  expect(screen.getByText("$101.20")).toBeInTheDocument();
+});

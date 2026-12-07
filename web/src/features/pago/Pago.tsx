@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type ReactElement } from "react";
 
 import { useRealtime } from "../../lib/realtime";
 import { Button, Chip, DemoBadge, PageHeader, PageLayout, SectionHeader, Surface, pesos } from "../../lib/ui";
@@ -13,15 +13,29 @@ export type Ticket = {
   propina_cents: number;
   total_cents: number;
   referencias: string[];
+  /** The customer's own share, from the server (?participante_id=): the paid cobro. */
+  mi_parte?: { participante_id: number; monto_cents: number; propina_cents: number } | null;
+};
+
+/** The customer's own cobro before PAGADO, from GET /sesiones/{id}/mi-cobro. */
+type MiCobro = {
+  participante_id: number;
+  estado: string;
+  metodo: string;
+  monto_cents: number;
+  propina_cents: number;
+  negocio: string;
 };
 
 type Props = {
   sesionId: string;
-  /** What the customer was charged (cents) and by whom: the waiting hero, and the paid share on the ticket. */
+  /** Which customer is asking (the API identifies participants by id, as the cobrar body does). */
+  participanteId?: string;
+  /** Fallbacks for previews without a server: normally the amount comes from the API. */
   monto?: number;
   negocio?: string;
-  /** Cobro method and the fallbacks returned by POST /sesiones/{id}/cobrar. */
   metodo?: string;
+  /** Cobro method fallbacks returned by POST /sesiones/{id}/cobrar. */
   qrUrl?: string;
   linkUrl?: string;
   /** The QR is a sample image (no real CoDi code): labelled on screen. */
@@ -45,6 +59,7 @@ const SAMPLE: Ticket = {
   propina_cents: 1840,
   total_cents: 20240,
   referencias: ["DEMO-0001"],
+  mi_parte: { participante_id: 41, monto_cents: 10120, propina_cents: 920 },
 };
 
 type Load = { kind: "loading" } | { kind: "waiting" } | { kind: "error" } | { kind: "ticket"; ticket: Ticket };
@@ -57,8 +72,8 @@ export function folio(ref: string): string {
 /** The charge request as it looks in the bank app: a standalone visual beside the hero, pulsing only with motion allowed. */
 function BankNotification({ negocio }: { negocio?: string }) {
   return (
-    <div aria-hidden className="flex flex-col gap-4 rounded-3xl border border-line bg-sunken p-5 shadow-sm">
-      <span className="text-xs uppercase tracking-wide text-text-2">App de tu banco · ahora</span>
+    <div aria-hidden className="flex h-full flex-col justify-center gap-4 rounded-3xl border border-line bg-sunken p-5 shadow-sm">
+      <span className="text-sm text-text-2">App de tu banco · ahora</span>
       <span className="flex items-center gap-3">
         <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent text-sm font-semibold text-accent-ink">
           CoDi
@@ -73,6 +88,41 @@ function BankNotification({ negocio }: { negocio?: string }) {
         Esperando tu aprobación
       </span>
     </div>
+  );
+}
+
+/** A stand-in for a CoDi QR when no image is given: a deterministic 21x21 module grid with the three finder squares. */
+function SampleQR() {
+  const cells: ReactElement[] = [];
+  let seed = 7;
+  const bit = () => {
+    seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+    return (seed >> 16) & 1;
+  };
+  const finder = (x: number, y: number) => x < 7 && y < 7; // the three corner squares, drawn below
+  for (let y = 0; y < 21; y++) {
+    for (let x = 0; x < 21; x++) {
+      const onFinderCorner = finder(x, y) || (x >= 14 && y < 7) || (x < 7 && y >= 14);
+      if (onFinderCorner) continue;
+      if (bit()) cells.push(<rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />);
+    }
+  }
+  const corner = (x: number, y: number) => (
+    <g key={`f${x}-${y}`}>
+      <rect x={x} y={y} width="7" height="7" />
+      <rect x={x + 1} y={y + 1} width="5" height="5" fill="#fff" />
+      <rect x={x + 2} y={y + 2} width="3" height="3" />
+    </g>
+  );
+  return (
+    <svg viewBox="0 0 21 21" role="img" aria-label="Código QR de CoDi (muestra)" className="size-28 rounded-lg bg-white p-1.5" shapeRendering="crispEdges">
+      <g fill="#000">
+        {cells}
+        {corner(0, 0)}
+        {corner(14, 0)}
+        {corner(0, 14)}
+      </g>
+    </svg>
   );
 }
 
@@ -91,21 +141,36 @@ function CopyLinkButton({ url }: { url: string }) {
   );
 }
 
-export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, qrDemo, demo }: Props) {
+export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, linkUrl, qrDemo, demo }: Props) {
   const [load, setLoad] = useState<Load>(demo ? { kind: "ticket", ticket: SAMPLE } : { kind: "loading" });
   const [notReceived, setNotReceived] = useState(false);
+  const [cobro, setCobro] = useState<MiCobro | null>(null);
   const { last } = useRealtime<{ estado?: string }>(demo ? null : `sesion:${sesionId}`);
+
+  const fetchCobro = useCallback(async () => {
+    if (!participanteId) return;
+    try {
+      const response = await fetch(`/api/sesiones/${sesionId}/mi-cobro?participante_id=${participanteId}`);
+      if (response.ok) setCobro((await response.json()) as MiCobro);
+    } catch {
+      // the hero falls back to the preview props
+    }
+  }, [sesionId, participanteId]);
 
   const fetchTicket = useCallback(async () => {
     try {
-      const response = await fetch(`/api/sesiones/${sesionId}/ticket`);
-      if (response.status === 403) return setLoad({ kind: "waiting" });
+      const query = participanteId ? `?participante_id=${participanteId}` : "";
+      const response = await fetch(`/api/sesiones/${sesionId}/ticket${query}`);
+      if (response.status === 403) {
+        void fetchCobro();
+        return setLoad({ kind: "waiting" });
+      }
       if (!response.ok) return setLoad({ kind: "error" });
       setLoad({ kind: "ticket", ticket: (await response.json()) as Ticket });
     } catch {
       setLoad({ kind: "error" });
     }
-  }, [sesionId]);
+  }, [sesionId, participanteId, fetchCobro]);
 
   useEffect(() => {
     if (!demo) void fetchTicket();
@@ -140,17 +205,20 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, qrDemo,
   }
 
   if (load.kind === "waiting") {
-    const showFallback = metodo === "codi_qr" || metodo === "link" || notReceived;
+    const amount = cobro?.monto_cents ?? monto;
+    const shop = cobro?.negocio ?? negocio;
+    const method = cobro?.metodo ?? metodo;
+    const showFallback = method === "codi_qr" || method === "link" || notReceived;
     const hero =
-      monto !== undefined
-        ? `Revisa tu app del banco: cobro de ${pesos(monto)} de ${negocio ?? "el negocio"}`
+      amount !== undefined
+        ? `Revisa tu app del banco: cobro de ${pesos(amount)} de ${shop ?? "el negocio"}`
         : "Revisa tu app del banco para aprobar el cobro";
     return (
       <PageLayout
         recipe="map"
         header={<PageHeader title="Tu pago" />}
         stage={
-          <Surface>
+          <Surface className="flex h-full min-h-[520px] flex-col justify-center">
             <div className="flex items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2">
                 <span aria-hidden className="size-2.5 rounded-full bg-accent motion-safe:animate-pulse" />
@@ -160,15 +228,19 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, qrDemo,
               </span>
               {demo && <DemoBadge />}
             </div>
-            <h2 className="mt-5 text-5xl font-semibold leading-[1.1] tracking-tight">{hero}</h2>
+            <h2 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">{hero}</h2>
             <p className="mt-3 text-text-2" role="status">
               Esta pantalla se convierte en tu ticket al pagar.
             </p>
-            {showFallback && (qrUrl || linkUrl) && (
+            {showFallback && (qrUrl || qrDemo || linkUrl) && (
               <div className="mt-6 flex flex-col-reverse gap-4 border-t border-line pt-5 sm:flex-row sm:items-center">
-                {qrUrl && (
+                {(qrUrl || qrDemo) && (
                   <figure className="flex shrink-0 flex-col items-start gap-2">
-                    <img src={qrUrl} alt="Código QR de CoDi" className="size-28 rounded-lg bg-white p-1.5" />
+                    {qrUrl ? (
+                      <img src={qrUrl} alt="Código QR de CoDi" className="size-28 rounded-lg bg-white p-1.5" />
+                    ) : (
+                      <SampleQR />
+                    )}
                     {qrDemo && (
                       <span className="flex items-center gap-2 text-xs text-text-2">
                         <DemoBadge size="sm" />
@@ -202,14 +274,15 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, qrDemo,
             )}
           </Surface>
         }
-        panel={<BankNotification negocio={negocio} />}
+        panel={<BankNotification negocio={shop} />}
       />
     );
   }
 
   const t = load.ticket;
-  // The customer's own share when the cobro is known; the whole table otherwise.
-  const paid = monto ?? t.total_cents;
+  // The customer's own share (from the server) when known; the whole table otherwise.
+  const mine = t.mi_parte?.monto_cents ?? monto;
+  const paid = mine ?? t.total_cents;
   return (
     <PageLayout
       recipe="flow"
@@ -224,8 +297,8 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, qrDemo,
         <div className="flex items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
             <span className="tnum text-5xl font-semibold leading-none text-ok">{pesos(paid)}</span>
-            <span className="text-sm text-text-2">{monto !== undefined ? "Tu parte, pagada" : "Total pagado"}</span>
-            {monto !== undefined && (
+            <span className="text-sm text-text-2">{mine !== undefined ? "Tu parte, pagada" : "Total pagado"}</span>
+            {mine !== undefined && (
               <span className="mt-1 flex items-baseline gap-2 text-sm text-text-2">
                 <span>Total de la mesa</span>
                 <span className="tnum">{pesos(t.total_cents)}</span>
