@@ -118,9 +118,9 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, demo }:
             Esta pantalla se convierte en tu ticket al pagar.
           </p>
           {showFallback && (qrUrl || linkUrl) && (
-            <div className="mt-6 flex flex-col items-center gap-4 border-t border-line pt-6">
+            <div className="mt-4 flex flex-col items-center gap-3 border-t border-line pt-4">
               <SectionHeader title="O paga con CoDi" />
-              {qrUrl && <img src={qrUrl} alt="Código QR de CoDi" className="size-56 rounded-lg bg-white p-2" />}
+              {qrUrl && <img src={qrUrl} alt="Código QR de CoDi" className="size-40 rounded-lg bg-white p-2" />}
               {linkUrl && (
                 <a
                   className="inline-flex h-11 items-center rounded-full bg-accent px-5 font-medium text-accent-ink"
