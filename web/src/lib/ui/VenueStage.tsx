@@ -88,7 +88,7 @@ export function VenueStage({
             onClick={() => onSelect?.(m.lugar_id)}
             onKeyDown={key(m.lugar_id)}
             className={`absolute -translate-x-1/2 -translate-y-full rounded-lg border bg-[var(--surface)] text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)] ${sel ? "border-[var(--text)]" : "border-[var(--line)]"} ${m.estado === "cuenta" ? "aya-blink" : ""}`}
-            style={{ left: `${pos.left}%`, top: `${pos.top}%` }}
+            style={{ left: `${pos.left}%`, top: `${pos.top}%`, marginTop: -14 }}
           >
             <span className="hidden px-2.5 py-1 text-xs leading-tight md:block">
               <span className="flex items-center gap-1.5 font-semibold">
