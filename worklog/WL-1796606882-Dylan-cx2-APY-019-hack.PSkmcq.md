@@ -16,3 +16,4 @@
 - 1796607367 | REVIEW | Dylan-cc5 | review; approve; SHA 68ff140a99bf6821e4eee799ded2b3388bcd9230; reviewer Dylan-cc5 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1796607409 | INTEGRATED | Dylan-cx2 | merge; smoke and Verify PASS (smoke: full); commit 98b234b4be9e15bcbd7410c3aeeacf4511eed3ae; reviewer Dylan-cc5 | Harness: codex | Model: codex-default
 - 1796625735 | INTEGRATED | Dylan-cx2 | checkpoint; next: APY-019 is integrated. On resume run uak next, which currently offers the APY-017 review. APY-011 waits on APY-003. | Harness: codex | Model: codex-default
+- 1796625738 | INTEGRATED | Dylan-cx2 | handoff; next: APY-019 is integrated. On resume run uak next, which currently offers the APY-017 review. APY-011 waits on APY-003. | Harness: codex | Model: codex-default
