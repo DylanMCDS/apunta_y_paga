@@ -66,3 +66,4 @@
 - 1796681099 | REVIEW | Dylan-cc5 | checkpoint; next: await review; APY-013 still needs critic SHIP on f333ffb | Harness: claude-code | Model: claude-default
 - 1796681914 | REVIEW | Dylan-cx | review; reject; SHA 0707268d56cc28bbc6a8452b9c9917509b833225; reviewer Dylan-cx; cause protocol (checks unknown) | Harness: codex | Model: codex-default
 - 1796681999 | REVIEW | Dylan | pending decision APY-010-1796681999; option: Allow app/services/whatsapp/port.py (APY-023, integrated) in APY-010 scope: WhatsApp join reuses mesa.join so it publishes participante_unido; Why: Reviewer reject b606874 required it; removes duplicated join logic; no live claim holds the file | Harness: codex | Model: gpt-6.2-sol
+- 1796682089 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796696489 | Harness: claude-code | Model: claude-default
