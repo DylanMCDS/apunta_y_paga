@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796663240
+Updated: 1796663398
 AVAILABLE: APY-012 APY-013 APY-014 APY-020 APY-021 APY-011 APY-018 
 CLAIMED: APY-022 
 BLOCKED: APY-010 
@@ -16,11 +16,11 @@ APY-022 | CLAIMED | David | until 1796624860 (EXPIRED: release --expired --read-
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796661948 | APY-003 | cannot recapture: npx vite and python/playwright need approval, denied non-interactive | Why: shots at 10:14 predate 215fddb 10:18, stale as evidence
 - 1796662143 | APY-003 | design-critic said REVISE, no SHIP, no uak done | Why: P1: 1280 map frame/legend cut at 720 fold; table labels cover tabletops; Mesa 4 selection outline is
 - 1796662336 | APY-003 | await critic SHIP before uak done | Why: previous REVISE fixed in a07ce70
 - 1796662355 | APY-003 | Cannot spawn design-critic: guard caps 1 parallel subagent at pace critical and reports one already running | Why: critic SHIP needed before uak done
 - 1796662888 | APY-003 | left out-of-Paths files in place, asked human to amend Paths | Why: .uak is not mine to edit; three dep is required
+- 1796663398 | APY-025 | follow-up of APY-001 by David: Add three (three.js) to web deps for the APY-003 isometric map scene | Why: same Paths, no scope change
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

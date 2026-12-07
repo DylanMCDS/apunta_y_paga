@@ -32,3 +32,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** startup_creates_tables_on_empty_database, startup_create_all_is_idempotent, startup_seeds_el_fogon_when_seed_demo_set_and_db_empty, startup_does_not_seed_when_flag_unset
 - **Verify:** `uv run pytest -q app/tests/test_startup.py && uv run ruff check app/main.py app/config.py app/tests/test_startup.py`
 - **Next step:** write `app/tests/test_startup.py` first (`uak red APY-024`): use a temp sqlite `DATABASE_URL`, clear `get_settings` cache, and enter `TestClient` as a context manager so lifespan runs (do not touch the default `./apunta.db`). Then add the lifespan/`init_db` + conditional seed, keep the change small, run Verify, open the PR, and `uak done`.
+
+## APY-025 · Add three (three.js) to web deps for the APY-003 isometric map scene (follow-up of APY-001)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** APY-001
+- **Follow-up of:** APY-001
+- **Paths:** pyproject.toml, uv.lock, app/__init__.py, app/main.py, app/config.py, app/routers/__init__.py, app/services/__init__.py, app/tests/__init__.py, app/tests/test_health.py, web/package.json, web/package-lock.json, web/index.html, web/vite.config.ts, web/tsconfig.json, web/tsconfig.app.json, web/tsconfig.node.json, web/eslint.config.js, web/src/main.tsx, web/src/App.tsx, web/src/index.css, web/src/lib/api.ts, web/src/lib/api.test.ts, web/src/lib/realtime.ts, web/src/test/, .env.example, Dockerfile, .dockerignore, render.yaml, .github/workflows/, .uak/bin/smoke-project, .gitignore
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - Add three (three.js) to web deps for the APY-003 isometric map scene
+- **Verify:** `uv run pytest -q app/tests/test_health.py && npm --prefix web ci && npm --prefix web test && npm --prefix web run build && test -s render.yaml && test -s Dockerfile`
