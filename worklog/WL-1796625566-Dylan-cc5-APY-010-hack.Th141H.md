@@ -1,12 +1,12 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: PR16 green, main merged
+- Done: q "uv run pytest -q app/tests/test_mesa.py && npm --prefix web test -- src/features/mesa && npm --prefix web run build" -> OK exit=0, built in 608ms; main 13417c5 merged; shots recaptured at 671d1ac · red at ccfe1b9: E   assert 404 == 200
 - Decision: keep claim
 - Why: all other tasks depend on APY-003 (rejected, David, not integrated); nothing ready
 - Failing: CONFLICT APY-003 not INTEGRATED
 - Commands: uak wait APY-003 --for integrated; git merge origin/main; uak done APY-010 --pr PR16
-- Next: after APY-003 integrated: merge main, uak done
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/16; run .uak/bin/smoke
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -52,3 +52,4 @@
 - 1796662479 | BLOCKED | Dylan-cc5 | heartbeat; lease until 1796665179 | Harness: claude-code | Model: claude-default
 - 1796662710 | BLOCKED | Dylan-cc | ahead: APY-003 handed in again at 8e11b72 after a reject; APY-010 stands on ccfe1b9: to take in
 - 1796663764 | BLOCKED | Dylan-cc5 | heartbeat; lease until 1796666464 | Harness: claude-code | Model: claude-default
+- 1796664460 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: q "uv run pytest -q app/tests/test_mesa.py && npm --prefix web test -- src/features/mesa && npm --prefix web run build" -> OK exit=0, built in 608ms; main 13417c5 merged; shots recaptured at 671d1ac · red at ccfe1b9: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
