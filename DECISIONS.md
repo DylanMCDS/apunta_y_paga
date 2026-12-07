@@ -67,3 +67,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796661948 | APY-003 | cannot recapture: npx vite and python/playwright need approval, denied non-interactive | Why: shots at 10:14 predate 215fddb 10:18, stale as evidence
 - 1796662143 | APY-003 | design-critic said REVISE, no SHIP, no uak done | Why: P1: 1280 map frame/legend cut at 720 fold; table labels cover tabletops; Mesa 4 selection outline is a misregistered diamond
 - 1796662336 | APY-003 | await critic SHIP before uak done | Why: previous REVISE fixed in a07ce70
+- 1796662355 | APY-003 | Cannot spawn design-critic: guard caps 1 parallel subagent at pace critical and reports one already running | Why: critic SHIP needed before uak done
