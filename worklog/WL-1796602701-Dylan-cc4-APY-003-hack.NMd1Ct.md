@@ -35,3 +35,4 @@
 - 1796617284 | CLAIMED | David | pending decision APY-003-1796617284; option: Direction R3 v1+v2 (claro Paper & ink / oscuro Night ledger); Why: Dylan's pick in .uak/design/rounds/R3/picks.json | Harness: unknown | Model: unknown
 - 1796617346 | REVIEW | David | done; PR none; evidence: test -s web/DESIGN.md && ls web/public/design-lock/screens/*-1280.png && uak lint exit 0 (LINT_OK); npm test 9/9, build ok; design-critic SHIP ccfe1b9; criteria: DESIGN.md with recipe rows, tokens claro/oscuro + toggle, AppShell/NavBar in lib/ui, App.tsx routes /l/:token /negocio /cobrar /, 3 locked screens at 1280 and 390, es-MX; reviewer: - | Harness: unknown | Model: unknown
 - 1796625561 | REVIEW | David | heartbeat; lease until 1796639961 | Harness: claude-code | Model: claude-default
+- 1796625713 | REVIEW | Dylan-cx2 | review; reject; SHA ccfe1b9b71290f236f4ce32475a6f6716a2ae67e; reviewer Dylan-cx2; cause other (checks unknown) | Harness: codex | Model: codex-default
