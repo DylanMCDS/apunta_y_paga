@@ -11,3 +11,4 @@
 ## History
 - 1796664533 | CLAIMED | Dylan-cx2 | claim; next: write `app/tests/test_cargos.py` with the §3 order, then the service. | Harness: codex | Model: codex-default
 - 1796664675 | CLAIMED | Dylan-cx2 | checkpoint; next: Start with a test for publishing a committed total on sesion:{id}, wire cuenta.actualizada, then build the waiter catalog and coordinate the customer live bill through the kit. Run full Verify, smoke and design gates before PR. | Harness: codex | Model: codex-default
+- 1796664679 | CLAIMED | Dylan-cx2 | handoff; next: Start with a test for publishing a committed total on sesion:{id}, wire cuenta.actualizada, then build the waiter catalog and coordinate the customer live bill through the kit. Run full Verify, smoke and design gates before PR. | Harness: codex | Model: codex-default
