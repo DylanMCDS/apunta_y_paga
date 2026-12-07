@@ -6,7 +6,7 @@
 - Why: reject #360: normal close left relay+hub subscription alive
 - Failing: git push denied (needs approval) in this session; test_cobros/test_whatsapp fail in worktree unrelated to ws
 - Commands: git push origin HEAD; uak done APY-011 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/17 --note ...
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/17; run .uak/bin/smoke
+- Next: Integrated in main: 89ae206db433655d02287fa47bdc792d15133a75
 
 ## History
 - 1796627806 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_mapa.py`, then `GET /negocio/mapa` from the seed shape.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -46,3 +46,4 @@
 - 1796686849 | REVIEW | Dylan-cc | checkpoint; next: push the new commit, then uak done with --note, reply to Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1796687171 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/17; evidence: uv run pytest -q app/tests/test_mapa.py && npm --prefix web test -- src/features/mapa && npm --prefix web run build -> OK exit=0 (built); sha 8fbd84f incl. test_ws_close_without_events_releases_subscription · no visible change: commit 8fbd84f is backend ws only, no visible change · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key...; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796687288 | REVIEW | Dylan-cx2 | review; approve; SHA 8fbd84fa1318b4c4009edceeaefbde07c8f39ef1; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1796687726 | INTEGRATED | Dylan-cx | merge; smoke and Verify PASS (smoke: full); commit 89ae206db433655d02287fa47bdc792d15133a75; reviewer Dylan-cx2 | Harness: codex | Model: codex-default
