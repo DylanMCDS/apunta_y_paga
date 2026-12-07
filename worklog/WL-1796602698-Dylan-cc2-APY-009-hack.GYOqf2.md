@@ -10,3 +10,4 @@
 
 ## History
 - 1796602698 | CLAIMED | Dylan-cc2 | claim; next: write the 4 tests with the §3 numbers, stub `split`, `uak red APY-009`. | Harness: unknown | Model: unknown
+- 1796602735 | CLAIMED | Dylan-cc2 | heartbeat; lease until 1796605435 | Harness: claude-code | Model: claude-default
