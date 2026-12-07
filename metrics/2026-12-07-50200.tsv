@@ -79,6 +79,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -2837,3 +2838,24 @@
 1796636335	hook-away	-	0	-	2884	Dylan-cc2	claude-code
 1796636415	pace	-	0	-	27	-	cursor
 1796638496	wait	APY-003	4	-	2189649	Dylan-cc5	claude-code
+1796638499	hook-inbox	-	0	-	1038	Dylan-cc5	claude-code
+1796638499	hook-pr-sync	APY-010	0	-	1931	Dylan-cc5	claude-code
+1796638500	hook-heartbeat	APY-010	0	-	3359	Dylan-cc5	claude-code
+1796638501	board	-	0	-	1223	Dylan-cc5	claude-code
+1796638501	hook-status	-	0	-	1601	Dylan-cc5	claude-code
+1796638501	hook-status	-	0	-	681	Dylan-cc5	claude-code
+1796638503	dash	-	0	-	2536	-	cursor
+1796638505	review	APY-017	3	conflict	2574	Dylan-cc5	claude-code
+1796638511	status	APY-017	0	-	1100	Dylan-cc5	claude-code
+1796638517	msg	-	0	-	2907	Dylan-cc5	claude-code
+1796638519	hook-inbox	-	0	-	982	Dylan-cc5	claude-code
+1796638523	checkpoint	APY-010	0	-	2985	Dylan-cc5	claude-code
+1796638529	hook-inbox	-	0	-	1080	Dylan-cc5	claude-code
+1796638536	hook-away	-	0	-	6593	Dylan-cc5	claude-code
+1796638578	pace	-	0	-	41	-	cursor
+1796638579	board	-	0	-	1072	-	cursor
+1796638579	pace	-	0	-	28	Dylan-cc2	claude-code
+1796638580	board	-	1	-	1536	-	cursor
+1796638580	pace	-	0	-	30	Dylan-cc	claude-code
+1796638580	next	-	0	-	1219	Dylan-cc2	claude-code
+1796638581	next	-	0	-	1301	Dylan-cc	claude-code
