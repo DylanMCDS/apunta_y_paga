@@ -46,3 +46,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796627919 | APY-008 | Skipped APY-010 because Dylan-cc5 holds it. Handing off at critical pace. | Why: APY-017 submitted SHA bcd9f74 differs from remote branch tip 7fdd61e.
 - 1796629041 | APY-010 | release while APY-003 (rejected, David) unmerged | Why: done refuses until APY-003 INTEGRATED; 9 min wait timed out
 - 1796632953 | APY-010 | wait for APY-003 integrated (REVIEW, rejected round 1, David owns fix) | Why: done refuses until base merged
+- 1796632969 | APY-011 | no DemoBadge: live data; label shows total only | Why: critic P1 label collisions
