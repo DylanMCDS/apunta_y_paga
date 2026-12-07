@@ -121,7 +121,7 @@ export function Cobrar() {
           ) : <p>No hay mesas registradas.</p>}
         </div>
       ) : (
-        <div className="relative grid aspect-square [container-type:size] place-items-center overflow-hidden rounded-[var(--radius-lg)] border border-line bg-sunken md:aspect-[4/3]" style={{ maxHeight: "calc(100svh - 200px)" }}>
+        <div className="relative grid aspect-[4/3] [container-type:size] place-items-center overflow-hidden rounded-[var(--radius-lg)] border border-line bg-sunken" style={{ maxHeight: "calc(100svh - 200px)" }}>
           <video ref={videoRef} aria-label="Visor de la cámara" autoPlay playsInline muted className="absolute inset-0 h-full w-full object-contain" />
           {frame && detection && (
             <>
