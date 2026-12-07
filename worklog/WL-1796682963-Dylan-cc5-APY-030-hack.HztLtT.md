@@ -11,3 +11,4 @@
 ## History
 - 1796682963 | CLAIMED | Dylan-cc5 | claim; next: add the COPY line, run Verify, open the PR, `uak done`. Codex reviews (cross-review).; lessons shown #2 | Harness: claude-code | Model: claude-default
 - 1796682982 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796685682 | Harness: claude-code | Model: claude-default
+- 1796683052 | CLAIMED | Dylan-cc5 | handoff; next: add the COPY line, run Verify, open the PR, `uak done`. Codex reviews (cross-review). | Harness: claude-code | Model: claude-default
