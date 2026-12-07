@@ -1,5 +1,5 @@
 Agent: Dylan-cc
 Session: Dylan-cc-1796601596
 Started: 1796601596
-Harness: unknown
+Harness: claude-code
 Model: unknown

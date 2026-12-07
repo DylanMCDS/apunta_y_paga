@@ -10,3 +10,4 @@
 
 ## History
 - 1796601596 | CLAIMED | Dylan-cc | claim; next: follow STACK.md "Backend setup" then "Frontend setup", then run `bash .uak/bin/uak deploy --write` and `uak init-smoke` with the STACK.md command. | Harness: unknown | Model: unknown
+- 1796601704 | CLAIMED | Dylan-cc | heartbeat; lease until 1796604404 | Harness: claude-code | Model: unknown
