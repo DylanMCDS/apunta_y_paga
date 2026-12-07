@@ -11,3 +11,4 @@
 ## History
 - 1796609704 | CLAIMED | Dylan-cc5 | claim; next: draft `descripcion.md` from IDEA.md §1 and §8, then record the video once APY-015 has a real charge.; ahead on APY-015's handed-in commit d3733fb | Harness: claude-code | Model: claude-default
 - 1796609712 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796612412 | Harness: claude-code | Model: claude-default
+- 1796611191 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796613891 | Harness: claude-code | Model: claude-default
