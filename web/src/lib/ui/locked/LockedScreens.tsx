@@ -64,7 +64,7 @@ export function CobrarLocked() {
       stage={
         <div
           className="relative aspect-square overflow-hidden rounded-[var(--radius-lg)] border border-line md:aspect-[4/3]"
-          style={{ background: "var(--sunken)" }}
+          style={{ background: "var(--sunken)", maxHeight: "calc(100svh - 200px)" }}
           aria-label="Visor de la cámara (vista de referencia)"
         >
           {/* dim still frame of the venue: floor, back wall, other tables out of focus */}
