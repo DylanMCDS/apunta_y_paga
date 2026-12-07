@@ -36,3 +36,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796618736 | deadline lease/APY-017/1796618599 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1796618736 | deadline lease/APY-022/1796618596 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1796618736 | deadline decision/APY-003-1796617284/1796618184 | BLOCKED_OTHER_TASK | Option: Direction R3 v1+v2 (claro Paper & ink / oscuro Night ledger); Why: Dylan's pick in .uak/design/rounds/R3/picks.json; no money, accounts, publishing or scope expansion.
+- 1796622160 | APY-022 | not done yet: human items remain | Why: video, member list, Dylan confirmations and demo amount limit need humans; reconciliation bullet waits APY-017
