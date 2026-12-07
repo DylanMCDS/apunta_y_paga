@@ -65,3 +65,18 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** pdf_has_one_sign_per_active_table, qr_encodes_whatsapp_or_table_link, marker_matches_lugar_mapping, revoked_letrero_is_excluded
 - **Verify:** `uv run pytest -q app/tests/test_letreros.py`
 - **Next step:** write `app/tests/test_letreros.py`, then generate one marker with OpenCV ArUco and lay out the PDF.
+## APY-030 · Arreglar build de Render: el Dockerfile no copia app/fixtures
+
+- **Type:** bug
+- **Priority:** P0
+- **Rubric / Spec:** C4 · production incident: every Render deploy since 14:22 CDMX (5140f86 APY-014 … ed7b230) fails at build; live site stuck on 13417c5
+- **Suggested agent:** Dylan-cc5
+- **Estimate:** 0.5 h
+- **Depends on:** APY-014
+- **Paths:** Dockerfile
+- **Reads:** web/src/features/cobrar/businessMap.ts, app/fixtures/cuenta.json, app/fixtures/mapa.json
+- **Freeze-Allowed:** yes
+- **Acceptance:** Root cause: the Dockerfile `web` stage does `WORKDIR /src/web` and `COPY web/ ./`, so `/src/app/fixtures/` is missing; `web/src/features/cobrar/businessMap.ts` imports `../../../../app/fixtures/cuenta.json` and `mapa.json`, so `RUN npm run build` (`tsc -b && vite build`) fails with TS2307 (+ two TS7006). Local builds pass because they see the whole repo., Fix with the smallest change: in the `web` stage, after `COPY web/ ./`, add `COPY app/fixtures /src/app/fixtures`. Do not change the imports, Render settings or env vars., After merge to main, Render auto-deploys: confirm the deploy is live and `GET https://apunta-y-paga.onrender.com/api/health` returns 200 (free instance may take ~30 s to wake). Report the deploy result in the evidence.
+- **Tests:** none
+- **Verify:** `rg -q '^COPY app/fixtures /src/app/fixtures' Dockerfile && npm --prefix web run build`
+- **Next step:** add the COPY line, run Verify, open the PR, `uak done`. Codex reviews (cross-review).

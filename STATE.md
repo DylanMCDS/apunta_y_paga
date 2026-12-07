@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796683239
+Updated: 1796683256
 AVAILABLE: APY-020 
 CLAIMED: APY-022 
 BLOCKED: APY-030 
@@ -19,11 +19,11 @@ APY-030 | BLOCKED | Dylan-cc5 | until 1796685786
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796681172 | APY-013 | stop spending on critic | Why: critic cannot write critic.txt (Bash denied for subagents); last provisional FIX: hero ~20% of 1280 frame, accent missing on
 - 1796682249 | APY-013 | no-red done flag needed (red lost on release) | Why: Dylan asked SHIP before delivery
 - 1796682542 | plan | Dylan/Dylan | tasks added: APY-030 | Why: backlog without PR (Plan-Channel: claims)
 - 1796682947 | deadline decision/APY-010-1796681999/1796682899 | BLOCKED_OTHER_TASK | Option: Allow app/services/whatsapp/port.py (APY-023, integrated) in APY-010 scope: WhatsApp j
 - 1796683083 | APY-030 | blocked on Tests: parse | Why: done gate
+- 1796683256 | plan --amend | Dylan/Dylan | amended: APY-030 | Why: scope or criteria fixed before review
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
