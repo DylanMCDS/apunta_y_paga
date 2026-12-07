@@ -25,3 +25,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796608511 | APY-003 | wait pick R2 | Why: AGENTS: human chooses
 - 1796609728 | APY-003 | 2 variants not 4 (conserve pace) | Why: token budget
 - 1796612619 | plan | Dylan/Dylan | tasks added: APY-024 | Why: backlog without PR (Plan-Channel: claims)
+- 1796613243 | APY-003 | wait for human pick; no guessing | Why: design pick is human-only

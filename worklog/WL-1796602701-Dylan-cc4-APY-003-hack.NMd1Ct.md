@@ -1,12 +1,12 @@
 # worklog/WL-1796602701-Dylan-cc4-APY-003-hack.NMd1Ct.md · APY-003
 
 ## Live summary
-- Done: R2 picks v3,v1 saved; R3 built (v1 light, v2 dark, 3D three.js map), shot, gallery :8794
-- Decision: 2 variants not 4 (conserve pace)
-- Why: token budget
+- Done: R3 built, gallery :8794, pick requested from Dylan (msg #111)
+- Decision: wait for human pick; no guessing
+- Why: design pick is human-only
 - Failing: none
 - Commands: uak design pick R3 --k 1
-- Next: on R3 picks.json: DESIGN.md, tokens, kit, App.tsx, 3 locked screens (3D map as wow)
+- Next: when .uak/design/rounds/R3/picks.json exists: DESIGN.md, tokens, kit, App.tsx, 3 locked screens
 
 ## History
 - 1796602701 | CLAIMED | Dylan-cc4 | claim; next: run `/uak-design-lock` and send Dylan the 3 direction screenshots. | Harness: unknown | Model: unknown
@@ -24,3 +24,4 @@
 - 1796610351 | CLAIMED | Dylan-cc4 | heartbeat; lease until 1796613051 | Harness: claude-code | Model: claude-default
 - 1796612091 | CLAIMED | Dylan-cc4 | heartbeat; lease until 1796614791 | Harness: claude-code | Model: claude-default
 - 1796613233 | CLAIMED | Dylan-cc4 | heartbeat; lease until 1796615933 | Harness: claude-code | Model: claude-default
+- 1796613243 | CLAIMED | Dylan-cc4 | checkpoint; next: when .uak/design/rounds/R3/picks.json exists: DESIGN.md, tokens, kit, App.tsx, 3 locked screens | Harness: claude-code | Model: claude-default
