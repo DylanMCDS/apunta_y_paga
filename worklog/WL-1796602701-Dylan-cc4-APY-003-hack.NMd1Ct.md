@@ -32,3 +32,4 @@
 - 1796616744 | CLAIMED | David | heartbeat; lease until 1796619444 | Harness: unknown | Model: unknown
 - 1796617007 | CLAIMED | David | heartbeat; lease until 1796619707 | Harness: unknown | Model: unknown
 - 1796617218 | CLAIMED | David | heartbeat; lease until 1796619918 | Harness: unknown | Model: unknown
+- 1796617284 | CLAIMED | David | pending decision APY-003-1796617284; option: Direction R3 v1+v2 (claro Paper & ink / oscuro Night ledger); Why: Dylan's pick in .uak/design/rounds/R3/picks.json | Harness: unknown | Model: unknown
