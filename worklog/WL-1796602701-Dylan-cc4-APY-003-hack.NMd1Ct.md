@@ -1,12 +1,12 @@
 # worklog/WL-1796602701-Dylan-cc4-APY-003-hack.NMd1Ct.md · APY-003
 
 ## Live summary
-- Done: Pushed 215fddb (label margin, Cobrar total text-2xl) to feat/apy-003
-- Decision: No SHIP claimed
-- Why: npm ci denied (approval needed); no sibling worktree has three or playwright in node_modules, so no tests or shots possible
-- Failing: npm ci --prefix web requires approval; no node_modules (three, playwright) available
-- Commands: npm ci --prefix web && bash .uak/bin/q npm --prefix web test; Playwright 1280x720 + 390x844 reduced motion into .uak-shots/APY-003/; design-critic -> critic.txt; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18
-- Next: Session with npm permission: install, test, recapture, critic, uak done
+- Done: critic fixes committed and pushed (215fddb)
+- Decision: no SHIP claimed
+- Why: npm ci denied again, no node_modules
+- Failing: vitest: not found (127)
+- Commands: npm ci --prefix web && bash .uak/bin/q npm --prefix web test; Playwright 1280/390 reduced motion; design-critic; uak done APY-003 --pr .../pull/18
+- Next: session with npm permission
 
 ## History
 - 1796602701 | CLAIMED | Dylan-cc4 | claim; next: run `/uak-design-lock` and send Dylan the 3 direction screenshots. | Harness: unknown | Model: unknown
@@ -46,3 +46,4 @@
 - 1796660710 | BLOCKED | Dylan-cc | npm ci --prefix web requires approval; no node_modules (three, playwright) available | Harness: claude-code | Model: claude-default
 - 1796660714 | BLOCKED | Dylan-cc | handoff; next: Session with npm permission: install, test, recapture, critic, uak done | Harness: claude-code | Model: claude-default
 - 1796660717 | AVAILABLE | Dylan-cc | release; claim released by Dylan-cc; reason: -; summary kept | Harness: claude-code | Model: claude-default
+- 1796660723 | AVAILABLE | Dylan-cc | checkpoint; next: session with npm permission | Harness: claude-code | Model: claude-default
