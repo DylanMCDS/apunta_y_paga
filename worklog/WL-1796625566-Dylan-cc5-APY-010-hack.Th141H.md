@@ -1,9 +1,9 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: main merged, PR16 green
+- Done: PR16 green, main merged
 - Decision: keep claim
-- Why: work complete; done refused until APY-003 integrated
+- Why: all other tasks depend on APY-003 (rejected, David, not integrated); nothing ready
 - Failing: CONFLICT APY-003 not INTEGRATED
 - Commands: uak wait APY-003 --for integrated; git merge origin/main; uak done APY-010 --pr PR16
 - Next: after APY-003 integrated: merge main, uak done
@@ -40,3 +40,4 @@
 - 1796649001 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796651701 | Harness: claude-code | Model: claude-default
 - 1796650924 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796653624 | Harness: claude-code | Model: claude-default
 - 1796653172 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796655872 | Harness: claude-code | Model: claude-default
+- 1796653723 | CLAIMED | Dylan-cc5 | checkpoint; next: after APY-003 integrated: merge main, uak done | Harness: claude-code | Model: claude-default

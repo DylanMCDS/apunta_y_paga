@@ -56,3 +56,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796642858 | APY-011 | release: blocked on APY-003 INTEGRATED (changes requested, David) | Why: uak done refuses until APY-003 merged
 - 1796643855 | APY-010 | keep claim | Why: done refuses until base merged
 - 1796645611 | APY-010 | keep claim | Why: work complete; done refused until APY-003 integrated
+- 1796653723 | APY-010 | keep claim | Why: all other tasks depend on APY-003 (rejected, David, not integrated); nothing ready
