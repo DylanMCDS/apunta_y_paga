@@ -1,0 +1,78 @@
+import { useState } from "react";
+
+import { api } from "../../lib/api";
+import { Button, Chip, PageHeader, PageLayout, SectionHeader, Surface, pesos } from "../../lib/ui";
+
+type Cuenta = { total: number; propina: number; partes: Record<string, number> };
+
+const PROPINAS = [0, 10, 15, 20];
+
+export function Cuenta({ sesionId }: { sesionId: string }) {
+  const [propina, setPropina] = useState(10);
+  const [cuenta, setCuenta] = useState<Cuenta | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function pedir() {
+    setBusy(true);
+    setError(null);
+    try {
+      setCuenta(
+        await api<Cuenta>(`/sesiones/${encodeURIComponent(sesionId)}/pedir-cuenta`, {
+          method: "POST",
+          body: JSON.stringify({ propina_pct: propina }),
+        }),
+      );
+    } catch (e) {
+      setError(String(e).includes("409") ? "La cuenta ya fue pedida." : "No pudimos pedir la cuenta. Intenta de nuevo.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <PageLayout recipe="flow" header={<PageHeader title="Pedir la cuenta" subtitle="Elige cómo dividir y la propina." />}>
+      <Surface>
+        <SectionHeader title="División" />
+        <div className="flex gap-2" role="group" aria-label="División">
+          <Button variant="primary" size="sm" aria-pressed={true}>
+            Partes iguales
+          </Button>
+          <Button size="sm" aria-pressed={false} disabled title="Próximamente">
+            Por consumo (pronto)
+          </Button>
+        </div>
+        <SectionHeader title="Propina" />
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Propina">
+          {PROPINAS.map((p) => (
+            <Button key={p} size="sm" variant={propina === p ? "primary" : "secondary"} aria-pressed={propina === p} disabled={!!cuenta} onClick={() => setPropina(p)}>
+              {p}%
+            </Button>
+          ))}
+        </div>
+        {!cuenta && (
+          <Button className="mt-4 w-full" variant="primary" disabled={busy} onClick={pedir}>
+            Pedir la cuenta
+          </Button>
+        )}
+        {error && <p role="alert" className="mt-3 text-text-2">{error}</p>}
+      </Surface>
+      {cuenta && (
+        <Surface>
+          <SectionHeader title="Tu cuenta" aside={<Chip tone="ok">Pedida</Chip>} />
+          <p className="text-text-2">
+            Consumo {pesos(cuenta.total)} · Propina {pesos(cuenta.propina)}
+          </p>
+          <ul className="mt-3 flex flex-col gap-2" aria-label="Monto por persona">
+            {Object.entries(cuenta.partes).map(([id, monto], i) => (
+              <li key={id} className="flex items-center justify-between">
+                <span>Persona {i + 1}</span>
+                <span className="font-semibold" data-testid="parte">{pesos(monto)}</span>
+              </li>
+            ))}
+          </ul>
+        </Surface>
+      )}
+    </PageLayout>
+  );
+}
