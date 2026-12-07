@@ -28,7 +28,7 @@ export const sampleMap: BusinessMap = {
       marker_id: lugar.marker_id,
       sesion_id: lugar.sesion_id,
       estado: estadoDeSesion(lugar.estado),
-      total_cents: hasBill ? demoBill.total_cents : 0,
+      total_cents: hasBill ? demoBill.subtotal_cents : 0,
       participantes: hasBill ? demoBill.partes.map((parte) => ({
         nombre: parte.nombre,
         monto_cents: parte.monto_cents + parte.propina_cents,

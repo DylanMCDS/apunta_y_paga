@@ -260,3 +260,23 @@ test("shows_demo_badge_for_demo_map", async () => {
   render(<Cobrar />);
   expect(await screen.findByText("Datos de demostración")).toBeVisible();
 });
+
+test("sample_map_says_it_is_sample", async () => {
+  vi.stubGlobal("navigator", {
+    mediaDevices: { getUserMedia: async () => { throw new DOMException("Permiso denegado", "NotAllowedError"); } },
+  });
+  vi.stubGlobal("fetch", async () => new Response(null, { status: 404 }));
+  render(<Cobrar />);
+  expect(await screen.findByText("Mapa de muestra: no pudimos cargar el del negocio.")).toBeVisible();
+});
+
+test("sample_map_card_shows_subtotal_and_tip", async () => {
+  vi.stubGlobal("navigator", {
+    mediaDevices: { getUserMedia: async () => { throw new DOMException("Permiso denegado", "NotAllowedError"); } },
+  });
+  vi.stubGlobal("fetch", async () => new Response(null, { status: 404 }));
+  render(<Cobrar />);
+  fireEvent.click(await screen.findByRole("button", { name: /Mesa 4/ }));
+  expect(await screen.findByText("Subtotal $184.00 · Propina $18.40")).toBeVisible();
+  expect(screen.getByText("$202.40")).toBeVisible();
+});

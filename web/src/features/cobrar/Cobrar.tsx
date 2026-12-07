@@ -117,7 +117,7 @@ export function Cobrar() {
           <Surface size="sm">
             <SectionHeader title="Modo manual" size="sm" aside={<Chip size="sm">{fallback.includes("letrero") ? "Sin letrero" : "Sin cámara"}</Chip>} />
             <p role="status" className="mt-2 text-sm text-text-2">{fallback}</p>
-            {map?.demo_data && <p className="mt-2 text-sm text-text-2">El mapa del negocio no está disponible.</p>}
+            {map?.demo_data && <p className="mt-2 text-sm text-text-2">Mapa de muestra: no pudimos cargar el del negocio.</p>}
           </Surface>
           {!map ? <p role="status">Cargando mesas…</p> : map.mesas.length ? (
             <VenueMap mesas={map.mesas} seleccion={selected} onSelect={setSelected} />
