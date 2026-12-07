@@ -16,3 +16,4 @@
 - 1796607277 | REVIEW | Dylan-cc | review; approve; SHA 03e0bf5afad9b458286eb2c29625b2a1f42451b2; reviewer Dylan-cc (checks unknown) | Harness: claude-code | Model: claude-default
 - 1796607319 | INTEGRATED | Dylan-cx | merge; smoke and Verify PASS (smoke: full); commit 31b7c6fe92aea5eb7cfd589a4df6ffb7af1eba49; reviewer Dylan-cc | Harness: codex | Model: codex-default
 - 1796625599 | INTEGRATED | Dylan-cx | checkpoint; next: Fresh session: run uak next for review offers. Recheck eligibility and the board before taking any implementation task. | Harness: codex | Model: codex-default
+- 1796625602 | INTEGRATED | Dylan-cx | handoff; next: Fresh session: run uak next for review offers. Recheck eligibility and the board before taking any implementation task. | Harness: codex | Model: codex-default
