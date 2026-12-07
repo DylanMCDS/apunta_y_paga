@@ -72,6 +72,17 @@ def test_second_request_is_refused(env):
     assert pedir(sesion=99).status_code == 404
 
 
+def test_preview_shows_amounts_without_moving_the_session(env):
+    r = TestClient(app).get("/sesiones/1/cuenta?propina_pct=10")
+    assert r.status_code == 200
+    body = r.json()
+    assert body["total"] == 18400 and body["propina"] == 1840
+    assert sorted(body["partes"].values()) == [10120, 10120]
+    with Session(env) as s:
+        assert s.get(db.SesionT, 1).estado == "ABIERTA"
+    assert TestClient(app).get("/sesiones/99/cuenta").status_code == 404
+
+
 def test_por_consumo_charges_match_the_bill(env):
     from sqlmodel import select
 

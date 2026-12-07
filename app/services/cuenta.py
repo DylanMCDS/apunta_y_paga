@@ -38,6 +38,25 @@ def shares(cargos: list, propina_pct: int, keys: list[str], *, por_consumo: bool
     return split(total, propina_pct, keys, keys[0])
 
 
+def previa(session: Session, sesion_id: int, propina_pct: int, modo: str = "partes_iguales") -> dict:
+    """Read-only: the amounts pedir_cuenta would give, without moving the session."""
+    sesion = session.get(db.SesionT, sesion_id)
+    if sesion is None:
+        raise CuentaRefused(404, "sesión no encontrada")
+    ids = sorted(
+        session.exec(
+            select(db.ParticipanteT.id).where(
+                db.ParticipanteT.sesion_id == sesion_id, db.ParticipanteT.estado == "activo"
+            )
+        )
+    )
+    cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id)))
+    total = sum(c.cantidad * c.precio_unitario_congelado for c in cargos)
+    keys = [str(i) for i in ids]
+    partes = shares(cargos, propina_pct, keys, por_consumo=modo == "por_consumo") if keys else {}
+    return {"total": total, "propina": sum(partes.values()) - total if partes else 0, "partes": partes}
+
+
 def pedir_cuenta(session: Session, sesion_id: int, propina_pct: int, modo: str = "partes_iguales") -> dict:
     sesion = session.get(db.SesionT, sesion_id)
     if sesion is None:

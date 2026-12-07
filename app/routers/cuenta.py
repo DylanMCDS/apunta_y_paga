@@ -30,6 +30,20 @@ class CuentaResponse(BaseModel):
     lugar: str = ""
 
 
+@router.get("/sesiones/{sesion_id}/cuenta")
+def previa_cuenta(
+    sesion_id: int,
+    session: Annotated[Session, Depends(get_session)],
+    propina_pct: int = 10,
+    modo: Literal["partes_iguales", "por_consumo"] = "partes_iguales",
+) -> CuentaResponse:
+    try:
+        r = service.previa(session, sesion_id, max(0, min(propina_pct, 100)), modo)
+    except service.CuentaRefused as e:
+        raise HTTPException(status_code=e.status, detail=e.detail)
+    return CuentaResponse(**r)
+
+
 @router.post("/sesiones/{sesion_id}/pedir-cuenta")
 def pedir_cuenta(
     sesion_id: int,

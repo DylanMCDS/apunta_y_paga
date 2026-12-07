@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { api } from "../../lib/api";
 import { Button, Chip, DemoBadge, PageHeader, PageLayout, SectionHeader, Surface, pesos } from "../../lib/ui";
@@ -15,6 +15,18 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
   const [cuenta, setCuenta] = useState<Cuenta | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [previa, setPrevia] = useState<Cuenta | null>(null);
+
+  // Live amounts for the chosen split and tip (debounced; silent if it fails).
+  useEffect(() => {
+    if (cuenta) return;
+    const t = setTimeout(() => {
+      api<Cuenta>(`/sesiones/${encodeURIComponent(sesionId)}/cuenta?propina_pct=${propina}&modo=${modo}`)
+        .then(setPrevia)
+        .catch(() => setPrevia(null));
+    }, 150);
+    return () => clearTimeout(t);
+  }, [sesionId, propina, modo, cuenta]);
 
   async function pedir() {
     setBusy(true);
@@ -37,6 +49,24 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
     <PageLayout recipe="flow" header={<PageHeader title={cuenta ? `${cuenta.lugar} · ${cuenta.negocio}` : "Pedir la cuenta"} subtitle={cuenta ? "Cuenta pedida. Tu mesero ya la sabe." : "Elige cómo dividir y la propina."} actions={<DemoBadge />} />}>
       {!cuenta && (
       <Surface>
+        {previa && previa.total > 0 && (
+          <div className="mb-6">
+            <p className="text-text-2">Total con propina</p>
+            <p className="tnum mt-2 text-5xl font-semibold leading-none text-accent" data-testid="previa-total">{pesos(previa.total + previa.propina)}</p>
+            <p className="mt-3 text-text-2">
+              Consumo {pesos(previa.total)} · Propina {pesos(previa.propina)}
+              {Object.keys(previa.partes).length > 0 && ` · ${Object.keys(previa.partes).length} personas`}
+            </p>
+            <ul className="mt-4 flex flex-col gap-2" aria-label="Monto por persona (previa)">
+              {Object.entries(previa.partes).map(([id, monto], i) => (
+                <li key={id} className="flex items-center justify-between border-t border-line pt-2">
+                  <span>Persona {i + 1}</span>
+                  <span className="tnum font-semibold">{pesos(monto)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <SectionHeader title="División" />
         <div className="flex gap-2" role="group" aria-label="División">
           <Button variant="secondary" size="sm" className={modo === "partes_iguales" ? SEL : UNSEL} aria-pressed={modo === "partes_iguales"} onClick={() => setModo("partes_iguales")}>
