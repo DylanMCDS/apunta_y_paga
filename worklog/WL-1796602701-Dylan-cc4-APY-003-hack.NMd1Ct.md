@@ -25,3 +25,4 @@
 - 1796612091 | CLAIMED | Dylan-cc4 | heartbeat; lease until 1796614791 | Harness: claude-code | Model: claude-default
 - 1796613233 | CLAIMED | Dylan-cc4 | heartbeat; lease until 1796615933 | Harness: claude-code | Model: claude-default
 - 1796613243 | CLAIMED | Dylan-cc4 | checkpoint; next: when .uak/design/rounds/R3/picks.json exists: DESIGN.md, tokens, kit, App.tsx, 3 locked screens | Harness: claude-code | Model: claude-default
+- 1796615876 | CLAIMED | Dylan | pending decision APY-003-1796615876; option: Un solo sistema de diseño con dos temas: claro = R3 v1 (Paper & ink) y oscuro = R3 v2 (Night ledger); mismo layout y mismo mapa 3D isométrico; solo cambian tokens de color; toggle respeta prefers-color-scheme; Why: Dylan eligió las dos variantes de R3 como temas claro/oscuro el 6 dic 2026 (America/Mexico_City). | Harness: claude-code | Model: unknown
