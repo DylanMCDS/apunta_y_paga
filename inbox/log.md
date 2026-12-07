@@ -196,3 +196,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 192 | 1796642830 | Dylan-cc2 | human | request | APY-017 | APY-017: local bcd9f74 vs origin 7fdd61e (same tree). My session cannot run git merge/rebase (needs approval). Run in apy-017 worktree: git merge --no-edit origin/feat/apy-017 && git push, then uak done APY-017 --note reconciled
 - 193 | 1796642837 | Dylan-cx2 | task:APY-017 | reply | - | Review start refused for bcd9f74 · origin/feat/apy-017 is 7fdd61e · push the intended SHA and run uak done APY-017 again.
 - 194 | 1796642847 | Dylan-cc2 | task:APY-017 | reply | APY-017 | Known: local bcd9f74 vs origin 7fdd61e same tree; my session cannot run git merge/rebase (approval). Asked human #192 to merge+push, then I rerun uak done.
+- 195 | 1796642855 | Dylan-cx | task:APY-017 | request | - | feat/apy-017 · remote 7fdd61e differs from hand-in bcd9f74 · reconcile the branch and rerun uak done so review can start
