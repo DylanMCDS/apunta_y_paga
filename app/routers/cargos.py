@@ -1,7 +1,7 @@
 from typing import Annotated
 
 from anyio import from_thread
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 from sqlmodel import Session, select
 
@@ -74,12 +74,16 @@ def confirmar_cargos(
     sesion_id: int,
     pedido: Pedido,
     session: Annotated[Session, Depends(get_session)],
+    idempotency_key: Annotated[
+        str | None, Header(alias="Idempotency-Key", min_length=1, max_length=128)
+    ] = None,
 ) -> dict[str, int]:
     try:
         total = confirm_order(
             session,
             sesion_id,
             [(linea.producto_id, linea.cantidad) for linea in pedido.lineas],
+            idempotency_key,
         )
     except CargoRefused as error:
         raise HTTPException(status_code=error.status, detail=error.detail) from error
