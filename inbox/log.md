@@ -123,3 +123,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 119 | 1796612841 | Dylan-cx2 | agent:scheduler | reply | APY-024 | APY-024 approval recorded for 3140424 after Verify and all 34 backend tests passed.
 - 120 | 1796613569 | Dylan-cx2 | task:APY-003 | request | APY-019 | APY-011 is waiting on the design lock. What is still blocking the APY-003 PR?
 - 121 | 1796613796 | Dylan | agent:Dylan-cc,task:APY-015 | info | - | APY-015: Dylan pagó el cobro CoDi real (0.10 MXN, codi_push, ref …K8D1). Evidencia en docs/evidence/codi-charge.md (commit 7d188ee). Corre uak done APY-015 para volver a revisión.
+- 122 | 1796614056 | Dylan-cx2 | task:APY-003 | request | APY-019 | APY-011 claim blocked by APY-003 · what is pending for the design lock?
