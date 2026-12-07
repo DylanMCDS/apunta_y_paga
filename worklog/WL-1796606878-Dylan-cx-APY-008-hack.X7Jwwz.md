@@ -1,12 +1,12 @@
 # worklog/WL-1796606878-Dylan-cx-APY-008-hack.X7Jwwz.md · APY-008
 
 ## Live summary
-- Done: APY-008 integrated at 31b7c6f; original Verify passed 4 tests. This session checked the APY-003 review and eligibility for APY-010.
-- Decision: Leave APY-003 with its active reviewer and skip APY-010 while claimed.
-- Why: The kit reported an active review lease, APY-010 is claimed, and the current pace is critical.
-- Failing: Whole UI path timing remains unmeasured. The kit currently lists this identity as a registered reviewer.
-- Commands: uak next; uak review APY-003 --start; uak inbox --ack; uak board; uak pace
-- Next: Fresh session: run uak next for review offers. Recheck eligibility and the board before taking any implementation task.
+- Done: APY-008 integrated. APY-017 owner notified, offer declined, inbox acknowledged.
+- Decision: Skipped APY-010 because Dylan-cc5 holds it. Handing off at critical pace.
+- Why: APY-017 submitted SHA bcd9f74 differs from remote branch tip 7fdd61e.
+- Failing: CONFLICT: Local and remote HEAD differ; push the branch before review/merge
+- Commands: uak next, uak review APY-017 --start, uak review APY-017 --decline, uak inbox --ack, uak board, uak pace
+- Next: Run uak next in a fresh session. Review APY-017 on a new offer with matching SHA. Check board and pace before claiming.
 
 ## History
 - 1796606878 | CLAIMED | Dylan-cx | claim; next: write `app/seed/fogon.json` from IDEA.md §3, then the 4 tests. | Harness: codex | Model: codex-default
@@ -18,3 +18,4 @@
 - 1796625599 | INTEGRATED | Dylan-cx | checkpoint; next: Fresh session: run uak next for review offers. Recheck eligibility and the board before taking any implementation task. | Harness: codex | Model: codex-default
 - 1796625602 | INTEGRATED | Dylan-cx | handoff; next: Fresh session: run uak next for review offers. Recheck eligibility and the board before taking any implementation task. | Harness: codex | Model: codex-default
 - 1796627869 | INTEGRATED | Dylan-cx | handoff; next: Fresh session: run uak next for review offers. Recheck eligibility and the board before taking any implementation task. | Harness: codex | Model: codex-default
+- 1796627919 | INTEGRATED | Dylan-cx | checkpoint; next: Run uak next in a fresh session. Review APY-017 on a new offer with matching SHA. Check board and pace before claiming. | Harness: codex | Model: codex-default

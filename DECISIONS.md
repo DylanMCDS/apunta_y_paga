@@ -43,3 +43,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796625697 | APY-010 | JSON under /api/l/{token}; /l/{token} serves SPA for browsers | Why: SPA route /l/:token collides with the JSON path; web api() prefixes /api
 - 1796626019 | APY-010 | Waiting APY-003 merge; it was rejected by Dylan-cx2 (needs owner fix) | Why: done refuses until APY-003 INTEGRATED
 - 1796627904 | APY-011 | serve both /x and /api/x paths; poll-drain relay for cross-thread publish | Why: web api.ts prefixes /api; spec names bare paths
+- 1796627919 | APY-008 | Skipped APY-010 because Dylan-cc5 holds it. Handing off at critical pace. | Why: APY-017 submitted SHA bcd9f74 differs from remote branch tip 7fdd61e.
