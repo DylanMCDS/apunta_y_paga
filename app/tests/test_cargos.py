@@ -163,3 +163,63 @@ def test_catalog_can_confirm_an_order_through_the_web_api(catalog):
 
     assert response.status_code == 201
     assert response.json() == {"total_cents": 2800}
+
+
+def confirm_with_key(client, session_id, quantities, key):
+    return client.post(
+        f"/sesiones/{session_id}/cargos",
+        json={
+            "lineas": [
+                {"producto_id": product_id, "cantidad": quantity}
+                for product_id, quantity in quantities.items()
+            ]
+        },
+        headers={"Idempotency-Key": key},
+    )
+
+
+def test_reconfirming_same_order_key_does_not_double_cargos(catalog):
+    client, engine, session_id, products = catalog
+    quantities = {
+        products["Taco al pastor"]: 4,
+        products["Taco de suadero"]: 2,
+        products["Horchata grande"]: 1,
+        products["Jarrito"]: 1,
+    }
+    first = confirm_with_key(client, session_id, quantities, "pedido-mesa-4-a")
+    retry = confirm_with_key(client, session_id, quantities, "pedido-mesa-4-a")
+
+    assert first.status_code == 201
+    assert retry.status_code == 201
+    assert first.json()["total_cents"] == 18400
+    assert retry.json()["total_cents"] == 18400
+    with Session(engine) as session:
+        assert len(session.exec(select(db.CargoT)).all()) == 4
+
+
+def test_new_round_with_new_key_adds_cargos(catalog):
+    client, engine, session_id, products = catalog
+    quantities = {products["Taco al pastor"]: 2}
+    assert confirm_with_key(client, session_id, quantities, "ronda-1").status_code == 201
+
+    second = confirm_with_key(client, session_id, quantities, "ronda-2")
+
+    assert second.status_code == 201
+    assert second.json()["total_cents"] == 11200
+    with Session(engine) as session:
+        assert len(session.exec(select(db.CargoT)).all()) == 2
+
+
+def test_reused_key_with_a_different_order_is_refused_without_cargos(catalog):
+    client, engine, session_id, products = catalog
+    assert confirm_with_key(
+        client, session_id, {products["Taco al pastor"]: 1}, "ronda-x"
+    ).status_code == 201
+
+    response = confirm_with_key(
+        client, session_id, {products["Taco al pastor"]: 3}, "ronda-x"
+    )
+
+    assert response.status_code == 422
+    with Session(engine) as session:
+        assert len(session.exec(select(db.CargoT)).all()) == 1

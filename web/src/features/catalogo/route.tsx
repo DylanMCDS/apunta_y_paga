@@ -1,5 +1,5 @@
 import { Minus, Plus } from "@phosphor-icons/react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { api } from "../../lib/api";
 import { Button, DemoBadge, Surface } from "../../lib/ui/kit";
@@ -9,6 +9,9 @@ import { PageHeader, PageLayout } from "../../lib/ui/shell";
 
 type Producto = { id: number; nombre: string; tipo: string; precio_base: number };
 type Catalogo = { mesa: string; negocio: string; demo_data: boolean; productos: Producto[] };
+
+// One key per order being built: a retry after a lost response reuses it, so the server cannot double the cargos.
+const nuevaClave = () => crypto.randomUUID();
 
 function CatalogoMesero({ sesionId }: { sesionId: string }) {
   const [catalogo, setCatalogo] = useState<Catalogo>();
@@ -20,6 +23,8 @@ function CatalogoMesero({ sesionId }: { sesionId: string }) {
   const [errorPedido, setErrorPedido] = useState("");
   const [totalCuenta, setTotalCuenta] = useState<number>();
   const endpoint = `/sesiones/${encodeURIComponent(sesionId)}`;
+  const claveRef = useRef(nuevaClave());
+  const enVueloRef = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -46,7 +51,8 @@ function CatalogoMesero({ sesionId }: { sesionId: string }) {
   }
 
   async function confirmar() {
-    if (!catalogo || bloqueo) return;
+    if (!catalogo || bloqueo || enVueloRef.current) return;
+    enVueloRef.current = true;
     const lineas = catalogo.productos
       .filter(({ id }) => cantidades[id] > 0)
       .map(({ id }) => ({ producto_id: id, cantidad: cantidades[id] }));
@@ -56,18 +62,25 @@ function CatalogoMesero({ sesionId }: { sesionId: string }) {
     try {
       const cuenta = await api<{ total_cents: number }>(`${endpoint}/cargos`, {
         method: "POST",
+        headers: { "Content-Type": "application/json", "Idempotency-Key": claveRef.current },
         body: JSON.stringify({ lineas }),
       });
       setCantidades({});
       setTotalCuenta(cuenta.total_cents);
+      claveRef.current = nuevaClave();
     } catch (error) {
-      if (error instanceof Error && error.message.startsWith("409 ")) {
+      const estado = error instanceof Error ? /^(\d{3}) /.exec(error.message)?.[1] : undefined;
+      if (estado === "409") {
         setMesaCerrada(true);
         setErrorPedido("La mesa ya no admite pedidos.");
       } else {
         setErrorPedido("No se pudo confirmar el pedido. Revisa la cuenta de la mesa antes de volver a intentarlo.");
       }
+      // The server refused (4xx): nothing was written, so the next attempt is a new order.
+      // A network failure or 5xx keeps the key so the retry cannot double the bill.
+      if (estado && Number(estado) < 500) claveRef.current = nuevaClave();
     } finally {
+      enVueloRef.current = false;
       setGuardando(false);
     }
   }

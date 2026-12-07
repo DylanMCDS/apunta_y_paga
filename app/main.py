@@ -24,7 +24,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         with Session(engine) as session:
             empty = session.exec(select(db.NegocioT.id)).first() is None
         if empty:
-            seed_database(engine)
+            # Fresh deploy (SQLite is ephemeral): also open the Mesa 4 demo bill so there is something to charge.
+            seed_database(engine, demo_session=True)
     yield
 
 

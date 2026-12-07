@@ -6,7 +6,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    # env_ignore_empty: `.env.example` ships `DEMO_MODE=` and `SEED_DEMO=`; an empty value means "unset", not a parse error.
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore", env_ignore_empty=True)
 
     pey_api_key: str = ""
     pey_webhook_secret: str = ""
