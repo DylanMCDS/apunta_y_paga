@@ -15,3 +15,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796606084 | APY-005 | Report approximately 4.5 m head-on at 100% and 29.5 processed FPS from one iPhone 15. | Why: Dylan measured five configurations with estimated distances. One result was reported at 4.5 m.
 - 1796606999 | plan | Dylan/Dylan | tasks added: APY-023 | Why: backlog without PR (Plan-Channel: claims)
 - 1796607003 | plan --amend | Dylan/Dylan | amended: APY-010 APY-013 APY-018 APY-019 | Why: scope or criteria fixed before review
+- 1796607090 | APY-008 | Store demo_data in a per-row registry and use timezone-aware UTC | Why: The shared DB models have no demo_data column and are owned by APY-002
