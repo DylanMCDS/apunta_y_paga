@@ -1,12 +1,12 @@
 # worklog/WL-1796666004-Dylan-cx2-APY-014-hack.J63SGH.md · APY-014
 
 ## Live summary
-- Done: ecbe0cd pushed. Fresh full smoke PRODUCT_PASS: 47 backend tests, 18 frontend tests, production build. Prior reduced-motion Chromium preview detected the real marker locally, covered denial and timeout, and sent one bodyless charge POST after two clicks.
-- Decision: Use a 4:3 camera stage on both viewports so the charge action clears the fixed mobile navigation.
-- Why: Prior 390px browser check measured charge button bottom 814 over nav top 779; responsive fix passes that check.
-- Failing: APY-011 remote tip 2240b77 calculates participant monto_cents only from Cobro rows, yielding 0 before first charge. UAK request #241 is outstanding. Fresh ecbe0cd critic in progress. PR/done pending.
-- Commands: bash .uak/bin/smoke exit 0: SECRET_SCAN_PASS, DESIGN_LINT_PASS, 47 pytest passed, 18 Vitest passed, PRODUCT_PASS. git diff --check exit 0. git ls-remote --heads origin feat/apy-011 feat/apy-014 confirms 2240b77 and ecbe0cd.
-- Next: Record the fresh critic result for ecbe0cd. If request #241 still has no authoritative amount contract, handoff and release. Resume when upstream exposes pre-charge amounts and verify live map before PR/done.
+- Done: ecbe0cd pushed. Fresh critic SHIP ecbe0cd with 1280x720 and 390x844 reduced-motion Chromium screenshots. Browser fixture covered marker detection, fallback, keyboard focus, and one bodyless POST under double click. Full smoke PRODUCT_PASS.
+- Decision: Use a 4:3 camera stage at both widths so the charge action clears the fixed mobile navigation.
+- Why: 390px browser check previously measured charge action bottom 814 beyond nav top 779. The responsive fix and fresh critic confirm clearance.
+- Failing: APY-011 remote tip 2240b77 calculates participant monto_cents exclusively from Cobro rows, yielding 0 before first charge. UAK request #241 sent to APY-011/APY-013/APY-015; no resolution received. Browser checks used a routed map fixture. Real map contract, PR and done are pending.
+- Commands: bash .uak/bin/smoke exit 0: SECRET_SCAN_PASS, DESIGN_LINT_PASS, 47 pytest passed, 18 Vitest passed, PRODUCT_PASS. Criterion Verify and Chromium marker/charge assertions passed at this tip; git diff --check exit 0.
+- Next: Wait for upstream resolution to request #241 before resuming. Verify live GET /negocio/mapa supplies authoritative pre-charge amounts and check the real route end to end. If a code change is required, get a fresh critic for its new SHA. Then open PR and run uak done.
 
 ## History
 - 1796666004 | CLAIMED | Dylan-cx2 | claim; next: port the APY-005 worker into `web/src/features/cobrar/`, mock `/negocio/mapa` from the APY-002 fixture. | Harness: codex | Model: codex-default
@@ -25,3 +25,4 @@
 - 1796669384 | CLAIMED | Dylan-cx2 | checkpoint; next: Run uak next and handle inbox. Use one fresh design-critic on the new tip and run product smoke. Confirm upstream share contract through UAK and verify the real map contract before PR/done; if it still blocks after independent work, handoff and release. Do not reuse FIX verdict on 13a35e6. | Harness: codex | Model: codex-default
 - 1796669387 | CLAIMED | Dylan-cx2 | handoff; next: Run uak next and handle inbox. Use one fresh design-critic on the new tip and run product smoke. Confirm upstream share contract through UAK and verify the real map contract before PR/done; if it still blocks after independent work, handoff and release. Do not reuse FIX verdict on 13a35e6. | Harness: codex | Model: codex-default
 - 1796670137 | CLAIMED | Dylan-cx2 | checkpoint; next: Record the fresh critic result for ecbe0cd. If request #241 still has no authoritative amount contract, handoff and release. Resume when upstream exposes pre-charge amounts and verify live map before PR/done. | Harness: codex | Model: codex-default
+- 1796670184 | CLAIMED | Dylan-cx2 | checkpoint; next: Wait for upstream resolution to request #241 before resuming. Verify live GET /negocio/mapa supplies authoritative pre-charge amounts and check the real route end to end. If a code change is required, get a fresh critic for its new SHA. Then open PR and run uak done. | Harness: codex | Model: codex-default
