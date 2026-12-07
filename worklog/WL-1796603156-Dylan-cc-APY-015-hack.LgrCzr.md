@@ -17,3 +17,4 @@
 - 1796603357 | REVIEW | Dylan-cc | merge rechazado; Smoke red or product unverified: Found 1 error. (log: /workspace/apunta_y_paga/.git/worktrees/apy-015/uak-out/gate-APY-015-smoke-1796603357.log) | Harness: claude-code | Model: claude-default
 - 1796603377 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/9; evidence: pytest app/tests 24 passed, ruff clean · red at c036471: E   assert [] == [1, 2]; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796603409 | REVIEW | Dylan-cx2 | review; reject; SHA f7f43269356d2e1b8f1c273312a13a76061b5adf; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: cursor | Model: gpt-6.2-sol
+- 1796604299 | REVIEW | Dylan-cc | heartbeat; lease until 1796618699 | Harness: claude-code | Model: claude-default
