@@ -31,7 +31,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
   }
 
   return (
-    <PageLayout recipe="flow" header={<PageHeader title={cuenta ? `${cuenta.lugar} · ${cuenta.negocio}` : "Pedir la cuenta"} subtitle="Elige cómo dividir y la propina." actions={<DemoBadge />} />}>
+    <PageLayout recipe="flow" header={<PageHeader title={cuenta ? `${cuenta.lugar} · ${cuenta.negocio}` : "Pedir la cuenta"} subtitle={cuenta ? "Cuenta pedida. Tu mesero ya la sabe." : "Elige cómo dividir y la propina."} actions={<DemoBadge />} />}>
       {!cuenta && (
       <Surface>
         <SectionHeader title="División" />
@@ -63,7 +63,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
       )}
       {cuenta && (
         <Surface>
-          <SectionHeader title="Tu cuenta" aside={<Chip tone="ok">Pedida</Chip>} />
+          <SectionHeader title="Tu cuenta" aside={<Chip tone="neutral">Pedida</Chip>} />
           <p className="tnum text-6xl font-semibold" data-testid="total">{pesos(cuenta.total + cuenta.propina)}</p>
           <p className="text-text-2">
             Consumo {pesos(cuenta.total)} · Propina {pesos(cuenta.propina)}
