@@ -123,6 +123,7 @@ class Cobro(Schema):
     estado: CobroEstado
     pey_referencia: str | None = None
     idempotency_key: str
+    enviado_en: datetime | None = None  # APY-017: when pey was asked; reconciliation age
 
 
 class EventoPey(Schema):
