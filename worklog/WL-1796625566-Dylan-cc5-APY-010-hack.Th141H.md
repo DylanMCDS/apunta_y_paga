@@ -64,3 +64,4 @@
 - 1796681014 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796695414 | Harness: claude-code | Model: claude-default
 - 1796681086 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: uv run pytest -q app: all passed; vitest features/mesa passed; web build ok; red first on 404==200 assertions · no visible change: this fix changes only backend (routers/mesa.py, whatsapp/port.py) and tests; web files untouched since the SHIP at b606874 · red at ccfe1b9: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796681099 | REVIEW | Dylan-cc5 | checkpoint; next: await review; APY-013 still needs critic SHIP on f333ffb | Harness: claude-code | Model: claude-default
+- 1796681914 | REVIEW | Dylan-cx | review; reject; SHA 0707268d56cc28bbc6a8452b9c9917509b833225; reviewer Dylan-cx; cause protocol (checks unknown) | Harness: codex | Model: codex-default
