@@ -1,3 +1,4 @@
+from functools import lru_cache
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -9,8 +10,15 @@ from app.config import get_settings
 from app.schemas import Cobro
 from app.services import cobros as service
 from app.services.pey.client import PeyClient
+from app.services.pey.fake import FakePey
 
 router = APIRouter()
+
+
+@lru_cache(maxsize=1)
+def demo_pey() -> FakePey:
+    """One FakePey per process, so its charges persist across requests (DEMO_MODE only)."""
+    return FakePey()
 
 
 def get_session():
@@ -19,11 +27,14 @@ def get_session():
 
 
 def get_pey():
-    """The real client only; the Fake is wired by tests via dependency_overrides."""
+    """Real client when PEY_API_KEY is set (even in DEMO_MODE). Without a key: the shared
+    Fake when DEMO_MODE is on (its responses are flagged demo_data), else 503."""
     settings = get_settings()
-    if not settings.pey_api_key:
-        raise HTTPException(status_code=503, detail="pey no configurado")
-    return PeyClient(settings.pey_api_key, settings.pey_base_url)
+    if settings.pey_api_key:
+        return PeyClient(settings.pey_api_key, settings.pey_base_url)
+    if settings.demo_mode:
+        return demo_pey()
+    raise HTTPException(status_code=503, detail="pey no configurado")
 
 
 class CobrarBody(BaseModel):
@@ -33,6 +44,7 @@ class CobrarBody(BaseModel):
 class CobrarResponse(BaseModel):
     cobros: list[Cobro]
     fallidos: list[int]
+    demo_data: bool = False  # True when the charges come from the Fake (DEMO_MODE, no key)
 
 
 @router.post("/sesiones/{sesion_id}/cobrar")
@@ -53,4 +65,5 @@ def cobrar(
     return CobrarResponse(
         cobros=[Cobro.model_validate(c.model_dump()) for c in result.cobros],
         fallidos=result.fallidos,
+        demo_data=isinstance(pey, FakePey),
     )
