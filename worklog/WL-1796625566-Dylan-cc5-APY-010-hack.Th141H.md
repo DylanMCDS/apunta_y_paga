@@ -1,12 +1,12 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: critic SHIP b606874, uak done accepted
+- Done: uv run pytest -q app: all passed; vitest features/mesa passed; web build ok; red first on 404==200 assertions · no visible change: this fix changes only backend (routers/mesa.py, whatsapp/port.py) and tests; web files untouched since the SHIP at b606874 · red at ccfe1b9: E   assert 404 == 200
 - Decision: real critic verdict only
 - Why: critic.txt must come from design-critic
 - Failing: none
 - Commands: uak done APY-010
-- Next: handoff; take other task (APY-013 if free)
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/16; run .uak/bin/smoke
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -62,3 +62,4 @@
 - 1796665217 | REVIEW | Dylan-cx | review; reject; SHA b60687400a6016e48c62ba59241cc9bdd3c77046; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1796679770 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796694170 | Harness: claude-code | Model: claude-default
 - 1796681014 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796695414 | Harness: claude-code | Model: claude-default
+- 1796681086 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: uv run pytest -q app: all passed; vitest features/mesa passed; web build ok; red first on 404==200 assertions · no visible change: this fix changes only backend (routers/mesa.py, whatsapp/port.py) and tests; web files untouched since the SHIP at b606874 · red at ccfe1b9: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
