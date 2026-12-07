@@ -4,4 +4,4 @@ set -u
 set -o pipefail
 root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 cd "$root" || exit 2
-exec bash -c if\ \[\ -f\ pyproject.toml\ \]\;\ then\ uv\ run\ pytest\ -q\;\ else\ echo\ \"no\ app\ on\ main\ yet\ \(pre\ APY-001\):\ docs-only\ smoke\"\;\ test\ -s\ .uak/PROJECT.md\ \&\&\ test\ -s\ .uak/TASKS.md\;\ fi\;\ if\ \[\ -f\ web/package.json\ \]\;\ then\ npm\ --prefix\ web\ ci\ --prefer-offline\ --no-audit\ --no-fund\ --loglevel=error\ \&\&\ npm\ --prefix\ web\ run\ build\;\ fi
+exec bash -c bash\ .uak/bin/design-lint\ \&\&\ uv\ run\ ruff\ check\ app\ \&\&\ uv\ run\ pytest\ \&\&\ npm\ --prefix\ web\ ci\ --prefer-offline\ --no-audit\ --no-fund\ --loglevel=error\ \&\&\ npm\ --prefix\ web\ run\ lint\ \&\&\ npm\ --prefix\ web\ test\ \&\&\ npm\ --prefix\ web\ run\ build
