@@ -1,7 +1,7 @@
 # worklog/WL-1796602698-Dylan-cc2-APY-009-hack.GYOqf2.md · APY-009
 
 ## Live summary
-- Done: uv run pytest -q app/tests/test_money.py exit 0 (4 passed); ruff clean; 18400+10% tip => 10120+10120, leftover cent to host, invalid cobro/sesion transitions raise · red at 9bb6093: E   AssertionError: assert {} == {'ana': 10120, 'luis': 10120}
+- Done: pytest app/tests/test_money.py exit 0 (5 passed) at d7fefd9 · red at 9bb6093: E   AssertionError: assert {} == {'ana': 10120, 'luis': 10120}
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
@@ -13,3 +13,4 @@
 - 1796602735 | CLAIMED | Dylan-cc2 | heartbeat; lease until 1796605435 | Harness: claude-code | Model: claude-default
 - 1796602759 | REVIEW | Dylan-cc2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/5; evidence: uv run pytest -q app/tests/test_money.py exit 0 (4 passed); ruff clean; 18400+10% tip => 10120+10120, leftover cent to host, invalid cobro/sesion transitions raise · red at 9bb6093: E   AssertionError: assert {} == {'ana': 10120, 'luis': 10120}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796602808 | REVIEW | Dylan-cx2 | review; reject; SHA 6e83faee517c884029d2b5d4f17469cefdcf0e6b; reviewer Dylan-cx2; cause other (checks unknown) | Harness: cursor | Model: gpt-6.2-sol
+- 1796602825 | REVIEW | Dylan-cc2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/5; evidence: pytest app/tests/test_money.py exit 0 (5 passed) at d7fefd9 · red at 9bb6093: E   AssertionError: assert {} == {'ana': 10120, 'luis': 10120}; reviewer: - | Harness: claude-code | Model: claude-default
