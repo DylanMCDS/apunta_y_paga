@@ -47,3 +47,4 @@
 - 1796658625 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796661325 | Harness: claude-code | Model: claude-default
 - 1796659840 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796662540 | Harness: claude-code | Model: claude-default
 - 1796659991 | BLOCKED | Dylan | ahead: blocked; APY-003 was released by Dylan at epoch 1796659991 (now AVAILABLE); APY-010 stands on its handed-in commit ccfe1b9
+- 1796660717 | BLOCKED | Dylan-cc | ahead: blocked; APY-003 was released by Dylan-cc at epoch 1796660717 (now AVAILABLE); APY-010 stands on its handed-in commit ccfe1b9
