@@ -122,3 +122,12 @@ def test_second_boot_does_not_duplicate_demo_session(demo_database):
     _boot()
     _boot()
     assert _open_sessions(demo_database) == [("Mesa 4", ["Ana", "Luis"], 18400)]
+
+
+def test_empty_flags_from_env_example_load_as_false(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.config import Settings
+
+    monkeypatch.setenv("DEMO_MODE", "")
+    monkeypatch.setenv("SEED_DEMO", "")
+    settings = Settings(_env_file=None)
+    assert (settings.demo_mode, settings.seed_demo) == (False, False)
