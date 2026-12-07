@@ -134,3 +134,16 @@ def test_ws_negocio_relays_cobro_pagado(engine):
         assert post_payment(client, "tx-1").status_code == 200
         tipos = {ws.receive_json()["tipo"], ws.receive_json()["tipo"]}
     assert tipos == {"cobro.actualizado", "mesa.actualizada"}
+
+
+def test_ws_close_without_events_releases_subscription(engine):
+    from app.services import realtime
+
+    with TestClient(app) as client:
+        with client.websocket_connect("/ws/sesion/4"):
+            time.sleep(0.4)
+            assert "sesion:4" in realtime._subs
+        deadline = time.monotonic() + 3
+        while "sesion:4" in realtime._subs and time.monotonic() < deadline:
+            time.sleep(0.05)
+        assert "sesion:4" not in realtime._subs

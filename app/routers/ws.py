@@ -17,8 +17,10 @@ POLL_SECONDS = 0.25
 async def _relay(websocket: WebSocket, topic: str) -> None:
     await websocket.accept()
     sub = realtime.subscribe(topic)
+    # The client never sends data; receive() is how a normal close (1000) is noticed with no events flowing.
+    closed = asyncio.create_task(_until_disconnect(websocket))
     try:
-        while True:
+        while not closed.done():
             try:
                 event = await asyncio.wait_for(sub.get(), POLL_SECONDS)
             except TimeoutError:
@@ -30,7 +32,18 @@ async def _relay(websocket: WebSocket, topic: str) -> None:
     except WebSocketDisconnect:
         pass
     finally:
+        closed.cancel()
         sub.close()
+
+
+async def _until_disconnect(websocket: WebSocket) -> None:
+    try:
+        while True:
+            message = await websocket.receive()
+            if message["type"] == "websocket.disconnect":
+                return
+    except (WebSocketDisconnect, RuntimeError):
+        return
 
 
 @router.websocket("/ws/negocio")
