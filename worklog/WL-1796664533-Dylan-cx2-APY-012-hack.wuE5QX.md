@@ -1,12 +1,12 @@
 # worklog/WL-1796664533-Dylan-cx2-APY-012-hack.wuE5QX.md · APY-012
 
 ## Live summary
-- Done: backend cargos 7/7 and catalogo tests green at 5946ef2; web build green; screenshots 1280+390 in .uak-shots/APY-012
-- Decision: no new code; tests already on branch from 7e441ea..5946ef2
-- Why: criteria already implemented; verify re-run here
-- Failing: none on Verify; design-critic subagent not spawnable from this session
+- Done: critic FIX items 1-3 applied in dcb30c5; new 1280/390 shots in .uak-shots/APY-012
+- Decision: pale controls were a capture artifact: computed styles show enabled buttons white, Confirm accent
+- Why: critic FIX on 5946ef2
+- Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_cargos.py; bash .uak/bin/q npm --prefix web test -- src/features/catalogo; bash .uak/bin/q npm --prefix web run build
-- Next: design-critic SHIP on 5946ef2 then uak done; customer live update waits on APY-010/011
+- Next: critic rerun on dcb30c5 by coordinator; P2 nav marker is in shell.tsx, outside Paths
 
 ## History
 - 1796664533 | CLAIMED | Dylan-cx2 | claim; next: write `app/tests/test_cargos.py` with the §3 order, then the service. | Harness: codex | Model: codex-default
@@ -23,3 +23,4 @@
 - 1796665869 | AVAILABLE | Dylan-cx2 | release; claim released by Dylan-cx2; reason: -; summary kept | Harness: codex | Model: codex-default
 - 1796671331 | CLAIMED | sebastian-1 | claim; next: When APY-010/APY-011 provide the customer subscription and relay, verify two open browser contexts against a seeded session, confirm from /mesero/:id and assert the customer bill changes without reload. Track #239 for built SPA deep links. Then mark draft PR #19 ready and run uak done APY-012 with fresh evidence. If customer dependency is still pending, take other ready work. | Harness: unknown | Model: unknown
 - 1796671522 | CLAIMED | sebastian-1 | checkpoint; next: design-critic SHIP on 5946ef2 then uak done; customer live update waits on APY-010/011 | Harness: unknown | Model: unknown
+- 1796671695 | CLAIMED | sebastian-1 | checkpoint; next: critic rerun on dcb30c5 by coordinator; P2 nav marker is in shell.tsx, outside Paths | Harness: unknown | Model: unknown

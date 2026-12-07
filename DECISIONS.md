@@ -88,3 +88,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796670184 | APY-014 | Use a 4:3 camera stage at both widths so the charge action clears the fixed mobile navigation. | Why: 390px browser check previously measured charge action bottom 814 beyond nav top 779. The responsive fix and fresh critic confirm clearance.
 - 1796671440 | APY-014 | Did not re-implement: cobrar already has the 4 named tests, worker, map and fallback; TDD red step not applicable to existing passing code | Why: Duplicating APY-003/Dylan-cx2 work would break the reuse rule and rewrite passing code
 - 1796671522 | APY-012 | no new code; tests already on branch from 7e441ea..5946ef2 | Why: criteria already implemented; verify re-run here
+- 1796671695 | APY-012 | pale controls were a capture artifact: computed styles show enabled buttons white, Confirm accent | Why: critic FIX on 5946ef2
