@@ -165,7 +165,7 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, qrDemo,
               Esta pantalla se convierte en tu ticket al pagar.
             </p>
             {showFallback && (qrUrl || linkUrl) && (
-              <div className="mt-6 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center">
+              <div className="mt-6 flex flex-col-reverse gap-4 border-t border-line pt-5 sm:flex-row sm:items-center">
                 {qrUrl && (
                   <figure className="flex shrink-0 flex-col items-start gap-2">
                     <img src={qrUrl} alt="Código QR de CoDi" className="size-28 rounded-lg bg-white p-1.5" />
