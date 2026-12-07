@@ -1,12 +1,12 @@
 # worklog/WL-1796607102-Dylan-cc2-APY-017-hack.97bCba.md · APY-017
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_reconcile.py exit 0 (3 passed); full suite exit 0; origin/feat/apy-017 7fdd61e is tree-identical to my bcd9f74 (git diff empty) · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO'
-- Decision: Wait for APY-015 integration before uak done.
-- Why: The kit blocks done until APY-015 is INTEGRATED.
-- Failing: uak done waits for APY-015 merge
-- Commands: uak wait APY-015 --for integrated; then uak done --pr https://github.com/DylanMCDS/apunta_y_paga/pull/13
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/13; run .uak/bin/smoke
+- Done: done re-run, review pending
+- Decision: adopt remote 7fdd61e (same tree)
+- Why: diverged merge commits, identical trees
+- Failing: git merge/push need approval in this session; SCOPE: app/db.py app/schemas/__init__.py outside Paths
+- Commands: git merge origin/feat/apy-017 && git push; uak done APY-017
+- Next: merge+push then uak done again; uak wait APY-017 --for approve
 
 ## History
 - 1796607102 | CLAIMED | Dylan-cc2 | claim; next: write `app/tests/test_reconcile.py` with the Fake's `get_charge`, then the service.; ahead on APY-015's handed-in commit f7f4326 | Harness: claude-code | Model: claude-default
@@ -27,3 +27,4 @@
 - 1796625584 | CLAIMED | Dylan-cc2 | claim; next: When APY-015 is INTEGRATED: merge latest main if needed, then uak done APY-017 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/13. PR already open. | Harness: claude-code | Model: claude-default
 - 1796625612 | REVIEW | Dylan-cc2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/13; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_reconcile.py -> OK exit=0 (3 passed); full suite exit=0 after merging origin/main · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO'; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796638610 | REVIEW | Dylan-cc2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/13; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_reconcile.py exit 0 (3 passed); full suite exit 0; origin/feat/apy-017 7fdd61e is tree-identical to my bcd9f74 (git diff empty) · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO'; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796638636 | REVIEW | Dylan-cc2 | checkpoint; next: merge+push then uak done again; uak wait APY-017 --for approve | Harness: claude-code | Model: claude-default

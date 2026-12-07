@@ -49,3 +49,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796632969 | APY-011 | no DemoBadge: live data; label shows total only | Why: critic P1 label collisions
 - 1796636304 | APY-011 | keep claim, wait APY-003 integrated | Why: uak done refuses until APY-003 merged (it has a reject, round 1)
 - 1796638520 | APY-010 | keep claim; wait APY-003 | Why: done refuses until base merged
+- 1796638636 | APY-017 | adopt remote 7fdd61e (same tree) | Why: diverged merge commits, identical trees
