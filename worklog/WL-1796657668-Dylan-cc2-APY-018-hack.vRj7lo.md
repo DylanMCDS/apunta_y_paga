@@ -1,12 +1,12 @@
 # worklog/WL-1796657668-Dylan-cc2-APY-018-hack.vRj7lo.md · APY-018
 
 ## Live summary
-- Done: ticket API (403 before PAGADA) and pago page; hero shows amount once
-- Decision: red not recorded: impl predates red, decision logged
-- Why: human to waive or retroactive red
-- Failing: none in Verify (pytest 5, vitest pago 9, build ok)
-- Commands: bash .uak/bin/q bash -c 'uv run pytest -q app/tests/test_ticket.py && npm --prefix web test -- src/features/pago && npm --prefix web run build' OK
-- Next: screenshots 1280/390 main + paid, then PR; no uak done
+- Done: PR #20 open; screenshots 1280/390 main + paid in .uak-shots/APY-018
+- Decision: red not recorded (decision logged); no uak done
+- Why: human decides waive or retroactive red
+- Failing: none
+- Commands: Verify OK; playwright shots via scratchpad script
+- Next: await design-critic SHIP and human decision on red; then uak done
 
 ## History
 - 1796657668 | CLAIMED | Dylan-cc2 | claim; next: write `app/tests/test_ticket.py`, then the page against the APY-002 cobro fixture.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -19,3 +19,4 @@
 - 1796672647 | CLAIMED | sebastian-1 | claim; next: when APY-003 INTEGRATED: git merge origin/main, rerun Verify, run design-critic with Bash to record SHIP, then uak done APY-018 --pr URL (gh pr create) --evidence ... | Harness: unknown | Model: unknown
 - 1796672772 | CLAIMED | sebastian-1 | pending decision APY-018-1796672772; option: Red not recorded: APY-018 implementation (3161161, 2849a71) predates any red; do not stub-and-record a red after the fact. Human to choose: waive red or a retroactive red; Why: Test-First: yes makes done refuse red-missing; the impl was written before the tests were run red, so a red now would not describe the original order | Harness: unknown | Model: unknown
 - 1796672800 | CLAIMED | sebastian-1 | checkpoint; next: screenshots 1280/390 main + paid, then PR; no uak done | Harness: unknown | Model: unknown
+- 1796672944 | CLAIMED | sebastian-1 | checkpoint; next: await design-critic SHIP and human decision on red; then uak done | Harness: unknown | Model: unknown
