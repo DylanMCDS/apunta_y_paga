@@ -26,3 +26,4 @@
 - 1796607216 | REVIEW | Dylan-cx2 | review; reject; SHA d3733fb8148c36eb2278cdf396e4f1d3dcfadd53; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
 - 1796607317 | REVIEW | Dylan-cc | checkpoint; next: wait for Dylan to fill docs/evidence/codi-charge.md or uak allow; then uak done again | Harness: claude-code | Model: claude-default
 - 1796608463 | REVIEW | Dylan-cc | heartbeat; lease until 1796622863 | Harness: claude-code | Model: claude-default
+- 1796609992 | REVIEW | Dylan-cc | heartbeat; lease until 1796624392 | Harness: claude-code | Model: claude-default
