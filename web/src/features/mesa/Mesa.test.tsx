@@ -1,0 +1,68 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+
+import { MesaPage } from "./MesaPage";
+
+const base = { negocio: "El Fogón", lugar: "Mesa 4", sesion_id: 1, estado: "ABIERTA", participante_id: null, demo_data: true, cuenta: null };
+
+function json(body: unknown, status = 200) {
+  return new Response(JSON.stringify(body), { status });
+}
+
+beforeEach(() => {
+  vi.stubGlobal("WebSocket", class { close() {} } as unknown as typeof WebSocket);
+});
+afterEach(() => vi.unstubAllGlobals());
+
+test("shows the table header and asks consent before using the number", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json(base)));
+  render(<MesaPage params={{ token: "mesa-cuatro" }} />);
+
+  expect(await screen.findByText("Estás en la Mesa 4 de El Fogón")).toBeInTheDocument();
+  expect(screen.getByText(/aviso de privacidad/i)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Entrar a la mesa" })).toBeDisabled();
+});
+
+test("an unknown letrero shows a clear error", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ detail: "x" }, 404)));
+  render(<MesaPage params={{ token: "viejo" }} />);
+
+  expect(await screen.findByText(/letrero ya no es válido/i)).toBeInTheDocument();
+});
+
+test("joining with the simulated code shows the live bill and the demo badge", async () => {
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(json(base))
+    .mockResolvedValueOnce(
+      json({
+        ...base,
+        participante_id: 7,
+        cuenta: {
+          lineas: [{ producto_id: 1, nombre: "Taco al pastor", cantidad: 4, precio_unitario_cents: 2800, subtotal_cents: 11200 }],
+          subtotal_cents: 11200,
+        },
+      }),
+    );
+  vi.stubGlobal("fetch", fetchMock);
+  render(<MesaPage params={{ token: "mesa-cuatro" }} />);
+
+  await screen.findByText("Estás en la Mesa 4 de El Fogón");
+  fireEvent.change(screen.getByLabelText("Tu celular"), { target: { value: "5512345678" } });
+  fireEvent.change(screen.getByLabelText("Código de verificación"), { target: { value: "123456" } });
+  fireEvent.click(screen.getByLabelText(/acepto el aviso/i));
+  fireEvent.click(screen.getByRole("button", { name: "Entrar a la mesa" }));
+
+  expect(await screen.findByText("Taco al pastor")).toBeInTheDocument();
+  expect(screen.getByText("$112.00", { selector: "[data-testid=total]" })).toBeInTheDocument();
+  await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+  expect(String(fetchMock.mock.calls[1][0])).toBe("/api/auth/otp/verificar");
+  expect(screen.getAllByText("Datos de demostración").length).toBeGreaterThan(0);
+});
+
+test("a joined table with no orders yet shows the empty state", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ ...base, participante_id: 7, cuenta: { lineas: [], subtotal_cents: 0 } })));
+  render(<MesaPage params={{ token: "mesa-cuatro" }} />);
+
+  expect(await screen.findByText(/todavía no hay pedidos/i)).toBeInTheDocument();
+});

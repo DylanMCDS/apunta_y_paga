@@ -1,0 +1,180 @@
+import { useCallback, useEffect, useState, type FormEvent } from "react";
+
+import { api } from "../../lib/api";
+import { useRealtime } from "../../lib/realtime";
+import { Button, Chip, DemoBadge, PageLayout, SectionHeader, Stat, Surface, pesos } from "../../lib/ui";
+
+type Linea = { producto_id: number; nombre: string; cantidad: number; precio_unitario_cents: number; subtotal_cents: number };
+type Cuenta = { lineas: Linea[]; subtotal_cents: number };
+type Mesa = {
+  negocio: string;
+  lugar: string;
+  sesion_id: number | null;
+  estado: string | null;
+  participante_id: number | null;
+  demo_data: boolean;
+  cuenta: Cuenta | null;
+};
+
+/** Customer table page (locked screen 3, recipe detail): scan, consent, simulated OTP, then the live bill. */
+export function MesaPage({ params }: { params: Record<string, string> }) {
+  const token = params.token;
+  const [mesa, setMesa] = useState<Mesa | null>(null);
+  const [error, setError] = useState<"invalido" | "red" | null>(null);
+
+  const load = useCallback(() => {
+    api<Mesa>(`/l/${encodeURIComponent(token)}`)
+      .then((m) => {
+        setMesa(m);
+        setError(null);
+      })
+      .catch((e: Error) => setError(e.message.startsWith("404") ? "invalido" : "red"));
+  }, [token]);
+
+  useEffect(load, [load]);
+
+  const joined = mesa?.participante_id != null;
+  const { last } = useRealtime(joined && mesa?.sesion_id ? `sesion:${mesa.sesion_id}` : null);
+  useEffect(() => {
+    if (last) load(); // any event on sesion:{id} means the bill changed: refetch the snapshot
+  }, [last, load]);
+
+  if (error === "invalido")
+    return (
+      <PageLayout recipe="detail" header={<h1 className="text-xl font-semibold">Letrero no válido</h1>}>
+        <Surface>
+          <p>Este letrero ya no es válido. Pide al mesero que te dé uno nuevo.</p>
+        </Surface>
+      </PageLayout>
+    );
+  if (error === "red")
+    return (
+      <PageLayout recipe="detail" header={<h1 className="text-xl font-semibold">Sin conexión</h1>}>
+        <Surface>
+          <p className="mb-4">No pudimos cargar tu mesa.</p>
+          <Button variant="primary" onClick={load}>
+            Reintentar
+          </Button>
+        </Surface>
+      </PageLayout>
+    );
+  if (!mesa)
+    return (
+      <PageLayout recipe="detail" header={<h1 className="text-xl font-semibold">Abriendo tu mesa…</h1>}>
+        <Surface>
+          <p className="text-text-2" role="status">
+            Cargando…
+          </p>
+        </Surface>
+      </PageLayout>
+    );
+
+  return (
+    <PageLayout
+      recipe="detail"
+      header={
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-sm text-text-2">{mesa.negocio}</p>
+            <h1 className="text-xl font-semibold leading-tight">
+              Estás en la {mesa.lugar} de {mesa.negocio}
+            </h1>
+          </div>
+          {mesa.demo_data && <DemoBadge />}
+        </div>
+      }
+    >
+      {joined ? <Bill cuenta={mesa.cuenta} /> : <JoinForm token={token} onJoined={setMesa} />}
+    </PageLayout>
+  );
+}
+
+function JoinForm({ token, onJoined }: { token: string; onJoined: (m: Mesa) => void }) {
+  const [telefono, setTelefono] = useState("");
+  const [codigo, setCodigo] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setMsg(null);
+    try {
+      onJoined(
+        await api<Mesa>("/auth/otp/verificar", {
+          method: "POST",
+          body: JSON.stringify({ qr_token: token, telefono, codigo, consentimiento: consent }),
+        }),
+      );
+    } catch {
+      setMsg("Revisa tu número y el código e inténtalo de nuevo.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const field = "h-12 w-full rounded-[var(--radius-md)] border border-line bg-surface px-4 text-base";
+  return (
+    <Surface>
+      <SectionHeader title="Entra a la mesa" aside={<Chip size="sm">Demostración</Chip>} />
+      <form onSubmit={submit} className="mt-4 flex flex-col gap-4">
+        <label className="flex flex-col gap-1 text-sm text-text-2">
+          Tu celular
+          <input className={field} inputMode="tel" autoComplete="tel" placeholder="55 1234 5678" value={telefono} onChange={(e) => setTelefono(e.target.value)} />
+        </label>
+        <div className="flex flex-col gap-1 text-sm text-text-2">
+          <label className="flex flex-col gap-1">
+            Código de verificación
+            <input className={field} inputMode="numeric" autoComplete="one-time-code" value={codigo} onChange={(e) => setCodigo(e.target.value)} />
+          </label>
+          <span className="text-xs">Demostración: el código se simula, usa 123456.</span>
+        </div>
+        <label className="flex items-start gap-2 text-sm">
+          <input type="checkbox" className="mt-1" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
+          <span>
+            Acepto el aviso de privacidad: usarán mi número solo para esta cuenta y su cobro por CoDi.
+          </span>
+        </label>
+        {msg && (
+          <p role="alert" className="text-sm text-bad">
+            {msg}
+          </p>
+        )}
+        <Button type="submit" variant="primary" disabled={busy || !consent || !telefono || !codigo}>
+          Entrar a la mesa
+        </Button>
+      </form>
+    </Surface>
+  );
+}
+
+function Bill({ cuenta }: { cuenta: Cuenta | null }) {
+  const lineas = cuenta?.lineas ?? [];
+  return (
+    <Surface>
+      <div className="flex items-end justify-between gap-3">
+        <Stat label="Tu cuenta, en vivo" value={<span data-testid="total">{pesos(cuenta?.subtotal_cents ?? 0)}</span>} />
+        <Chip tone="ok" size="sm">
+          Número verificado
+        </Chip>
+      </div>
+      {lineas.length === 0 ? (
+        <p className="mt-5 border-y border-line py-6 text-text-2">Todavía no hay pedidos. Dile al mesero qué se te antoja.</p>
+      ) : (
+        <ul className="mt-5 divide-y divide-line border-y border-line">
+          {lineas.map((l) => (
+            <li key={l.producto_id} className="flex items-baseline justify-between gap-3 py-3">
+              <span>
+                <span className="tnum mr-2 text-text-2">{l.cantidad}×</span>
+                {l.nombre}
+              </span>
+              <span className="tnum">{pesos(l.subtotal_cents)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="mt-3 text-xs text-text-2">Precios congelados al pedir.</p>
+    </Surface>
+  );
+}
