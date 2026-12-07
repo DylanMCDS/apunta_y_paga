@@ -81,7 +81,7 @@ export function MesaPage({ params }: { params: Record<string, string> }) {
         </div>
       }
     >
-      {joined ? <Bill cuenta={mesa.cuenta} /> : <JoinForm token={token} onJoined={setMesa} />}
+      {joined ? <Joined mesa={mesa} /> : <JoinForm token={token} onJoined={setMesa} />}
     </PageLayout>
   );
 }
@@ -180,6 +180,121 @@ function Bill({ cuenta }: { cuenta: Cuenta | null }) {
         </ul>
       )}
       <p className="mt-3 text-xs text-text-2">Precios congelados al pedir.</p>
+    </Surface>
+  );
+}
+
+type Vista = "cuenta" | "dividir" | "menu" | "pagar";
+const VISTAS: { id: Vista; label: string }[] = [
+  { id: "cuenta", label: "Cuenta" },
+  { id: "dividir", label: "Dividir" },
+  { id: "menu", label: "Menú" },
+  { id: "pagar", label: "Pagar" },
+];
+
+/** After joining: the live bill plus the split, menu and pay entries the table page promises. */
+function Joined({ mesa }: { mesa: Mesa }) {
+  const [vista, setVista] = useState<Vista>("cuenta");
+  const total = mesa.cuenta?.subtotal_cents ?? 0;
+  return (
+    <div className="flex flex-col gap-4">
+      <div role="tablist" aria-label="Tu mesa" className="grid grid-cols-4 gap-1 rounded-[var(--radius-md)] border border-line bg-surface p-1">
+        {VISTAS.map((v) => (
+          <button
+            key={v.id}
+            role="tab"
+            type="button"
+            aria-selected={vista === v.id}
+            onClick={() => setVista(v.id)}
+            className={`h-11 rounded-[var(--radius-sm)] text-sm font-semibold ${vista === v.id ? "bg-accent text-accent-ink" : "text-text-2"}`}
+          >
+            {v.label}
+          </button>
+        ))}
+      </div>
+      {vista === "cuenta" && <Bill cuenta={mesa.cuenta} />}
+      {vista === "dividir" && <Dividir total={total} />}
+      {vista === "menu" && <Menu sesionId={mesa.sesion_id} />}
+      {vista === "pagar" && <Pagar total={total} />}
+    </div>
+  );
+}
+
+function Dividir({ total }: { total: number }) {
+  const [personas, setPersonas] = useState(2);
+  const base = Math.floor(total / personas);
+  const resto = total - base * personas;
+  return (
+    <Surface>
+      <SectionHeader title="Dividir en partes iguales" />
+      <div className="mt-4 flex items-center justify-between gap-3">
+        <span className="text-text-2">Personas</span>
+        <div className="flex items-center gap-3">
+          <Button variant="secondary" aria-label="Menos personas" disabled={personas <= 2} onClick={() => setPersonas(personas - 1)}>
+            −
+          </Button>
+          <span data-testid="personas" className="tnum w-8 text-center text-lg font-semibold">
+            {personas}
+          </span>
+          <Button variant="secondary" aria-label="Más personas" disabled={personas >= 12} onClick={() => setPersonas(personas + 1)}>
+            +
+          </Button>
+        </div>
+      </div>
+      <p className="mt-6 text-text-2">Cada quien paga</p>
+      <p data-testid="parte" className="tnum text-xl font-semibold">
+        {pesos(base + (resto > 0 ? 1 : 0))}
+      </p>
+      <p className="mt-3 text-xs text-text-2">Cálculo de referencia sobre {pesos(total)}; el centavo sobrante lo cubre una sola parte.</p>
+    </Surface>
+  );
+}
+
+type Producto = { id: number; nombre: string; precio_base: number };
+
+function Menu({ sesionId }: { sesionId: number | null }) {
+  const [items, setItems] = useState<Producto[] | null>(null);
+  const [fallo, setFallo] = useState(false);
+  useEffect(() => {
+    if (sesionId == null) return;
+    api<{ productos: Producto[] }>(`/api/sesiones/${sesionId}/catalogo`)
+      .then((c) => setItems(c.productos))
+      .catch(() => setFallo(true));
+  }, [sesionId]);
+  return (
+    <Surface>
+      <SectionHeader title="Menú" />
+      {fallo ? (
+        <p role="alert" className="mt-4 text-sm text-bad">
+          No pudimos cargar el menú. Pídelo al mesero.
+        </p>
+      ) : items === null ? (
+        <p className="mt-4 text-text-2" role="status">
+          Cargando…
+        </p>
+      ) : items.length === 0 ? (
+        <p className="mt-4 text-text-2">Todavía no hay productos publicados.</p>
+      ) : (
+        <ul className="mt-4 divide-y divide-line border-y border-line">
+          {items.map((p) => (
+            <li key={p.id} className="flex items-baseline justify-between gap-3 py-3">
+              <span>{p.nombre}</span>
+              <span className="tnum">{pesos(p.precio_base)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </Surface>
+  );
+}
+
+function Pagar({ total }: { total: number }) {
+  return (
+    <Surface>
+      <SectionHeader title="Pagar con CoDi" />
+      <p className="mt-4 text-text-2">Total de tu cuenta</p>
+      <p className="tnum text-xl font-semibold">{pesos(total)}</p>
+      <p className="mt-4">Pide la cuenta al mesero: te llega el cobro por CoDi a tu celular y aquí verás cuando quede pagada.</p>
     </Surface>
   );
 }

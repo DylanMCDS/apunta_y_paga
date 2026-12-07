@@ -66,3 +66,23 @@ test("a joined table with no orders yet shows the empty state", async () => {
 
   expect(await screen.findByText(/todavía no hay pedidos/i)).toBeInTheDocument();
 });
+
+test("a joined customer can split the bill, browse the menu and see how to pay", async () => {
+  const joined = { ...base, participante_id: 7, cuenta: { lineas: [], subtotal_cents: 10001 } };
+  const fetchMock = vi.fn(async (url: string) =>
+    String(url).includes("/catalogo") ? json({ productos: [{ id: 1, nombre: "Agua de jamaica", precio_base: 3500 }] }) : json(joined),
+  );
+  vi.stubGlobal("fetch", fetchMock);
+  render(<MesaPage params={{ token: "mesa-cuatro" }} />);
+
+  fireEvent.click(await screen.findByRole("tab", { name: "Dividir" }));
+  expect(screen.getByTestId("parte")).toHaveTextContent("$50.01");
+  fireEvent.click(screen.getByLabelText("Más personas"));
+  expect(screen.getByTestId("personas")).toHaveTextContent("3");
+
+  fireEvent.click(screen.getByRole("tab", { name: "Menú" }));
+  expect(await screen.findByText("Agua de jamaica")).toBeInTheDocument();
+
+  fireEvent.click(screen.getByRole("tab", { name: "Pagar" }));
+  expect(screen.getByText(/te llega el cobro por CoDi/i)).toBeInTheDocument();
+});
