@@ -67,7 +67,7 @@ export function Mapa() {
   const [data, setData] = useState<MapaApi | null>(null);
   const [error, setError] = useState(false);
   const [sel, setSel] = useState<number | null>(null);
-  const { last } = useRealtime("negocio");
+  const { last, connected } = useRealtime("negocio");
 
   // events can fire overlapping GETs; only the newest request may write state, so a slow older reply never rolls a table back
   const seq = useRef(0);
@@ -85,7 +85,11 @@ export function Mapa() {
   }, []);
 
   // first load, and again on every event the hub relays (participante_unido, cuenta_pedida, cobro.actualizado, …)
+  // and on every (re)connect, so an event missed while the socket was down is still picked up
   useEffect(cargar, [cargar, last]);
+  useEffect(() => {
+    if (connected) cargar();
+  }, [cargar, connected]);
 
   const mesas = useMemo(() => data?.mesas ?? [], [data]);
   const enMapa: MesaEnMapa[] = useMemo(

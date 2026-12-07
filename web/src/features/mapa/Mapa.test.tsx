@@ -96,3 +96,17 @@ test("a slow older refresh never rolls a table back over a newer one", async () 
   await act(async () => pending[0](body("cuenta")));
   expect(screen.getByRole("button", { name: /Mesa 4: Pagado/ })).toBeInTheDocument();
 });
+
+test("a websocket reconnect refetches the map even without a new event", async () => {
+  sockets = [];
+  vi.stubGlobal("WebSocket", FakeSocket);
+  const body = (estado: MesaApi["estado"]) =>
+    new Response(JSON.stringify({ negocio_id: 1, mesas: [mesa(4, { estado, sesion_id: 9 })] }));
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(body("cuenta")).mockImplementation(async () => body("pagado")));
+  render(<Mapa />);
+  await screen.findByRole("button", { name: /Mesa 4: Pidió la cuenta/ });
+  act(() => sockets[0].onopen?.());
+  act(() => sockets[0].onclose?.());
+  act(() => sockets[0].onopen?.());
+  await screen.findByRole("button", { name: /Mesa 4: Pagado/ });
+});
