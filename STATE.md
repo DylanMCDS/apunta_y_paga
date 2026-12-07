@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796607251
+Updated: 1796607256
 AVAILABLE: APY-010 APY-011 APY-012 APY-013 APY-014 APY-018 APY-020 APY-021 APY-022 
 CLAIMED: APY-003 APY-017 
 BLOCKED: -
@@ -13,17 +13,17 @@ Claims (first 24; status --task ID shows detail):
 APY-003 | CLAIMED | Dylan-cc4 | until 1796609935
 APY-008 | REVIEW | Dylan-cx | until 1796621517
 APY-015 | REVIEW | Dylan-cc | until 1796621532
-APY-017 | CLAIMED | Dylan-cc2 | until 1796609810
+APY-017 | CLAIMED | Dylan-cc2 | until 1796609956
 APY-019 | REVIEW | Dylan-cx2 | until 1796621651
 APY-023 | REVIEW | Dylan-cc5 | until 1796621611
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796606999 | plan | Dylan/Dylan | tasks added: APY-023 | Why: backlog without PR (Plan-Channel: claims)
 - 1796607003 | plan --amend | Dylan/Dylan | amended: APY-010 APY-013 APY-018 APY-019 | Why: scope or criteria fixed before review
 - 1796607090 | APY-008 | Store demo_data in a per-row registry and use timezone-aware UTC | Why: The shared DB models have no demo_data column and are owned by APY-002
 - 1796607226 | APY-019 | Use the APY-023 wa_me_link provider when present, with a same-origin web fallback. | Why: Keeps P0 printing available before optional WhatsApp adapter ship
 - 1796607235 | APY-003 | ignore genome flash; OVERRIDE.md in R2 | Why: Dylan msg #87
+- 1796607256 | APY-017 | added CobroT.enviado_en for age; Cobro schema optional field | Why: no timestamp existed
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

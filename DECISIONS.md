@@ -18,3 +18,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796607090 | APY-008 | Store demo_data in a per-row registry and use timezone-aware UTC | Why: The shared DB models have no demo_data column and are owned by APY-002
 - 1796607226 | APY-019 | Use the APY-023 wa_me_link provider when present, with a same-origin web fallback. | Why: Keeps P0 printing available before optional WhatsApp adapter ships.
 - 1796607235 | APY-003 | ignore genome flash; OVERRIDE.md in R2 | Why: Dylan msg #87
+- 1796607256 | APY-017 | added CobroT.enviado_en for age; Cobro schema optional field | Why: no timestamp existed
