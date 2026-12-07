@@ -30,3 +30,4 @@
 - 1796670190 | AVAILABLE | Dylan-cx2 | release; claim released by Dylan-cx2; reason: -; summary kept | Harness: codex | Model: codex-default
 - 1796671344 | CLAIMED | sebastian-2 | claim; next: Wait for upstream resolution to request #241 before resuming. Verify live GET /negocio/mapa supplies authoritative pre-charge amounts and check the real route end to end. If a code change is required, get a fresh critic for its new SHA. Then open PR and run uak done. | Harness: unknown | Model: unknown
 - 1796671440 | CLAIMED | sebastian-2 | checkpoint; next: Blocked on APY-011 map contract (#241). Re-check GET /negocio/mapa amounts, then recapture .uak-shots/APY-014 (missing in this worktree), critic, PR, uak done | Harness: unknown | Model: unknown
+- 1796673597 | CLAIMED | sebastian-2 | heartbeat; lease until 1796676297 | Harness: unknown | Model: unknown
