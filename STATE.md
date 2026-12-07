@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796681097
+Updated: 1796681099
 AVAILABLE: APY-020 APY-013 
 CLAIMED: APY-022 
 BLOCKED: -
@@ -10,7 +10,7 @@ INTEGRATED: (18; last 12) ... APY-007 APY-008 APY-009 APY-012 APY-014 APY-015 AP
 CANCELLED: APY-025 
 
 Claims (first 24; status --task ID shows detail):
-APY-010 | REVIEW | Dylan-cc5 | until 1796695486
+APY-010 | REVIEW | Dylan-cc5 | until 1796695499
 APY-011 | REVIEW | Dylan-cc | until 1796694920
 APY-018 | REVIEW | sebastian-1 | until 1796690195
 APY-021 | REVIEW | sebastian-2 | until 1796691150
@@ -21,11 +21,11 @@ APY-029 | REVIEW | sebastian-1 | until 1796693636
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796678107 | APY-027 | follow-up of APY-012 by sebastian-1: Idempotent order confirm: re-confirming the same order must not double cargos (seeded Mesa 4 goes 18400 -> 36800) | Wh
 - 1796679048 | APY-028 | follow-up of APY-026 by sebastian-2: Demo boot: when SEED_DEMO is set, lifespan seeds the Mesa 4 demo session (Ana, Luis, the 184.00 order) so a fresh depl
 - 1796679056 | APY-029 | follow-up of APY-015 by sebastian-1: Demo pey: when DEMO_MODE is set and PEY_API_KEY is missing, get_pey returns the FakePey instead of 503, with demo_data
 - 1796680493 | APY-013 | equal split only; por consumo shown as pronto | Why: backend split supports only equal
 - 1796680714 | APY-013 | equal split only; fixed critic P1s (chip, hero, badge, copy) | Why: critic FIX rounds were real
+- 1796681099 | APY-010 | port.py uses mesa.join; --no-ui (backend only) | Why: reviewer reject items
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

@@ -1,12 +1,12 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: uv run pytest -q app: all passed; vitest features/mesa passed; web build ok; red first on 404==200 assertions · no visible change: this fix changes only backend (routers/mesa.py, whatsapp/port.py) and tests; web files untouched since the SHIP at b606874 · red at ccfe1b9: E   assert 404 == 200
-- Decision: real critic verdict only
-- Why: critic.txt must come from design-critic
+- Done: reject b606874 fixed at 0707268, done accepted
+- Decision: port.py uses mesa.join; --no-ui (backend only)
+- Why: reviewer reject items
 - Failing: none
-- Commands: uak done APY-010
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/16; run .uak/bin/smoke
+- Commands: uv run pytest -q app; npm --prefix web test -- src/features/mesa; npm --prefix web run build
+- Next: await review; APY-013 still needs critic SHIP on f333ffb
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -63,3 +63,4 @@
 - 1796679770 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796694170 | Harness: claude-code | Model: claude-default
 - 1796681014 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796695414 | Harness: claude-code | Model: claude-default
 - 1796681086 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: uv run pytest -q app: all passed; vitest features/mesa passed; web build ok; red first on 404==200 assertions · no visible change: this fix changes only backend (routers/mesa.py, whatsapp/port.py) and tests; web files untouched since the SHIP at b606874 · red at ccfe1b9: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796681099 | REVIEW | Dylan-cc5 | checkpoint; next: await review; APY-013 still needs critic SHIP on f333ffb | Harness: claude-code | Model: claude-default
