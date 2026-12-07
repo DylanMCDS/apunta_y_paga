@@ -1,5 +1,7 @@
 """APY-015: POST /sesiones/{id}/cobrar through the pey port. Fake data only (demo_data)."""
 
+from datetime import UTC, datetime, timedelta
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.pool import StaticPool
@@ -26,15 +28,35 @@ def build(engine, estado="CUENTA_PEDIDA"):
     with Session(engine) as s:
         s.add(db.NegocioT(id=1, nombre="El Fogón", giro="taqueria"))
         s.add(db.LugarT(id=4, negocio_id=1, nombre="Mesa 4", plano_x=1, plano_y=1))
-        s.add(db.SesionT(id=1, lugar_id=4, estado=estado, propina_pct=10))
-        s.add(db.ProductoT(id=1, negocio_id=1, nombre="Taco", tipo="plato", precio_base=9200))
-        for i, tel in ((1, "+5215500000001"), (2, "+5215500000002"), (3, "+5215500000003")):
-            s.add(db.ClienteT(id=i, telefono_e164=tel))
+        s.add(
+            db.SesionT(
+                id=1,
+                lugar_id=4,
+                estado=estado,
+                propina_pct=10,
+                abierta_en=datetime.now(UTC),
+            )
+        )
+        s.add(
+            db.ProductoT(
+                id=1, negocio_id=1, nombre="Taco", tipo="plato", precio_base=9200
+            )
+        )
+        for i, tel in (
+            (1, "+5215500000001"),
+            (2, "+5215500000002"),
+            (3, "+5215500000003"),
+        ):
+            s.add(db.ClienteT(id=i, telefono_e164=tel, verificado_en=datetime.now(UTC)))
         s.commit()
         s.add(db.ParticipanteT(id=1, sesion_id=1, cliente_id=1))
         s.add(db.ParticipanteT(id=2, sesion_id=1, cliente_id=2))
         s.add(db.ParticipanteT(id=3, sesion_id=1, cliente_id=3, estado="inactivo"))
-        s.add(db.CargoT(sesion_id=1, producto_id=1, cantidad=2, precio_unitario_congelado=9200))
+        s.add(
+            db.CargoT(
+                sesion_id=1, producto_id=1, cantidad=2, precio_unitario_congelado=9200
+            )
+        )
         s.commit()
 
 
@@ -73,7 +95,10 @@ def test_creates_one_cobro_per_verified_participant(env):
     r = cobrar()
     assert r.status_code == 200
     cs, estado = rows(engine)
-    assert sorted(c.participante_id for c in cs) == [1, 2]  # the inactive one is skipped
+    assert sorted(c.participante_id for c in cs) == [
+        1,
+        2,
+    ]  # the inactive one is skipped
     assert estado == "COBRANDO"
     assert all(c.estado == "ENVIADO" and c.metodo == "codi_push" for c in cs)
     assert all(c.pey_referencia for c in cs)
@@ -90,6 +115,30 @@ def test_refuses_charge_to_unverified_number(env):
     cs, estado = rows(engine)
     assert cs == [] and estado == "CUENTA_PEDIDA" and fake.charges == {}
     assert cobrar({"participante_ids": [99]}).status_code == 422
+
+
+def test_refuses_participant_whose_phone_was_never_verified(env):
+    engine, fake = env
+    with Session(engine) as s:
+        c = s.get(db.ClienteT, 2)
+        c.verificado_en = None
+        s.add(c)
+        s.commit()
+    assert cobrar({"participante_ids": [1, 2]}).status_code == 422
+    assert rows(engine)[0] == [] and fake.charges == {}
+    r = cobrar()  # no explicit ids: only the verified participant is charged
+    assert r.status_code == 200 and len(rows(engine)[0]) == 1
+
+
+def test_refuses_session_not_opened_today(env):
+    engine, fake = env
+    with Session(engine) as s:
+        sesion = s.get(db.SesionT, 1)
+        sesion.abierta_en = datetime.now(UTC) - timedelta(days=2)
+        s.add(sesion)
+        s.commit()
+    assert cobrar().status_code == 409
+    assert rows(engine)[0] == [] and fake.charges == {}
 
 
 def test_refuses_session_not_asked_for_bill(env):
