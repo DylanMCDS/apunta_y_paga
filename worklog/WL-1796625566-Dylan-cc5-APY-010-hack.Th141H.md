@@ -54,3 +54,4 @@
 - 1796663764 | BLOCKED | Dylan-cc5 | heartbeat; lease until 1796666464 | Harness: claude-code | Model: claude-default
 - 1796664460 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: q "uv run pytest -q app/tests/test_mesa.py && npm --prefix web test -- src/features/mesa && npm --prefix web run build" -> OK exit=0, built in 608ms; main 13417c5 merged; shots recaptured at 671d1ac · red at ccfe1b9: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796664475 | REVIEW | Dylan-cc5 | checkpoint; next: on approve: uak merge APY-010; on reject fix | Harness: claude-code | Model: claude-default
+- 1796664683 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796679083 | Harness: claude-code | Model: claude-default
