@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796673301
+Updated: 1796673471
 AVAILABLE: APY-020 APY-021 APY-025 APY-026 
 CLAIMED: APY-011 APY-013 APY-014 APY-018 APY-022 
 BLOCKED: -
@@ -15,16 +15,16 @@ APY-011 | CLAIMED | Dylan-cc | until 1796681798
 APY-012 | REVIEW | sebastian-1 | until 1796686494
 APY-013 | CLAIMED | Dylan-cc5 | until 1796681801
 APY-014 | CLAIMED | sebastian-2 | until 1796674140
-APY-018 | CLAIMED | sebastian-1 | until 1796676001
+APY-018 | CLAIMED | sebastian-1 | until 1796676171
 APY-022 | CLAIMED | David | until 1796624860 (EXPIRED: release --expired --read-summary TOKEN)
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796671695 | APY-012 | pale controls were a capture artifact: computed styles show enabled buttons white, Confirm accent | Why: critic FIX on 5946ef2
 - 1796672800 | APY-018 | red not recorded: impl predates red, decision logged | Why: human to waive or retroactive red
 - 1796672944 | APY-018 | red not recorded (decision logged); no uak done | Why: human decides waive or retroactive red
 - 1796673089 | APY-018 | red still not recorded (logged); no uak done | Why: awaiting human and design-critic re-review
 - 1796673301 | APY-018 | red still not recorded (logged); no uak done | Why: awaiting design-critic re-review and human decision on red
+- 1796673471 | APY-018 | red still not recorded (logged); no uak done | Why: awaiting design-critic and human decision on red
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

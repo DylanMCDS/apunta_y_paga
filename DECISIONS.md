@@ -93,3 +93,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796672944 | APY-018 | red not recorded (decision logged); no uak done | Why: human decides waive or retroactive red
 - 1796673089 | APY-018 | red still not recorded (logged); no uak done | Why: awaiting human and design-critic re-review
 - 1796673301 | APY-018 | red still not recorded (logged); no uak done | Why: awaiting design-critic re-review and human decision on red
+- 1796673471 | APY-018 | red still not recorded (logged); no uak done | Why: awaiting design-critic and human decision on red
