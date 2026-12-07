@@ -1,5 +1,5 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	152
+#sum		fail	153
 #sum	plan	ok	3
 #sum	lint	ok	2
 #sum	next	ok	8
@@ -7,9 +7,9 @@
 #sum	hook-digest	ok	1
 #sum	register-reviewer	ok	1
 #sum	claim	ok	4
-#sum	inbox	ok	5
+#sum	inbox	ok	7
 #sum	hook-next	ok	5
-#sum	hook-inbox	ok	26
+#sum	hook-inbox	ok	29
 #sum	hook-pr-sync	ok	4
 #sum	hook-status	ok	8
 #sum	hook-heartbeat	ok	4
@@ -20,28 +20,20 @@
 #sum	red	ok	1
 #sum	decision	ok	1
 #sum	done	ok	3
-#sum	wait	ok	3
+#sum	wait	ok	4
 #sum	review	ok	4
-#sum	checkpoint	ok	2
+#sum	checkpoint	ok	3
 #sum	merge	fail	2
 #sum	deploy	ok	1
 #sum	init-smoke	fail	1
 #sum	init-smoke	ok	1
 #sum	merge	ok	1
-#sum	msg	ok	3
+#sum	msg	ok	4
 #sum	review	fail	2
 #sum	done	fail	1
 #sum	status	fail	1
 #sum	timeline	fail	1
 #sum	log	fail	1
-1796601865	checkpoint	APY-007	0	-	2064	Dylan-cx2	codex
-1796601874	inbox	-	0	-	417	Dylan-cx2	codex
-1796601875	hook-inbox	-	0	-	396	Dylan-cx	cursor
-1796601879	msg	-	0	-	1966	Dylan-cx2	codex
-1796601881	inbox	-	0	-	2026	Dylan-cx2	codex
-1796601881	hook-inbox	-	0	-	370	Dylan-cx2	cursor
-1796601886	wait	-	0	-	55596	Dylan-cc3	claude-code
-1796601886	hook-inbox	-	0	-	347	Dylan-cc3	claude-code
 1796601890	inbox	-	0	-	2069	Dylan-cc3	claude-code
 1796601897	done	APY-004	0	-	2633	Dylan-cx	codex
 1796601898	hook-inbox	-	0	-	413	Dylan-cx	cursor
@@ -5034,3 +5026,11 @@
 1796672864	digest	-	0	-	1089	Dylan	cursor
 1796672867	dash	-	0	-	2156	-	cursor
 1796672956	pace	-	0	-	30	-	cursor
+1796673699	board	-	0	-	1102	-	cursor
+1796673700	digest	-	0	-	1160	Dylan	cursor
+1796673703	dash	-	0	-	2449	-	cursor
+1796673725	pace	-	0	-	35	-	cursor
+1796673848	pace	-	0	-	62	-	cursor
+1796674258	board	-	0	-	1476	-	cursor
+1796674259	digest	-	0	-	1277	Dylan	cursor
+1796674262	dash	-	0	-	2525	-	cursor
