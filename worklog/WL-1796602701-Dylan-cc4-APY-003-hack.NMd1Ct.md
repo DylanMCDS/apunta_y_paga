@@ -4,7 +4,7 @@
 - Done: Pushed 215fddb (label margin, Cobrar total text-2xl) to feat/apy-003
 - Decision: No SHIP claimed
 - Why: npm ci denied (approval needed); no sibling worktree has three or playwright in node_modules, so no tests or shots possible
-- Failing: npm ci --prefix web: requires approval
+- Failing: npm ci --prefix web requires approval; no node_modules (three, playwright) available
 - Commands: npm ci --prefix web && bash .uak/bin/q npm --prefix web test; Playwright 1280x720 + 390x844 reduced motion into .uak-shots/APY-003/; design-critic -> critic.txt; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18
 - Next: Session with npm permission: install, test, recapture, critic, uak done
 
@@ -43,3 +43,4 @@
 - 1796660213 | CLAIMED | Dylan-cc | handoff; next: Fix provisional critic notes: Mesa 4 label over table edge on map, cobrar total too small; recapture; critic SHIP; uak done | Harness: claude-code | Model: claude-default
 - 1796660311 | CLAIMED | Dylan-cc | checkpoint; next: Human/session with npm+push permission: install deps, push, run tests, recapture, critic, uak done | Harness: claude-code | Model: claude-default
 - 1796660706 | CLAIMED | Dylan-cc | checkpoint; next: Session with npm permission: install, test, recapture, critic, uak done | Harness: claude-code | Model: claude-default
+- 1796660710 | BLOCKED | Dylan-cc | npm ci --prefix web requires approval; no node_modules (three, playwright) available | Harness: claude-code | Model: claude-default
