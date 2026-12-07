@@ -15,3 +15,4 @@
 - 1796680493 | CLAIMED | Dylan-cc5 | checkpoint; next: design-critic SHIP 536bc2c into .uak-shots/APY-013/critic.txt then uak done | Harness: claude-code | Model: claude-default
 - 1796680662 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796683362 | Harness: claude-code | Model: claude-default
 - 1796680714 | CLAIMED | Dylan-cc5 | checkpoint; next: run design-critic on f333ffb with Bash allowed, write critic.txt SHIP, then uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 | Harness: claude-code | Model: claude-default
+- 1796680717 | CLAIMED | Dylan-cc5 | handoff; next: run design-critic on f333ffb with Bash allowed, write critic.txt SHIP, then uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 | Harness: claude-code | Model: claude-default
