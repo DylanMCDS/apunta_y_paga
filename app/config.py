@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     whatsapp_phone_number_id: str = ""
     whatsapp_verify_token: str = ""
     whatsapp_app_secret: str = ""
+    whatsapp_public_number: str = ""  # optional, public: only builds wa.me links
 
     def __repr__(self) -> str:
         return f"Settings(demo_mode={self.demo_mode!r}, pey_base_url={self.pey_base_url!r})"
