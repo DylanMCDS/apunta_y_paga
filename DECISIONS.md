@@ -98,3 +98,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796673795 | APY-014 | no server endpoint returns pre-charge per-person amounts (mi-cobro needs a cobro, ticket needs paid, cuenta is fixture-only); client split in businessMap.ts displayAmounts | Why: human decision: stop waiting for APY-011 #241
 - 1796673860 | APY-014 | client split as fallback, server wins when non-zero | Why: human: stop waiting on APY-011 #241
 - 1796674635 | APY-026 | SPAStaticFiles falls back to index.html on 404 except api/ and assets/ | Why: deep links 404'd on built app; missing chunks must not get HTML
+- 1796675541 | APY-021 | hero = cropped real Cobrar capture (mocked map, fake camera, stub detector); numbers only from IDEA §10 (sunday ~10-15 min, CoDi 21 M) | Why: landing needs the wow as a real screen; §10 is the only allowed source

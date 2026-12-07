@@ -1,11 +1,11 @@
 # sebastian-2
 Agent: sebastian-2
 Started: 1796671344
-Events: 10
-Events-Since-Checkpoint: 5
-Checkpoints: 3
+Events: 11
+Events-Since-Checkpoint: 0
+Checkpoints: 4
 Sessions: 3
-Last-Checkpoint: 1796673860
+Last-Checkpoint: 1796675541
 Human: Seebaastiaan
 Last-Session: sebastian-2-1796675207
-Updated: 1796675207
+Updated: 1796675541
