@@ -44,3 +44,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Acceptance:**
   - Add three (three.js) to web deps for the APY-003 isometric map scene
 - **Verify:** `uv run pytest -q app/tests/test_health.py && npm --prefix web ci && npm --prefix web test && npm --prefix web run build && test -s render.yaml && test -s Dockerfile`
+
+## APY-026 · SPA fallback in app/main.py so client routes (mapa, Cobrar, /negocio, /l/…) serve index.html on the production StaticFiles mount; keep 404 for unknown /api/* paths (follow-up of APY-001)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** APY-001
+- **Follow-up of:** APY-001
+- **Paths:** pyproject.toml, uv.lock, app/__init__.py, app/main.py, app/config.py, app/routers/__init__.py, app/services/__init__.py, app/tests/__init__.py, app/tests/test_health.py, web/package.json, web/package-lock.json, web/index.html, web/vite.config.ts, web/tsconfig.json, web/tsconfig.app.json, web/tsconfig.node.json, web/eslint.config.js, web/src/main.tsx, web/src/App.tsx, web/src/index.css, web/src/lib/api.ts, web/src/lib/api.test.ts, web/src/lib/realtime.ts, web/src/test/, .env.example, Dockerfile, .dockerignore, render.yaml, .github/workflows/, .uak/bin/smoke-project, .gitignore
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - SPA fallback in app/main.py so client routes (mapa, Cobrar, /negocio, /l/…) serve index.html on the production StaticFiles mount; keep 404 for unknown /api/* paths
+- **Verify:** `uv run pytest -q app/tests/test_health.py && npm --prefix web ci && npm --prefix web test && npm --prefix web run build && test -s render.yaml && test -s Dockerfile`
