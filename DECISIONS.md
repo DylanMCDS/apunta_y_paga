@@ -7,3 +7,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796601863 | APY-007 | Used writable temporary Git metadata with repository hooks to publish the docs branch | Why: Assigned worktree Git metadata is read-only; original worktree still points to 8474861
 - 1796601977 | APY-001 | done --no-ui (placeholder) | Why: APY-003 restyles
 - 1796602032 | APY-007 | Restored only the index entry after confirming the working file matched the committed blob | Why: Preserved the existing PR and checklist while reconciling the worktree
+- 1796602694 | deadline decision/APY-007-1796601725/1796602625 | REVERSIBLE_AND_LOG | Option: Prepare the status checklist and leave portal actions pending for Dylan; Why: Portal registration, invitations and receipt require Dylan; the agent is authorized for documentation only; no money, accounts, publishing or scope expansion.
