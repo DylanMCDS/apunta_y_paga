@@ -11,6 +11,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -553,3 +554,20 @@
 1796603159	board	-	0	-	417	-	cursor
 1796603166	wait	-	130	-	144746	Dylan-cc	claude-code
 1796603168	hook-away	-	0	-	1853	Dylan-cc	claude-code
+1796603169	hook-next	-	0	-	429	Dylan-cc	claude-code
+1796603169	hook-inbox	-	0	-	345	Dylan-cc	claude-code
+1796603174	status	APY-015	0	-	134	Dylan-cc	claude-code
+1796603174	hook-inbox	-	0	-	329	Dylan-cc	claude-code
+1796603174	hook-pr-sync	APY-015	0	-	777	Dylan-cc	claude-code
+1796603175	hook-status	-	0	-	100	Dylan-cc	claude-code
+1796603176	hook-heartbeat	APY-015	0	-	1892	Dylan-cc	claude-code
+1796603176	hook-status	-	0	-	98	Dylan-cc	claude-code
+1796603230	hook-inbox	-	0	-	365	Dylan-cc	claude-code
+1796603240	red	APY-015	0	-	2460	Dylan-cc	claude-code
+1796603290	done	APY-015	2	error	71	Dylan-cc	claude-code
+1796603293	log	APY-015	0	-	1858	Dylan-cc	claude-code
+1796603296	board	-	0	-	411	-	cursor
+1796603303	hook-inbox	-	0	-	369	Dylan-cc	claude-code
+1796603306	inbox	-	0	-	2135	Dylan-cc	claude-code
+1796603307	hook-inbox	-	0	-	420	Dylan-cc	claude-code
+1796603310	msg	-	0	-	1890	Dylan	cursor
