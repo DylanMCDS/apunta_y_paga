@@ -64,6 +64,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -2455,3 +2456,26 @@
 1796627934	hook-inbox	-	0	-	914	Dylan-cc	claude-code
 1796627934	hook-inbox	-	0	-	984	Dylan-cx	codex
 1796629017	wait	APY-003	4	-	1241171	Dylan-cc5	claude-code
+1796629019	hook-inbox	-	0	-	1182	Dylan-cc5	claude-code
+1796629020	hook-pr-sync	APY-010	0	-	1983	Dylan-cc5	claude-code
+1796629021	board	-	0	-	1145	Dylan-cc5	claude-code
+1796629025	review	APY-017	3	conflict	2063	Dylan-cc5	claude-code
+1796629025	hook-status	-	0	-	5536	Dylan-cc5	claude-code
+1796629026	status	APY-017	0	-	1133	Dylan-cc5	claude-code
+1796629029	hook-heartbeat	APY-010	0	-	11294	Dylan-cc5	claude-code
+1796629029	review	APY-017	0	-	1073	Dylan-cc5	claude-code
+1796629032	msg	-	0	-	2877	Dylan-cc5	claude-code
+1796629036	inbox	-	0	-	3732	Dylan-cc5	claude-code
+1796629044	checkpoint	APY-010	0	-	2845	Dylan-cc5	claude-code
+1796629047	handoff	APY-010	0	-	3016	Dylan-cc5	claude-code
+1796629050	release	APY-010	0	-	2775	Dylan-cc5	claude-code
+1796629051	hook-inbox	-	0	-	1064	Dylan-cc5	claude-code
+1796629052	next	-	0	-	351	Dylan-cc5	claude-code
+1796629061	hook-away	-	0	-	2965	Dylan-cc5	claude-code
+1796629065	pace	-	0	-	41	-	cursor
+1796629066	board	-	0	-	1026	-	cursor
+1796629066	pace	-	0	-	28	Dylan-cx	codex
+1796629067	next	-	0	-	182	Dylan-cx	codex
+1796629067	board	-	1	-	1454	-	cursor
+1796629067	pace	-	0	-	31	Dylan-cc2	claude-code
+1796629067	next	-	1	-	222	Dylan-cc2	claude-code
