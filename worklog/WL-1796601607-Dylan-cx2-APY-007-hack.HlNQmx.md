@@ -10,3 +10,4 @@
 
 ## History
 - 1796601607 | CLAIMED | Dylan-cx2 | claim; next: Dylan registers the team on pey.build and invites the 3 others; write the status table. | Harness: unknown | Model: unknown
+- 1796601702 | CLAIMED | Dylan-cx2 | heartbeat; lease until 1796604402 | Harness: cursor | Model: gpt-6.2-sol
