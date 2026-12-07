@@ -88,6 +88,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -2997,3 +2998,25 @@
 1796640403	hook-inbox	-	0	-	1067	Dylan-cx	codex
 1796640449	pace	-	0	-	30	-	cursor
 1796641618	wait	APY-003	4	-	1281559	Dylan-cc5	claude-code
+1796641621	hook-inbox	-	0	-	1014	Dylan-cc5	claude-code
+1796641621	hook-pr-sync	APY-010	0	-	1833	Dylan-cc5	claude-code
+1796641622	dash	-	0	-	2887	-	cursor
+1796641622	hook-status	-	0	-	1119	Dylan-cc5	claude-code
+1796641623	board	-	0	-	1051	Dylan-cc5	claude-code
+1796641626	wait	APY-003	4	-	1245126	Dylan-cc	claude-code
+1796641627	hook-heartbeat	APY-010	0	-	7440	Dylan-cc5	claude-code
+1796641627	review	APY-017	3	conflict	2298	Dylan-cc5	claude-code
+1796641628	hook-inbox	-	0	-	916	Dylan-cc	claude-code
+1796641628	hook-pr-sync	APY-011	0	-	1903	Dylan-cc	claude-code
+1796641629	hook-status	-	0	-	981	Dylan-cc	claude-code
+1796641629	hook-heartbeat	APY-011	0	-	2934	Dylan-cc	claude-code
+1796641630	hook-status	-	0	-	114	Dylan-cc	claude-code
+1796641633	hook-inbox	-	0	-	1063	Dylan-cc	claude-code
+1796641635	checkpoint	APY-010	0	-	2914	Dylan-cc5	claude-code
+1796641638	handoff	APY-010	0	-	2766	Dylan-cc5	claude-code
+1796641642	hook-away	-	0	-	8095	Dylan-cc	claude-code
+1796641643	hook-inbox	-	0	-	1082	Dylan-cc5	claude-code
+1796641647	review	APY-017	3	conflict	2220	Dylan-cc5	claude-code
+1796641650	status	APY-017	0	-	1109	Dylan-cc5	claude-code
+1796641654	review	APY-017	3	conflict	2184	Dylan-cc5	claude-code
+1796641655	hook-inbox	-	0	-	1032	Dylan-cc5	claude-code
