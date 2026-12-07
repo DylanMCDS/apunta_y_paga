@@ -1,12 +1,12 @@
 # worklog/WL-1796602701-Dylan-cc4-APY-003-hack.NMd1Ct.md · APY-003
 
 ## Live summary
-- Done: test -s web/DESIGN.md && ls web/public/design-lock/screens/*-1280.png && uak lint exit 0 (LINT_OK); npm test 9/9, build ok; design-critic SHIP ccfe1b9; criteria: DESIGN.md with recipe rows, tokens claro/oscuro + toggle, AppShell/NavBar in lib/ui, App.tsx routes /l/:token /negocio /cobrar /, 3 locked screens at 1280 and 390, es-MX
-- Decision: One design system, two themes: claro=R3 v1 Paper & ink, oscuro=R3 v2 Night ledger. Same layout and isometric 3D venue map (three.js). Only color tokens change. Toggle respects prefers-color-scheme.
-- Why: Dylan chose both R3 variants as themes on 6 Dec 2026 (America/Mexico_City).
-- Failing: -
-- Commands: When Claude quota returns (~00:30 America/Mexico_City): lock web/DESIGN.md, light+dark tokens in web/src/index.css, AppShell+NavBar in web/src/lib/ui/, wrap routes in web/src/App.tsx, 3 locked screens at 1280 and 390 in web/public/design-lock/screens/.
-- Next: Another agent reviews branch feat/apy-003 (no PR); run .uak/bin/smoke
+- Done: PR #18 open; shots dir seeded from locked screens
+- Decision: No critic.txt written: subagent had no Bash and gave provisional FIX, so no SHIP is claimed
+- Why: uak done needs real 1280x720 and 390x844 shots of the current three.js build plus critic.txt SHIP
+- Failing: uak done CONFLICT: missing 1280.png 390.png critic.txt (now 1280/390 are old locked-screen copies, not fresh)
+- Commands: recapture with Playwright (reduced motion), run design-critic, then uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18 --evidence ...
+- Next: Fix provisional critic notes: Mesa 4 label over table edge on map, cobrar total too small; recapture; critic SHIP; uak done
 
 ## History
 - 1796602701 | CLAIMED | Dylan-cc4 | claim; next: run `/uak-design-lock` and send Dylan the 3 direction screenshots. | Harness: unknown | Model: unknown
@@ -39,3 +39,4 @@
 - 1796659991 | AVAILABLE | Dylan | release; claim released by Dylan; reason: -; summary kept | Harness: codex | Model: gpt-6.2-sol
 - 1796660031 | CLAIMED | Dylan-cc | claim; next: Another agent reviews branch feat/apy-003 (no PR); run .uak/bin/smoke | Harness: unknown | Model: unknown
 - 1796660062 | CLAIMED | Dylan-cc | heartbeat; lease until 1796662762 | Harness: claude-code | Model: claude-default
+- 1796660209 | CLAIMED | Dylan-cc | checkpoint; next: Fix provisional critic notes: Mesa 4 label over table edge on map, cobrar total too small; recapture; critic SHIP; uak done | Harness: claude-code | Model: claude-default

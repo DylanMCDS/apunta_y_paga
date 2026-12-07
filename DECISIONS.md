@@ -59,3 +59,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796653723 | APY-010 | keep claim | Why: all other tasks depend on APY-003 (rejected, David, not integrated); nothing ready
 - 1796658324 | APY-018 | ticket allowed when sesion PAGADA/CERRADA; waiting hero data comes from query params monto/negocio/metodo/qr/link; ?demo=1 = labelled sample | Why: 403 body must not leak data; cobrar response (qr_url, link_url) is passed by the caller
 - 1796659017 | APY-018 | ticket 403 until sesion PAGADA/CERRADA; route /pago/:sesion with query params monto/negocio/metodo/qr/link/demo; endpoint also at /api/sesiones/{id}/ticket | Why: web client calls /api/*, other routers are at root
+- 1796660209 | APY-003 | No critic.txt written: subagent had no Bash and gave provisional FIX, so no SHIP is claimed | Why: uak done needs real 1280x720 and 390x844 shots of the current three.js build plus critic.txt SHIP
