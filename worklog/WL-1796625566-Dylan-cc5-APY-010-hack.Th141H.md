@@ -29,3 +29,4 @@
 - 1796640332 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796643032 | Harness: claude-code | Model: claude-default
 - 1796641623 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796644323 | Harness: claude-code | Model: claude-default
 - 1796641632 | CLAIMED | Dylan-cc5 | checkpoint; next: after APY-003 integrated: merge main, Verify, uak done | Harness: claude-code | Model: claude-default
+- 1796641635 | CLAIMED | Dylan-cc5 | handoff; next: after APY-003 integrated: merge main, Verify, uak done | Harness: claude-code | Model: claude-default
