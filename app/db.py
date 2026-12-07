@@ -1,6 +1,6 @@
 """SQLModel tables for IDEA.md §6. Money is integer cents. `movimiento` is append-only."""
 
-from datetime import datetime
+from datetime import UTC, datetime
 
 from sqlalchemy import event
 from sqlmodel import JSON, Column, Field, SQLModel, create_engine
@@ -93,6 +93,7 @@ class CobroT(SQLModel, table=True):
     estado: str = "CREADO"
     pey_referencia: str | None = Field(default=None, index=True)
     idempotency_key: str = Field(unique=True)
+    enviado_en: datetime | None = Field(default_factory=lambda: datetime.now(UTC))  # APY-017 age
 
 
 class EventoPeyT(SQLModel, table=True):
