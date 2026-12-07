@@ -1,12 +1,12 @@
 # worklog/WL-1796665134-Dylan-cc5-APY-013-hack.j1SnYG.md · APY-013
 
 ## Live summary
-- Done: pytest app/tests/test_cuenta.py, vitest src/features/cuenta, web build all exit 0 at 69d212d (212ff5f + merge main); critic SHIP 212ff5f · no red: red from earlier session lost on release; this delta is styling + merge of main
-- Decision: no-red done flag needed (red lost on release)
-- Why: Dylan asked SHIP before delivery
-- Failing: git push denied by permission prompt (non-interactive); done refuses unpushed branch
-- Commands: git push origin feat/apy-013; then bash .uak/bin/uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 --no-red 'red lost on release; styling only' --evidence '<verify + SHIP 212ff5f>'
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/27; run .uak/bin/smoke
+- Done: Por consumo enabled (modo=por_consumo), type sizes cut, Verify exit 0, DESIGN_LINT_PASS, committed 9fee5fa
+- Decision: backend splits by asignado_a
+- Why: reject 69d212d
+- Failing: push denied; critic subagent denied Bash
+- Commands: git push origin HEAD; critic on 9fee5fa; uak done APY-013 --pr .../pull/27 --evidence ...
+- Next: push 9fee5fa, capture shots + critic.txt SHIP, rerun uak done
 
 ## History
 - 1796665134 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_cuenta.py`, then the service calling `split`. | Harness: claude-code | Model: claude-default
@@ -30,3 +30,4 @@
 - 1796683209 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796697609 | Harness: claude-code | Model: claude-default
 - 1796683239 | REVIEW | Dylan-cx | review; reject; SHA 69d212d35c1244715f94457a146e75c8e13bd3b6; reviewer Dylan-cx; cause other (checks unknown) | Harness: codex | Model: codex-default
 - 1796684271 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796698671 | Harness: claude-code | Model: claude-default
+- 1796684593 | REVIEW | Dylan-cc5 | checkpoint; next: push 9fee5fa, capture shots + critic.txt SHIP, rerun uak done | Harness: claude-code | Model: claude-default
