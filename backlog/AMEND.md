@@ -1,0 +1,67 @@
+# Amended tasks (uak plan --amend)
+
+Append-only; the last section of an ID replaces its section in the backlog. Why: Paths can grow before review.
+
+## APY-010 · Step 1: customer scans the table QR and joins (simulated OTP)
+
+- **Type:** feature
+- **Priority:** P0
+- **Rubric / Spec:** C4 · `IDEA.md` §4 step 1
+- **Suggested agent:** Sebastian
+- **Estimate:** 3 h
+- **Depends on:** APY-001, APY-002, APY-003
+- **Uses contract:** APY-008, APY-011, APY-012, APY-023
+- **Paths:** app/routers/mesa.py, app/services/mesa.py, app/tests/test_mesa.py, web/src/features/mesa/
+- **Freeze-Allowed:** no
+- **Acceptance:** Recipe: detail · Hero: "Estás en la Mesa 4 de El Fogón" header with the live bill below (web page: live bill, split, pay and menu browsing; no in-app chat — the mesero virtual is WhatsApp, APY-023)., `GET /l/{qr_token}` returns negocio + lugar; a revoked or unknown token returns 404. This page stays the customer web surface even when the printed QR opens `wa.me`., `POST /auth/otp/verificar` with the simulated code marks the number verified (`demo_data: true`, shown on screen), sets a remembered cookie, and makes the customer an active participant; publishes `participante_unido` on `negocio:{id}`. This web/OTP join is the fallback and the demo path without Meta credentials., When the APY-023 WhatsApp port is present, an inbound WhatsApp message that contains the table/session code also links the sender's number (already verified by Meta) as an active participant and publishes the same `participante_unido` event. Do not reimplement the Cloud API here; use the port., Privacy notice and consent shown before the number is used; the live bill (from `sesion:{id}`) renders with empty, loading, error and sample states.
+- **Tests:** opens_mesa_4_for_valid_token, rejects_revoked_letrero_token, simulated_otp_verifies_number_and_flags_demo_data, joining_publishes_participante_unido
+- **Verify:** `uv run pytest -q app/tests/test_mesa.py && npm --prefix web test -- src/features/mesa && npm --prefix web run build`
+- **Next step:** write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.
+
+## APY-013 · Step 3: customer asks for the bill (split and tip)
+
+- **Type:** feature
+- **Priority:** P0
+- **Rubric / Spec:** C4 · `IDEA.md` §4 step 3
+- **Suggested agent:** David
+- **Estimate:** 2 h
+- **Depends on:** APY-001, APY-002, APY-003, APY-009
+- **Uses contract:** APY-011
+- **Paths:** app/routers/cuenta.py, app/services/cuenta.py, app/tests/test_cuenta.py, web/src/features/cuenta/
+- **Freeze-Allowed:** no
+- **Acceptance:** Recipe: flow · Hero: the split choice (igual / por consumo) with the tip selector and each person's amount. This web flow stays; the customer can also ask for the bill in WhatsApp ("la cuenta") once the APY-023 port and the mesero virtual exist. This task does not build the bot., `POST /sesiones/{id}/pedir-cuenta` moves ABIERTA → CUENTA_PEDIDA using APY-009 `split`; the §3 case gives $101.20 each; publishes `cuenta_pedida` on `negocio:{id}`., A second request on the same session is refused (409).
+- **Tests:** pedir_cuenta_moves_session_to_cuenta_pedida, split_two_with_10pct_tip_gives_101_20_each, second_request_is_refused
+- **Verify:** `uv run pytest -q app/tests/test_cuenta.py && npm --prefix web test -- src/features/cuenta && npm --prefix web run build`
+- **Next step:** write `app/tests/test_cuenta.py`, then the service calling `split`.
+
+## APY-018 · Customer payment moment, CoDi QR/link fallback and ticket
+
+- **Type:** feature
+- **Priority:** P0
+- **Rubric / Spec:** C4 · `IDEA.md` §4 steps 5–6
+- **Suggested agent:** Fernando
+- **Estimate:** 3 h
+- **Depends on:** APY-001, APY-002, APY-003
+- **Uses contract:** APY-015, APY-016, APY-023
+- **Paths:** app/routers/ticket.py, app/services/ticket.py, app/tests/test_ticket.py, web/src/features/pago/
+- **Freeze-Allowed:** no
+- **Acceptance:** Recipe: flow · Hero: "Revisa tu app del banco: cobro de $101.20 de El Fogón", turning into the ticket when paid. The ticket is also sent on WhatsApp through the APY-023 port when it is configured; this task still implements the web ticket page, which remains the fallback., Shows the CoDi QR / payment link fallback when the cobro method is QR/link or the push was not received., `GET /sesiones/{id}/ticket` returns frozen items, tip, total and CoDi reference only after PAGADO (403 before)., Live update from `sesion:{id}` events; empty, loading, error and sample states.
+- **Tests:** ticket_lists_frozen_items_tip_and_reference, ticket_refused_before_pagado, shows_qr_link_fallback_for_qr_method
+- **Verify:** `uv run pytest -q app/tests/test_ticket.py && npm --prefix web test -- src/features/pago && npm --prefix web run build`
+- **Next step:** write `app/tests/test_ticket.py`, then the page against the APY-002 cobro fixture.
+
+## APY-019 · Printable table signs: PDF with QR and ArUco marker
+
+- **Type:** feature
+- **Priority:** P0
+- **Rubric / Spec:** C5 · `IDEA.md` §4 P0 list ("sign PDF with QR + marker")
+- **Suggested agent:** Dylan-cc2
+- **Estimate:** 2 h
+- **Depends on:** APY-001, APY-002, APY-005
+- **Uses contract:** APY-008, APY-023
+- **Paths:** app/routers/letreros.py, app/services/letreros.py, app/tests/test_letreros.py
+- **Freeze-Allowed:** no
+- **Acceptance:** `GET /negocio/letreros.pdf` returns one sign per active table: table name, a QR that opens `wa.me/<number>?text=<pre-written message with the table/session code>` when WhatsApp is configured (APY-023; display number from the port), the public web URL `/l/{qr_token}` always printed on the sign (and used as the QR target when WhatsApp is not configured), and the ArUco marker (APY-005 dictionary and size) for its `marker_id`., A revoked letrero is left out.
+- **Tests:** pdf_has_one_sign_per_active_table, qr_encodes_whatsapp_or_table_link, marker_matches_lugar_mapping, revoked_letrero_is_excluded
+- **Verify:** `uv run pytest -q app/tests/test_letreros.py`
+- **Next step:** write `app/tests/test_letreros.py`, then generate one marker with OpenCV ArUco and lay out the PDF.

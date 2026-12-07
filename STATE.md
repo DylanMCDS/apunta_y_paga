@@ -1,8 +1,8 @@
 # STATE
 
 Phase: execution
-Updated: 1796606999
-AVAILABLE: APY-010 APY-011 APY-012 APY-013 APY-014 APY-017 APY-018 APY-020 APY-021 APY-022 
+Updated: 1796607003
+AVAILABLE: APY-010 APY-011 APY-012 APY-013 APY-014 APY-017 APY-018 APY-020 APY-021 APY-022 APY-023 
 CLAIMED: APY-003 APY-008 APY-019 
 BLOCKED: -
 REVIEW: APY-015 
@@ -17,11 +17,11 @@ APY-019 | CLAIMED | Dylan-cx2 | until 1796609582
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796603020 | APY-005 | Use js-aruco2 2.0.0 with ARUCO_4X4_1000, exact matches and a 15 cm trial marker. | Why: A static same-origin spike and OpenCV-compatible fixture exercise t
 - 1796603094 | APY-003 | wait for human pick | Why: AGENTS: direction chosen by human
 - 1796605315 | APY-007 | Preserved the already published checklist commit and corrected the hand-in to its SHA | Why: The assigned worktree and open PR head were identical after in
 - 1796606084 | APY-005 | Report approximately 4.5 m head-on at 100% and 29.5 processed FPS from one iPhone 15. | Why: Dylan measured five configurations with estimated distances. O
 - 1796606999 | plan | Dylan/Dylan | tasks added: APY-023 | Why: backlog without PR (Plan-Channel: claims)
+- 1796607003 | plan --amend | Dylan/Dylan | amended: APY-010 APY-013 APY-018 APY-019 | Why: scope or criteria fixed before review
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
