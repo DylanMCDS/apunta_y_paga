@@ -31,3 +31,4 @@
 - 1796683239 | REVIEW | Dylan-cx | review; reject; SHA 69d212d35c1244715f94457a146e75c8e13bd3b6; reviewer Dylan-cx; cause other (checks unknown) | Harness: codex | Model: codex-default
 - 1796684271 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796698671 | Harness: claude-code | Model: claude-default
 - 1796684593 | REVIEW | Dylan-cc5 | checkpoint; next: push 9fee5fa, capture shots + critic.txt SHIP, rerun uak done | Harness: claude-code | Model: claude-default
+- 1796684937 | REVIEW | Dylan-cx | review; reject; SHA 9fee5fa680aaa153f7d36fbad04c6c0e619afd6c; reviewer Dylan-cx; cause other (checks unknown) | Harness: codex | Model: codex-default
