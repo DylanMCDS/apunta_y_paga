@@ -1,0 +1,21 @@
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+1796674131	hook-digest	-	0	-	5000	-	claude-code
+1796674389	next	-	0	-	6000	fer-1	claude-code
+1796674431	status	APY-025	0	-	1000	fer-1	claude-code
+1796674433	claim	APY-025	0	-	4000	fer-1	claude-code
+1796674437	inbox	-	0	-	1000	fer-1	claude-code
+1796674443	status	APY-025	0	-	0	fer-1	claude-code
+1796674510	release	APY-025	0	-	3000	fer-1	claude-code
+1796674513	next	-	0	-	1000	fer-1	claude-code
+1796674517	status	APY-026	0	-	0	fer-1	claude-code
+1796674526	status	APY-026	0	-	2000	fer-1	claude-code
+1796674529	claim	APY-026	0	-	4000	fer-1	claude-code
+1796674533	inbox	-	0	-	0	fer-1	claude-code
+1796674548	status	APY-026	0	-	0	fer-1	claude-code
+1796674656	red	APY-026	0	-	9000	fer-1	claude-code
+1796674593	inbox	-	0	-	1000	fer-1	claude-code
+1796674599	inbox	-	0	-	2000	fer-1	claude-code
+1796674633	done	APY-026	3	ui-shots-missing	2000	fer-1	claude-code
+1796674635	checkpoint	APY-026	0	-	3000	fer-1	claude-code
+1796674641	done	APY-026	0	-	5000	fer-1	claude-code
+1796674648	next	-	0	-	3000	fer-1	claude-code
