@@ -92,3 +92,18 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Acceptance:**
   - Demo pey: when DEMO_MODE is set and PEY_API_KEY is missing, get_pey returns the FakePey instead of 503, with demo_data flagged
 - **Verify:** `uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md`
+## APY-030 · Arreglar build de Render: el Dockerfile no copia app/fixtures
+
+- **Type:** bug
+- **Priority:** P0
+- **Rubric / Spec:** C4 · production incident: every Render deploy since 14:22 CDMX (5140f86 APY-014 … ed7b230) fails at build; live site stuck on 13417c5
+- **Suggested agent:** Dylan-cc5
+- **Estimate:** 0.5 h
+- **Depends on:** APY-014
+- **Paths:** Dockerfile
+- **Reads:** web/src/features/cobrar/businessMap.ts, app/fixtures/cuenta.json, app/fixtures/mapa.json
+- **Freeze-Allowed:** yes
+- **Acceptance:** Root cause: the Dockerfile `web` stage does `WORKDIR /src/web` and `COPY web/ ./`, so `/src/app/fixtures/` is missing; `web/src/features/cobrar/businessMap.ts` imports `../../../../app/fixtures/cuenta.json` and `mapa.json`, so `RUN npm run build` (`tsc -b && vite build`) fails with TS2307 (+ two TS7006). Local builds pass because they see the whole repo., Fix with the smallest change: in the `web` stage, after `COPY web/ ./`, add `COPY app/fixtures /src/app/fixtures`. Do not change the imports, Render settings or env vars., After merge to main, Render auto-deploys: confirm the deploy is live and `GET https://apunta-y-paga.onrender.com/api/health` returns 200 (free instance may take ~30 s to wake). Report the deploy result in the evidence.
+- **Tests:** none (build config); a red is the current Render build log failure.
+- **Verify:** `rg -q '^COPY app/fixtures /src/app/fixtures' Dockerfile && npm --prefix web run build`
+- **Next step:** add the COPY line, run Verify, open the PR, `uak done`. Codex reviews (cross-review).
