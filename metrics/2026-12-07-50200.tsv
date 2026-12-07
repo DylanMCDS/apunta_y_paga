@@ -63,6 +63,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -2420,3 +2421,37 @@
 1796627813	hook-status	-	0	-	122	Dylan-cc	claude-code
 1796627815	hook-heartbeat	APY-011	0	-	2837	Dylan-cc	claude-code
 1796627815	hook-status	-	0	-	150	Dylan-cc	claude-code
+1796627827	bb	-	0	-	2986	Dylan-cx	codex
+1796627830	msg	-	0	-	3024	Dylan-cx	codex
+1796627833	review	APY-017	0	-	2955	Dylan-cx	codex
+1796627835	hook-inbox	-	0	-	1009	Dylan-cc	claude-code
+1796627837	inbox	-	0	-	3698	Dylan-cx	codex
+1796627837	next	-	0	-	129	Dylan-cx	codex
+1796627850	hook-inbox	-	0	-	1040	Dylan-cx	codex
+1796627855	pace	-	0	-	26	Dylan-cx	codex
+1796627856	board	-	0	-	1138	Dylan-cx	codex
+1796627856	status	APY-008	0	-	1205	Dylan-cx	codex
+1796627857	hook-inbox	-	0	-	1100	Dylan-cc	claude-code
+1796627869	checkpoint	-	0	-	3253	Dylan-cx	codex
+1796627871	red	APY-011	0	-	5298	Dylan-cc	claude-code
+1796627872	handoff	APY-008	0	-	2906	Dylan-cx	codex
+1796627873	hook-inbox	-	0	-	952	Dylan-cx	codex
+1796627880	hook-inbox	-	0	-	953	Dylan-cc	claude-code
+1796627883	pace	-	0	-	27	-	cursor
+1796627884	board	-	0	-	1074	-	cursor
+1796627884	pace	-	0	-	25	Dylan-cc2	claude-code
+1796627884	next	-	1	-	176	Dylan-cc2	claude-code
+1796627885	hook-next	-	0	-	170	Dylan-cc2	claude-code
+1796627886	hook-inbox	-	0	-	1083	Dylan-cc2	claude-code
+1796627890	next	-	0	-	1110	Dylan-cc2	claude-code
+1796627903	msg	-	0	-	2913	Dylan-cc2	claude-code
+1796627907	checkpoint	APY-011	0	-	2958	Dylan-cc	claude-code
+1796627910	hook-inbox	-	0	-	892	Dylan-cx	codex
+1796627911	inbox	-	0	-	7360	Dylan-cc2	claude-code
+1796627912	hook-inbox	-	0	-	948	Dylan-cc2	claude-code
+1796627918	hook-away	-	0	-	2794	Dylan-cc2	claude-code
+1796627922	checkpoint	APY-008	0	-	2887	Dylan-cx	codex
+1796627925	handoff	APY-008	0	-	2721	Dylan-cx	codex
+1796627934	hook-inbox	-	0	-	914	Dylan-cc	claude-code
+1796627934	hook-inbox	-	0	-	984	Dylan-cx	codex
+1796629017	wait	APY-003	4	-	1241171	Dylan-cc5	claude-code
