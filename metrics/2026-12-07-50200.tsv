@@ -1,39 +1,13 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	123
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-1796601169	plan	APY-022	0	-	1673	Dylan	cursor
-1796601170	plan	APY-022	0	-	1467	Dylan	cursor
-1796601178	plan	APY-022	0	-	1526	Dylan	cursor
-1796601184	lint	-	0	-	645	-	cursor
-1796601207	lint	-	0	-	611	-	cursor
-1796601210	next	-	0	-	2870	-	cursor
-1796601210	start	-	0	-	7681	-	cursor
-1796601532	hook-digest	-	0	-	354	-	claude-code
-1796601583	register-reviewer	-	0	-	1678	Dylan	cursor
-1796601598	claim	APY-001	0	-	2371	Dylan-cc	cursor
-1796601599	inbox	-	0	-	320	Dylan-cc	cursor
+#sum		fail	147
+#sum	plan	ok	3
+#sum	lint	ok	2
+#sum	next	ok	1
+#sum	start	ok	1
+#sum	hook-digest	ok	1
+#sum	register-reviewer	ok	1
+#sum	claim	ok	1
+#sum	inbox	ok	1
 1796601602	claim	APY-004	0	-	2040	Dylan-cx	cursor
 1796601602	inbox	-	0	-	360	Dylan-cx	cursor
 1796601605	claim	APY-006	0	-	2267	Dylan-cc2	cursor
@@ -5000,3 +4974,37 @@
 1796668255	bb	-	0	-	4134	Dylan-cx2	codex
 1796668268	pace	-	0	-	35	-	cursor
 1796668270	hook-inbox	-	0	-	1039	Dylan-cx2	codex
+1796669055	board	-	0	-	1503	-	cursor
+1796669057	digest	-	0	-	1825	Dylan	cursor
+1796669060	dash	-	0	-	3107	-	cursor
+1796669091	board	-	0	-	1336	Dylan-cx2	cursor
+1796669139	pace	-	0	-	42	-	cursor
+1796669140	board	-	0	-	1002	-	cursor
+1796669140	pace	-	0	-	26	Dylan-cx	codex
+1796669141	next	-	0	-	1261	Dylan-cx	codex
+1796669146	hook-next	-	0	-	1245	Dylan-cx	codex
+1796669148	hook-inbox	-	0	-	1167	Dylan-cx	codex
+1796669154	next	-	0	-	203	Dylan-cx	codex
+1796669156	hook-inbox	-	0	-	916	Dylan-cx	codex
+1796669160	board	-	0	-	2328	Dylan-cx	codex
+1796669164	pace	-	0	-	26	Dylan-cx	codex
+1796669168	status	APY-010	0	-	1402	Dylan-cx	codex
+1796669265	board	-	0	-	1202	-	cursor
+1796669267	digest	-	0	-	1483	Dylan	cursor
+1796669270	dash	-	0	-	2944	-	cursor
+1796669279	pace	-	0	-	31	-	cursor
+1796669369	hook-inbox	-	0	-	1032	Dylan-cx2	codex
+1796669369	hook-pr-sync	APY-014	0	-	1524	Dylan-cx2	codex
+1796669370	hook-status	-	0	-	1137	Dylan-cx2	codex
+1796669372	hook-heartbeat	APY-014	0	-	4060	Dylan-cx2	codex
+1796669387	checkpoint	APY-014	0	-	2915	Dylan-cx2	codex
+1796669390	handoff	APY-014	0	-	3029	Dylan-cx2	codex
+1796669393	hook-inbox	-	0	-	921	Dylan-cx2	codex
+1796669535	pace	-	0	-	34	-	cursor
+1796669536	board	-	0	-	958	-	cursor
+1796669536	pace	-	0	-	26	Dylan-cx	codex
+1796669537	next	-	0	-	1180	Dylan-cx	codex
+1796669539	hook-next	-	0	-	150	Dylan-cx	codex
+1796669541	hook-inbox	-	0	-	1021	Dylan-cx	codex
+1796669541	next	-	0	-	156	Dylan-cx	codex
+1796669545	board	-	0	-	1073	Dylan-cx	codex
