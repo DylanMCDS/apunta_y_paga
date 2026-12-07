@@ -45,6 +45,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -1950,3 +1951,30 @@
 1796614016	board	-	0	-	1038	-	cursor
 1796614017	msg	-	2	-	930	Dylan-cc	cursor
 1796614018	dash	-	0	-	2206	-	cursor
+1796614024	hook-next	-	0	-	1014	Dylan-cc3	claude-code
+1796614024	hook-next	-	0	-	1068	Dylan-cc4	claude-code
+1796614024	hook-next	-	0	-	1172	Dylan-cc2	claude-code
+1796614024	hook-next	-	0	-	1195	Dylan-cc5	claude-code
+1796614024	hook-next	-	0	-	125	Dylan-cx2	codex
+1796614025	hook-inbox	-	0	-	897	Dylan-cc3	claude-code
+1796614025	hook-inbox	-	0	-	918	Dylan-cc4	claude-code
+1796614025	hook-inbox	-	0	-	972	Dylan-cc2	claude-code
+1796614025	hook-inbox	-	0	-	958	Dylan-cc5	claude-code
+1796614025	hook-inbox	-	0	-	916	Dylan-cx2	codex
+1796614027	next	-	0	-	1070	Dylan-cx2	codex
+1796614028	hook-away	-	0	-	2700	Dylan-cc3	claude-code
+1796614028	hook-pr-sync	APY-019	0	-	972	Dylan-cx2	codex
+1796614028	hook-heartbeat	APY-019	0	-	990	Dylan-cx2	codex
+1796614028	hook-status	-	0	-	103	Dylan-cx2	codex
+1796614029	hook-inbox	-	0	-	953	Dylan-cx2	codex
+1796614032	hook-away	-	0	-	6380	Dylan-cc2	claude-code
+1796614033	status	APY-011	0	-	127	Dylan-cx2	codex
+1796614035	hook-away	-	0	-	9592	Dylan-cc4	claude-code
+1796614036	status	APY-019	0	-	116	Dylan-cx2	codex
+1796614038	status	APY-011	0	-	916	Dylan-cx2	codex
+1796614039	hook-away	-	0	-	14069	Dylan-cc5	claude-code
+1796614040	claim	APY-011	3	dependency-pending	1037	Dylan-cx2	codex
+1796614044	next	-	0	-	132	Dylan-cx2	codex
+1796614044	status	APY-003	0	-	121	Dylan-cx2	codex
+1796614049	status	-	0	-	114	Dylan-cx2	codex
+1796614051	hook-inbox	-	0	-	878	Dylan-cx2	codex
