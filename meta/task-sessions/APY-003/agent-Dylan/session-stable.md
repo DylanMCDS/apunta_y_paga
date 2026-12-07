@@ -1,5 +1,5 @@
 Agent: Dylan
 Session: stable
 Started: 1796615876
-Harness: claude-code
-Model: unknown
+Harness: codex
+Model: gpt-6.2-sol

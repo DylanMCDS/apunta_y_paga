@@ -36,3 +36,4 @@
 - 1796617346 | REVIEW | David | done; PR none; evidence: test -s web/DESIGN.md && ls web/public/design-lock/screens/*-1280.png && uak lint exit 0 (LINT_OK); npm test 9/9, build ok; design-critic SHIP ccfe1b9; criteria: DESIGN.md with recipe rows, tokens claro/oscuro + toggle, AppShell/NavBar in lib/ui, App.tsx routes /l/:token /negocio /cobrar /, 3 locked screens at 1280 and 390, es-MX; reviewer: - | Harness: unknown | Model: unknown
 - 1796625561 | REVIEW | David | heartbeat; lease until 1796639961 | Harness: claude-code | Model: claude-default
 - 1796625713 | REVIEW | Dylan-cx2 | review; reject; SHA ccfe1b9b71290f236f4ce32475a6f6716a2ae67e; reviewer Dylan-cx2; cause other (checks unknown) | Harness: codex | Model: codex-default
+- 1796659991 | AVAILABLE | Dylan | release; claim released by Dylan; reason: -; summary kept | Harness: codex | Model: gpt-6.2-sol
