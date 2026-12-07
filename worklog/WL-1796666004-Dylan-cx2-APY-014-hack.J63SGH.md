@@ -1,7 +1,7 @@
 # worklog/WL-1796666004-Dylan-cx2-APY-014-hack.J63SGH.md · APY-014
 
 ## Live summary
-- Done: ae9c45d: vitest src/features/cobrar 11 passed; web build OK; design-lint PASS; design-critic SHIP ae9c45d. Pre-charge per-person split computed client-side in web/src/features/cobrar/businessMap.ts (displayAmounts/splitBillCents, 10% demo tip, mirrors APY-009 split) until APY-011 mapa returns it (#241, informed #248); server amounts win when non-zero. Card total = sum of people, tip shown as amount. · red at bc920fa: exit 1 (no assertion line recognized: the reviewer reads the log)
+- Done: 022146c: vitest src/features/cobrar 17 passed; web build OK; design-lint PASS; design-critic SHIP 022146c · red at 45f4edc: exit 1 (no assertion line recognized: the reviewer reads the log)
 - Decision: client split as fallback, server wins when non-zero
 - Why: human: stop waiting on APY-011 #241
 - Failing: none
@@ -34,3 +34,4 @@
 - 1796673795 | CLAIMED | sebastian-2 | checkpoint; next: screenshots into .uak-shots/APY-014, then PR | Harness: unknown | Model: unknown
 - 1796673860 | CLAIMED | sebastian-2 | checkpoint; next: design-critic (human runs it), then uak done | Harness: unknown | Model: unknown
 - 1796674024 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/21; evidence: ae9c45d: vitest src/features/cobrar 11 passed; web build OK; design-lint PASS; design-critic SHIP ae9c45d. Pre-charge per-person split computed client-side in web/src/features/cobrar/businessMap.ts (displayAmounts/splitBillCents, 10% demo tip, mirrors APY-009 split) until APY-011 mapa returns it (#241, informed #248); server amounts win when non-zero. Card total = sum of people, tip shown as amount. · red at bc920fa: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: unknown | Model: unknown
+- 1796674798 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/21; evidence: 022146c: vitest src/features/cobrar 17 passed; web build OK; design-lint PASS; design-critic SHIP 022146c · red at 45f4edc: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: unknown | Model: unknown
