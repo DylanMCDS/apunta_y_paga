@@ -6,6 +6,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -281,3 +282,29 @@
 1796602311	review	APY-001	3	conflict	455	Dylan-cc2	claude-code
 1796602312	status	APY-001	0	-	421	Dylan-cc2	claude-code
 1796602330	lint	-	0	-	818	-	cursor
+1796602347	hook-next	-	0	-	4316	Dylan-cc5	claude-code
+1796602347	hook-inbox	-	0	-	338	Dylan-cc5	claude-code
+1796602348	next	-	0	-	240	Dylan-cc4	claude-code
+1796602349	next	-	0	-	247	Dylan-cc5	claude-code
+1796602351	hook-next	-	0	-	113	Dylan-cc	claude-code
+1796602352	hook-inbox	-	0	-	403	Dylan-cc	claude-code
+1796602352	status	-	0	-	119	Dylan-cc5	claude-code
+1796602353	status	-	0	-	110	Dylan-cc4	claude-code
+1796602355	status	APY-001	0	-	194	Dylan-cc	claude-code
+1796602358	next	-	0	-	127	Dylan-cc	claude-code
+1796602505	board	-	0	-	460	-	cursor
+1796602603	plan	-	2	error	70	-	cursor
+1796602603	graph	-	0	-	242	-	cursor
+1796602687	lint	-	0	-	862	-	cursor
+1796602696	claim	APY-002	0	-	2316	Dylan-cc	cursor
+1796602697	inbox	-	0	-	346	Dylan-cc	cursor
+1796602700	claim	APY-009	0	-	2249	Dylan-cc2	cursor
+1796602700	inbox	-	0	-	364	Dylan-cc2	cursor
+1796602703	claim	APY-003	0	-	2199	Dylan-cc4	cursor
+1796602704	inbox	-	0	-	348	Dylan-cc4	cursor
+1796602707	claim	APY-005	0	-	2201	Dylan-cx	cursor
+1796602707	inbox	-	0	-	355	Dylan-cx	cursor
+1796602707	board	-	0	-	346	-	cursor
+1796602720	wait	-	130	-	364052	Dylan-cc4	claude-code
+1796602720	wait	-	130	-	406550	Dylan-cc2	claude-code
+1796602723	hook-away	-	0	-	2223	Dylan-cc4	claude-code
