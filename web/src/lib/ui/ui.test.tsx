@@ -58,3 +58,10 @@ test("the theme toggle switches data-theme on html", () => {
   expect(document.documentElement.dataset.theme).not.toBe(first);
   expect(["claro", "oscuro"]).toContain(first);
 });
+
+test("a malformed token never throws: no match, falls back to the landing", () => {
+  expect(() => matchPath("/l/:token", "/l/%")).not.toThrow();
+  expect(matchPath("/l/:token", "/l/%")).toBeNull();
+  expect(matchPath("/l/:token", "/l/a%20b")).toEqual({ token: "a b" });
+  expect(resolve("/l/%").route.path).toBe("/");
+});
