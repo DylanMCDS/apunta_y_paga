@@ -26,7 +26,8 @@ def _por_consumo(cargos: list, propina_pct: int, keys: list[str]) -> dict[str, i
     total = sum(base.values())
     tip = (total * propina_pct + 50) // 100
     out = {k: v + (v * propina_pct + 50) // 100 for k, v in base.items()}
-    out[keys[0]] += total + tip - sum(out.values())
+    # Rounding leftover (can be negative) goes to the largest share so nobody gets below 0.
+    out[max(keys, key=lambda k: out[k])] += total + tip - sum(out.values())
     return out
 
 

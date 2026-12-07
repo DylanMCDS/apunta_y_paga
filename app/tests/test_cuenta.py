@@ -83,6 +83,20 @@ def test_preview_shows_amounts_without_moving_the_session(env):
     assert TestClient(app).get("/sesiones/99/cuenta").status_code == 404
 
 
+def test_por_consumo_rounding_never_gives_a_negative_share(env):
+    from types import SimpleNamespace
+
+    from app.services.cuenta import shares
+
+    cargos = [
+        SimpleNamespace(cantidad=1, precio_unitario_congelado=5, asignado_a=[2]),
+        SimpleNamespace(cantidad=1, precio_unitario_congelado=5, asignado_a=[3]),
+    ]
+    out = shares(cargos, 10, ["1", "2", "3"], por_consumo=True)
+    assert all(v >= 0 for v in out.values())
+    assert sum(out.values()) == 11  # 10 + round(10 * 10%)
+
+
 def test_por_consumo_charges_match_the_bill(env):
     from sqlmodel import select
 
