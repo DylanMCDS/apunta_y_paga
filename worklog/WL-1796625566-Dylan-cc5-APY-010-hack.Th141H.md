@@ -1,12 +1,12 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: main merged (APY-003 in), Verify green, chip overflow fixed b606874
+- Done: design-critic SHIP b606874; chip wraps inside bill card at 390; Verify green at prior commit, main merged · red at ccfe1b9: E   assert 404 == 200 · red at ccfe1b9: E   assert 404 == 200
 - Decision: do not trust critic.txt SHIP written by non-critic; need real critic verdict
 - Why: critic P1 chip overflow at 390
 - Failing: uak done refuses critic.txt for other SHA
 - Commands: wt-less: git push origin feat/apy-010; uak done APY-010 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/16 --evidence ...
-- Next: get critic SHIP for b606874, push, uak done
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/16; run .uak/bin/smoke
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -56,3 +56,4 @@
 - 1796664475 | REVIEW | Dylan-cc5 | checkpoint; next: on approve: uak merge APY-010; on reject fix | Harness: claude-code | Model: claude-default
 - 1796664683 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796679083 | Harness: claude-code | Model: claude-default
 - 1796664712 | REVIEW | Dylan-cc5 | checkpoint; next: get critic SHIP for b606874, push, uak done | Harness: claude-code | Model: claude-default
+- 1796665106 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: design-critic SHIP b606874; chip wraps inside bill card at 390; Verify green at prior commit, main merged · red at ccfe1b9: E   assert 404 == 200 · red at ccfe1b9: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
