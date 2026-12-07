@@ -105,3 +105,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796679048 | APY-028 | follow-up of APY-026 by sebastian-2: Demo boot: when SEED_DEMO is set, lifespan seeds the Mesa 4 demo session (Ana, Luis, the 184.00 order) so a fresh deploy has an open bill | Why: same Paths, no scope change
 - 1796679056 | APY-029 | follow-up of APY-015 by sebastian-1: Demo pey: when DEMO_MODE is set and PEY_API_KEY is missing, get_pey returns the FakePey instead of 503, with demo_data flagged | Why: same Paths, no scope change
 - 1796680493 | APY-013 | equal split only; por consumo shown as pronto | Why: backend split supports only equal
+- 1796680714 | APY-013 | equal split only; fixed critic P1s (chip, hero, badge, copy) | Why: critic FIX rounds were real
