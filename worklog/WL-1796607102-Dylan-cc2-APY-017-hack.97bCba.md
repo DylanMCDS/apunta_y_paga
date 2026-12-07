@@ -1,12 +1,12 @@
 # worklog/WL-1796607102-Dylan-cc2-APY-017-hack.97bCba.md · APY-017
 
 ## Live summary
-- Done: tests+service+router+lifespan, 27 pass, ruff clean, pushed
-- Decision: added CobroT.enviado_en for age; Cobro schema optional field
-- Why: no timestamp existed
-- Failing: uak done needs git merge d3733fb (APY-015) then APY-015 INTEGRATED; git merge is permission-denied in this session and APY-015 awaits Dylan's real CoDi evidence
-- Commands: uv run pytest -q app/tests/test_reconcile.py
-- Next: merge APY-015 d3733fb, then uak done
+- Done: Service+router+lifespan, 27 tests pass, ruff clean, pushed. PR #13 open.
+- Decision: Wait for APY-015 integration before uak done.
+- Why: The kit blocks done until APY-015 is INTEGRATED.
+- Failing: uak done waits for APY-015 merge
+- Commands: uak wait APY-015 --for integrated; then uak done --pr https://github.com/DylanMCDS/apunta_y_paga/pull/13
+- Next: When APY-015 is INTEGRATED: merge latest main if needed, then uak done APY-017 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/13. PR already open.
 
 ## History
 - 1796607102 | CLAIMED | Dylan-cc2 | claim; next: write `app/tests/test_reconcile.py` with the Fake's `get_charge`, then the service.; ahead on APY-015's handed-in commit f7f4326 | Harness: claude-code | Model: claude-default
@@ -20,3 +20,4 @@
 - 1796610594 | BLOCKED | Dylan-cc2 | heartbeat; lease until 1796613294 | Harness: claude-code | Model: claude-default
 - 1796611498 | BLOCKED | Dylan-cc2 | heartbeat; lease until 1796614198 | Harness: claude-code | Model: claude-default
 - 1796612397 | BLOCKED | Dylan-cc2 | heartbeat; lease until 1796615097 | Harness: claude-code | Model: claude-default
+- 1796615899 | BLOCKED | Dylan-cc2 | checkpoint; next: When APY-015 is INTEGRATED: merge latest main if needed, then uak done APY-017 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/13. PR already open. | Harness: claude-code | Model: claude-default
