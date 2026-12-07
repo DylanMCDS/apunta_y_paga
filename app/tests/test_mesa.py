@@ -117,3 +117,36 @@ def test_joining_publishes_participante_unido(client):
     assert event["tipo"] == "participante_unido"
     assert event["topic"] == "negocio:1"
     assert event["detalle"]["lugar_id"] == 4
+
+
+def test_whatsapp_inbound_join_publishes_participante_unido(client):
+    from app.services.whatsapp.port import process_inbound
+
+    _, engine = client
+    message = {"from": "5215512345678", "type": "text", "text": {"body": "mesa-cuatro"}}
+    payload = {"entry": [{"changes": [{"value": {"messages": [message]}}]}]}
+    sub = realtime.subscribe("negocio:1")
+    try:
+        with Session(engine) as session:
+            process_inbound(session, payload)
+            process_inbound(session, payload)  # same sender again: no second event
+        event = asyncio.run(asyncio.wait_for(sub.get(), 1))
+        assert sub.queue.empty()
+    finally:
+        sub.close()
+    assert event["tipo"] == "participante_unido" and event["detalle"]["lugar_id"] == 4
+
+
+def test_html_visit_to_unknown_token_is_404_and_otp_path_without_api_prefix(client):
+    http, _ = client
+    html = {"accept": "text/html"}
+    assert http.get("/l/no-existe", headers=html).status_code == 404
+    assert http.get("/l/viejo", headers=html).status_code == 404
+    body = {
+        "qr_token": "mesa-cuatro",
+        "telefono": PHONE,
+        "codigo": OTP_DEMO_CODE,
+        "consentimiento": True,
+    }
+    r = http.post("/auth/otp/verificar", json=body)
+    assert r.status_code == 200 and r.json()["demo_data"] is True

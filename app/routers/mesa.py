@@ -41,11 +41,13 @@ def table_page(
     apy_cliente: Annotated[str | None, Cookie()] = None,
 ):
     """A browser gets the web app; an API client asking for JSON gets the table."""
+    table = open_table(qr_token, session, apy_cliente)  # unknown or revoked token: 404, also for browsers
     if "text/html" in request.headers.get("accept", "") and INDEX.is_file():
         return FileResponse(INDEX)
-    return open_table(qr_token, session, apy_cliente)
+    return table
 
 
+@router.post("/auth/otp/verificar", include_in_schema=False)  # path as written in the task
 @router.post("/api/auth/otp/verificar")
 def verify_otp(
     body: Verificar, response: Response, session: Annotated[Session, Depends(get_session)]
