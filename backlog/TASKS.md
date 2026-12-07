@@ -16,3 +16,19 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** get_webhook_verify_returns_challenge_when_token_matches, get_webhook_verify_rejects_wrong_token, post_inbound_with_valid_x_hub_signature_is_accepted, post_inbound_with_invalid_signature_returns_401_without_state_change, fake_adapter_records_and_sends_without_credentials, cloud_adapter_is_not_wired_when_env_vars_are_empty
 - **Verify:** `uv run pytest -q app/tests/test_whatsapp.py`
 - **Next step:** write `app/tests/test_whatsapp.py` with the 6 names, then the port and Fake, then the router; keep Cloud API calls behind the adapter.
+## APY-024 · Crear tablas y seed demo al arrancar en producción (Render)
+
+- **Type:** feature
+- **Priority:** P0
+- **Rubric / Spec:** C4 · production incident on Render: inbound WhatsApp POST crashes; `IDEA.md` demo seed (El Fogón, negocio id 1)
+- **Suggested agent:** Dylan-cx
+- **Estimate:** 2 h
+- **Depends on:** APY-001, APY-002, APY-008, APY-023
+- **Uses contract:** APY-008
+- **Paths:** app/main.py, app/config.py, .env.example, app/tests/test_startup.py
+- **Reads:** app/db.py, app/services/seed.py
+- **Freeze-Allowed:** no
+- **Acceptance:** Root cause on Render (`https://apunta-y-paga.onrender.com`, `DATABASE_URL=sqlite:///./apunta.db`, free Docker, auto-deploy on push to main): `POST /webhooks/whatsapp` arrives but crashes with `sqlite3.OperationalError: no such table: letrero`. FastAPI never calls `app.db.init_db` / `SQLModel.metadata.create_all` on startup; tests create tables themselves. The pey webhook is already registered at `/webhooks/pey/1`, so the demo negocio must exist as id 1., On application startup (FastAPI lifespan in `app/main.py` is the preferred hook; a start script / Dockerfile CMD is acceptable if equivalent), call existing `db.init_db` (idempotent `create_all`) so every table exists, including `letrero`. Import `app.services.seed` (or `SeededRow`) before `create_all` so `demo_seed_row` is registered in metadata., When the env flag `SEED_DEMO=1` is set *and* the database has no negocio rows, run existing `seed_database` idempotently (El Fogón catalog: 6 tables, letreros/QR tokens, menu). Do not open the demo session unless a separate existing flag already does. With the flag unset, create tables only and do not seed. Add `seed_demo` to settings and document `SEED_DEMO=` in `.env.example`. Never commit secrets or print env secret values., After the fix is on main and Render auto-deploys: `GET /api/health` returns 200; a correctly signed fake WhatsApp text POST to `/webhooks/whatsapp` (X-Hub-Signature-256 with `WHATSAPP_APP_SECRET` read into a shell variable, never printed; fake sender e.g. `5215500000000`) returns 200 and logs show no `no such table` traceback. An outbound Meta failure to the fake number is acceptable; just report it. If you cannot set Render env vars, tell Dylan/the supervisor to add the non-secret `SEED_DEMO=1` (do not touch secret vars). Confirm the seeded negocio is id 1 when the flag ran on an empty DB.
+- **Tests:** startup_creates_tables_on_empty_database, startup_create_all_is_idempotent, startup_seeds_el_fogon_when_seed_demo_set_and_db_empty, startup_does_not_seed_when_flag_unset
+- **Verify:** `uv run pytest -q app/tests/test_startup.py && uv run ruff check app/main.py app/config.py app/tests/test_startup.py`
+- **Next step:** write `app/tests/test_startup.py` first (`uak red APY-024`): use a temp sqlite `DATABASE_URL`, clear `get_settings` cache, and enter `TestClient` as a context manager so lifespan runs (do not touch the default `./apunta.db`). Then add the lifespan/`init_db` + conditional seed, keep the change small, run Verify, open the PR, and `uak done`.
