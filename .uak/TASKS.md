@@ -3,7 +3,7 @@
 State lives on the `claims` branch (`uak status`); this file holds only tasks. IDs are `APY-NNN`.
 Priority is `P0/P1/P2`. Type is `setup/contract/spike/feature/bug/integration/demo/docs`. Check the graph with `uak graph`.
 Source: `IDEA.md` (§4 flow steps, §6 contract, §7 spikes, §8 rubric). `Suggested agent` is a hint for `uak next`, not a reservation. On 2026-12-06 Dylan reassigned APY-002, APY-003, APY-005 and APY-009 to his agents (teammates had not started; they keep their later-wave tasks).
-P1 items of IDEA.md §4 (voice order, "Pagar mi parte", WhatsApp ticket, N1 compass, menu scan) go in a later wave with `uak plan` only once every P0 is INTEGRATED.
+P1 items of IDEA.md §4 (WhatsApp Cloud API connection, voice order, "Pagar mi parte", WhatsApp ticket, N1 compass, menu scan) go in a later wave with `uak plan` only once every P0 is INTEGRATED, except APY-023 (WhatsApp Cloud API connection): published now so an idle Dylan agent can claim it. The mesero virtual is a WhatsApp bot, not an in-app chat (idea v6).
 
 ## APY-001 · Walking skeleton: FastAPI + Vite app, every dependency, deploy files
 
@@ -193,13 +193,14 @@ P1 items of IDEA.md §4 (voice order, "Pagar mi parte", WhatsApp ticket, N1 comp
 - **Suggested agent:** Sebastian
 - **Estimate:** 3 h
 - **Depends on:** APY-001, APY-002, APY-003
-- **Uses contract:** APY-008, APY-011, APY-012
+- **Uses contract:** APY-008, APY-011, APY-012, APY-023
 - **Paths:** app/routers/mesa.py, app/services/mesa.py, app/tests/test_mesa.py, web/src/features/mesa/
 - **Freeze-Allowed:** no
 - **Acceptance:**
-  - Recipe: detail · Hero: "Estás en la Mesa 4 de El Fogón" header with the live bill below.
-  - `GET /l/{qr_token}` returns negocio + lugar; a revoked or unknown token returns 404.
-  - `POST /auth/otp/verificar` with the simulated code marks the number verified (`demo_data: true`, shown on screen), sets a remembered cookie, and makes the customer an active participant; publishes `participante_unido` on `negocio:{id}`.
+  - Recipe: detail · Hero: "Estás en la Mesa 4 de El Fogón" header with the live bill below (web page: live bill, split, pay and menu browsing; no in-app chat — the mesero virtual is WhatsApp, APY-023).
+  - `GET /l/{qr_token}` returns negocio + lugar; a revoked or unknown token returns 404. This page stays the customer web surface even when the printed QR opens `wa.me`.
+  - `POST /auth/otp/verificar` with the simulated code marks the number verified (`demo_data: true`, shown on screen), sets a remembered cookie, and makes the customer an active participant; publishes `participante_unido` on `negocio:{id}`. This web/OTP join is the fallback and the demo path without Meta credentials.
+  - When the APY-023 WhatsApp port is present, an inbound WhatsApp message that contains the table/session code also links the sender's number (already verified by Meta) as an active participant and publishes the same `participante_unido` event. Do not reimplement the Cloud API here; use the port.
   - Privacy notice and consent shown before the number is used; the live bill (from `sesion:{id}`) renders with empty, loading, error and sample states.
 - **Tests:** opens_mesa_4_for_valid_token, rejects_revoked_letrero_token, simulated_otp_verifies_number_and_flags_demo_data, joining_publishes_participante_unido
 - **Verify:** `uv run pytest -q app/tests/test_mesa.py && npm --prefix web test -- src/features/mesa && npm --prefix web run build`
@@ -257,7 +258,7 @@ P1 items of IDEA.md §4 (voice order, "Pagar mi parte", WhatsApp ticket, N1 comp
 - **Paths:** app/routers/cuenta.py, app/services/cuenta.py, app/tests/test_cuenta.py, web/src/features/cuenta/
 - **Freeze-Allowed:** no
 - **Acceptance:**
-  - Recipe: flow · Hero: the split choice (igual / por consumo) with the tip selector and each person's amount.
+  - Recipe: flow · Hero: the split choice (igual / por consumo) with the tip selector and each person's amount. This web flow stays; the customer can also ask for the bill in WhatsApp ("la cuenta") once the APY-023 port and the mesero virtual exist. This task does not build the bot.
   - `POST /sesiones/{id}/pedir-cuenta` moves ABIERTA → CUENTA_PEDIDA using APY-009 `split`; the §3 case gives $101.20 each; publishes `cuenta_pedida` on `negocio:{id}`.
   - A second request on the same session is refused (409).
 - **Tests:** pedir_cuenta_moves_session_to_cuenta_pedida, split_two_with_10pct_tip_gives_101_20_each, second_request_is_refused
@@ -351,11 +352,11 @@ P1 items of IDEA.md §4 (voice order, "Pagar mi parte", WhatsApp ticket, N1 comp
 - **Suggested agent:** Fernando
 - **Estimate:** 3 h
 - **Depends on:** APY-001, APY-002, APY-003
-- **Uses contract:** APY-015, APY-016
+- **Uses contract:** APY-015, APY-016, APY-023
 - **Paths:** app/routers/ticket.py, app/services/ticket.py, app/tests/test_ticket.py, web/src/features/pago/
 - **Freeze-Allowed:** no
 - **Acceptance:**
-  - Recipe: flow · Hero: "Revisa tu app del banco: cobro de $101.20 de El Fogón", turning into the ticket when paid.
+  - Recipe: flow · Hero: "Revisa tu app del banco: cobro de $101.20 de El Fogón", turning into the ticket when paid. The ticket is also sent on WhatsApp through the APY-023 port when it is configured; this task still implements the web ticket page, which remains the fallback.
   - Shows the CoDi QR / payment link fallback when the cobro method is QR/link or the push was not received.
   - `GET /sesiones/{id}/ticket` returns frozen items, tip, total and CoDi reference only after PAGADO (403 before).
   - Live update from `sesion:{id}` events; empty, loading, error and sample states.
@@ -371,13 +372,13 @@ P1 items of IDEA.md §4 (voice order, "Pagar mi parte", WhatsApp ticket, N1 comp
 - **Suggested agent:** Dylan-cc2
 - **Estimate:** 2 h
 - **Depends on:** APY-001, APY-002, APY-005
-- **Uses contract:** APY-008
+- **Uses contract:** APY-008, APY-023
 - **Paths:** app/routers/letreros.py, app/services/letreros.py, app/tests/test_letreros.py
 - **Freeze-Allowed:** no
 - **Acceptance:**
-  - `GET /negocio/letreros.pdf` returns one sign per active table: table name, QR to `/l/{qr_token}` on the public URL, and the ArUco marker (APY-005 dictionary and size) for its `marker_id`.
+  - `GET /negocio/letreros.pdf` returns one sign per active table: table name, a QR that opens `wa.me/<number>?text=<pre-written message with the table/session code>` when WhatsApp is configured (APY-023; display number from the port), the public web URL `/l/{qr_token}` always printed on the sign (and used as the QR target when WhatsApp is not configured), and the ArUco marker (APY-005 dictionary and size) for its `marker_id`.
   - A revoked letrero is left out.
-- **Tests:** pdf_has_one_sign_per_active_table, qr_encodes_the_table_link, marker_matches_lugar_mapping, revoked_letrero_is_excluded
+- **Tests:** pdf_has_one_sign_per_active_table, qr_encodes_whatsapp_or_table_link, marker_matches_lugar_mapping, revoked_letrero_is_excluded
 - **Verify:** `uv run pytest -q app/tests/test_letreros.py`
 - **Next step:** write `app/tests/test_letreros.py`, then generate one marker with OpenCV ArUco and lay out the PDF.
 
@@ -439,3 +440,24 @@ P1 items of IDEA.md §4 (voice order, "Pagar mi parte", WhatsApp ticket, N1 comp
 - **Test-First:** no (submission documents and a video; checked by word counts and a human)
 - **Verify:** `test -s docs/submission/descripcion.md && test -s docs/submission/instrucciones.md && test -s docs/submission/declaracion.md && test -s docs/submission/video.md && test -s docs/submission/miembros.md && test "$(wc -w < docs/submission/descripcion.md)" -le 500 && test "$(wc -w < docs/submission/instrucciones.md)" -le 1000`
 - **Next step:** draft `descripcion.md` from IDEA.md §1 and §8, then record the video once APY-015 has a real charge.
+
+## APY-023 · WhatsApp Cloud API connection: webhook verify + signed inbound + send via Cloud API, Fake adapter for tests
+
+- **Type:** feature
+- **Priority:** P1
+- **Rubric / Spec:** C4 · `IDEA.md` §4 step 1, §7 "WhatsApp Cloud API connection"; idea doc §6.1, §10, §12
+- **Suggested agent:** Dylan-cc5
+- **Estimate:** 3 h
+- **Depends on:** APY-001, APY-002
+- **Uses contract:** None
+- **Paths:** app/services/whatsapp/, app/routers/whatsapp.py, app/tests/test_whatsapp.py
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - `app/services/whatsapp/port.py` defines a `WhatsAppPort` protocol (verify_webhook, verify_signature, handle_inbound, send_message, wa_me_link). `app/services/whatsapp/fake.py` is a Fake used by tests and by the demo when credentials are absent; it never calls Meta. `app/services/whatsapp/cloud.py` is the Cloud API adapter: it reads only `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET` from settings (already listed in read `.env.example` and read `app/config.py`) and sends via Graph API `/{phone_number_id}/messages`.
+  - The Cloud adapter is wired only when those env vars are set; with them empty the app uses the Fake and never pretends a real send succeeded.
+  - `GET /webhooks/whatsapp` implements Meta's verify handshake: when `hub.mode=subscribe` and `hub.verify_token` matches `WHATSAPP_VERIFY_TOKEN`, return `hub.challenge` as plain text; otherwise 403.
+  - `POST /webhooks/whatsapp` verifies `X-Hub-Signature-256` (HMAC-SHA256 of the raw body with `WHATSAPP_APP_SECRET`); an invalid or missing signature returns 401 and changes nothing. A valid inbound message that contains a table/session code links that WhatsApp sender's number as a verified participant of the matching open session (creates the session if needed) and can send a reply through the port (welcome + link to `/l/{qr_token}`).
+  - No real token, app secret or phone number in any committed file. Dylan enters the Meta credentials himself once this task is done; the real adapter must then work with only those four env vars.
+- **Tests:** get_webhook_verify_returns_challenge_when_token_matches, get_webhook_verify_rejects_wrong_token, post_inbound_with_valid_x_hub_signature_is_accepted, post_inbound_with_invalid_signature_returns_401_without_state_change, fake_adapter_records_and_sends_without_credentials, cloud_adapter_is_not_wired_when_env_vars_are_empty
+- **Verify:** `uv run pytest -q app/tests/test_whatsapp.py`
+- **Next step:** write `app/tests/test_whatsapp.py` with the 6 names, then the port and Fake, then the router; keep Cloud API calls behind the adapter.
