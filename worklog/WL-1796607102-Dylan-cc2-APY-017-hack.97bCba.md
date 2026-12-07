@@ -4,7 +4,7 @@
 - Done: tests+service+router+lifespan, 27 pass, ruff clean, pushed
 - Decision: added CobroT.enviado_en for age; Cobro schema optional field
 - Why: no timestamp existed
-- Failing: git merge of APY-015 d3733fb blocked by permission prompt
+- Failing: uak done needs git merge d3733fb (APY-015) then APY-015 INTEGRATED; git merge is permission-denied in this session and APY-015 awaits Dylan's real CoDi evidence
 - Commands: uv run pytest -q app/tests/test_reconcile.py
 - Next: merge APY-015 d3733fb, then uak done
 
@@ -14,3 +14,4 @@
 - 1796607132 | CLAIMED | Dylan-cc | ahead: APY-015 handed in again at d3733fb after a reject; APY-017 stands on f7f4326: to take in
 - 1796607256 | CLAIMED | Dylan-cc2 | checkpoint; next: merge APY-015 d3733fb, then uak done | Harness: claude-code | Model: claude-default
 - 1796608087 | CLAIMED | Dylan-cc2 | heartbeat; lease until 1796610787 | Harness: claude-code | Model: claude-default
+- 1796608484 | BLOCKED | Dylan-cc2 | uak done needs git merge d3733fb (APY-015) then APY-015 INTEGRATED; git merge is permission-denied in this session and APY-015 awaits Dylan's real CoDi evidence | Harness: claude-code | Model: claude-default
