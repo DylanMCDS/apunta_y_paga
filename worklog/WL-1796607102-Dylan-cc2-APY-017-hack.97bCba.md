@@ -1,0 +1,12 @@
+# worklog/WL-1796607102-Dylan-cc2-APY-017-hack.97bCba.md · APY-017
+
+## Live summary
+- Done: Claim created; implementation pending
+- Decision: Own branch and worktree
+- Why: Parallel work without touching the main checkout
+- Failing: No validation run yet
+- Commands: `uv run pytest -q app/tests/test_reconcile.py`
+- Next: write `app/tests/test_reconcile.py` with the Fake's `get_charge`, then the service.
+
+## History
+- 1796607102 | CLAIMED | Dylan-cc2 | claim; next: write `app/tests/test_reconcile.py` with the Fake's `get_charge`, then the service.; ahead on APY-015's handed-in commit f7f4326 | Harness: claude-code | Model: claude-default
