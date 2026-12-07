@@ -19,3 +19,4 @@
 - 1796680720 | AVAILABLE | Dylan-cc5 | release; claim released by Dylan-cc5; reason: -; summary kept | Harness: claude-code | Model: claude-default
 - 1796681111 | CLAIMED | Dylan-cc5 | claim; next: run design-critic on f333ffb with Bash allowed, write critic.txt SHIP, then uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27; lessons shown #2 | Harness: claude-code | Model: claude-default
 - 1796681172 | CLAIMED | Dylan-cc5 | checkpoint; next: human or agent with working critic: run design-critic on f333ffb, then uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 | Harness: claude-code | Model: claude-default
+- 1796681175 | CLAIMED | Dylan-cc5 | handoff; next: human or agent with working critic: run design-critic on f333ffb, then uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 | Harness: claude-code | Model: claude-default
