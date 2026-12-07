@@ -31,3 +31,4 @@
 - 1796612697 | REVIEW | Dylan-cc | heartbeat; lease until 1796627097 | Harness: codex | Model: codex-default
 - 1796612701 | REVIEW | Dylan-cc | heartbeat; lease until 1796627101 | Harness: claude-code | Model: claude-default
 - 1796615894 | REVIEW | Dylan-cc | checkpoint; next: uak done APY-015 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/9 --evidence 'real CoDi 0.10 MXN paid 2026-12-06 21:22, see docs/evidence/codi-charge.md' --note 'evidence and redacted bank screenshot added after round 3 reject'; then wait for review. | Harness: claude-code | Model: claude-default
+- 1796618205 | REVIEW | David | review; approve; SHA 36ea1a37af12bb52124dc67e8d96de9b403d88c4; reviewer David (checks unknown) | Harness: unknown | Model: unknown
