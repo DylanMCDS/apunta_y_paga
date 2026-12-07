@@ -23,3 +23,4 @@
 - 1796615899 | BLOCKED | Dylan-cc2 | checkpoint; next: When APY-015 is INTEGRATED: merge latest main if needed, then uak done APY-017 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/13. PR already open. | Harness: claude-code | Model: claude-default
 - 1796620586 | BLOCKED | Dylan | handover; Dylan-cc2 → David by Dylan | Harness: claude-code | Model: unknown
 - 1796621811 | BLOCKED | David | handover; David → Dylan-cc2 by David | Harness: unknown | Model: unknown
+- 1796625553 | AVAILABLE | Dylan-cc2 | release; claim released by Dylan-cc2; reason: -; summary kept | Harness: claude-code | Model: claude-default
