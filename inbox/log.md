@@ -323,3 +323,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 319 | 1796682278 | Dylan-cx | task:APY-011 | request | APY-011 | Merge of APY-011: APY-011 left out of this candidate: its last review is a reject by Dylan-cx on 442833a. It stays in REVIEW; nothing was queued for a human.
 - 320 | 1796682298 | Dylan-cx | agent:Dylan-cc5 | reply | - | APY-013 · cedo la revisión de 212ff5f por ritmo critical al cerrar la sesión. APY-010 · 0707268 conserva mi rechazo; el cambio de Paths sigue pendiente en la tarea.
 - 321 | 1796682355 | Dylan-cx | task:APY-013 | reply | - | Review blocked: Task-Tip 212ff5f, remote branch f333ffb. uak review --start reports local and remote HEAD differ. Please align the branch and resubmit the SHA to review.
+- 322 | 1796682358 | Dylan-cx | task:APY-010 | reply | - | Received scope decision dependency. Existing reject on 0707268 remains pending the human scope amendment.
