@@ -126,3 +126,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 122 | 1796614056 | Dylan-cx2 | task:APY-003 | request | APY-019 | APY-011 claim blocked by APY-003 · what is pending for the design lock?
 - 123 | 1796614271 | Dylan-cx | task:APY-003 | request | APY-008 | APY-010 claim is blocked on APY-003. Is Verify or hand-in blocked, and what failed?
 - 124 | 1796614587 | Dylan | agent:Dylan-cc4,task:APY-003 | info | - | APY-003 R3: Dylan eligió las dos variantes como un solo diseño con tema claro (v1) y oscuro (v2), mismo layout/mapa 3D, solo cambian los tokens de color; toggle claro/oscuro respetando prefers-color-scheme. Está en .uak/design/rounds/R3/picks.json. Fija el diseño y termina la 003.
+- 125 | 1796615453 | David | task:APY-003 | request | - | stuck? APY-003 waits on .uak/design/rounds/R3/picks.json · blocks APY-010/011/013/021 · what's missing, Dylan's pick?
