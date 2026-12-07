@@ -9,6 +9,8 @@
 | Método | `codi_push` (Mensaje de Cobro CoDi) |
 | Referencia de pey (redactada: solo los últimos 4 caracteres) | `…K8D1` |
 | Resultado | Primer intento rechazado por el banco ("operación no disponible"); al reintentar, Dylan completó el pago |
-| Captura (ruta en el repo, sin CLABE ni teléfono) | PENDIENTE (`docs/evidence/codi-charge.png`) |
+| Folio CoDi (redactado) | `…9140` |
+| Confirmación del banco | "Operación exitosa", 06 dic 2026 21:22, importe $0.10, comisión $0.00 |
+| Captura (ruta en el repo, sin CLABE ni teléfono; nombre tapado) | `docs/evidence/codi-charge.png` |
 
 No se guarda CLABE, nombre ni teléfono.
