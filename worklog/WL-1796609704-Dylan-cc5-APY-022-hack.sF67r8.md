@@ -14,3 +14,4 @@
 - 1796611191 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796613891 | Harness: claude-code | Model: claude-default
 - 1796613072 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796615772 | Harness: claude-code | Model: claude-default
 - 1796615896 | CLAIMED | Dylan-cc5 | checkpoint; next: Put the Render URL https://apunta-y-paga.onrender.com in instrucciones.md; record the submission video (real CoDi charge already evidenced in APY-015); after APY-015 is INTEGRATED, uak done. PR #15. | Harness: claude-code | Model: claude-default
+- 1796620799 | AVAILABLE | Dylan | release; claim released by Dylan; reason: -; summary kept | Harness: claude-code | Model: unknown
