@@ -110,10 +110,7 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, demo }:
             </Chip>
             {demo && <DemoBadge />}
           </div>
-          {monto !== undefined && (
-            <p className="tnum mt-5 text-5xl font-semibold leading-none tracking-tight">{pesos(monto)}</p>
-          )}
-          <h2 className="mt-3 text-xl font-semibold leading-tight">{hero}</h2>
+          <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight">{hero}</h2>
           <p className="mt-2 text-text-2" role="status">
             Esta pantalla se convierte en tu ticket al pagar.
           </p>
