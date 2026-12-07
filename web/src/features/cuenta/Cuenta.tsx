@@ -5,6 +5,8 @@ import { Button, Chip, DemoBadge, PageHeader, PageLayout, SectionHeader, Surface
 
 type Cuenta = { total: number; propina: number; partes: Record<string, number>; negocio: string; lugar: string };
 
+const SEL = "font-sans font-semibold !border-2 !border-text !text-text";
+const UNSEL = "font-sans";
 const PROPINAS = [0, 10, 15, 20];
 
 export function Cuenta({ sesionId }: { sesionId: string }) {
@@ -37,10 +39,10 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
       <Surface>
         <SectionHeader title="División" />
         <div className="flex gap-2" role="group" aria-label="División">
-          <Button variant={modo === "partes_iguales" ? "primary" : "secondary"} size="sm" aria-pressed={modo === "partes_iguales"} onClick={() => setModo("partes_iguales")}>
+          <Button variant="secondary" size="sm" className={modo === "partes_iguales" ? SEL : UNSEL} aria-pressed={modo === "partes_iguales"} onClick={() => setModo("partes_iguales")}>
             Partes iguales
           </Button>
-          <Button variant={modo === "por_consumo" ? "primary" : "secondary"} size="sm" aria-pressed={modo === "por_consumo"} onClick={() => setModo("por_consumo")}>
+          <Button variant="secondary" size="sm" className={modo === "por_consumo" ? SEL : UNSEL} aria-pressed={modo === "por_consumo"} onClick={() => setModo("por_consumo")}>
             Por consumo
           </Button>
         </div>
@@ -49,7 +51,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Propina">
           {PROPINAS.map((p) => (
-            <Button key={p} size="sm" variant="secondary" className={propina === p ? "font-sans !border-2 !border-accent !text-accent" : "font-sans"} aria-pressed={propina === p} aria-disabled={!!cuenta} onClick={() => !cuenta && setPropina(p)}>
+            <Button key={p} size="sm" variant="secondary" className={propina === p ? SEL : UNSEL} aria-pressed={propina === p} aria-disabled={!!cuenta} onClick={() => !cuenta && setPropina(p)}>
               {p}%
             </Button>
           ))}
@@ -65,7 +67,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
       {cuenta && (
         <Surface className="!p-8 sm:!p-10">
           <SectionHeader title="Tu cuenta" aside={<Chip tone="neutral">Pedida</Chip>} />
-          <p className="tnum mt-6 text-4xl font-semibold leading-none text-accent" data-testid="total">{pesos(cuenta.total + cuenta.propina)}</p>
+          <p className="tnum mt-6 text-5xl font-semibold leading-none text-accent" data-testid="total">{pesos(cuenta.total + cuenta.propina)}</p>
           <p className="mt-4 text-text-2">
             Consumo {pesos(cuenta.total)} · Propina {pesos(cuenta.propina)}
           </p>
