@@ -15,7 +15,7 @@ SESION = {
 }
 
 COBRO = {
-    "CREADO": {"ENVIADO", "CANCELADO", "ERROR"},
+    "CREADO": {"ENVIADO"},
     "ENVIADO": {"PAGADO", "RECHAZADO", "EXPIRADO", "ERROR", "CANCELADO"},
     "PAGADO": set(),
     "RECHAZADO": set(),

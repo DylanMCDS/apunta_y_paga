@@ -30,3 +30,9 @@ def test_sesion_reaches_pagada_only_after_cobrando():
     with pytest.raises(InvalidTransition):
         transition_sesion("CUENTA_PEDIDA", "PAGADA")
     assert transition_sesion("COBRANDO", "PAGADA") == "PAGADA"
+
+
+def test_cobro_creado_only_goes_to_enviado():
+    for bad in ("PAGADO", "ERROR", "CANCELADO", "RECHAZADO", "EXPIRADO"):
+        with pytest.raises(InvalidTransition):
+            transition_cobro("CREADO", bad)
