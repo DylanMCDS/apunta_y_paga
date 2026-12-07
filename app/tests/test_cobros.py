@@ -9,8 +9,8 @@ from app import db
 from app.config import get_settings
 from app.main import app
 from app.routers import cobros
-from app.services.pey.fake import FakePey
 from app.services.pey.client import PeyError
+from app.services.pey.fake import FakePey
 
 
 class PushDownPey(FakePey):
