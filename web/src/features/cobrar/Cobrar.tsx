@@ -6,14 +6,43 @@ import { chargeParts, sampleMap, type BusinessMap } from "./businessMap";
 import { watchFrames } from "./camera";
 import { resolveDetection, type DetectionFrame } from "./detection";
 
+type ChargeStatus = "pending" | "sent" | "partial" | "error";
+
+const chargeMessage: Record<ChargeStatus, string> = {
+  pending: "Enviando cobros…",
+  sent: "Cobros enviados.",
+  partial: "Algunos cobros no se pudieron enviar. Puedes volver a intentarlo.",
+  error: "No se pudo confirmar el envío de los cobros. Puedes volver a intentarlo.",
+};
+
 export function Cobrar() {
   const [map, setMap] = useState<BusinessMap | null>(null);
   const [fallback, setFallback] = useState<string | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [frame, setFrame] = useState<DetectionFrame | null>(null);
+  const [charges, setCharges] = useState<Partial<Record<number, ChargeStatus>>>({});
+  const sending = useRef(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const detection = frame ? resolveDetection(frame, map?.mesas ?? []) : null;
   const table = fallback ? map?.mesas.find((mesa) => mesa.lugar_id === selected) : detection?.mesa;
+  const sessionId = table?.sesion_id;
+  const chargeStatus = sessionId == null ? undefined : charges[sessionId];
+  const canCharge = !map?.demo_data && sessionId != null &&
+    (table?.estado === "cuenta" || table?.estado === "cobrando") && chargeStatus !== "sent";
+
+  async function chargeTable() {
+    if (!canCharge || sending.current) return;
+    sending.current = true;
+    setCharges((current) => ({ ...current, [sessionId]: "pending" }));
+    try {
+      const result = await api<{ fallidos: number[] }>(`/sesiones/${sessionId}/cobrar`, { method: "POST" });
+      setCharges((current) => ({ ...current, [sessionId]: result.fallidos.length ? "partial" : "sent" }));
+    } catch {
+      setCharges((current) => ({ ...current, [sessionId]: "error" }));
+    } finally {
+      sending.current = false;
+    }
+  }
 
   const onFrame = useEffectEvent((result: DetectionFrame) => {
     setFrame(result.markers.length ? result : null);
@@ -120,9 +149,12 @@ export function Cobrar() {
         </div>
       )}
       panel={table?.participantes.length ? (
-        <fieldset disabled>
-          <ChargeCard mesa={table.nombre} partes={chargeParts(table)} total_cents={table.total_cents} />
-        </fieldset>
+        <div className="space-y-3">
+          <fieldset disabled={!canCharge || Object.values(charges).includes("pending")}>
+            <ChargeCard mesa={table.nombre} partes={chargeParts(table)} total_cents={table.total_cents} onCobrar={chargeTable} />
+          </fieldset>
+          {chargeStatus && <p role="status" className="text-text-2">{chargeMessage[chargeStatus]}</p>}
+        </div>
       ) : (
         <Surface>
           <p className="text-text-2">{table ? `${table.nombre} · Sin una cuenta para cobrar.` : "Selecciona una mesa para ver su cuenta."}</p>

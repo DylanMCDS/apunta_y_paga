@@ -93,3 +93,47 @@ test("opens the map after five seconds without a known marker", async () => {
   expect(screen.queryByRole("button", { name: /Mesa 4/ })).toBeVisible();
   expect(camera.isRunning()).toBe(false);
 });
+
+test("cobrar_a_todos_posts_once", async () => {
+  const requests: { url: string; method?: string; body?: BodyInit | null }[] = [];
+  let finishCharge!: (response: Response) => void;
+  const charge = new Promise<Response>((resolve) => { finishCharge = resolve; });
+  vi.stubGlobal("navigator", {
+    mediaDevices: { getUserMedia: async () => { throw new DOMException("Permiso denegado", "NotAllowedError"); } },
+  });
+  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+    if (url === "/api/negocio/mapa") {
+      return Response.json({ mesas: [{
+        lugar_id: 4, nombre: "Mesa 4", plano_x: 10, plano_y: 50, marker_id: 4,
+        estado: "cuenta", sesion_id: 7, total_cents: 10120,
+        participantes: [{ nombre: "Ana", monto_cents: 10120, pagado: false, cobro_estado: null }],
+      }] });
+    }
+    requests.push({ url, method: init?.method, body: init?.body });
+    return charge;
+  });
+
+  render(<Cobrar />);
+  fireEvent.click(await screen.findByRole("button", { name: /Mesa 4/ }));
+  const button = await screen.findByRole("button", { name: /Cobrar a todos/ });
+  expect(button).toBeEnabled();
+  act(() => {
+    button.click();
+    button.click();
+  });
+  expect(button).toBeDisabled();
+  expect(requests).toEqual([{ url: "/api/sesiones/7/cobrar", method: "POST", body: undefined }]);
+  await act(async () => finishCharge(Response.json({ cobros: [], fallidos: [] })));
+  expect(screen.getByText("Cobros enviados.")).toBeVisible();
+});
+
+test("keeps the charge disabled for sample data", async () => {
+  vi.stubGlobal("navigator", {
+    mediaDevices: { getUserMedia: async () => { throw new DOMException("Permiso denegado", "NotAllowedError"); } },
+  });
+  vi.stubGlobal("fetch", async () => new Response(null, { status: 404 }));
+
+  render(<Cobrar />);
+  fireEvent.click(await screen.findByRole("button", { name: /Mesa 4/ }));
+  expect(await screen.findByRole("button", { name: /Cobrar a todos/ })).toBeDisabled();
+});
