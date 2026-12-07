@@ -71,6 +71,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -2621,3 +2622,28 @@
 1796631135	hook-inbox	-	0	-	1035	Dylan-cx	codex
 1796632935	wait	APY-003	4	-	1829794	Dylan-cc5	claude-code
 1796632935	wait	APY-011	4	-	1926479	Dylan-cc	claude-code
+1796632937	hook-pr-sync	APY-010	0	-	2186	Dylan-cc5	claude-code
+1796632938	hook-inbox	-	0	-	2097	Dylan-cc5	claude-code
+1796632938	wait	-	4	-	1811402	Dylan-cx2	codex
+1796632939	hook-heartbeat	APY-010	0	-	3729	Dylan-cc5	claude-code
+1796632940	hook-status	-	0	-	2457	Dylan-cc5	claude-code
+1796632940	hook-inbox	-	0	-	1694	Dylan-cx2	codex
+1796632941	hook-status	-	0	-	2086	Dylan-cc5	claude-code
+1796632941	review	APY-017	3	conflict	3446	Dylan-cc5	claude-code
+1796632945	hook-inbox	-	0	-	955	Dylan-cc	claude-code
+1796632945	hook-pr-sync	APY-011	0	-	1539	Dylan-cc	claude-code
+1796632945	hook-status	-	0	-	142	Dylan-cc	claude-code
+1796632946	hook-heartbeat	APY-011	0	-	2941	Dylan-cc	claude-code
+1796632948	hook-status	-	0	-	1203	Dylan-cc	claude-code
+1796632948	review	APY-017	3	conflict	2260	Dylan-cc5	claude-code
+1796632956	checkpoint	APY-010	0	-	2942	Dylan-cc5	claude-code
+1796632958	handoff	APY-010	0	-	2771	Dylan-cc5	claude-code
+1796632960	hook-inbox	-	0	-	1085	Dylan-cc5	claude-code
+1796632965	hook-inbox	-	0	-	949	Dylan-cc	claude-code
+1796632968	inbox	-	0	-	3785	Dylan-cc5	claude-code
+1796632972	checkpoint	APY-011	0	-	2843	Dylan-cc	claude-code
+1796632976	hook-away	-	0	-	6374	Dylan-cc5	claude-code
+1796633001	pace	-	0	-	29	-	cursor
+1796633002	board	-	0	-	1106	-	cursor
+1796633002	pace	-	0	-	25	Dylan-cc2	claude-code
+1796633004	next	-	0	-	1230	Dylan-cc2	claude-code
