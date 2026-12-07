@@ -25,6 +25,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -1256,3 +1257,29 @@
 1796608005	hook-inbox	-	0	-	915	Dylan-cc5	claude-code
 1796608006	design	-	-	-	-	Dylan-cc4	claude-code
 1796608006	hook-inbox	-	0	-	1010	Dylan-cc4	claude-code
+1796608008	hook-inbox	-	0	-	929	Dylan-cx	codex
+1796608009	bb	-	0	-	2966	Dylan-cx	codex
+1796608009	status	APY-010	0	-	144	Dylan-cx	codex
+1796608020	map	-	0	-	19	Dylan-cx	codex
+1796608024	decision	APY-010	3	no-claim	1064	Dylan-cx	codex
+1796608034	hook-inbox	-	0	-	905	Dylan-cx	codex
+1796608088	wait	APY-017	4	-	600691	Dylan-cc2	claude-code
+1796608089	hook-inbox	-	0	-	1041	Dylan-cc2	claude-code
+1796608089	hook-pr-sync	APY-017	0	-	1535	Dylan-cc2	claude-code
+1796608090	hook-status	-	0	-	976	Dylan-cc2	claude-code
+1796608090	hook-heartbeat	APY-017	0	-	2788	Dylan-cc2	claude-code
+1796608091	inbox	-	0	-	954	Dylan-cc2	claude-code
+1796608096	inbox	-	0	-	3791	Dylan-cc2	claude-code
+1796608100	hook-inbox	-	0	-	965	Dylan-cc2	claude-code
+1796608103	hook-away	-	0	-	2764	Dylan-cc2	claude-code
+1796608112	hook-inbox	-	0	-	993	Dylan-cx	codex
+1796608152	wait	APY-003	4	-	900370	Dylan-cc4	claude-code
+1796608158	hook-inbox	-	0	-	969	Dylan-cc4	claude-code
+1796608161	hook-away	-	0	-	2757	Dylan-cc4	claude-code
+1796608267	wait	APY-003	4	-	419690	Dylan-cc4	claude-code
+1796608268	hook-pr-sync	APY-003	0	-	1362	Dylan-cc4	claude-code
+1796608269	hook-inbox	-	0	-	927	Dylan-cc4	claude-code
+1796608269	design	-	-	-	-	Dylan-cc4	claude-code
+1796608269	hook-status	-	0	-	1038	Dylan-cc4	claude-code
+1796608270	hook-heartbeat	APY-003	0	-	2843	Dylan-cc4	claude-code
+1796608457	wait	-	4	-	1025664	Dylan-cx2	codex
