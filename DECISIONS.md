@@ -72,3 +72,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796663398 | APY-025 | follow-up of APY-001 by David: Add three (three.js) to web deps for the APY-003 isometric map scene | Why: same Paths, no scope change
 - 1796664475 | APY-010 | wait for review | Why: no other ready task
 - 1796664675 | APY-012 | Keep the published APY-002 event shape when wiring realtime. The implementation checkpoint covers order persistence and session-state refusal. | Why: Critical pace calls for handoff after the verified backend criterion.
+- 1796664712 | APY-010 | do not trust critic.txt SHIP written by non-critic; need real critic verdict | Why: critic P1 chip overflow at 390
