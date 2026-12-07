@@ -61,6 +61,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -2317,3 +2318,28 @@
 1796625783	next	-	0	-	127	Dylan-cx2	codex
 1796625788	review	APY-017	3	conflict	2081	Dylan-cx2	codex
 1796625796	status	APY-017	0	-	1036	Dylan-cx2	codex
+1796625803	bb	-	0	-	3240	Dylan-cx2	codex
+1796625806	msg	-	0	-	2841	Dylan-cx2	codex
+1796625807	review	APY-017	0	-	1090	Dylan-cx2	codex
+1796625808	next	-	0	-	1069	Dylan-cx2	codex
+1796625811	hook-inbox	-	0	-	987	Dylan-cx2	codex
+1796625812	board	-	0	-	1107	Dylan-cx2	codex
+1796625814	pace	-	0	-	25	Dylan-cx2	codex
+1796625872	hook-inbox	-	0	-	1060	Dylan-cc5	claude-code
+1796625881	hook-pr-sync	APY-010	0	-	1515	Dylan-cc5	claude-code
+1796625882	hook-status	-	0	-	1120	Dylan-cc5	claude-code
+1796625896	pace	-	0	-	26	-	cursor
+1796625900	status	APY-010	1	-	139	Dylan-cc5	claude-code
+1796625911	board	-	0	-	1006	-	cursor
+1796625937	map	-	0	-	18	Dylan-cx2	codex
+1796625991	wait	APY-010	4	-	240584	Dylan-cc5	claude-code
+1796626001	wait	APY-010	4	-	100771	Dylan-cc5	claude-code
+1796626012	done	APY-010	3	dependency-pending	2069	Dylan-cc5	claude-code
+1796626016	review	APY-003	0	-	2355	Dylan-cc5	claude-code
+1796626016	pace	-	0	-	30	-	cursor
+1796626022	checkpoint	APY-010	0	-	2892	Dylan-cc5	claude-code
+1796626136	pace	-	0	-	35	-	cursor
+1796626140	hook-inbox	-	0	-	1044	Dylan-cc5	claude-code
+1796626149	inbox	-	0	-	3779	Dylan-cc5	claude-code
+1796627751	wait	APY-003	130	-	1729667	Dylan-cc5	claude-code
+1796627752	wait	-	4	-	1933511	Dylan-cx2	codex
