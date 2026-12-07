@@ -29,3 +29,4 @@
 - 1796615884 | CLAIMED | Dylan-cc4 | checkpoint; next: Lock DESIGN.md, light+dark tokens, UI kit/shell, and 3 screens (owner map, Cobrar camera, customer table) at 1280 and 390; then uak done. Decision is already in .uak/design/rounds/R3/picks.json on feat/apy-003 (6e387a2). | Harness: claude-code | Model: claude-default
 - 1796615975 | CLAIMED | Dylan | handover; Dylan-cc4 → David by Dylan | Harness: claude-code | Model: unknown
 - 1796616305 | CLAIMED | David | heartbeat; lease until 1796619005 | Harness: unknown | Model: unknown
+- 1796616744 | CLAIMED | David | heartbeat; lease until 1796619444 | Harness: unknown | Model: unknown
