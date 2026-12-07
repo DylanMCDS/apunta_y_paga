@@ -1,12 +1,12 @@
 # worklog/WL-1796666004-Dylan-cx2-APY-014-hack.J63SGH.md · APY-014
 
 ## Live summary
-- Done: Pushed responsive camera fix. Chromium production preview at 390x844 and 1280x720 with reduced motion detected the real APY-005 marker in a local synthetic stream; two clicks sent one bodyless POST, pending disabled the button, success shown. Timeout and denial passed. Latest captures saved in .uak-shots/APY-014.
-- Decision: Use 4:3 camera stage on mobile as well as desktop to put the whole charge button above the fixed mobile nav.
-- Why: Critic FIX on 13a35e6 and Chromium assertion reproduced charge button bottom 814 overlapping nav at 779. Same assertion passes after the layout change.
-- Failing: Fresh critic SHIP pending for new tip; APY-011 map still has no authoritative share amounts before first charge, requested contract via UAK message #241 to APY-011/APY-013/APY-015; PR and done pending.
-- Commands: q task Verify exit 0; DESIGN_LINT_PASS; /tmp/apy014-charge-browser-check.py red 814 > 779 then all Chromium checks PASS; git diff --check exit 0. Previous tip full smoke PRODUCT_PASS; affected smoke SECRET_SCAN_PASS but PRODUCT_UNVERIFIED (blackbox recorded).
-- Next: Run uak next and handle inbox. Use one fresh design-critic on the new tip and run product smoke. Confirm upstream share contract through UAK and verify the real map contract before PR/done; if it still blocks after independent work, handoff and release. Do not reuse FIX verdict on 13a35e6.
+- Done: ecbe0cd pushed. Fresh full smoke PRODUCT_PASS: 47 backend tests, 18 frontend tests, production build. Prior reduced-motion Chromium preview detected the real marker locally, covered denial and timeout, and sent one bodyless charge POST after two clicks.
+- Decision: Use a 4:3 camera stage on both viewports so the charge action clears the fixed mobile navigation.
+- Why: Prior 390px browser check measured charge button bottom 814 over nav top 779; responsive fix passes that check.
+- Failing: APY-011 remote tip 2240b77 calculates participant monto_cents only from Cobro rows, yielding 0 before first charge. UAK request #241 is outstanding. Fresh ecbe0cd critic in progress. PR/done pending.
+- Commands: bash .uak/bin/smoke exit 0: SECRET_SCAN_PASS, DESIGN_LINT_PASS, 47 pytest passed, 18 Vitest passed, PRODUCT_PASS. git diff --check exit 0. git ls-remote --heads origin feat/apy-011 feat/apy-014 confirms 2240b77 and ecbe0cd.
+- Next: Record the fresh critic result for ecbe0cd. If request #241 still has no authoritative amount contract, handoff and release. Resume when upstream exposes pre-charge amounts and verify live map before PR/done.
 
 ## History
 - 1796666004 | CLAIMED | Dylan-cx2 | claim; next: port the APY-005 worker into `web/src/features/cobrar/`, mock `/negocio/mapa` from the APY-002 fixture. | Harness: codex | Model: codex-default
@@ -24,3 +24,4 @@
 - 1796669368 | CLAIMED | Dylan-cx2 | heartbeat; lease until 1796672068 | Harness: codex | Model: codex-default
 - 1796669384 | CLAIMED | Dylan-cx2 | checkpoint; next: Run uak next and handle inbox. Use one fresh design-critic on the new tip and run product smoke. Confirm upstream share contract through UAK and verify the real map contract before PR/done; if it still blocks after independent work, handoff and release. Do not reuse FIX verdict on 13a35e6. | Harness: codex | Model: codex-default
 - 1796669387 | CLAIMED | Dylan-cx2 | handoff; next: Run uak next and handle inbox. Use one fresh design-critic on the new tip and run product smoke. Confirm upstream share contract through UAK and verify the real map contract before PR/done; if it still blocks after independent work, handoff and release. Do not reuse FIX verdict on 13a35e6. | Harness: codex | Model: codex-default
+- 1796670137 | CLAIMED | Dylan-cx2 | checkpoint; next: Record the fresh critic result for ecbe0cd. If request #241 still has no authoritative amount contract, handoff and release. Resume when upstream exposes pre-charge amounts and verify live map before PR/done. | Harness: codex | Model: codex-default
