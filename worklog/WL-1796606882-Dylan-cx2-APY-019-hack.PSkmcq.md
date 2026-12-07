@@ -1,12 +1,12 @@
 # worklog/WL-1796606882-Dylan-cx2-APY-019-hack.PSkmcq.md · APY-019
 
 ## Live summary
-- Done: PR #12 handed in at 68ff140; full product smoke passed (20 Python tests, 3 web tests, web build).
-- Decision: Provide web QR when the APY-023 provider or public number is unavailable.
-- Why: Printing works before WhatsApp is configured.
-- Failing: Live WhatsApp pending APY-023 and human configuration.
-- Commands: q uv run pytest -q app/tests/test_letreros.py; smoke --affected; smoke; pdftoppm/OpenCV E2E
-- Next: Integrated in main: 98b234b4be9e15bcbd7410c3aeeacf4511eed3ae
+- Done: APY-019 already integrated as 98b234b. Recorded APY-003 review rejection on ccfe1b9 and removed its review checkout.
+- Decision: -
+- Why: -
+- Failing: APY-003 uses a static SVG with no Three.js scene required by R3. The route matcher also throws URIError on malformed URL escapes.
+- Commands: APY-003 task Verify and smoke --affected ran. npm run build passed, npm test 9/9, Chromium rendered four normal routes at 1280 and 390. uak review recorded reject.
+- Next: APY-019 is integrated. On resume run uak next, which currently offers the APY-017 review. APY-011 waits on APY-003.
 
 ## History
 - 1796606882 | CLAIMED | Dylan-cx2 | claim; next: write `app/tests/test_letreros.py`, then generate one marker with OpenCV ArUco and lay out the PDF. | Harness: codex | Model: codex-default
@@ -15,3 +15,4 @@
 - 1796607288 | REVIEW | Dylan-cx2 | checkpoint; next: Wait for an independent review and merge through UAK if approved. | Harness: codex | Model: codex-default
 - 1796607367 | REVIEW | Dylan-cc5 | review; approve; SHA 68ff140a99bf6821e4eee799ded2b3388bcd9230; reviewer Dylan-cc5 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1796607409 | INTEGRATED | Dylan-cx2 | merge; smoke and Verify PASS (smoke: full); commit 98b234b4be9e15bcbd7410c3aeeacf4511eed3ae; reviewer Dylan-cc5 | Harness: codex | Model: codex-default
+- 1796625735 | INTEGRATED | Dylan-cx2 | checkpoint; next: APY-019 is integrated. On resume run uak next, which currently offers the APY-017 review. APY-011 waits on APY-003. | Harness: codex | Model: codex-default
