@@ -14,3 +14,4 @@
 - 1796627904 | CLAIMED | Dylan-cc | checkpoint; next: web/src/features/mapa: route.tsx, vitest test, build, screenshots, design-critic | Harness: claude-code | Model: claude-default
 - 1796629088 | CLAIMED | Dylan-cc | heartbeat; lease until 1796631788 | Harness: claude-code | Model: claude-default
 - 1796630977 | CLAIMED | Dylan-cc | heartbeat; lease until 1796633677 | Harness: claude-code | Model: claude-default
+- 1796632943 | CLAIMED | Dylan-cc | heartbeat; lease until 1796635643 | Harness: claude-code | Model: claude-default
