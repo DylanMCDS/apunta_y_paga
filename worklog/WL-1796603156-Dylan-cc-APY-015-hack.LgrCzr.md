@@ -13,3 +13,4 @@
 - 1796603174 | CLAIMED | Dylan-cc | heartbeat; lease until 1796605874 | Harness: claude-code | Model: claude-default
 - 1796603292 | BLOCKED | Dylan-cc | git push origin feat/apy-015 needs approval (denied in this session); commit done locally, 24 tests green; pending: push, PR, uak done | Harness: claude-code | Model: claude-default
 - 1796603328 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/9; evidence: uv run pytest -q app/tests/test_cobros.py: 8 passed. docs/evidence/codi-charge.md exists but the REAL CoDi charge is PENDING for Dylan (no pey credentials) · red at c036471: E   assert [] == [1, 2]; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796603348 | REVIEW | Dylan-cc2 | review; approve; SHA c17f33d29dd1f94388758ff279e5c5be65e46ecb; reviewer Dylan-cc2 (checks unknown) | Harness: claude-code | Model: claude-default
