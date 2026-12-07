@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; worker-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <link rel="icon" href="data:,">
+  <title>Prueba de cámara ArUco</title>
+  <style>
+    :root { color-scheme: dark; font: 100% / 1.5 system-ui, sans-serif; }
+    body { max-width: 48rem; margin: 1.5rem auto; padding: 0 1rem; background: #142019; color: #f4f7f4; }
+    h1 { line-height: 1.2; }
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    button { padding: 0.65rem 0.9rem; min-height: 44px; font: inherit; cursor: pointer; }
+    a { color: #a1f4bd; }
+    #preview { position: relative; background: #080c09; }
+    video { display: block; width: 100%; height: auto; }
+    canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  </style>
+  <script type="module" src="./camera.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Prueba de cámara ArUco</h1>
+    <p>Apunta la cámara trasera al <a href="./marcador-4.png">marcador de prueba (ID 4)</a>. La cámara se procesa en este dispositivo.</p>
+    <div class="controls">
+      <button id="camera" type="button">Iniciar cámara</button>
+      <button id="measure" type="button" disabled>Medir durante 10 s</button>
+    </div>
+    <p id="status" role="status">Cámara apagada.</p>
+    <div id="preview" hidden>
+      <video muted playsinline aria-label="Vista de la cámara"></video>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <p id="detected">Marcadores detectados: —</p>
+    <p id="measurement" role="status">Medición pendiente.</p>
+    <noscript>Activa JavaScript para usar el detector.</noscript>
+  </main>
+</body>
+</html>
