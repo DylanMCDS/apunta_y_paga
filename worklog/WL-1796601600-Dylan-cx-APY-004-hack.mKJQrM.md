@@ -10,3 +10,4 @@
 
 ## History
 - 1796601600 | CLAIMED | Dylan-cx | claim; next: read the OpenAPI spec and fill the endpoint/field table in `docs/spikes/pey-codi.md`. | Harness: unknown | Model: unknown
+- 1796601706 | CLAIMED | Dylan-cx | heartbeat; lease until 1796604406 | Harness: cursor | Model: gpt-6.2-sol
