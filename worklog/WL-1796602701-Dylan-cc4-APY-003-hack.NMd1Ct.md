@@ -44,3 +44,4 @@
 - 1796660311 | CLAIMED | Dylan-cc | checkpoint; next: Human/session with npm+push permission: install deps, push, run tests, recapture, critic, uak done | Harness: claude-code | Model: claude-default
 - 1796660706 | CLAIMED | Dylan-cc | checkpoint; next: Session with npm permission: install, test, recapture, critic, uak done | Harness: claude-code | Model: claude-default
 - 1796660710 | BLOCKED | Dylan-cc | npm ci --prefix web requires approval; no node_modules (three, playwright) available | Harness: claude-code | Model: claude-default
+- 1796660714 | BLOCKED | Dylan-cc | handoff; next: Session with npm permission: install, test, recapture, critic, uak done | Harness: claude-code | Model: claude-default
