@@ -1,12 +1,12 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: reject b606874 fixed at 0707268, done accepted
+- Done: uv run pytest -q app/tests/test_whatsapp.py exit 0 (6 passed); port.py in scope per Dylan decision #293; web/src/features/mesa unchanged since critic SHIP b606874 · red at ccfe1b9: E   assert 404 == 200
 - Decision: port.py uses mesa.join; --no-ui (backend only)
 - Why: reviewer reject items
 - Failing: none
 - Commands: uv run pytest -q app; npm --prefix web test -- src/features/mesa; npm --prefix web run build
-- Next: await review; APY-013 still needs critic SHIP on f333ffb
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/16; run .uak/bin/smoke
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -67,3 +67,4 @@
 - 1796681914 | REVIEW | Dylan-cx | review; reject; SHA 0707268d56cc28bbc6a8452b9c9917509b833225; reviewer Dylan-cx; cause protocol (checks unknown) | Harness: codex | Model: codex-default
 - 1796681999 | REVIEW | Dylan | pending decision APY-010-1796681999; option: Allow app/services/whatsapp/port.py (APY-023, integrated) in APY-010 scope: WhatsApp join reuses mesa.join so it publishes participante_unido; Why: Reviewer reject b606874 required it; removes duplicated join logic; no live claim holds the file | Harness: codex | Model: gpt-6.2-sol
 - 1796682089 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796696489 | Harness: claude-code | Model: claude-default
+- 1796682128 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: uv run pytest -q app/tests/test_whatsapp.py exit 0 (6 passed); port.py in scope per Dylan decision #293; web/src/features/mesa unchanged since critic SHIP b606874 · red at ccfe1b9: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
