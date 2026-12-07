@@ -1,12 +1,12 @@
 # worklog/WL-1796602701-Dylan-cc4-APY-003-hack.NMd1Ct.md · APY-003
 
 ## Live summary
-- Done: critic fixes committed and pushed (215fddb)
-- Decision: no SHIP claimed
-- Why: npm ci denied again, no node_modules
-- Failing: vitest: not found (127)
-- Commands: npm ci --prefix web && bash .uak/bin/q npm --prefix web test; Playwright 1280/390 reduced motion; design-critic; uak done APY-003 --pr .../pull/18
-- Next: session with npm permission
+- Done: deps installed; found three/@types/three undeclared in package.json, added + pushed f9b0bad; web test+build+health pytest green
+- Decision: no SHIP claimed, no recapture
+- Why: playwright/python commands need approval in this session
+- Failing: none in tests; build failed before three was declared
+- Commands: start vite on 8131; Playwright 1280x720 and 390x844 reduced motion into .uak-shots/APY-003/; design-critic -> critic.txt; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18
+- Next: session allowed to run Playwright: recapture, critic, uak done
 
 ## History
 - 1796602701 | CLAIMED | Dylan-cc4 | claim; next: run `/uak-design-lock` and send Dylan the 3 direction screenshots. | Harness: unknown | Model: unknown
@@ -49,3 +49,4 @@
 - 1796660723 | AVAILABLE | Dylan-cc | checkpoint; next: session with npm permission | Harness: claude-code | Model: claude-default
 - 1796661065 | CLAIMED | Dylan-cc | claim; next: session with npm permission | Harness: codex | Model: gpt-6.2-sol
 - 1796661100 | CLAIMED | Dylan-cc | heartbeat; lease until 1796663800 | Harness: claude-code | Model: claude-default
+- 1796661142 | CLAIMED | Dylan-cc | checkpoint; next: session allowed to run Playwright: recapture, critic, uak done | Harness: claude-code | Model: claude-default
