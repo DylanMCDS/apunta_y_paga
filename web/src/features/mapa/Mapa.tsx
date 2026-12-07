@@ -51,9 +51,8 @@ const LEGEND = (Object.keys(ESTADO_LABEL) as EstadoMesa[]).map((e) => ({ label: 
 function detalle(m: MesaApi): string | undefined {
   if (m.estado === "libre") return undefined;
   if (m.estado === "pagado") return "liquidada";
-  const n = m.participantes.length;
-  const gente = n ? `${n} ${n === 1 ? "persona" : "personas"}` : undefined;
-  return [gente, m.total_cents ? pesos(m.total_cents) : undefined].filter(Boolean).join(" · ") || undefined;
+  // short enough for the 116-wide label pill: the head count lives in the panel
+  return m.total_cents ? pesos(m.total_cents) : undefined;
 }
 
 function partes(m: MesaApi): Parte[] {
