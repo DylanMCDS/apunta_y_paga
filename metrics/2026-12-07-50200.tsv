@@ -1,27 +1,27 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	150
+#sum		fail	151
 #sum	plan	ok	3
 #sum	lint	ok	2
-#sum	next	ok	7
+#sum	next	ok	8
 #sum	start	ok	1
 #sum	hook-digest	ok	1
 #sum	register-reviewer	ok	1
 #sum	claim	ok	4
 #sum	inbox	ok	5
 #sum	hook-next	ok	5
-#sum	hook-inbox	ok	20
+#sum	hook-inbox	ok	23
 #sum	hook-pr-sync	ok	4
 #sum	hook-status	ok	8
 #sum	hook-heartbeat	ok	4
 #sum	map	ok	2
 #sum	red	fail	2
-#sum	status	ok	2
+#sum	status	ok	5
 #sum	bb	ok	3
 #sum	red	ok	1
 #sum	decision	ok	1
-#sum	done	ok	2
+#sum	done	ok	3
 #sum	wait	ok	3
-#sum	review	ok	2
+#sum	review	ok	3
 #sum	checkpoint	ok	1
 #sum	merge	fail	1
 #sum	deploy	ok	1
@@ -30,18 +30,9 @@
 #sum	merge	ok	1
 #sum	msg	ok	1
 #sum	review	fail	1
-1796601807	status	APY-007	0	-	1826	Dylan-cc3	claude-code
-1796601808	done	APY-001	3	ui-shots-missing	776	Dylan-cc	claude-code
-1796601811	next	-	0	-	459	Dylan-cx2	codex
-1796601812	hook-inbox	-	0	-	387	Dylan-cx2	cursor
-1796601813	status	APY-007	1	-	130	Dylan-cc3	claude-code
-1796601814	done	APY-001	0	-	3360	Dylan-cc	claude-code
-1796601814	hook-inbox	-	0	-	433	Dylan-cc	claude-code
-1796601818	hook-inbox	-	0	-	374	Dylan-cx	cursor
-1796601818	review	APY-006	0	-	709	Dylan-cc	claude-code
-1796601820	status	APY-006	0	-	1675	Dylan-cc	claude-code
-1796601821	status	APY-007	0	-	473	Dylan-cx2	codex
-1796601822	timeline	APY-007	1	-	225	Dylan-cx2	codex
+#sum	done	fail	1
+#sum	status	fail	1
+#sum	timeline	fail	1
 1796601823	merge	APY-006	3	-	1160	Dylan-cc	claude-code
 1796601824	review	APY-007	3	conflict	725	Dylan-cc3	claude-code
 1796601829	msg	-	0	-	1854	Dylan-cc3	claude-code
@@ -5030,3 +5021,15 @@
 1796671181	hook-inbox	-	0	-	52785	Dylan-cx	codex
 1796671181	board	-	0	-	1026	-	cursor
 1796671254	pace	-	0	-	30	-	cursor
+1796671844	board	-	0	-	1309	-	cursor
+1796671846	digest	-	0	-	1286	Dylan	cursor
+1796671848	dash	-	0	-	2558	-	cursor
+1796671852	pace	-	0	-	30	-	cursor
+1796671869	board	-	0	-	1044	-	cursor
+1796671879	status	APY-014	0	-	1731	Dylan	cursor
+1796671880	status	APY-012	0	-	1201	Dylan	cursor
+1796671882	digest	-	0	-	1101	Dylan	cursor
+1796671972	pace	-	0	-	32	-	cursor
+1796672092	pace	-	0	-	30	-	cursor
+1796672212	pace	-	0	-	32	-	cursor
+1796672397	pace	-	0	-	29	-	cursor
