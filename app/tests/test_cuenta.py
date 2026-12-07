@@ -1,0 +1,72 @@
+"""APY-013: POST /sesiones/{id}/pedir-cuenta (split + tip). Fake data only (demo_data)."""
+
+from datetime import UTC, datetime
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.pool import StaticPool
+from sqlmodel import Session, SQLModel, create_engine
+
+from app import db
+from app.main import app
+from app.routers import cuenta
+from app.services import realtime
+
+
+@pytest.fixture
+def env():
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+    SQLModel.metadata.create_all(engine)
+    with Session(engine) as s:
+        s.add(db.NegocioT(id=1, nombre="El Fogón", giro="taqueria"))
+        s.add(db.LugarT(id=4, negocio_id=1, nombre="Mesa 4", plano_x=1, plano_y=1))
+        s.add(db.SesionT(id=1, lugar_id=4, estado="ABIERTA", abierta_en=datetime.now(UTC)))
+        s.add(db.ProductoT(id=1, negocio_id=1, nombre="Taco", tipo="plato", precio_base=9200))
+        for i, tel in ((1, "+5215500000001"), (2, "+5215500000002")):
+            s.add(db.ClienteT(id=i, telefono_e164=tel, verificado_en=datetime.now(UTC)))
+        s.commit()
+        s.add(db.ParticipanteT(id=1, sesion_id=1, cliente_id=1))
+        s.add(db.ParticipanteT(id=2, sesion_id=1, cliente_id=2))
+        s.add(db.CargoT(sesion_id=1, producto_id=1, cantidad=2, precio_unitario_congelado=9200))
+        s.commit()
+
+    def override():
+        with Session(engine) as s:
+            yield s
+
+    app.dependency_overrides[cuenta.get_session] = override
+    yield engine
+    app.dependency_overrides.clear()
+
+
+def pedir(body=None, sesion=1):
+    return TestClient(app).post(f"/sesiones/{sesion}/pedir-cuenta", json=body)
+
+
+def test_pedir_cuenta_moves_session_to_cuenta_pedida(env):
+    sub = realtime.subscribe("negocio:1")
+    try:
+        r = pedir({"propina_pct": 10})
+        assert r.status_code == 200
+        with Session(env) as s:
+            sesion = s.get(db.SesionT, 1)
+            assert sesion.estado == "CUENTA_PEDIDA" and sesion.propina_pct == 10
+        event = sub.queue.get_nowait()
+        assert event["tipo"] == "cuenta_pedida" and event["topic"] == "negocio:1"
+    finally:
+        sub.close()
+
+
+def test_split_two_with_10pct_tip_gives_101_20_each(env):
+    body = pedir({"propina_pct": 10}).json()
+    assert body["total"] == 18400 and body["propina"] == 1840
+    assert sorted(body["partes"].values()) == [10120, 10120]
+    assert sum(body["partes"].values()) == 20240
+
+
+def test_second_request_is_refused(env):
+    assert pedir({"propina_pct": 10}).status_code == 200
+    assert pedir({"propina_pct": 10}).status_code == 409
+    assert pedir(sesion=99).status_code == 404
