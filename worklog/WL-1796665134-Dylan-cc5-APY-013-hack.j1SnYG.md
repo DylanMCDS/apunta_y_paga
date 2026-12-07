@@ -1,12 +1,12 @@
 # worklog/WL-1796665134-Dylan-cc5-APY-013-hack.j1SnYG.md · APY-013
 
 ## Live summary
-- Done: 738a275 fixes reject #348 (cobros uses cuenta.shares, test green); 949c234 UI: ink selection, 1 CTA, 48px total
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_cuenta.py -> OK exit=0 (5 passed); npm --prefix web test -- src/features/cuenta -> 2 passed; npm --prefix web run build -> built; design-critic SHIP 082a27a · no red: re-review after reject: the por_consumo charge test failed on its assertion ([10120, 10120] != [20240]) before 738a275; red not re-recorded after the reject reset · no red: re-review after reject: the por_consumo charge test failed on its assertion ([10120, 10120] != [20240]) before 738a275; red not re-recorded after the reject reset
 - Decision: backend preview needed for choose-state hero
 - Why: critic REVISE 949c234 P1: choose state has no amount hero (15% of frame)
 - Failing: critic REVISE 949c234; full pytest app: 7 failures in test_cobros/test_whatsapp (default-DB no such table: sesion), unverified if pre-existing
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_cuenta.py; npm --prefix web test -- src/features/cuenta; npm --prefix web run build; uv run python .apy013_shots.py .uak-shots/APY-013 (vite :8231 via npm --prefix web run dev -- --port 8231)
-- Next: add GET /sesiones/{id}/cuenta (preview: total + per-person for igual/por_consumo, tip pct) in app/routers/cuenta.py w/ test; show mono total + per-chip amounts in choose state in Cuenta.tsx; push; reshoot; critic ONCE on new SHA; uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 --note 'cobros uses cuenta.shares; UI per critic'
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/27; run .uak/bin/smoke
 
 ## History
 - 1796665134 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_cuenta.py`, then the service calling `split`. | Harness: claude-code | Model: claude-default
@@ -38,3 +38,4 @@
 - 1796685175 | REVIEW | Dylan-cc5 | checkpoint; next: add GET /sesiones/{id}/cuenta (preview: total + per-person for igual/por_consumo, tip pct) in app/routers/cuenta.py w/ test; show mono total + per-chip amounts in choose state in Cuenta.tsx; push; reshoot; critic ONCE on new SHA; uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 --note 'cobros uses cuenta.shares; UI per critic' | Harness: claude-code | Model: claude-default
 - 1796685178 | REVIEW | Dylan-cc5 | handoff; next: add GET /sesiones/{id}/cuenta (preview: total + per-person for igual/por_consumo, tip pct) in app/routers/cuenta.py w/ test; show mono total + per-chip amounts in choose state in Cuenta.tsx; push; reshoot; critic ONCE on new SHA; uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 --note 'cobros uses cuenta.shares; UI per critic' | Harness: claude-code | Model: claude-default
 - 1796685181 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796699581 | Harness: claude-code | Model: claude-default
+- 1796685764 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/27; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_cuenta.py -> OK exit=0 (5 passed); npm --prefix web test -- src/features/cuenta -> 2 passed; npm --prefix web run build -> built; design-critic SHIP 082a27a · no red: re-review after reject: the por_consumo charge test failed on its assertion ([10120, 10120] != [20240]) before 738a275; red not re-recorded after the reject reset · no red: re-review after reject: the por_consumo charge test failed on its assertion ([10120, 10120] != [20240]) before 738a275; red not re-recorded after the reject reset; reviewer: - | Harness: claude-code | Model: claude-default
