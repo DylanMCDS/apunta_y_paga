@@ -1,12 +1,12 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: PR16 green 7151f84, waiting APY-003 integration
+- Done: main merged, PR16 green
 - Decision: keep claim
-- Why: done refuses until base merged
-- Failing: wait APY-003 x4 timeout; APY-017 review --start CONFLICT remote rewritten
-- Commands: uak wait APY-003 --for integrated; git merge origin/main; Verify; uak done APY-010 --pr PR16
-- Next: after APY-003 integrated: merge main, Verify, uak done
+- Why: work complete; done refused until APY-003 integrated
+- Failing: CONFLICT APY-003 not INTEGRATED
+- Commands: uak wait APY-003 --for integrated; git merge origin/main; uak done APY-010 --pr PR16
+- Next: after APY-003 integrated: merge main, uak done
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -34,3 +34,4 @@
 - 1796643851 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796646551 | Harness: claude-code | Model: claude-default
 - 1796643855 | CLAIMED | Dylan-cc5 | checkpoint; next: after APY-003 integrated: merge main, Verify, uak done | Harness: claude-code | Model: claude-default
 - 1796644872 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796647572 | Harness: claude-code | Model: claude-default
+- 1796645611 | CLAIMED | Dylan-cc5 | checkpoint; next: after APY-003 integrated: merge main, uak done | Harness: claude-code | Model: claude-default

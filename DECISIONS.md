@@ -55,3 +55,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796641735 | APY-017 | tree identical to origin 7fdd61e; git merge/pull denied in session | Why: local/remote diverged merge commits only
 - 1796642858 | APY-011 | release: blocked on APY-003 INTEGRATED (changes requested, David) | Why: uak done refuses until APY-003 merged
 - 1796643855 | APY-010 | keep claim | Why: done refuses until base merged
+- 1796645611 | APY-010 | keep claim | Why: work complete; done refused until APY-003 integrated
