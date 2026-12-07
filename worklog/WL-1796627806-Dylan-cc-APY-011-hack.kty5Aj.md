@@ -1,12 +1,12 @@
 # worklog/WL-1796627806-Dylan-cc-APY-011-hack.kty5Aj.md · APY-011
 
 ## Live summary
-- Done: critic SHIP, pushed f49fb48; reviewed APY-017 (verify green, approve blocked by remote HEAD mismatch, asked author)
-- Decision: keep claim, waiting APY-003 INTEGRATED
+- Done: all criteria green, critic SHIP, pushed f49fb48
+- Decision: release: blocked on APY-003 INTEGRATED (changes requested, David)
 - Why: uak done refuses until APY-003 merged
 - Failing: none
-- Commands: uak wait APY-003 --for integrated; wt pr; uak done APY-011 --pr URL --evidence ...
-- Next: after APY-003 INTEGRATED: open PR, uak done; then approve APY-017 once author pushes
+- Commands: wt pr; uak done APY-011 --pr URL --evidence ...
+- Next: when APY-003 INTEGRATED: open PR from feat/apy-011, uak done
 
 ## History
 - 1796627806 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_mapa.py`, then `GET /negocio/mapa` from the seed shape.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -25,3 +25,4 @@
 - 1796640378 | CLAIMED | Dylan-cc | checkpoint; next: after APY-003 INTEGRATED: open PR, uak done; then approve APY-017 once author pushes | Harness: claude-code | Model: claude-default
 - 1796641627 | CLAIMED | Dylan-cc | heartbeat; lease until 1796644327 | Harness: claude-code | Model: claude-default
 - 1796642822 | CLAIMED | Dylan-cc | heartbeat; lease until 1796645522 | Harness: claude-code | Model: claude-default
+- 1796642858 | CLAIMED | Dylan-cc | checkpoint; next: when APY-003 INTEGRATED: open PR from feat/apy-011, uak done | Harness: claude-code | Model: claude-default
