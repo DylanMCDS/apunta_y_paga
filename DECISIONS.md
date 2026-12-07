@@ -108,3 +108,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796680714 | APY-013 | equal split only; fixed critic P1s (chip, hero, badge, copy) | Why: critic FIX rounds were real
 - 1796681099 | APY-010 | port.py uses mesa.join; --no-ui (backend only) | Why: reviewer reject items
 - 1796681172 | APY-013 | stop spending on critic | Why: critic cannot write critic.txt (Bash denied for subagents); last provisional FIX: hero ~20% of 1280 frame, accent missing on hero
+- 1796682249 | APY-013 | no-red done flag needed (red lost on release) | Why: Dylan asked SHIP before delivery
