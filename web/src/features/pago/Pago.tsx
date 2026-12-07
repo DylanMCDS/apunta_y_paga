@@ -110,13 +110,13 @@ function SampleQR() {
   const corner = (x: number, y: number) => (
     <g key={`f${x}-${y}`}>
       <rect x={x} y={y} width="7" height="7" />
-      <rect x={x + 1} y={y + 1} width="5" height="5" fill="#fff" />
+      <rect x={x + 1} y={y + 1} width="5" height="5" fill="#fff" /> {/* design-lint: ok · a QR must be pure black on white to scan in any theme */}
       <rect x={x + 2} y={y + 2} width="3" height="3" />
     </g>
   );
   return (
     <svg viewBox="0 0 21 21" role="img" aria-label="Código QR de CoDi (muestra)" className="size-28 rounded-lg bg-white p-1.5" shapeRendering="crispEdges">
-      <g fill="#000">
+      <g fill="#000"> {/* design-lint: ok · a QR must be pure black on white to scan in any theme */}
         {cells}
         {corner(0, 0)}
         {corner(14, 0)}
