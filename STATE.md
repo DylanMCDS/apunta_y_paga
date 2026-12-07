@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796678256
+Updated: 1796679048
 AVAILABLE: APY-020 
 CLAIMED: APY-011 APY-013 APY-022 
 BLOCKED: -
@@ -20,11 +20,11 @@ APY-027 | REVIEW | sebastian-1 | until 1796692656
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796674635 | APY-026 | SPAStaticFiles falls back to index.html on 404 except api/ and assets/ | Why: deep links 404'd on built app; missing chunks must not get HTML
 - 1796675541 | APY-021 | hero = cropped real Cobrar capture (mocked map, fake camera, stub detector); numbers only from IDEA §10 (sunday ~10-15 min, CoDi 21 M) | Why: landing need
 - 1796675847 | APY-021 | landing uses only scale sizes 48/20/16/14; design-lint 6 sizes (pass). Earlier diagnosis (catalogo) was wrong: the landing's text-xl/2xl was the 7th size |
 - 1796677303 | deadline decision/APY-018-1796675788/1796676688 | REVERSIBLE_AND_LOG | Option: waive red: tests and code landed together in an earlier session; the 6 new tests were 
 - 1796678107 | APY-027 | follow-up of APY-012 by sebastian-1: Idempotent order confirm: re-confirming the same order must not double cargos (seeded Mesa 4 goes 18400 -> 36800) | Wh
+- 1796679048 | APY-028 | follow-up of APY-026 by sebastian-2: Demo boot: when SEED_DEMO is set, lifespan seeds the Mesa 4 demo session (Ana, Luis, the 184.00 order) so a fresh depl
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

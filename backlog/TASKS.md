@@ -68,3 +68,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Acceptance:**
   - Idempotent order confirm: re-confirming the same order must not double cargos (seeded Mesa 4 goes 18400 -> 36800)
 - **Verify:** `uv run pytest -q app/tests/test_cargos.py && npm --prefix web test -- src/features/catalogo && npm --prefix web run build`
+
+## APY-028 · Demo boot: when SEED_DEMO is set, lifespan seeds the Mesa 4 demo session (Ana, Luis, the 184.00 order) so a fresh deploy has an open bill (follow-up of APY-026)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** APY-026
+- **Follow-up of:** APY-026
+- **Paths:** pyproject.toml, uv.lock, app/__init__.py, app/main.py, app/config.py, app/routers/__init__.py, app/services/__init__.py, app/tests/__init__.py, app/tests/test_health.py, web/package.json, web/package-lock.json, web/index.html, web/vite.config.ts, web/tsconfig.json, web/tsconfig.app.json, web/tsconfig.node.json, web/eslint.config.js, web/src/main.tsx, web/src/App.tsx, web/src/index.css, web/src/lib/api.ts, web/src/lib/api.test.ts, web/src/lib/realtime.ts, web/src/test/, .env.example, Dockerfile, .dockerignore, render.yaml, .github/workflows/, .uak/bin/smoke-project, .gitignore
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - Demo boot: when SEED_DEMO is set, lifespan seeds the Mesa 4 demo session (Ana, Luis, the 184.00 order) so a fresh deploy has an open bill
+- **Verify:** `uv run pytest -q app/tests/test_health.py && npm --prefix web ci && npm --prefix web test && npm --prefix web run build && test -s render.yaml && test -s Dockerfile`
