@@ -74,7 +74,7 @@ export function VenueStage({
   };
 
   return (
-    <div ref={host} role="group" aria-label="Mapa del local" data-stage="three" className={className} style={{ position: "relative", width: "100%", aspectRatio: "16 / 10" }}>
+    <div ref={host} role="group" aria-label="Mapa del local" data-stage="three" className={className} style={{ position: "relative", width: "100%", aspectRatio: "16 / 10", maxHeight: "calc(100svh - 330px)", minHeight: 260 }}>
       {mesas.map((m) => {
         const pos = labels[m.lugar_id];
         if (!pos) return null;
@@ -88,7 +88,7 @@ export function VenueStage({
             onClick={() => onSelect?.(m.lugar_id)}
             onKeyDown={key(m.lugar_id)}
             className={`absolute -translate-x-1/2 -translate-y-full rounded-lg border bg-[var(--surface)] text-[var(--text)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--text)] ${sel ? "border-[var(--text)]" : "border-[var(--line)]"} ${m.estado === "cuenta" ? "aya-blink" : ""}`}
-            style={{ left: `${pos.left}%`, top: `${pos.top}%`, marginTop: -14 }}
+            style={{ left: `${pos.left}%`, top: `${pos.top}%`, marginTop: -3 }}
           >
             <span className="hidden px-2.5 py-1 text-xs leading-tight md:block">
               <span className="flex items-center gap-1.5 font-semibold">
@@ -169,11 +169,11 @@ function mount(
 
   const stateM: Record<string, import("three").MeshLambertMaterial> = {};
   for (const [estado, v] of Object.entries(ESTADO_VAR)) stateM[estado] = mat(v) as import("three").MeshLambertMaterial;
-  const selM = new T.LineBasicMaterial({ color: token("--text") });
+  const selM = new T.LineBasicMaterial({ color: token("--text"), depthTest: false });
   selM.userData.cssVar = "--text";
   mats.push(selM);
 
-  type Table = { id: number; group: import("three").Group; top: import("three").Mesh; ring: import("three").LineSegments; phase: number };
+  type Table = { id: number; group: import("three").Group; top: import("three").Mesh; ring: import("three").LineLoop; phase: number };
   let tables: Table[] = [];
   const tablesRoot = new T.Group();
   world.add(tablesRoot);
@@ -193,10 +193,17 @@ function mount(
         [x + TW - 3, y + TD + 3],
       ])
         stool(sx, sz, wallM, g);
-      const eg = new T.EdgesGeometry(new T.BoxGeometry(TW + 3, 5.2, TD + 3));
+      // selection outline: rectangle on the floor traced from the table footprint (+1.5 margin)
+      const pad = 1.5;
+      const eg = new T.BufferGeometry().setFromPoints([
+        new T.Vector3(x - pad, 0.6, y - pad),
+        new T.Vector3(x + TW + pad, 0.6, y - pad),
+        new T.Vector3(x + TW + pad, 0.6, y + TD + pad),
+        new T.Vector3(x - pad, 0.6, y + TD + pad),
+      ]);
       geos.push(eg);
-      const ring = new T.LineSegments(eg, selM);
-      ring.position.set(x + TW / 2, 2.6, y + TD / 2);
+      const ring = new T.LineLoop(eg, selM);
+      ring.renderOrder = 10;
       g.add(ring);
       tablesRoot.add(g);
       return { id: m.lugar_id, group: g, top, ring, phase: i * 0.9 };
@@ -235,8 +242,10 @@ function mount(
     const out: Record<number, { left: number; top: number }> = {};
     for (const m of live.current.mesas) {
       const { x, y } = planXY(m);
-      v.set(x + TW / 2, 6, y + TD / 2).applyMatrix4(world.matrixWorld).project(cam);
-      out[m.lugar_id] = { left: ((v.x + 1) / 2) * 100, top: ((1 - v.y) / 2) * 100 };
+      v.set(x + TW / 2, 5, y + TD / 2).applyMatrix4(world.matrixWorld).project(cam);
+      const left = ((v.x + 1) / 2) * 100;
+      v.set(x, 5, y).applyMatrix4(world.matrixWorld).project(cam); // back vertex: label sits above the tabletop
+      out[m.lugar_id] = { left, top: ((1 - v.y) / 2) * 100 };
     }
     setLabels(out);
   }
