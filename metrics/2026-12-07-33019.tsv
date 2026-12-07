@@ -2,6 +2,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796615253	next	-	0	-	10888	-	claude-code
 1796615280	status	-	0	-	12934	-	claude-code
 1796615393	status	APY-003	0	-	13835	-	claude-code
@@ -32,3 +33,8 @@
 1796618172	status	APY-003	0	-	7562	-	claude-code
 1796618220	review	APY-015	0	-	15303	David	claude-code
 1796618719	wait	APY-003	4	-	541540	David	claude-code
+1796618748	status	APY-003	0	-	20973	-	claude-code
+1796618755	status	APY-003	0	-	6845	-	claude-code
+1796618882	merge	APY-015	2	no-identity	418	-	other
+1796619073	merge	APY-015	0	-	41774	David	claude-code
+1796619077	dash	-	1	-	1302474	-	claude-code
