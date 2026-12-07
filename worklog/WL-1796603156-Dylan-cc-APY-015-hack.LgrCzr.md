@@ -1,12 +1,12 @@
 # worklog/WL-1796603156-Dylan-cc-APY-015-hack.LgrCzr.md · APY-015
 
 ## Live summary
-- Done: verified phone + same-day via 3bc35a6 fields; 10 tests green at d3733fb; reviews APY-008, APY-023 approved
-- Decision: real CoDi evidence left to Dylan
-- Why: no pey credentials
-- Failing: reject by Dylan-cx2 d3733fb: codi-charge.md real charge pending
-- Commands: uv run pytest -q app/tests/test_cobros.py
-- Next: wait for Dylan to fill docs/evidence/codi-charge.md or uak allow; then uak done again
+- Done: Code complete (10 tests). Real CoDi evidence is on the branch: 7d188ee and 36ea1a3 (docs/evidence/codi-charge.md + redacted bank screenshot). Charge 0.10 MXN, method codi_push, created 2026-12-06 21:20, paid ~21:22 America/Mexico_City, pey ref ends K8D1. PR #9.
+- Decision: Evidence is complete; resubmit for review with uak done. Do not wait for more evidence.
+- Why: Dylan completed the pey production charge after the round-3 reject for missing evidence.
+- Failing: -
+- Commands: uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md
+- Next: uak done APY-015 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/9 --evidence 'real CoDi 0.10 MXN paid 2026-12-06 21:22, see docs/evidence/codi-charge.md' --note 'evidence and redacted bank screenshot added after round 3 reject'; then wait for review.
 
 ## History
 - 1796603156 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_cobros.py` with the APY-002 Fake, then `client.py` from `docs/spikes/pey-codi.md` (or the OpenAPI spec if the spike is pending). | Harness: claude-code | Model: claude-default
@@ -30,3 +30,4 @@
 - 1796610895 | REVIEW | Dylan-cc | heartbeat; lease until 1796625295 | Harness: claude-code | Model: claude-default
 - 1796612697 | REVIEW | Dylan-cc | heartbeat; lease until 1796627097 | Harness: codex | Model: codex-default
 - 1796612701 | REVIEW | Dylan-cc | heartbeat; lease until 1796627101 | Harness: claude-code | Model: claude-default
+- 1796615894 | REVIEW | Dylan-cc | checkpoint; next: uak done APY-015 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/9 --evidence 'real CoDi 0.10 MXN paid 2026-12-06 21:22, see docs/evidence/codi-charge.md' --note 'evidence and redacted bank screenshot added after round 3 reject'; then wait for review. | Harness: claude-code | Model: claude-default
