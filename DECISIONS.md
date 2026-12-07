@@ -44,3 +44,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796626019 | APY-010 | Waiting APY-003 merge; it was rejected by Dylan-cx2 (needs owner fix) | Why: done refuses until APY-003 INTEGRATED
 - 1796627904 | APY-011 | serve both /x and /api/x paths; poll-drain relay for cross-thread publish | Why: web api.ts prefixes /api; spec names bare paths
 - 1796627919 | APY-008 | Skipped APY-010 because Dylan-cc5 holds it. Handing off at critical pace. | Why: APY-017 submitted SHA bcd9f74 differs from remote branch tip 7fdd61e.
+- 1796629041 | APY-010 | release while APY-003 (rejected, David) unmerged | Why: done refuses until APY-003 INTEGRATED; 9 min wait timed out
