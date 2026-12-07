@@ -1,12 +1,12 @@
 # worklog/WL-1796657668-Dylan-cc2-APY-018-hack.vRj7lo.md · APY-018
 
 ## Live summary
-- Done: server paid share (ticket mi_parte, mi-cobro) 4f4f4d9; pago reads API, no amount params c7c139e; critic round 3 applied; 4 shots recaptured
+- Done: e0a6915: pytest app/tests/test_ticket.py 7 passed; vitest src/features/pago passed; web build OK; design-lint PASS; design-critic SHIP e0a6915. New GET /sesiones/{id}/mi-cobro?participante_id=N and ticket mi_parte (plain dicts, no schema change). Known gap: table total sums PAGADO cobros only (partial while table is partly paid). · no red: red not recorded: an earlier session committed tests and code together on feat/apy-018 before any uak red; the 6 tests added today (paid share, mi-cobro, demo badge/folio, copy link, sample QR label, server amount) were each seen failing on their assertion first but not recorded
 - Decision: red still not recorded (logged); no uak done
 - Why: awaiting design-critic and human decision on red
 - Failing: none
 - Commands: Verify OK on c7c139e
-- Next: design-critic review of c7c139e
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/20; run .uak/bin/smoke
 
 ## History
 - 1796657668 | CLAIMED | Dylan-cc2 | claim; next: write `app/tests/test_ticket.py`, then the page against the APY-002 cobro fixture.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -23,3 +23,4 @@
 - 1796673089 | CLAIMED | sebastian-1 | checkpoint; next: design-critic re-review of 05884c3, then decision on red | Harness: unknown | Model: unknown
 - 1796673301 | CLAIMED | sebastian-1 | checkpoint; next: design-critic re-review of d8e52bf | Harness: unknown | Model: unknown
 - 1796673471 | CLAIMED | sebastian-1 | checkpoint; next: design-critic review of c7c139e | Harness: unknown | Model: unknown
+- 1796673578 | REVIEW | sebastian-1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/20; evidence: e0a6915: pytest app/tests/test_ticket.py 7 passed; vitest src/features/pago passed; web build OK; design-lint PASS; design-critic SHIP e0a6915. New GET /sesiones/{id}/mi-cobro?participante_id=N and ticket mi_parte (plain dicts, no schema change). Known gap: table total sums PAGADO cobros only (partial while table is partly paid). · no red: red not recorded: an earlier session committed tests and code together on feat/apy-018 before any uak red; the 6 tests added today (paid share, mi-cobro, demo badge/folio, copy link, sample QR label, server amount) were each seen failing on their assertion first but not recorded; reviewer: - | Harness: unknown | Model: unknown
