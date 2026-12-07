@@ -12,3 +12,4 @@
 - 1796627806 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_mapa.py`, then `GET /negocio/mapa` from the seed shape.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
 - 1796627812 | CLAIMED | Dylan-cc | heartbeat; lease until 1796630512 | Harness: claude-code | Model: claude-default
 - 1796627904 | CLAIMED | Dylan-cc | checkpoint; next: web/src/features/mapa: route.tsx, vitest test, build, screenshots, design-critic | Harness: claude-code | Model: claude-default
+- 1796629088 | CLAIMED | Dylan-cc | heartbeat; lease until 1796631788 | Harness: claude-code | Model: claude-default
