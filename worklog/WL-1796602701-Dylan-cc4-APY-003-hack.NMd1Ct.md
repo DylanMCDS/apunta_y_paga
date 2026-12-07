@@ -1,12 +1,12 @@
 # worklog/WL-1796602701-Dylan-cc4-APY-003-hack.NMd1Ct.md · APY-003
 
 ## Live summary
-- Done: R3 variants built (v1 Paper & ink, v2 Night ledger). Dylan picked both as one design system with light/dark themes. Decision files committed and pushed to feat/apy-003 at 6e387a2 (.uak/design/rounds/R3/{picks.json,OVERRIDE.md,brief.md} and R2 picks.json/OVERRIDE.md).
+- Done: test -s web/DESIGN.md && ls web/public/design-lock/screens/*-1280.png && uak lint exit 0 (LINT_OK); npm test 9/9, build ok; design-critic SHIP ccfe1b9; criteria: DESIGN.md with recipe rows, tokens claro/oscuro + toggle, AppShell/NavBar in lib/ui, App.tsx routes /l/:token /negocio /cobrar /, 3 locked screens at 1280 and 390, es-MX
 - Decision: One design system, two themes: claro=R3 v1 Paper & ink, oscuro=R3 v2 Night ledger. Same layout and isometric 3D venue map (three.js). Only color tokens change. Toggle respects prefers-color-scheme.
 - Why: Dylan chose both R3 variants as themes on 6 Dec 2026 (America/Mexico_City).
 - Failing: -
 - Commands: When Claude quota returns (~00:30 America/Mexico_City): lock web/DESIGN.md, light+dark tokens in web/src/index.css, AppShell+NavBar in web/src/lib/ui/, wrap routes in web/src/App.tsx, 3 locked screens at 1280 and 390 in web/public/design-lock/screens/.
-- Next: Lock DESIGN.md, light+dark tokens, UI kit/shell, and 3 screens (owner map, Cobrar camera, customer table) at 1280 and 390; then uak done. Decision is already in .uak/design/rounds/R3/picks.json on feat/apy-003 (6e387a2).
+- Next: Another agent reviews branch feat/apy-003 (no PR); run .uak/bin/smoke
 
 ## History
 - 1796602701 | CLAIMED | Dylan-cc4 | claim; next: run `/uak-design-lock` and send Dylan the 3 direction screenshots. | Harness: unknown | Model: unknown
@@ -33,3 +33,4 @@
 - 1796617007 | CLAIMED | David | heartbeat; lease until 1796619707 | Harness: unknown | Model: unknown
 - 1796617218 | CLAIMED | David | heartbeat; lease until 1796619918 | Harness: unknown | Model: unknown
 - 1796617284 | CLAIMED | David | pending decision APY-003-1796617284; option: Direction R3 v1+v2 (claro Paper & ink / oscuro Night ledger); Why: Dylan's pick in .uak/design/rounds/R3/picks.json | Harness: unknown | Model: unknown
+- 1796617346 | REVIEW | David | done; PR none; evidence: test -s web/DESIGN.md && ls web/public/design-lock/screens/*-1280.png && uak lint exit 0 (LINT_OK); npm test 9/9, build ok; design-critic SHIP ccfe1b9; criteria: DESIGN.md with recipe rows, tokens claro/oscuro + toggle, AppShell/NavBar in lib/ui, App.tsx routes /l/:token /negocio /cobrar /, 3 locked screens at 1280 and 390, es-MX; reviewer: - | Harness: unknown | Model: unknown
