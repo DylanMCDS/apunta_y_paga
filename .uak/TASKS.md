@@ -151,7 +151,7 @@ P1 items of IDEA.md §4 (voice order, "Pagar mi parte", WhatsApp ticket, N1 comp
 - **Type:** feature
 - **Priority:** P0
 - **Rubric / Spec:** C2 · `IDEA.md` §3
-- **Suggested agent:** Fernando
+- **Suggested agent:** Dylan-cx
 - **Estimate:** 90 min
 - **Depends on:** APY-001, APY-002
 - **Uses contract:** None
@@ -368,7 +368,7 @@ P1 items of IDEA.md §4 (voice order, "Pagar mi parte", WhatsApp ticket, N1 comp
 - **Type:** feature
 - **Priority:** P0
 - **Rubric / Spec:** C5 · `IDEA.md` §4 P0 list ("sign PDF with QR + marker")
-- **Suggested agent:** Sebastian
+- **Suggested agent:** Dylan-cc2
 - **Estimate:** 2 h
 - **Depends on:** APY-001, APY-002, APY-005
 - **Uses contract:** APY-008
