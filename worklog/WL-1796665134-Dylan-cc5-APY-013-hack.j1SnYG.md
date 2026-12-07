@@ -1,12 +1,12 @@
 # worklog/WL-1796665134-Dylan-cc5-APY-013-hack.j1SnYG.md · APY-013
 
 ## Live summary
-- Done: done APY-013 in REVIEW at 082a27a, critic SHIP
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_cuenta.py -> OK exit=0 (6 passed) · no red: test_por_consumo_rounding_never_gives_a_negative_share failed on assert all(v >= 0) before 93d9fdc; red record reset by the reject
 - Decision: cobros.py edit needed for #348
 - Why: bill=charge
 - Failing: none
 - Commands: q uv run pytest -q app/tests/test_cuenta.py
-- Next: wait for review; human to amend Paths for cobros.py
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/27; run .uak/bin/smoke
 
 ## History
 - 1796665134 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_cuenta.py`, then the service calling `split`. | Harness: claude-code | Model: claude-default
@@ -42,3 +42,4 @@
 - 1796685773 | REVIEW | Dylan-cc5 | checkpoint; next: wait for review; human to amend Paths for cobros.py | Harness: claude-code | Model: claude-default
 - 1796685994 | REVIEW | Dylan-cx | review; reject; SHA 082a27ac81c15362af2352b3c0946e37f70784e3; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1796686677 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796701077 | Harness: claude-code | Model: claude-default
+- 1796686701 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/27; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_cuenta.py -> OK exit=0 (6 passed) · no red: test_por_consumo_rounding_never_gives_a_negative_share failed on assert all(v >= 0) before 93d9fdc; red record reset by the reject; reviewer: - | Harness: claude-code | Model: claude-default
