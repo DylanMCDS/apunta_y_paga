@@ -18,3 +18,4 @@
 - 1796683444 | BLOCKED | Dylan-cc5 | handoff; next: human amends Tests or merges PR 28; then confirm /api/health 200 | Harness: claude-code | Model: claude-default
 - 1796683458 | CLAIMED | Dylan-cc5 | Tests amended to none | Harness: claude-code | Model: claude-default
 - 1796683463 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/28; evidence: rg -q '^COPY app/fixtures /src/app/fixtures' Dockerfile && npm --prefix web run build -> exit 0, 'built in 373ms' · no red: config de build: Dockerfile COPY, sin test posible; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796683685 | REVIEW | Dylan-cx | review; approve; SHA 4b07b8698ded9a2f2e3571e3f30c993e0cac76eb; reviewer Dylan-cx (checks unknown) | Harness: codex | Model: codex-default
