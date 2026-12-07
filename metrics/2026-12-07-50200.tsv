@@ -139,6 +139,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -4897,3 +4898,30 @@
 1796665732	hook-pr-sync	APY-012	0	-	1442	Dylan-cx2	codex
 1796665733	hook-status	-	0	-	1101	Dylan-cx2	codex
 1796665794	inbox	-	0	-	946	Dylan-cx2	codex
+1796665828	pace	-	0	-	29	-	cursor
+1796665828	bb	-	0	-	2821	Dylan-cx2	codex
+1796665833	hook-inbox	-	0	-	940	Dylan-cx2	codex
+1796665836	board	-	0	-	1204	-	cursor
+1796665837	digest	-	0	-	1171	Dylan	cursor
+1796665839	dash	-	0	-	2386	-	cursor
+1796665845	pace	-	0	-	31	-	cursor
+1796665865	checkpoint	APY-012	0	-	3148	Dylan-cx2	codex
+1796665869	handoff	APY-012	0	-	3068	Dylan-cx2	codex
+1796665872	release	APY-012	0	-	2999	Dylan-cx2	codex
+1796665874	hook-inbox	-	0	-	1028	Dylan-cx2	codex
+1796665881	board	-	0	-	1082	Dylan-cc5	cursor
+1796665882	status	APY-010	0	-	233	Dylan-cc5	cursor
+1796665883	digest	-	0	-	1063	Dylan-cc5	cursor
+1796665894	status	APY-010	0	-	1303	Dylan-cc5	cursor
+1796665895	status	APY-012	1	-	195	Dylan-cc5	cursor
+1796665904	msg	-	2	error	75	Dylan-cc5	cursor
+1796665905	review	APY-010	3	own-review	974	Dylan-cc5	cursor
+1796665908	inbox	-	0	-	1020	Dylan-cc5	cursor
+1796665909	wait	-	4	-	540574	Dylan-cx	codex
+1796665911	hook-inbox	-	0	-	969	Dylan-cx	codex
+1796665913	next	-	0	-	1154	Dylan-cx	codex
+1796665922	followup	APY-001	0	-	3113	Dylan-cc5	cursor
+1796665965	pace	-	0	-	31	-	cursor
+1796665966	board	-	0	-	1134	-	cursor
+1796665967	pace	-	0	-	32	Dylan-cx2	codex
+1796665968	next	-	0	-	1214	Dylan-cx2	codex
