@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796673620
+Updated: 1796673708
 AVAILABLE: APY-020 APY-021 APY-025 APY-026 
 CLAIMED: APY-011 APY-013 APY-014 APY-022 
 BLOCKED: -
@@ -20,11 +20,11 @@ APY-022 | CLAIMED | David | until 1796624860 (EXPIRED: release --expired --read-
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796672800 | APY-018 | red not recorded: impl predates red, decision logged | Why: human to waive or retroactive red
 - 1796672944 | APY-018 | red not recorded (decision logged); no uak done | Why: human decides waive or retroactive red
 - 1796673089 | APY-018 | red still not recorded (logged); no uak done | Why: awaiting human and design-critic re-review
 - 1796673301 | APY-018 | red still not recorded (logged); no uak done | Why: awaiting design-critic re-review and human decision on red
 - 1796673471 | APY-018 | red still not recorded (logged); no uak done | Why: awaiting design-critic and human decision on red
+- 1796673708 | deadline decision/APY-018-1796672772/1796673672 | BLOCKED_OTHER_TASK | Option: Red not recorded: APY-018 implementation (3161161, 2849a71) predates any red; do not s
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
