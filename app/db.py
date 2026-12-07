@@ -93,6 +93,7 @@ class CobroT(SQLModel, table=True):
     estado: str = "CREADO"
     pey_referencia: str | None = Field(default=None, index=True)
     idempotency_key: str = Field(unique=True)
+    enviado_en: datetime | None = Field(default_factory=datetime.utcnow)  # UTC naive; APY-017 age
 
 
 class EventoPeyT(SQLModel, table=True):
