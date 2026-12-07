@@ -1,10 +1,13 @@
 from typing import Annotated
 
+from anyio import from_thread
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlmodel import Session
 
 from app.routers.webhooks import get_session
+from app.schemas import SesionEstado, WsEvent
+from app.services import realtime
 from app.services.cargos import CargoRefused, confirm_order
 
 router = APIRouter()
@@ -33,4 +36,12 @@ def confirmar_cargos(
         )
     except CargoRefused as error:
         raise HTTPException(status_code=error.status, detail=error.detail) from error
+    event = WsEvent(
+        tipo="cuenta.actualizada",
+        topic=f"sesion:{sesion_id}",
+        sesion_id=sesion_id,
+        estado=SesionEstado.ABIERTA,
+        detalle={"total_cents": total},
+    )
+    from_thread.run_sync(realtime.publish, event.topic, event.model_dump(mode="json"))
     return {"total_cents": total}

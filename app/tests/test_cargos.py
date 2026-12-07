@@ -5,6 +5,7 @@ from sqlmodel import Session, create_engine, select
 from app import db
 from app.main import app
 from app.routers.cargos import get_session
+from app.services import realtime
 from app.services.seed import seed_database
 
 
@@ -102,3 +103,23 @@ def test_rejects_cargo_on_closed_session(catalog):
     assert response.status_code == 409
     with Session(engine) as session:
         assert session.exec(select(db.CargoT)).first() is None
+
+
+def test_confirmed_orders_publish_the_running_total(catalog):
+    client, _, session_id, products = catalog
+    topic = f"sesion:{session_id}"
+    subscription = realtime.subscribe(topic)
+    try:
+        for expected_total in (2800, 5600):
+            response = confirm(client, session_id, {products["Taco al pastor"]: 1})
+            assert response.status_code == 201
+            assert not subscription.queue.empty()
+            assert subscription.queue.get_nowait() == {
+                "tipo": "cuenta.actualizada",
+                "topic": topic,
+                "sesion_id": session_id,
+                "estado": "ABIERTA",
+                "detalle": {"total_cents": expected_total},
+            }
+    finally:
+        subscription.close()
