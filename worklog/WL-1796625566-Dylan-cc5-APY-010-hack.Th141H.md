@@ -51,3 +51,4 @@
 - 1796661256 | BLOCKED | Dylan-cc5 | heartbeat; lease until 1796663956 | Harness: claude-code | Model: claude-default
 - 1796662479 | BLOCKED | Dylan-cc5 | heartbeat; lease until 1796665179 | Harness: claude-code | Model: claude-default
 - 1796662710 | BLOCKED | Dylan-cc | ahead: APY-003 handed in again at 8e11b72 after a reject; APY-010 stands on ccfe1b9: to take in
+- 1796663764 | BLOCKED | Dylan-cc5 | heartbeat; lease until 1796666464 | Harness: claude-code | Model: claude-default
