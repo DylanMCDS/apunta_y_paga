@@ -42,10 +42,12 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
             Por consumo (pronto)
           </Button>
         </div>
-        <SectionHeader title="Propina" />
+        <div className="mt-4">
+          <SectionHeader title="Propina" />
+        </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Propina">
           {PROPINAS.map((p) => (
-            <Button key={p} size="sm" variant={propina === p ? "primary" : "secondary"} aria-pressed={propina === p} disabled={!!cuenta} onClick={() => setPropina(p)}>
+            <Button key={p} size="sm" variant={propina === p ? "primary" : "secondary"} aria-pressed={propina === p} disabled={!!cuenta} className={propina === p ? "disabled:border-transparent disabled:bg-accent disabled:text-accent-ink" : undefined} onClick={() => setPropina(p)}>
               {p}%
             </Button>
           ))}
