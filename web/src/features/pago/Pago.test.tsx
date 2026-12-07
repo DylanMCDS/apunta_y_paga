@@ -48,6 +48,7 @@ test("waits_with_the_bank_app_hero_before_pagado", async () => {
   mockFetch(403, { detail: "x" });
   render(<Pago sesionId="1" monto={10120} negocio="El Fogón" />);
   expect(await screen.findByText(/Revisa tu app del banco: cobro de \$101\.20 de El Fogón/)).toBeInTheDocument();
+  expect(screen.getByText("Esperando confirmación")).toBeInTheDocument();
 });
 
 test("shows_qr_link_fallback_for_qr_method", async () => {

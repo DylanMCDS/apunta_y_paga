@@ -104,29 +104,40 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, demo }:
     return (
       <PageLayout recipe="detail" header={<PageHeader title="Tu pago" />}>
         <Surface>
-          <h2 className="text-xl font-semibold leading-tight">{hero}</h2>
+          <div className="flex items-center justify-between gap-3">
+            <Chip tone="accent" size="sm">
+              Esperando confirmación
+            </Chip>
+            {demo && <DemoBadge />}
+          </div>
+          {monto !== undefined && (
+            <p className="tnum mt-5 text-5xl font-semibold leading-none tracking-tight">{pesos(monto)}</p>
+          )}
+          <h2 className="mt-3 text-xl font-semibold leading-tight">{hero}</h2>
           <p className="mt-2 text-text-2" role="status">
-            Esperando tu confirmación. Esta pantalla se convierte en tu ticket al pagar.
+            Esta pantalla se convierte en tu ticket al pagar.
           </p>
+          {showFallback && (qrUrl || linkUrl) && (
+            <div className="mt-6 flex flex-col items-center gap-4 border-t border-line pt-6">
+              <SectionHeader title="O paga con CoDi" />
+              {qrUrl && <img src={qrUrl} alt="Código QR de CoDi" className="size-56 rounded-lg bg-white p-2" />}
+              {linkUrl && (
+                <a
+                  className="inline-flex h-11 items-center rounded-full bg-accent px-5 font-medium text-accent-ink"
+                  href={linkUrl}
+                  rel="noreferrer"
+                >
+                  Abrir enlace de pago
+                </a>
+              )}
+            </div>
+          )}
           {!showFallback && (
             <div className="mt-4">
               <Button onClick={() => setNotReceived(true)}>No me llegó</Button>
             </div>
           )}
         </Surface>
-        {showFallback && (qrUrl || linkUrl) && (
-          <Surface>
-            <SectionHeader title="Paga con CoDi" />
-            <div className="mt-4 flex flex-col items-center gap-4">
-              {qrUrl && <img src={qrUrl} alt="Código QR de CoDi" className="size-48 rounded-lg bg-white p-2" />}
-              {linkUrl && (
-                <a className="font-medium text-text underline underline-offset-4" href={linkUrl} rel="noreferrer">
-                  Abrir enlace de pago
-                </a>
-              )}
-            </div>
-          </Surface>
-        )}
       </PageLayout>
     );
   }
