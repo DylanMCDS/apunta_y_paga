@@ -66,3 +66,59 @@ def test_spa_fallback_keeps_404_for_unknown_api_paths(spa_client) -> None:
 def test_spa_fallback_serves_real_assets_and_404s_missing_ones(spa_client) -> None:
     assert spa_client.get("/assets/app.js").text == "console.log(1)"
     assert spa_client.get("/assets/missing.js").status_code == 404
+
+
+@pytest.fixture
+def demo_database(tmp_path, monkeypatch):
+    from sqlmodel import create_engine
+
+    from app import db, main
+    from app.config import get_settings
+
+    # The config reload test above leaves stale cached copies in db and main: clear every one.
+    caches = {get_settings, db.get_settings, main.get_settings}
+    url = f"sqlite:///{tmp_path / 'demo_boot.db'}"
+    monkeypatch.setenv("DATABASE_URL", url)
+    monkeypatch.setenv("SEED_DEMO", "1")
+    for cache in caches:
+        cache.cache_clear()
+    yield create_engine(url)
+    for cache in caches:
+        cache.cache_clear()
+
+
+def _boot() -> None:
+    with TestClient(app):
+        pass
+
+
+def _open_sessions(engine):
+    from sqlmodel import Session, select
+
+    from app import db
+
+    with Session(engine) as session:
+        sesiones = session.exec(select(db.SesionT).where(db.SesionT.estado == "ABIERTA")).all()
+        report = []
+        for sesion in sesiones:
+            mesa = session.get(db.LugarT, sesion.lugar_id)
+            cargos = session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion.id)).all()
+            clientes = session.exec(
+                select(db.ClienteT.nombre_opcional)
+                .join(db.ParticipanteT, db.ParticipanteT.cliente_id == db.ClienteT.id)
+                .where(db.ParticipanteT.sesion_id == sesion.id)
+            ).all()
+            total = sum(c.cantidad * c.precio_unitario_congelado for c in cargos)
+            report.append((mesa.nombre, sorted(clientes), total))
+        return report
+
+
+def test_boot_with_seed_demo_has_open_mesa4_bill_of_18400(demo_database):
+    _boot()
+    assert _open_sessions(demo_database) == [("Mesa 4", ["Ana", "Luis"], 18400)]
+
+
+def test_second_boot_does_not_duplicate_demo_session(demo_database):
+    _boot()
+    _boot()
+    assert _open_sessions(demo_database) == [("Mesa 4", ["Ana", "Luis"], 18400)]
