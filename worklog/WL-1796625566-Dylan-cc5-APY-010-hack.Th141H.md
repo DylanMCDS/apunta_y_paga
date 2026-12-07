@@ -21,3 +21,4 @@
 - 1796631100 | CLAIMED | Dylan-cc5 | claim; next: after APY-003 INTEGRATED: merge main, Verify, uak done. Gap: whatsapp port.py join lacks participante_unido; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
 - 1796632935 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796635635 | Harness: claude-code | Model: claude-default
 - 1796632953 | CLAIMED | Dylan-cc5 | checkpoint; next: after APY-003 integrated: merge main, Verify, uak done | Harness: claude-code | Model: claude-default
+- 1796632956 | CLAIMED | Dylan-cc5 | handoff; next: after APY-003 integrated: merge main, Verify, uak done | Harness: claude-code | Model: claude-default
