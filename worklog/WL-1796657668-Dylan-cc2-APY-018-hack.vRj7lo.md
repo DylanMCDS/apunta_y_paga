@@ -14,3 +14,4 @@
 - 1796658324 | CLAIMED | Dylan-cc2 | checkpoint; next: screenshots to .uak-shots/APY-018 (390+1280, light/dark), design-critic SHIP, wait APY-003 integrated, merge main, uak done | Harness: claude-code | Model: claude-default
 - 1796658706 | CLAIMED | Dylan-cc2 | heartbeat; lease until 1796661406 | Harness: claude-code | Model: claude-default
 - 1796659017 | CLAIMED | Dylan-cc2 | checkpoint; next: when APY-003 INTEGRATED: git merge origin/main, rerun Verify, run design-critic with Bash to record SHIP, then uak done APY-018 --pr URL (gh pr create) --evidence ... | Harness: claude-code | Model: claude-default
+- 1796659020 | CLAIMED | Dylan-cc2 | handoff; next: when APY-003 INTEGRATED: git merge origin/main, rerun Verify, run design-critic with Bash to record SHIP, then uak done APY-018 --pr URL (gh pr create) --evidence ... | Harness: claude-code | Model: claude-default
