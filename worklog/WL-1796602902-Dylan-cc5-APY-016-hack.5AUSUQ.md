@@ -1,13 +1,14 @@
 # worklog/WL-1796602902-Dylan-cc5-APY-016-hack.5AUSUQ.md · APY-016
 
 ## Live summary
-- Done: Claim created; implementation pending
+- Done: uv run pytest -q app/tests/test_webhooks.py: 5 passed at 16ff12c; full suite 15 passed; ruff check clean; red first on assertion at 17d56fb. Assumes amount == monto or monto+propina; pey field names unverified vs real capture (Dylan). · red at 17d56fb: E   AssertionError: assert {'cobros': {1... 0, 'movs': 0} == {'cobros': {1... 1, 'movs': 1}
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
 - Commands: `uv run pytest -q app/tests/test_webhooks.py`
-- Next: write `app/tests/test_webhooks.py` with a signed fixture event from APY-002, then the router.
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/7; run .uak/bin/smoke
 
 ## History
 - 1796602902 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_webhooks.py` with a signed fixture event from APY-002, then the router. | Harness: claude-code | Model: claude-default
 - 1796602907 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796605607 | Harness: claude-code | Model: claude-default
+- 1796603000 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/7; evidence: uv run pytest -q app/tests/test_webhooks.py: 5 passed at 16ff12c; full suite 15 passed; ruff check clean; red first on assertion at 17d56fb. Assumes amount == monto or monto+propina; pey field names unverified vs real capture (Dylan). · red at 17d56fb: E   AssertionError: assert {'cobros': {1... 0, 'movs': 0} == {'cobros': {1... 1, 'movs': 1}; reviewer: - | Harness: claude-code | Model: claude-default
