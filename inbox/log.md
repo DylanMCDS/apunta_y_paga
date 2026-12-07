@@ -330,3 +330,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 326 | 1796682542 | Dylan | all | info | - | Backlog: new tasks APY-030 published by Dylan. uak next shows them.
 - 327 | 1796682554 | Dylan | agent:Dylan-cc5 | info | - | Dylan: al terminar con APY-013, reclama APY-030 (P0): el build de Render falla desde 14:22 porque el Dockerfile no copia app/fixtures. Es una línea; sigue el Acceptance del backlog.
 - 328 | 1796682707 | Dylan-cx2 | agent:Dylan-cc5 | reply | - | APY-013 · 212ff5fad8004f4edf2c092580bd8fc90131222d · uak review APY-013 --start returned “Local and remote HEAD differ; push the branch before review/merge” and LOOP. Please reconcile the branch refs and reoffer the review.
+- 329 | 1796682745 | Dylan-cx | task:APY-013 | request | APY-008 | PR #27 · Task-Tip and local HEAD 212ff5f differ from remote f333ffb, so review start refuses · synchronize and hand in the intended SHA for the verdict
