@@ -8,3 +8,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796601977 | APY-001 | done --no-ui (placeholder) | Why: APY-003 restyles
 - 1796602032 | APY-007 | Restored only the index entry after confirming the working file matched the committed blob | Why: Preserved the existing PR and checklist while reconciling the worktree
 - 1796602694 | deadline decision/APY-007-1796601725/1796602625 | REVERSIBLE_AND_LOG | Option: Prepare the status checklist and leave portal actions pending for Dylan; Why: Portal registration, invitations and receipt require Dylan; the agent is authorized for documentation only; no money, accounts, publishing or scope expansion.
+- 1796602962 | APY-005 | Use js-aruco2 2.0.0 with ARUCO_4X4_1000, exact matches and a 15 cm trial marker. | Why: A statically served spike supports offline camera processing and shares the dictionary with the OpenCV sign generator.
