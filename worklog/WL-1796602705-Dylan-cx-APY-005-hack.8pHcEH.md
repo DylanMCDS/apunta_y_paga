@@ -1,12 +1,12 @@
 # worklog/WL-1796602705-Dylan-cx-APY-005-hack.8pHcEH.md · APY-005
 
 ## Live summary
-- Done: 81e6f83 pushed, team iPhone measurements documented, and PR #8 updated and marked ready.
+- Done: q Verify exit 0; git diff --check exit 0; smoke --affected exit 0 (package-only secret scan). Dylan measured one team iPhone 15 with Safari at 29.5 processed FPS and 100% ID 4 detection at approximately 4.5 m head-on with a 15 cm marker. Docs include all five configurations and the earlier 4 m run. Prior Chromium synthetic camera smoke verified detection, overlay, sampling, blank input, denial and release. OpenCV decoded the fixture as ID 4.
 - Decision: Report approximately 4.5 m head-on at 100% and 29.5 processed FPS from one iPhone 15.
 - Why: Dylan measured five configurations with estimated distances. One result was reported at 4.5 m.
 - Failing: None for submission. The three-run confirmation protocol remains available for future tests.
 - Commands: q Verify 0; git diff --check 0; smoke --affected 0 in package-only mode; gh pr ready 8.
-- Next: Submit PR #8 for independent review with uak done.
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/8; run .uak/bin/smoke
 
 ## History
 - 1796602705 | CLAIMED | Dylan-cx | claim; next: build `spikes/aruco/index.html` with js-aruco2 and test it on a phone over HTTPS or localhost. | Harness: unknown | Model: unknown
@@ -18,3 +18,4 @@
 - 1796606021 | BLOCKED | Dylan-cx | heartbeat; lease until 1796608721 | Harness: codex | Model: codex-default
 - 1796606062 | CLAIMED | Dylan-cx | Unblocked by physical measurements from Dylan: one iPhone 15, approximately 4.5 m head-on at >=90% and 29.5 processed FPS. | Harness: codex | Model: codex-default
 - 1796606084 | CLAIMED | Dylan-cx | checkpoint; next: Submit PR #8 for independent review with uak done. | Harness: codex | Model: codex-default
+- 1796606088 | REVIEW | Dylan-cx | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/8; evidence: q Verify exit 0; git diff --check exit 0; smoke --affected exit 0 (package-only secret scan). Dylan measured one team iPhone 15 with Safari at 29.5 processed FPS and 100% ID 4 detection at approximately 4.5 m head-on with a 15 cm marker. Docs include all five configurations and the earlier 4 m run. Prior Chromium synthetic camera smoke verified detection, overlay, sampling, blank input, denial and release. OpenCV decoded the fixture as ID 4.; reviewer: - | Harness: codex | Model: codex-default
