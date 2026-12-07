@@ -123,3 +123,43 @@ def test_confirmed_orders_publish_the_running_total(catalog):
             }
     finally:
         subscription.close()
+
+
+def test_catalog_lists_only_available_products_for_the_session_business(catalog):
+    client, engine, session_id, products = catalog
+    with Session(engine) as session:
+        jarrito = session.get(db.ProductoT, products["Jarrito"])
+        jarrito.disponible = False
+        other = db.NegocioT(nombre="Otro negocio", giro="fonda")
+        session.add(other)
+        session.flush()
+        session.add(
+            db.ProductoT(
+                negocio_id=other.id, nombre="Café", tipo="bebida", precio_base=3000
+            )
+        )
+        session.commit()
+
+    response = client.get(f"/api/sesiones/{session_id}/catalogo")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["mesa"] == "Mesa 4"
+    assert body["demo_data"] is True
+    assert {row["nombre"]: row["precio_base"] for row in body["productos"]} == {
+        "Taco al pastor": 2800,
+        "Taco de suadero": 3000,
+        "Horchata grande": 800,
+    }
+
+
+def test_catalog_can_confirm_an_order_through_the_web_api(catalog):
+    client, _, session_id, products = catalog
+
+    response = client.post(
+        f"/api/sesiones/{session_id}/cargos",
+        json={"lineas": [{"producto_id": products["Taco al pastor"], "cantidad": 1}]},
+    )
+
+    assert response.status_code == 201
+    assert response.json() == {"total_cents": 2800}

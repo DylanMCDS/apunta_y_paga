@@ -2,9 +2,10 @@ from typing import Annotated
 
 from anyio import from_thread
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, Field
-from sqlmodel import Session
+from pydantic import BaseModel, ConfigDict, Field
+from sqlmodel import Session, select
 
+from app import db
 from app.routers.webhooks import get_session
 from app.schemas import SesionEstado, WsEvent
 from app.services import realtime
@@ -22,6 +23,52 @@ class Pedido(BaseModel):
     lineas: Annotated[list[LineaPedido], Field(min_length=1)]
 
 
+class ProductoCatalogo(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    nombre: str
+    tipo: str
+    precio_base: int
+
+
+class Catalogo(BaseModel):
+    mesa: str
+    negocio: str
+    demo_data: bool
+    productos: list[ProductoCatalogo]
+
+
+@router.get("/api/sesiones/{sesion_id}/catalogo")
+def ver_catalogo(
+    sesion_id: int, session: Annotated[Session, Depends(get_session)]
+) -> Catalogo:
+    mesa_y_negocio = session.exec(
+        select(db.LugarT, db.NegocioT)
+        .join(db.SesionT, db.SesionT.lugar_id == db.LugarT.id)
+        .join(db.NegocioT, db.NegocioT.id == db.LugarT.negocio_id)
+        .where(db.SesionT.id == sesion_id)
+    ).one_or_none()
+    if mesa_y_negocio is None:
+        raise HTTPException(status_code=404, detail="Sesión no encontrada")
+    mesa, negocio = mesa_y_negocio
+    productos = session.exec(
+        select(db.ProductoT)
+        .where(
+            db.ProductoT.negocio_id == negocio.id,
+            db.ProductoT.disponible.is_(True),
+        )
+        .order_by(db.ProductoT.id)
+    )
+    return Catalogo(
+        mesa=mesa.nombre,
+        negocio=negocio.nombre,
+        demo_data=negocio.config_json.get("demo_data") is True,
+        productos=[ProductoCatalogo.model_validate(producto) for producto in productos],
+    )
+
+
+@router.post("/api/sesiones/{sesion_id}/cargos", status_code=201)
 @router.post("/sesiones/{sesion_id}/cargos", status_code=201)
 def confirmar_cargos(
     sesion_id: int,
