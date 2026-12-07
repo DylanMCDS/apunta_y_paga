@@ -15,3 +15,4 @@
 - 1796658706 | CLAIMED | Dylan-cc2 | heartbeat; lease until 1796661406 | Harness: claude-code | Model: claude-default
 - 1796659017 | CLAIMED | Dylan-cc2 | checkpoint; next: when APY-003 INTEGRATED: git merge origin/main, rerun Verify, run design-critic with Bash to record SHIP, then uak done APY-018 --pr URL (gh pr create) --evidence ... | Harness: claude-code | Model: claude-default
 - 1796659020 | CLAIMED | Dylan-cc2 | handoff; next: when APY-003 INTEGRATED: git merge origin/main, rerun Verify, run design-critic with Bash to record SHIP, then uak done APY-018 --pr URL (gh pr create) --evidence ... | Harness: claude-code | Model: claude-default
+- 1796659028 | AVAILABLE | Dylan-cc2 | release; claim released by Dylan-cc2; reason: -; summary kept | Harness: claude-code | Model: claude-default
