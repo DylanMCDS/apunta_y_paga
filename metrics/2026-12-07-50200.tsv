@@ -117,6 +117,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -3911,3 +3912,32 @@
 1796659022	hook-status	-	0	-	1064	Dylan-cc2	claude-code
 1796659023	handoff	APY-018	0	-	2923	Dylan-cc2	claude-code
 1796659028	msg	-	0	-	2862	Dylan-cc2	claude-code
+1796659836	wait	APY-003	4	-	1204115	Dylan-cc5	claude-code
+1796659836	wait	-	4	-	939164	Dylan-cx	codex
+1796659837	wait	-	4	-	924755	Dylan-cx2	codex
+1796659837	board	-	0	-	1402	-	cursor
+1796659838	hook-inbox	-	0	-	1492	Dylan-cc5	claude-code
+1796659838	hook-inbox	-	0	-	1481	Dylan-cx	codex
+1796659839	digest	-	0	-	1868	Dylan	cursor
+1796659839	hook-pr-sync	APY-010	0	-	3101	Dylan-cc5	claude-code
+1796659841	hook-status	-	0	-	1377	Dylan-cc5	claude-code
+1796659841	dash	-	0	-	2249	-	cursor
+1796659842	next	-	0	-	1821	Dylan-cc5	claude-code
+1796659844	hook-heartbeat	APY-010	0	-	7946	Dylan-cc5	claude-code
+1796659846	hook-inbox	-	0	-	1077	Dylan-cc5	claude-code
+1796659851	hook-away	-	0	-	3840	Dylan-cc5	claude-code
+1796659866	release	APY-018	1	push-failed	837756	Dylan-cc2	claude-code
+1796659868	release	APY-018	3	conflict	1147	Dylan-cc2	claude-code
+1796659870	status	APY-018	0	-	1135	Dylan-cc2	claude-code
+1796659871	hook-heartbeat	APY-018	0	-	994	Dylan-cc2	claude-code
+1796659871	hook-pr-sync	APY-018	0	-	1036	Dylan-cc2	claude-code
+1796659871	hook-status	-	0	-	161	Dylan-cc2	claude-code
+1796659871	hook-status	-	0	-	150	Dylan-cc2	claude-code
+1796659872	hook-inbox	-	0	-	944	Dylan-cc2	claude-code
+1796659881	hook-away	-	0	-	3062	Dylan-cc2	claude-code
+1796659907	pace	-	0	-	33	-	cursor
+1796659908	board	-	0	-	1166	-	cursor
+1796659908	pace	-	0	-	30	Dylan-cc	claude-code
+1796659909	board	-	1	-	1565	-	cursor
+1796659909	pace	-	0	-	31	Dylan-cc2	claude-code
+1796659910	next	-	0	-	1212	Dylan-cc	claude-code
