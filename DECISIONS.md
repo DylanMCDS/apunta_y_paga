@@ -19,3 +19,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796607226 | APY-019 | Use the APY-023 wa_me_link provider when present, with a same-origin web fallback. | Why: Keeps P0 printing available before optional WhatsApp adapter ships.
 - 1796607235 | APY-003 | ignore genome flash; OVERRIDE.md in R2 | Why: Dylan msg #87
 - 1796607256 | APY-017 | added CobroT.enviado_en for age; Cobro schema optional field | Why: no timestamp existed
+- 1796607288 | APY-019 | Provide web QR when the APY-023 provider or public number is unavailable. | Why: Printing works before WhatsApp is configured.
