@@ -1,12 +1,12 @@
 # worklog/WL-1796602701-Dylan-cc4-APY-003-hack.NMd1Ct.md · APY-003
 
 ## Live summary
-- Done: three declared f9b0bad; shots recaptured on current code (vite 8131 + python playwright now permitted)
-- Decision: design-critic said REVISE, no SHIP, no uak done
-- Why: P1: 1280 map frame/legend cut at 720 fold; table labels cover tabletops; Mesa 4 selection outline is a misregistered diamond
-- Failing: critic REVISE (cobrar-1280 frame also cut at 720)
-- Commands: vite web 8131; python3 -c playwright to .uak-shots/APY-003; design-critic; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18
-- Next: fix VenueStage: cap stage height to viewport, offset labels beside tables, outline from table footprint; recapture; critic SHIP -> critic.txt; uak done
+- Done: recaptured shots on a07ce70; critic dispatched
+- Decision: await critic SHIP before uak done
+- Why: previous REVISE fixed in a07ce70
+- Failing: none
+- Commands: python3 .vite/apy3_shots.py (vite 8131)
+- Next: critic SHIP -> critic.txt; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18
 
 ## History
 - 1796602701 | CLAIMED | Dylan-cc4 | claim; next: run `/uak-design-lock` and send Dylan the 3 direction screenshots. | Harness: unknown | Model: unknown
@@ -56,3 +56,4 @@
 - 1796662087 | CLAIMED | Dylan-cc | heartbeat; lease until 1796664787 | Harness: claude-code | Model: claude-default
 - 1796662143 | CLAIMED | Dylan-cc | checkpoint; next: fix VenueStage: cap stage height to viewport, offset labels beside tables, outline from table footprint; recapture; critic SHIP -> critic.txt; uak done | Harness: claude-code | Model: claude-default
 - 1796662147 | CLAIMED | Dylan-cc | handoff; next: fix VenueStage: cap stage height to viewport, offset labels beside tables, outline from table footprint; recapture; critic SHIP -> critic.txt; uak done | Harness: claude-code | Model: claude-default
+- 1796662336 | CLAIMED | Dylan-cc | checkpoint; next: critic SHIP -> critic.txt; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18 | Harness: claude-code | Model: claude-default
