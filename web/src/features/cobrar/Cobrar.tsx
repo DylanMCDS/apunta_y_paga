@@ -1,10 +1,10 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { api } from "../../lib/api";
-import { Button, ChargeCard, Chip, DemoBadge, PageHeader, PageLayout, Surface, VenueMap } from "../../lib/ui";
+import { Button, ChargeCard, Chip, DemoBadge, PageHeader, PageLayout, SectionHeader, Surface, VenueMap } from "../../lib/ui";
 import { chargeParts, chargeSummary, sampleMap, type BusinessMap } from "./businessMap";
 import { watchFrames } from "./camera";
-import { resolveDetection, type DetectionFrame } from "./detection";
+import { markerPolygon, resolveDetection, type DetectionFrame } from "./detection";
 
 type ChargeStatus = "pending" | "sent" | "partial" | "error";
 
@@ -114,29 +114,37 @@ export function Cobrar() {
       header={<PageHeader title="Cobrar" subtitle="Apunta la cámara al letrero de la mesa" actions={map?.demo_data && <DemoBadge />} />}
       stage={fallback ? (
         <div className="space-y-3">
-          <p role="status" className="text-text-2">{fallback}</p>
-          {map?.demo_data && <p className="text-text-2">El mapa del negocio no está disponible.</p>}
+          <Surface size="sm">
+            <SectionHeader title="Modo manual" size="sm" aside={<Chip size="sm">{fallback.includes("letrero") ? "Sin letrero" : "Sin cámara"}</Chip>} />
+            <p role="status" className="mt-2 text-sm text-text-2">{fallback}</p>
+            {map?.demo_data && <p className="mt-2 text-sm text-text-2">El mapa del negocio no está disponible.</p>}
+          </Surface>
           {!map ? <p role="status">Cargando mesas…</p> : map.mesas.length ? (
             <VenueMap mesas={map.mesas} seleccion={selected} onSelect={setSelected} />
           ) : <p>No hay mesas registradas.</p>}
         </div>
       ) : (
         <div className="relative grid aspect-[4/3] [container-type:size] place-items-center overflow-hidden rounded-[var(--radius-lg)] border border-line bg-sunken" style={{ maxHeight: "calc(100svh - 200px)" }}>
-          <video ref={videoRef} aria-label="Visor de la cámara" autoPlay playsInline muted className="absolute inset-0 h-full w-full object-contain" />
+          <video ref={videoRef} aria-label="Visor de la cámara" autoPlay playsInline muted className="absolute inset-0 h-full w-full object-cover" />
           {frame && detection && (
             <>
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute"
+                className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
                 style={{
-                  width: `min(100cqw, 100cqh * ${frame.width / frame.height})`,
-                  height: `min(100cqh, 100cqw * ${frame.height / frame.width})`,
+                  width: `max(100cqw, 100cqh * ${frame.width / frame.height})`,
+                  height: `max(100cqh, 100cqw * ${frame.height / frame.width})`,
                 }}
               >
-                <div
-                  className="absolute rounded-[var(--radius-md)] border-2 border-accent"
-                  style={Object.fromEntries(Object.entries(detection.bounds).map(([side, value]) => [side, `${value}%`]))}
-                />
+                <svg viewBox={`0 0 ${frame.width} ${frame.height}`} preserveAspectRatio="none" className="h-full w-full overflow-visible">
+                  <polygon
+                    points={markerPolygon(frame, detection.mesa.marker_id ?? -1) ?? ""}
+                    className="fill-accent/15 stroke-accent"
+                    strokeWidth={3}
+                    strokeLinejoin="round"
+                    vectorEffect="non-scaling-stroke"
+                  />
+                </svg>
               </div>
               <div className="absolute top-4">
                 <Chip tone="accent">{detection.mesa.nombre} · detectada</Chip>

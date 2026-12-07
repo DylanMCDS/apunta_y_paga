@@ -231,3 +231,32 @@ test("card_line_shows_tip_as_amount_not_percent", async () => {
   expect(await screen.findByText("Subtotal $184.00 · Propina $18.40")).toBeVisible();
   expect(screen.queryByText(/Propina \d+%/)).not.toBeInTheDocument();
 });
+
+test("camera_view_uses_object_cover", async () => {
+  const camera = await cameraWithMap();
+  camera.detect(4);
+  const video = screen.getByLabelText("Visor de la cámara");
+  expect(video).toHaveClass("object-cover");
+  expect(video).not.toHaveClass("object-contain");
+  expect(document.querySelector("polygon")).toHaveAttribute("points", "20,20 40,40");
+});
+
+test("fallback_message_sits_in_a_surface_with_status_chip", async () => {
+  vi.stubGlobal("navigator", {
+    mediaDevices: { getUserMedia: async () => { throw new DOMException("Permiso denegado", "NotAllowedError"); } },
+  });
+  vi.stubGlobal("fetch", async () => new Response(null, { status: 404 }));
+  render(<Cobrar />);
+  expect(await screen.findByText("Sin cámara")).toBeVisible();
+  expect(screen.getByText("Modo manual")).toBeVisible();
+  expect(screen.getByRole("status")).toHaveTextContent("No se pudo abrir la cámara. Toca una mesa del mapa.");
+});
+
+test("shows_demo_badge_for_demo_map", async () => {
+  vi.stubGlobal("navigator", {
+    mediaDevices: { getUserMedia: async () => { throw new DOMException("Permiso denegado", "NotAllowedError"); } },
+  });
+  vi.stubGlobal("fetch", async () => Response.json({ demo_data: true, mesas: [] }));
+  render(<Cobrar />);
+  expect(await screen.findByText("Datos de demostración")).toBeVisible();
+});

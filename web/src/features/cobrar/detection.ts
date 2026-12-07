@@ -36,3 +36,9 @@ export function resolveDetection<T extends MarkedTable>(
   }
   return null;
 }
+
+/** The detected marker's corners as an SVG points string, in frame pixels (for the overlay that hugs the marker). */
+export function markerPolygon(frame: DetectionFrame, markerId: number): string | null {
+  const marker = frame.markers.find((candidate) => candidate.id === markerId);
+  return marker ? marker.corners.map(({ x, y }) => `${x},${y}`).join(" ") : null;
+}
