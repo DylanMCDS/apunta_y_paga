@@ -116,7 +116,7 @@ export function VenueMapStill({
   };
 
   return (
-    <svg viewBox={viewBox} role="group" aria-label="Mapa del local" className={className} style={{ width: "100%", height: "auto" }}>
+    <svg viewBox={viewBox} role="group" aria-label="Mapa del local" className={className} style={{ width: "100%", height: "auto", maxHeight: "calc(100svh - 330px)", minHeight: 260 }}>
       <polygon points={floor} fill="var(--floor)" stroke="var(--line)" strokeWidth={1} />
       {/* low cut-away walls on the two back edges, the door on the left wall */}
       <Box x={0} y={-2} w={W} d={2} h={6} fill="var(--wall)" />
@@ -136,7 +136,8 @@ export function VenueMapStill({
         const y = m.plano_y * 0.82 + 14;
         const sel = seleccion === m.lugar_id;
         const fill = `var(${ESTADO_VAR[m.estado]})`;
-        const [lx, ly] = iso(x + TW / 2, y + TD / 2, 13);
+        const [lx, ly0] = iso(x + TW / 2, y + TD / 2, 13);
+        const ly = ly0 - 26; // label sits above the tabletop, not on it
         return (
           <g
             key={m.lugar_id}
