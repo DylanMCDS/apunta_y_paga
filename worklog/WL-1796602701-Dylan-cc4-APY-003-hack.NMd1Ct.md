@@ -50,3 +50,4 @@
 - 1796661065 | CLAIMED | Dylan-cc | claim; next: session with npm permission | Harness: codex | Model: gpt-6.2-sol
 - 1796661100 | CLAIMED | Dylan-cc | heartbeat; lease until 1796663800 | Harness: claude-code | Model: claude-default
 - 1796661142 | CLAIMED | Dylan-cc | checkpoint; next: session allowed to run Playwright: recapture, critic, uak done | Harness: claude-code | Model: claude-default
+- 1796661145 | CLAIMED | Dylan-cc | handoff; next: session allowed to run Playwright: recapture, critic, uak done | Harness: claude-code | Model: claude-default
