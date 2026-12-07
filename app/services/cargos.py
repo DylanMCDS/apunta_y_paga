@@ -1,3 +1,5 @@
+import threading
+
 from sqlalchemy import func
 from sqlmodel import Session, select
 
@@ -12,9 +14,36 @@ class CargoRefused(Exception):
         self.detail = detail
 
 
+# Confirmations already applied, keyed by (sesion, Idempotency-Key). Value: (lines, total).
+# In-process only: a restart forgets them. The persistent column belongs to app/db.py (APY-002).
+_confirmadas: dict[tuple[int, str], tuple[tuple[tuple[int, int], ...], int]] = {}
+_confirmadas_lock = threading.Lock()
+
+
 def confirm_order(
-    session: Session, session_id: int, lines: list[tuple[int, int]]
+    session: Session,
+    session_id: int,
+    lines: list[tuple[int, int]],
+    idempotency_key: str | None = None,
 ) -> int:
+    if idempotency_key is None:
+        return _apply_order(session, session_id, lines)
+    fingerprint = tuple(sorted(lines))
+    with _confirmadas_lock:
+        previa = _confirmadas.get((session_id, idempotency_key))
+        if previa is not None:
+            previous_lines, total = previa
+            if previous_lines != fingerprint:
+                raise CargoRefused(
+                    422, "La clave de idempotencia ya se usó con otro pedido"
+                )
+            return total
+        total = _apply_order(session, session_id, lines)
+        _confirmadas[(session_id, idempotency_key)] = (fingerprint, total)
+        return total
+
+
+def _apply_order(session: Session, session_id: int, lines: list[tuple[int, int]]) -> int:
     cuenta = session.exec(
         select(db.SesionT).where(db.SesionT.id == session_id).with_for_update()
     ).one_or_none()
