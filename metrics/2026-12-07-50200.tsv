@@ -1,25 +1,25 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	153
+#sum		fail	154
 #sum	plan	ok	3
 #sum	lint	ok	2
-#sum	next	ok	8
+#sum	next	ok	9
 #sum	start	ok	1
 #sum	hook-digest	ok	1
 #sum	register-reviewer	ok	1
 #sum	claim	ok	4
-#sum	inbox	ok	7
+#sum	inbox	ok	8
 #sum	hook-next	ok	5
-#sum	hook-inbox	ok	29
+#sum	hook-inbox	ok	31
 #sum	hook-pr-sync	ok	4
 #sum	hook-status	ok	8
 #sum	hook-heartbeat	ok	4
 #sum	map	ok	2
 #sum	red	fail	2
-#sum	status	ok	5
+#sum	status	ok	7
 #sum	bb	ok	3
 #sum	red	ok	1
 #sum	decision	ok	1
-#sum	done	ok	3
+#sum	done	ok	4
 #sum	wait	ok	4
 #sum	review	ok	4
 #sum	checkpoint	ok	3
@@ -34,13 +34,6 @@
 #sum	status	fail	1
 #sum	timeline	fail	1
 #sum	log	fail	1
-1796601890	inbox	-	0	-	2069	Dylan-cc3	claude-code
-1796601897	done	APY-004	0	-	2633	Dylan-cx	codex
-1796601898	hook-inbox	-	0	-	413	Dylan-cx	cursor
-1796601902	next	-	0	-	1921	Dylan-cx	codex
-1796601910	status	APY-001	0	-	554	Dylan-cx	codex
-1796601921	status	APY-001	0	-	585	Dylan-cx	codex
-1796601921	hook-inbox	-	0	-	354	Dylan-cx	cursor
 1796601923	board	-	0	-	327	-	cursor
 1796601928	review	APY-001	0	-	2112	Dylan-cx	codex
 1796601937	wait	-	0	-	46941	Dylan-cc3	claude-code
@@ -5034,3 +5027,10 @@
 1796674258	board	-	0	-	1476	-	cursor
 1796674259	digest	-	0	-	1277	Dylan	cursor
 1796674262	dash	-	0	-	2525	-	cursor
+1796674328	pace	-	0	-	44	-	cursor
+1796674448	pace	-	0	-	31	-	cursor
+1796674669	board	-	0	-	1339	-	cursor
+1796674671	digest	-	0	-	1212	Dylan	cursor
+1796674673	dash	-	0	-	2464	-	cursor
+1796674715	pace	-	0	-	40	-	cursor
+1796674835	pace	-	0	-	38	-	cursor
