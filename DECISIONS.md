@@ -118,3 +118,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796684947 | APY-013 | keep Persona N (API has no names) | Why: critic P1s
 - 1796685175 | APY-013 | backend preview needed for choose-state hero | Why: critic REVISE 949c234 P1: choose state has no amount hero (15% of frame)
 - 1796685773 | APY-013 | cobros.py edit needed for #348 | Why: bill=charge
+- 1796686849 | APY-011 | _until_disconnect task races the poll loop | Why: reject #360: normal close left relay+hub subscription alive

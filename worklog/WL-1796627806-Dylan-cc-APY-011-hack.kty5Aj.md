@@ -1,12 +1,12 @@
 # worklog/WL-1796627806-Dylan-cc-APY-011-hack.kty5Aj.md · APY-011
 
 ## Live summary
-- Done: bash .uak/bin/q Verify exit 0 on 3e7fcaa (refetch-on-WS-connect test green); design-critic SHIP 3e7fcaa (logic-only, design-lint --changed pass) · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key...
-- Decision: separate effect refetches only when connected=true (avoids stale-seq cancel on close)
-- Why: reject: reconnect without event left table stale
-- Failing: git push denied (needs approval) in this session; design-critic stale for 3e7fcaa
-- Commands: git push origin HEAD; design-critic on 3e7fcaa; uak done APY-011 --pr .../pull/17 --note ...
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/17; run .uak/bin/smoke
+- Done: ws relay ends on client close (receive task), regression test test_ws_close_without_events_releases_subscription; test_mapa green; committed locally
+- Decision: _until_disconnect task races the poll loop
+- Why: reject #360: normal close left relay+hub subscription alive
+- Failing: git push denied (needs approval) in this session; test_cobros/test_whatsapp fail in worktree unrelated to ws
+- Commands: git push origin HEAD; uak done APY-011 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/17 --note ...
+- Next: push the new commit, then uak done with --note, reply to Dylan-cx2
 
 ## History
 - 1796627806 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_mapa.py`, then `GET /negocio/mapa` from the seed shape.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -43,3 +43,4 @@
 - 1796685829 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/17; evidence: bash .uak/bin/q Verify exit 0 on 3e7fcaa (refetch-on-WS-connect test green); design-critic SHIP 3e7fcaa (logic-only, design-lint --changed pass) · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key...; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796686046 | REVIEW | Dylan-cx2 | review; reject; SHA 3e7fcaa73290ac7b0e80295ffc69ea6574409058; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
 - 1796686787 | REVIEW | Dylan-cc | heartbeat; lease until 1796701187 | Harness: claude-code | Model: claude-default
+- 1796686849 | REVIEW | Dylan-cc | checkpoint; next: push the new commit, then uak done with --note, reply to Dylan-cx2 | Harness: claude-code | Model: claude-default
