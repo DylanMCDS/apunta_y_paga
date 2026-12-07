@@ -17,13 +17,15 @@ export type Ticket = {
 
 type Props = {
   sesionId: string;
-  /** What the customer was charged (cents) and by whom: the waiting hero. */
+  /** What the customer was charged (cents) and by whom: the waiting hero, and the paid share on the ticket. */
   monto?: number;
   negocio?: string;
   /** Cobro method and the fallbacks returned by POST /sesiones/{id}/cobrar. */
   metodo?: string;
   qrUrl?: string;
   linkUrl?: string;
+  /** The QR is a sample image (no real CoDi code): labelled on screen. */
+  qrDemo?: boolean;
   /** Sample state: no server, labelled. */
   demo?: boolean;
 };
@@ -52,18 +54,24 @@ export function folio(ref: string): string {
   return ref.replace(/[^A-Za-z0-9]/g, "").toUpperCase().match(/.{1,4}/g)?.join(" ") ?? ref;
 }
 
-/** The charge request as it looks in the bank app: static illustration, pulsing only with motion allowed. */
+/** The charge request as it looks in the bank app: a standalone visual beside the hero, pulsing only with motion allowed. */
 function BankNotification({ negocio }: { negocio?: string }) {
   return (
-    <div aria-hidden className="mt-6 flex items-center gap-3 rounded-2xl border border-line bg-sunken p-4">
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-sm font-semibold text-accent-ink">
-        CoDi
+    <div aria-hidden className="flex flex-col gap-4 rounded-3xl border border-line bg-sunken p-5 shadow-sm">
+      <span className="text-xs uppercase tracking-wide text-text-2">App de tu banco · ahora</span>
+      <span className="flex items-center gap-3">
+        <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-accent text-sm font-semibold text-accent-ink">
+          CoDi
+        </span>
+        <span className="flex min-w-0 flex-col">
+          <span className="font-semibold">Solicitud de cobro{negocio ? ` · ${negocio}` : ""}</span>
+          <span className="text-sm text-text-2">Toca para aprobar el cobro</span>
+        </span>
       </span>
-      <span className="flex min-w-0 flex-col">
-        <span className="font-semibold">Solicitud de cobro{negocio ? ` · ${negocio}` : ""}</span>
-        <span className="text-sm text-text-2">Aprueba en tu app del banco</span>
+      <span className="flex items-center gap-2 text-sm text-text-2">
+        <span className="size-2.5 rounded-full bg-accent motion-safe:animate-pulse" />
+        Esperando tu aprobación
       </span>
-      <span className="ml-auto size-2.5 shrink-0 rounded-full bg-accent motion-safe:animate-pulse" />
     </div>
   );
 }
@@ -83,7 +91,7 @@ function CopyLinkButton({ url }: { url: string }) {
   );
 }
 
-export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, demo }: Props) {
+export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, qrDemo, demo }: Props) {
   const [load, setLoad] = useState<Load>(demo ? { kind: "ticket", ticket: SAMPLE } : { kind: "loading" });
   const [notReceived, setNotReceived] = useState(false);
   const { last } = useRealtime<{ estado?: string }>(demo ? null : `sesion:${sesionId}`);
@@ -138,56 +146,70 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, demo }:
         ? `Revisa tu app del banco: cobro de ${pesos(monto)} de ${negocio ?? "el negocio"}`
         : "Revisa tu app del banco para aprobar el cobro";
     return (
-      <PageLayout recipe="flow" header={<PageHeader title="Tu pago" />}>
-        <Surface>
-          <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2">
-              <span aria-hidden className="size-2.5 rounded-full bg-accent motion-safe:animate-pulse" />
-              <Chip tone="accent" size="sm">
-                Esperando confirmación
-              </Chip>
-            </span>
-            {demo && <DemoBadge />}
-          </div>
-          <h2 className="mt-5 text-5xl font-semibold leading-[1.1] tracking-tight">{hero}</h2>
-          <p className="mt-3 text-text-2" role="status">
-            Esta pantalla se convierte en tu ticket al pagar.
-          </p>
-          <BankNotification negocio={negocio} />
-          {showFallback && (qrUrl || linkUrl) && (
-            <div className="mt-6 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center">
-              {qrUrl && (
-                <img src={qrUrl} alt="Código QR de CoDi" className="size-28 shrink-0 rounded-lg bg-white p-1.5" />
-              )}
-              <div className="flex min-w-0 flex-col gap-3">
-                <SectionHeader title="O paga con CoDi" />
-                <p className="text-sm text-text-2">Escanea el código con tu app del banco o abre el enlace.</p>
-                <div className="flex flex-wrap gap-2">
-                  {linkUrl && (
-                    <a
-                      className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-medium text-accent-ink"
-                      href={linkUrl}
-                      rel="noreferrer"
-                    >
-                      Abrir enlace de pago
-                    </a>
-                  )}
-                  {linkUrl && <CopyLinkButton url={linkUrl} />}
+      <PageLayout
+        recipe="map"
+        header={<PageHeader title="Tu pago" />}
+        stage={
+          <Surface>
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-2">
+                <span aria-hidden className="size-2.5 rounded-full bg-accent motion-safe:animate-pulse" />
+                <Chip tone="accent" size="sm">
+                  Esperando confirmación
+                </Chip>
+              </span>
+              {demo && <DemoBadge />}
+            </div>
+            <h2 className="mt-5 text-5xl font-semibold leading-[1.1] tracking-tight">{hero}</h2>
+            <p className="mt-3 text-text-2" role="status">
+              Esta pantalla se convierte en tu ticket al pagar.
+            </p>
+            {showFallback && (qrUrl || linkUrl) && (
+              <div className="mt-6 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center">
+                {qrUrl && (
+                  <figure className="flex shrink-0 flex-col items-start gap-2">
+                    <img src={qrUrl} alt="Código QR de CoDi" className="size-28 rounded-lg bg-white p-1.5" />
+                    {qrDemo && (
+                      <span className="flex items-center gap-2 text-xs text-text-2">
+                        <DemoBadge size="sm" />
+                        Código de muestra
+                      </span>
+                    )}
+                  </figure>
+                )}
+                <div className="flex min-w-0 flex-col gap-3">
+                  <SectionHeader title="O paga con CoDi" />
+                  <p className="text-sm text-text-2">Escanea el código con tu app del banco o usa el enlace.</p>
+                  <div className="flex flex-wrap gap-2">
+                    {linkUrl && (
+                      <a
+                        className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-medium text-accent-ink"
+                        href={linkUrl}
+                        rel="noreferrer"
+                      >
+                        Abrir enlace de pago
+                      </a>
+                    )}
+                    {linkUrl && <CopyLinkButton url={linkUrl} />}
+                  </div>
                 </div>
               </div>
-            </div>
-          )}
-          {!showFallback && (
-            <div className="mt-4">
-              <Button onClick={() => setNotReceived(true)}>No me llegó</Button>
-            </div>
-          )}
-        </Surface>
-      </PageLayout>
+            )}
+            {!showFallback && (
+              <div className="mt-4">
+                <Button onClick={() => setNotReceived(true)}>No me llegó</Button>
+              </div>
+            )}
+          </Surface>
+        }
+        panel={<BankNotification negocio={negocio} />}
+      />
     );
   }
 
   const t = load.ticket;
+  // The customer's own share when the cobro is known; the whole table otherwise.
+  const paid = monto ?? t.total_cents;
   return (
     <PageLayout
       recipe="flow"
@@ -201,8 +223,14 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, demo }:
       <Surface>
         <div className="flex items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
-            <span className="tnum text-5xl font-semibold leading-none text-ok">{pesos(t.total_cents)}</span>
-            <span className="text-sm text-text-2">Total pagado</span>
+            <span className="tnum text-5xl font-semibold leading-none text-ok">{pesos(paid)}</span>
+            <span className="text-sm text-text-2">{monto !== undefined ? "Tu parte, pagada" : "Total pagado"}</span>
+            {monto !== undefined && (
+              <span className="mt-1 flex items-baseline gap-2 text-sm text-text-2">
+                <span>Total de la mesa</span>
+                <span className="tnum">{pesos(t.total_cents)}</span>
+              </span>
+            )}
           </div>
           <Chip tone="ok" size="sm">
             Pagado · CoDi

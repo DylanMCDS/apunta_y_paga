@@ -124,3 +124,20 @@ test("copy_link_button_copies_the_payment_link", async () => {
   expect(writeText).toHaveBeenCalledWith("https://pago.test/c/1");
   expect(await screen.findByText("Enlace copiado")).toBeInTheDocument();
 });
+
+test("ticket_hero_is_the_paid_share_with_table_total_secondary", async () => {
+  mockFetch(200, TICKET);
+  render(<Pago sesionId="1" monto={10120} negocio="El Fogón" />);
+  expect(await screen.findByText("Total de la mesa")).toBeInTheDocument();
+  expect(screen.getByText("$101.20")).toBeInTheDocument(); // what this customer paid, as on the waiting hero
+  expect(screen.getByText("$127.60", { selector: "span.tnum" })).toBeInTheDocument(); // table total, secondary
+});
+
+test("labels_sample_qr_as_demo", async () => {
+  mockFetch(403, { detail: "x" });
+  render(
+    <Pago sesionId="1" monto={10120} negocio="El Fogón" metodo="codi_qr" qrUrl="/qr/1.png" linkUrl="https://pago.test/c/1" qrDemo />,
+  );
+  expect(await screen.findByText("Código de muestra")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Copiar enlace" })).toBeInTheDocument();
+});
