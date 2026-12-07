@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796638681
+Updated: 1796641735
 AVAILABLE: APY-012 APY-013 APY-014 APY-018 APY-020 APY-021 
 CLAIMED: APY-010 APY-011 APY-022 
 BLOCKED: -
@@ -13,16 +13,16 @@ Claims (first 24; status --task ID shows detail):
 APY-003 | REVIEW | David | until 1796639961
 APY-010 | CLAIMED | Dylan-cc5 | until 1796644335
 APY-011 | CLAIMED | Dylan-cc | until 1796644327
-APY-017 | REVIEW | Dylan-cc2 | until 1796656124
+APY-017 | REVIEW | Dylan-cc2 | until 1796656135
 APY-022 | CLAIMED | David | until 1796624860 (EXPIRED: release --expired --read-summary TOKEN)
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796636304 | APY-011 | keep claim, wait APY-003 integrated | Why: uak done refuses until APY-003 merged (it has a reject, round 1)
 - 1796638520 | APY-010 | keep claim; wait APY-003 | Why: done refuses until base merged
 - 1796638636 | APY-017 | adopt remote 7fdd61e (same tree) | Why: diverged merge commits, identical trees
 - 1796640378 | APY-011 | keep claim, waiting APY-003 INTEGRATED | Why: uak done refuses until APY-003 merged
 - 1796641632 | APY-010 | keep claim until APY-003 integrated | Why: uak done refuses until base merged
+- 1796641735 | APY-017 | tree identical to origin 7fdd61e; git merge/pull denied in session | Why: local/remote diverged merge commits only
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
