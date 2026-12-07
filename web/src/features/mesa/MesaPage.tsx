@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 import { api } from "../../lib/api";
 import { useRealtime } from "../../lib/realtime";
-import { Button, Chip, DemoBadge, PageLayout, SectionHeader, Stat, Surface, pesos } from "../../lib/ui";
+import { Button, Chip, DemoBadge, PageLayout, SectionHeader, Surface, pesos } from "../../lib/ui";
 
 type Linea = { producto_id: number; nombre: string; cantidad: number; precio_unitario_cents: number; subtotal_cents: number };
 type Cuenta = { lineas: Linea[]; subtotal_cents: number };
@@ -74,12 +74,9 @@ export function MesaPage({ params }: { params: Record<string, string> }) {
       recipe="detail"
       header={
         <div className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-sm text-text-2">{mesa.negocio}</p>
-            <h1 className="text-xl font-semibold leading-tight">
-              Estás en la {mesa.lugar} de {mesa.negocio}
-            </h1>
-          </div>
+          <h1 className="text-lg font-semibold leading-tight">
+            Estás en la {mesa.lugar} de {mesa.negocio}
+          </h1>
           {mesa.demo_data && <DemoBadge />}
         </div>
       }
@@ -117,7 +114,7 @@ function JoinForm({ token, onJoined }: { token: string; onJoined: (m: Mesa) => v
   const field = "h-12 w-full rounded-[var(--radius-md)] border border-line bg-surface px-4 text-base";
   return (
     <Surface>
-      <SectionHeader title="Entra a la mesa" aside={<Chip size="sm">Demostración</Chip>} />
+      <SectionHeader title="Entra a la mesa" />
       <form onSubmit={submit} className="mt-4 flex flex-col gap-4">
         <label className="flex flex-col gap-1 text-sm text-text-2">
           Tu celular
@@ -154,13 +151,21 @@ function Bill({ cuenta }: { cuenta: Cuenta | null }) {
   return (
     <Surface>
       <div className="flex items-end justify-between gap-3">
-        <Stat label="Tu cuenta, en vivo" value={<span data-testid="total">{pesos(cuenta?.subtotal_cents ?? 0)}</span>} />
-        <Chip tone="ok" size="sm">
-          Número verificado
+        <div className="flex flex-col gap-1">
+          <span data-testid="total" className="tnum text-5xl font-semibold leading-none">
+            {pesos(cuenta?.subtotal_cents ?? 0)}
+          </span>
+          <span className="text-sm text-text-2">Tu cuenta, en vivo</span>
+        </div>
+        <Chip tone="accent" size="sm">
+          Número confirmado
         </Chip>
       </div>
       {lineas.length === 0 ? (
-        <p className="mt-5 border-y border-line py-6 text-text-2">Todavía no hay pedidos. Dile al mesero qué se te antoja.</p>
+        <div className="mt-6 flex min-h-32 flex-col justify-center gap-1 border-y border-line py-6">
+          <p className="font-semibold">Todavía no hay pedidos.</p>
+          <p className="text-text-2">Pídele al mesero por WhatsApp o en la mesa: lo que apunte aparece aquí al instante.</p>
+        </div>
       ) : (
         <ul className="mt-5 divide-y divide-line border-y border-line">
           {lineas.map((l) => (
