@@ -1,12 +1,12 @@
 # worklog/WL-1796627806-Dylan-cc-APY-011-hack.kty5Aj.md · APY-011
 
 ## Live summary
-- Done: all criteria green, critic SHIP, pushed f49fb48
+- Done: bash .uak/bin/q 'uv run pytest -q app/tests/test_mapa.py && npm --prefix web test -- src/features/mapa && npm --prefix web run build' -> OK exit=0 on 442833a; critic SHIP 442833a · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key...
 - Decision: release: blocked on APY-003 INTEGRATED (changes requested, David)
 - Why: uak done refuses until APY-003 merged
 - Failing: none
 - Commands: wt pr; uak done APY-011 --pr URL --evidence ...
-- Next: when APY-003 INTEGRATED: open PR from feat/apy-011, uak done
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/17; run .uak/bin/smoke
 
 ## History
 - 1796627806 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_mapa.py`, then `GET /negocio/mapa` from the seed shape.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -31,3 +31,4 @@
 - 1796665102 | CLAIMED | Dylan-cc | claim; next: when APY-003 INTEGRATED: open PR from feat/apy-011, uak done; lessons shown #1 | Harness: claude-code | Model: claude-default
 - 1796667398 | CLAIMED | Dylan-cc | heartbeat; lease until 1796681798 | Harness: codex | Model: gpt-6.2-sol
 - 1796679762 | CLAIMED | Dylan-cc | heartbeat; lease until 1796682462 | Harness: claude-code | Model: claude-default
+- 1796680262 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/17; evidence: bash .uak/bin/q 'uv run pytest -q app/tests/test_mapa.py && npm --prefix web test -- src/features/mapa && npm --prefix web run build' -> OK exit=0 on 442833a; critic SHIP 442833a · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key...; reviewer: - | Harness: claude-code | Model: claude-default
