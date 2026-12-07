@@ -2,6 +2,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796671267	hook-digest	-	0	-	1000	-	claude-code
 1796671302	next	-	0	-	4000	sebastian-1	claude-code
 1796671307	status	-	0	-	0	-	claude-code
@@ -90,3 +91,26 @@
 1796674691	red	APY-014	0	-	3000	sebastian-2	claude-code
 1796674525	wait	APY-014	4	-	540000	sebastian-2	claude-code
 1796674657	done	APY-014	3	critic-stale	4000	sebastian-2	claude-code
+1796675716	red	APY-014	0	-	4000	sebastian-2	claude-code
+1796674798	done	APY-014	0	-	9000	sebastian-2	claude-code
+1796674891	status	-	0	-	2000	-	claude-code
+1796674893	inbox	-	0	-	2000	sebastian-2	claude-code
+1796674895	inbox	-	0	-	1000	sebastian-1	claude-code
+1796674948	merge	APY-014	0	-	53000	sebastian-2	claude-code
+1796675003	merge	APY-012	0	-	51000	sebastian-1	claude-code
+1796675014	review	APY-018	0	-	2000	sebastian-2	claude-code
+1796675016	inbox	-	0	-	6000	sebastian-2	claude-code
+1796675022	inbox	-	0	-	5000	sebastian-1	claude-code
+1796675027	status	APY-026	0	-	6000	-	claude-code
+1796675046	status	APY-018	0	-	2000	-	claude-code
+1796675044	review	APY-026	0	-	5000	sebastian-2	claude-code
+1796675079	review	APY-026	0	-	6000	sebastian-2	claude-code
+1796675190	status	-	0	-	2000	-	claude-code
+1796675193	inbox	-	0	-	1000	sebastian-1	claude-code
+1796675194	inbox	-	0	-	2000	sebastian-2	claude-code
+1796675198	next	-	0	-	2000	sebastian-2	claude-code
+1796675205	status	APY-021	0	-	1000	sebastian-2	claude-code
+1796675207	claim	APY-021	0	-	5000	sebastian-2	claude-code
+1796675212	inbox	-	0	-	2000	sebastian-2	claude-code
+1796675541	checkpoint	APY-021	0	-	4000	sebastian-2	claude-code
+1796675548	msg	-	0	-	4000	sebastian-2	claude-code
