@@ -60,3 +60,4 @@
 - 1796665115 | REVIEW | Dylan-cc5 | checkpoint; next: handoff; take other task (APY-013 if free) | Harness: claude-code | Model: claude-default
 - 1796665119 | REVIEW | Dylan-cc5 | handoff; next: handoff; take other task (APY-013 if free) | Harness: claude-code | Model: claude-default
 - 1796665217 | REVIEW | Dylan-cx | review; reject; SHA b60687400a6016e48c62ba59241cc9bdd3c77046; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
+- 1796679770 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796694170 | Harness: claude-code | Model: claude-default
