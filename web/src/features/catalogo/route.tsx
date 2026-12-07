@@ -103,15 +103,18 @@ function CatalogoMesero({ sesionId }: { sesionId: string }) {
       ) : (
         <>
           <Surface size="sm">
-            <h2 className="px-2 text-lg font-semibold">Menú</h2>
-            <ul aria-label="Productos disponibles" className="mt-2 grid gap-x-6 sm:grid-cols-2">
+            <h2 className="px-2 text-lg font-semibold lg:px-4">Menú</h2>
+            <ul aria-label="Productos disponibles" className="mt-2 grid gap-x-6 sm:grid-cols-2 lg:mt-4 lg:gap-x-8">
               {catalogo.productos.map((producto) => {
                 const cantidad = cantidades[producto.id] ?? 0;
                 return (
-                  <li key={producto.id} className="flex items-center justify-between gap-2 border-t border-line px-2 py-3">
+                  <li
+                    key={producto.id}
+                    className="flex items-center justify-between gap-2 border-t border-line px-2 py-3 lg:min-h-40 lg:px-4"
+                  >
                     <div className="min-w-0">
-                      <h3 className="font-semibold leading-tight">{producto.nombre}</h3>
-                      <p className="tnum mt-1 text-sm text-text-2">{pesos(producto.precio_base)}</p>
+                      <h3 className="font-semibold leading-tight lg:text-lg">{producto.nombre}</h3>
+                      <p className="tnum mt-1 text-sm text-text-2 lg:text-base">{pesos(producto.precio_base)}</p>
                     </div>
                     <div className="flex shrink-0 items-center gap-1">
                       <Button
@@ -171,6 +174,10 @@ function CatalogoMesero({ sesionId }: { sesionId: string }) {
 
 export const route: FeatureRoute = {
   path: "/mesero/:sesionId",
-  Component: ({ params }) => <CatalogoMesero key={params.sesionId} sesionId={params.sesionId} />,
+  Component: ({ params }) => (
+    <div className="lg:[&>div]:max-w-[1200px]">
+      <CatalogoMesero key={params.sesionId} sesionId={params.sesionId} />
+    </div>
+  ),
   shell: "owner",
 };
