@@ -110,6 +110,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -3635,3 +3636,31 @@
 1796654650	next	-	0	-	180	Dylan-cc2	claude-code
 1796654653	hook-inbox	-	0	-	1019	Dylan-cc2	claude-code
 1796655200	wait	-	4	-	693570	Dylan-cc	claude-code
+1796655202	board	-	0	-	1296	-	cursor
+1796655202	hook-inbox	-	0	-	1093	Dylan-cc	claude-code
+1796655202	hook-away	-	0	-	548815	Dylan-cc2	claude-code
+1796655203	digest	-	0	-	1446	Dylan	cursor
+1796655204	wait	APY-003	4	-	571345	Dylan-cc5	claude-code
+1796655205	hook-inbox	-	0	-	1173	Dylan-cc	claude-code
+1796655206	dash	-	0	-	2717	-	cursor
+1796655207	hook-inbox	-	0	-	1606	Dylan-cc5	claude-code
+1796655207	hook-pr-sync	APY-010	0	-	2681	Dylan-cc5	claude-code
+1796655208	next	-	0	-	1653	Dylan-cc5	claude-code
+1796655209	hook-status	-	0	-	1535	Dylan-cc5	claude-code
+1796655214	hook-inbox	-	0	-	969	Dylan-cc5	claude-code
+1796655216	hook-away	-	0	-	10410	Dylan-cc	claude-code
+1796655221	hook-away	-	0	-	6823	Dylan-cc5	claude-code
+1796655273	pace	-	0	-	47	-	cursor
+1796655274	board	-	0	-	1152	-	cursor
+1796655274	pace	-	0	-	32	Dylan-cx	codex
+1796655276	next	-	0	-	1130	Dylan-cx	codex
+1796655278	hook-next	-	0	-	184	Dylan-cx	codex
+1796655280	hook-inbox	-	0	-	1110	Dylan-cx	codex
+1796655281	next	-	0	-	194	Dylan-cx	codex
+1796655322	board	-	0	-	967	Dylan-cx	codex
+1796655323	status	APY-010	0	-	1308	Dylan-cx	codex
+1796655437	pace	-	0	-	37	-	cursor
+1796655437	inbox	-	0	-	114089	Dylan-cx	codex
+1796655773	board	-	0	-	1242	-	cursor
+1796655776	digest	-	0	-	2457	Dylan	cursor
+1796655777	dash	-	0	-	1530	-	cursor
