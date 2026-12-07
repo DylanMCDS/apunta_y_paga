@@ -25,3 +25,4 @@
 - 1796607132 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/9; evidence: uv run pytest -q app/tests/test_cobros.py: 10 passed at d3733fb; real pey charge pending Dylan (no credentials) · red at c036471: E   assert [] == [1, 2] · red at c036471: E   assert [] == [1, 2] · red at c036471: E   assert [] == [1, 2]; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796607216 | REVIEW | Dylan-cx2 | review; reject; SHA d3733fb8148c36eb2278cdf396e4f1d3dcfadd53; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
 - 1796607317 | REVIEW | Dylan-cc | checkpoint; next: wait for Dylan to fill docs/evidence/codi-charge.md or uak allow; then uak done again | Harness: claude-code | Model: claude-default
+- 1796608463 | REVIEW | Dylan-cc | heartbeat; lease until 1796622863 | Harness: claude-code | Model: claude-default
