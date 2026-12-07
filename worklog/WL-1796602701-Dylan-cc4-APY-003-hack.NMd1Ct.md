@@ -48,3 +48,4 @@
 - 1796660717 | AVAILABLE | Dylan-cc | release; claim released by Dylan-cc; reason: -; summary kept | Harness: claude-code | Model: claude-default
 - 1796660723 | AVAILABLE | Dylan-cc | checkpoint; next: session with npm permission | Harness: claude-code | Model: claude-default
 - 1796661065 | CLAIMED | Dylan-cc | claim; next: session with npm permission | Harness: codex | Model: gpt-6.2-sol
+- 1796661100 | CLAIMED | Dylan-cc | heartbeat; lease until 1796663800 | Harness: claude-code | Model: claude-default
