@@ -1,12 +1,12 @@
 # worklog/WL-1796602701-Dylan-cc4-APY-003-hack.NMd1Ct.md · APY-003
 
 ## Live summary
-- Done: R1 rejected by human; R2 (4 sober variants) launched, 2 builders
-- Decision: ignore genome flash; OVERRIDE.md in R2
-- Why: Dylan msg #87
+- Done: R2 built+shot, gallery served :8793, human told
+- Decision: wait pick R2
+- Why: AGENTS: human chooses
 - Failing: none
-- Commands: uak design shoot R2; uak design pick R2 --k 1
-- Next: when builders finish: shoot, serve gallery, tell Dylan the R2 path
+- Commands: uak design pick R2 --k 1
+- Next: on picks.json: DESIGN.md, tokens, kit, App.tsx, 3 locked screens
 
 ## History
 - 1796602701 | CLAIMED | Dylan-cc4 | claim; next: run `/uak-design-lock` and send Dylan the 3 direction screenshots. | Harness: unknown | Model: unknown
@@ -18,3 +18,4 @@
 - 1796607169 | CLAIMED | Dylan-cc4 | heartbeat; lease until 1796609869 | Harness: claude-code | Model: claude-default
 - 1796607235 | CLAIMED | Dylan-cc4 | checkpoint; next: when builders finish: shoot, serve gallery, tell Dylan the R2 path | Harness: claude-code | Model: claude-default
 - 1796608267 | CLAIMED | Dylan-cc4 | heartbeat; lease until 1796610967 | Harness: claude-code | Model: claude-default
+- 1796608511 | CLAIMED | Dylan-cc4 | checkpoint; next: on picks.json: DESIGN.md, tokens, kit, App.tsx, 3 locked screens | Harness: claude-code | Model: claude-default

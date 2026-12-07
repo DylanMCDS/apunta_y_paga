@@ -22,3 +22,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796607288 | APY-019 | Provide web QR when the APY-023 provider or public number is unavailable. | Why: Printing works before WhatsApp is configured.
 - 1796607317 | APY-015 | real CoDi evidence left to Dylan | Why: no pey credentials
 - 1796607841 | deadline decision/APY-008-1796606934/1796607834 | BLOCKED_OTHER_TASK | Option: Extend APY-008 Paths to app/db.py for persisted demo_data on the eight seeded SQLModel tables; Why: Acceptance requires every seeded row to carry demo_data and none of the current SQLModel tables store it; no money, accounts, publishing or scope expansion.
+- 1796608511 | APY-003 | wait pick R2 | Why: AGENTS: human chooses
