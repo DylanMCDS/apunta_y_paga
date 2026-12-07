@@ -17,3 +17,4 @@
 - 1796608484 | BLOCKED | Dylan-cc2 | uak done needs git merge d3733fb (APY-015) then APY-015 INTEGRATED; git merge is permission-denied in this session and APY-015 awaits Dylan's real CoDi evidence | Harness: claude-code | Model: claude-default
 - 1796609412 | BLOCKED | Dylan-cc2 | heartbeat; lease until 1796612112 | Harness: claude-code | Model: claude-default
 - 1796609412 | BLOCKED | Dylan-cc2 | ahead: took in APY-015's d3733fb (redo 1)
+- 1796610594 | BLOCKED | Dylan-cc2 | heartbeat; lease until 1796613294 | Harness: claude-code | Model: claude-default
