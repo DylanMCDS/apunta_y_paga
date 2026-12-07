@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 
 import { useRealtime } from "../../lib/realtime";
-import { Button, Chip, DemoBadge, PageHeader, PageLayout, SectionHeader, Stat, Surface, pesos } from "../../lib/ui";
+import { Button, Chip, DemoBadge, PageHeader, PageLayout, SectionHeader, Surface, pesos } from "../../lib/ui";
 
 export type Ticket = {
   sesion_id: number;
@@ -46,6 +46,42 @@ const SAMPLE: Ticket = {
 };
 
 type Load = { kind: "loading" } | { kind: "waiting" } | { kind: "error" } | { kind: "ticket"; ticket: Ticket };
+
+/** A CoDi folio for people: letters and digits only, grouped by four ("DEMO-0001" -> "DEMO 0001"). */
+export function folio(ref: string): string {
+  return ref.replace(/[^A-Za-z0-9]/g, "").toUpperCase().match(/.{1,4}/g)?.join(" ") ?? ref;
+}
+
+/** The charge request as it looks in the bank app: static illustration, pulsing only with motion allowed. */
+function BankNotification({ negocio }: { negocio?: string }) {
+  return (
+    <div aria-hidden className="mt-6 flex items-center gap-3 rounded-2xl border border-line bg-sunken p-4">
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-accent text-sm font-semibold text-accent-ink">
+        CoDi
+      </span>
+      <span className="flex min-w-0 flex-col">
+        <span className="font-semibold">Solicitud de cobro{negocio ? ` · ${negocio}` : ""}</span>
+        <span className="text-sm text-text-2">Aprueba en tu app del banco</span>
+      </span>
+      <span className="ml-auto size-2.5 shrink-0 rounded-full bg-accent motion-safe:animate-pulse" />
+    </div>
+  );
+}
+
+function CopyLinkButton({ url }: { url: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <Button
+      size="sm"
+      onClick={async () => {
+        await navigator.clipboard.writeText(url);
+        setCopied(true);
+      }}
+    >
+      {copied ? "Enlace copiado" : "Copiar enlace"}
+    </Button>
+  );
+}
 
 export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, demo }: Props) {
   const [load, setLoad] = useState<Load>(demo ? { kind: "ticket", ticket: SAMPLE } : { kind: "loading" });
@@ -102,31 +138,43 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, demo }:
         ? `Revisa tu app del banco: cobro de ${pesos(monto)} de ${negocio ?? "el negocio"}`
         : "Revisa tu app del banco para aprobar el cobro";
     return (
-      <PageLayout recipe="detail" header={<PageHeader title="Tu pago" />}>
+      <PageLayout recipe="flow" header={<PageHeader title="Tu pago" />}>
         <Surface>
           <div className="flex items-center justify-between gap-3">
-            <Chip tone="accent" size="sm">
-              Esperando confirmación
-            </Chip>
+            <span className="inline-flex items-center gap-2">
+              <span aria-hidden className="size-2.5 rounded-full bg-accent motion-safe:animate-pulse" />
+              <Chip tone="accent" size="sm">
+                Esperando confirmación
+              </Chip>
+            </span>
             {demo && <DemoBadge />}
           </div>
-          <h2 className="mt-5 text-3xl font-semibold leading-tight tracking-tight">{hero}</h2>
-          <p className="mt-2 text-text-2" role="status">
+          <h2 className="mt-5 text-5xl font-semibold leading-[1.1] tracking-tight">{hero}</h2>
+          <p className="mt-3 text-text-2" role="status">
             Esta pantalla se convierte en tu ticket al pagar.
           </p>
+          <BankNotification negocio={negocio} />
           {showFallback && (qrUrl || linkUrl) && (
-            <div className="mt-4 flex flex-col items-center gap-3 border-t border-line pt-4">
-              <SectionHeader title="O paga con CoDi" />
-              {qrUrl && <img src={qrUrl} alt="Código QR de CoDi" className="size-40 rounded-lg bg-white p-2" />}
-              {linkUrl && (
-                <a
-                  className="inline-flex h-11 items-center rounded-full bg-accent px-5 font-medium text-accent-ink"
-                  href={linkUrl}
-                  rel="noreferrer"
-                >
-                  Abrir enlace de pago
-                </a>
+            <div className="mt-6 flex flex-col gap-4 border-t border-line pt-5 sm:flex-row sm:items-center">
+              {qrUrl && (
+                <img src={qrUrl} alt="Código QR de CoDi" className="size-28 shrink-0 rounded-lg bg-white p-1.5" />
               )}
+              <div className="flex min-w-0 flex-col gap-3">
+                <SectionHeader title="O paga con CoDi" />
+                <p className="text-sm text-text-2">Escanea el código con tu app del banco o abre el enlace.</p>
+                <div className="flex flex-wrap gap-2">
+                  {linkUrl && (
+                    <a
+                      className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-medium text-accent-ink"
+                      href={linkUrl}
+                      rel="noreferrer"
+                    >
+                      Abrir enlace de pago
+                    </a>
+                  )}
+                  {linkUrl && <CopyLinkButton url={linkUrl} />}
+                </div>
+              </div>
             </div>
           )}
           {!showFallback && (
@@ -142,7 +190,7 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, demo }:
   const t = load.ticket;
   return (
     <PageLayout
-      recipe="detail"
+      recipe="flow"
       header={
         <div className="flex items-center justify-between gap-3">
           <PageHeader title="Tu ticket" subtitle={`${t.negocio} · ${t.lugar}`} />
@@ -152,7 +200,10 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, demo }:
     >
       <Surface>
         <div className="flex items-end justify-between gap-3">
-          <Stat label="Total pagado" value={pesos(t.total_cents)} tone="ok" />
+          <div className="flex flex-col gap-1">
+            <span className="tnum text-5xl font-semibold leading-none text-ok">{pesos(t.total_cents)}</span>
+            <span className="text-sm text-text-2">Total pagado</span>
+          </div>
           <Chip tone="ok" size="sm">
             Pagado · CoDi
           </Chip>
@@ -188,10 +239,10 @@ export function Pago({ sesionId, monto, negocio, metodo, qrUrl, linkUrl, demo }:
         </dl>
         {t.referencias.length > 0 && (
           <p className="mt-4 text-sm text-text-2">
-            Referencia CoDi:{" "}
+            Folio CoDi:{" "}
             {t.referencias.map((r) => (
-              <span key={r} className="tnum mr-2">
-                {r}
+              <span key={r} className="tnum mr-2 font-semibold text-text">
+                {folio(r)}
               </span>
             ))}
           </p>

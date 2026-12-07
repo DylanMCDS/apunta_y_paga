@@ -40,7 +40,7 @@ test("ticket_lists_frozen_items_tip_and_reference", async () => {
   expect(screen.getByText("$116.00")).toBeInTheDocument();
   expect(screen.getByText("$11.60")).toBeInTheDocument();
   expect(screen.getAllByText("$127.60")).toHaveLength(2); // hero stat + summary
-  expect(screen.getByText("ref-abc")).toBeInTheDocument();
+  expect(screen.getByText("REFA BC")).toBeInTheDocument(); // folio, not the raw id (design critic P1)
   expect(screen.getByText(/Pagado · CoDi/)).toBeInTheDocument();
 });
 
@@ -106,4 +106,21 @@ test("empty_ticket_says_so", async () => {
   mockFetch(200, { ...TICKET, lineas: [], subtotal_cents: 0, propina_cents: 0, total_cents: 0, referencias: [] });
   render(<Pago sesionId="1" />);
   expect(await screen.findByText(/no tiene consumos/)).toBeInTheDocument();
+});
+
+test("sample_ticket_shows_demo_badge_and_formatted_codi_folio", () => {
+  render(<Pago sesionId="1" demo />);
+  expect(screen.getByText("Datos de demostración")).toBeInTheDocument();
+  expect(screen.getByText("DEMO 0001")).toBeInTheDocument();
+  expect(screen.queryByText("DEMO-0001")).not.toBeInTheDocument();
+});
+
+test("copy_link_button_copies_the_payment_link", async () => {
+  const writeText = vi.fn(async () => undefined);
+  Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+  mockFetch(403, { detail: "x" });
+  render(<Pago sesionId="1" monto={10120} negocio="El Fogón" metodo="link" linkUrl="https://pago.test/c/1" />);
+  (await screen.findByRole("button", { name: "Copiar enlace" })).click();
+  expect(writeText).toHaveBeenCalledWith("https://pago.test/c/1");
+  expect(await screen.findByText("Enlace copiado")).toBeInTheDocument();
 });
