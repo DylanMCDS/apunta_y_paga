@@ -62,17 +62,17 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
       </Surface>
       )}
       {cuenta && (
-        <Surface>
+        <Surface className="!p-8 sm:!p-10">
           <SectionHeader title="Tu cuenta" aside={<Chip tone="neutral">Pedida</Chip>} />
-          <p className="tnum text-6xl font-semibold" data-testid="total">{pesos(cuenta.total + cuenta.propina)}</p>
-          <p className="text-text-2">
+          <p className="tnum mt-6 text-7xl font-semibold leading-none text-accent sm:text-8xl" data-testid="total">{pesos(cuenta.total + cuenta.propina)}</p>
+          <p className="mt-4 text-lg text-text-2">
             Consumo {pesos(cuenta.total)} · Propina {pesos(cuenta.propina)}
           </p>
-          <ul className="mt-3 flex flex-col gap-2" aria-label="Monto por persona">
+          <ul className="mt-8 flex flex-col gap-3" aria-label="Monto por persona">
             {Object.entries(cuenta.partes).map(([id, monto], i) => (
-              <li key={id} className="flex items-center justify-between text-lg">
+              <li key={id} className="flex items-center justify-between border-t border-line pt-4 text-xl">
                 <span>Persona {i + 1}</span>
-                <span className="tnum text-xl font-semibold" data-testid="parte">{pesos(monto)}</span>
+                <span className="tnum text-3xl font-semibold" data-testid="parte">{pesos(monto)}</span>
               </li>
             ))}
           </ul>
