@@ -40,6 +40,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -1818,3 +1819,34 @@
 1796612783	msg	-	0	-	2895	Dylan-cx	codex
 1796612787	inbox	-	0	-	3561	Dylan-cx	codex
 1796612787	next	-	0	-	130	Dylan-cx	codex
+1796612792	review	APY-024	0	-	8339	Dylan-cx2	codex
+1796612793	status	APY-024	0	-	1447	Dylan-cx2	codex
+1796612794	bb	-	0	-	2795	Dylan-cx	codex
+1796612795	hook-inbox	-	0	-	917	Dylan-cx2	codex
+1796612795	hook-inbox	-	0	-	996	Dylan-cx	codex
+1796612798	status	APY-024	0	-	526	Dylan-cx2	codex
+1796612803	map	-	0	-	47	Dylan-cx2	codex
+1796612805	board	-	0	-	1050	-	cursor
+1796612807	dash	-	0	-	2226	-	cursor
+1796612841	review	APY-024	0	-	4354	Dylan-cx2	codex
+1796612844	msg	-	0	-	2768	Dylan-cx2	codex
+1796612848	inbox	-	0	-	3563	Dylan-cx2	codex
+1796612849	hook-inbox	-	0	-	990	Dylan-cx2	codex
+1796612849	next	-	0	-	135	Dylan-cx2	codex
+1796612856	wait	APY-024	0	-	97613	Dylan-cc	claude-code
+1796612858	hook-inbox	-	0	-	916	Dylan-cc	claude-code
+1796612884	merge	APY-024	0	-	26920	Dylan-cc	claude-code
+1796612886	hook-inbox	-	0	-	886	Dylan-cc	claude-code
+1796612890	inbox	-	0	-	3566	Dylan-cc	claude-code
+1796612890	next	-	1	-	155	Dylan-cc	claude-code
+1796612895	hook-inbox	-	0	-	947	Dylan-cc	claude-code
+1796612895	board	-	0	-	1113	Dylan-cx	codex
+1796612898	hook-away	-	0	-	2745	Dylan-cc	claude-code
+1796612992	hook-next	-	0	-	1065	Dylan-cx2	codex
+1796612993	hook-inbox	-	0	-	946	Dylan-cx2	codex
+1796612993	next	-	0	-	138	Dylan-cx2	codex
+1796612994	hook-pr-sync	APY-019	0	-	960	Dylan-cx2	codex
+1796612994	hook-status	-	0	-	107	Dylan-cx2	codex
+1796612998	status	APY-011	0	-	125	Dylan-cx2	codex
+1796613004	status	APY-011	0	-	944	Dylan-cx2	codex
+1796613006	claim	APY-011	3	dependency-pending	1121	Dylan-cx2	codex
