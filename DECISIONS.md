@@ -111,3 +111,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796682249 | APY-013 | no-red done flag needed (red lost on release) | Why: Dylan asked SHIP before delivery
 - 1796682542 | plan | Dylan/Dylan | tasks added: APY-030 | Why: backlog without PR (Plan-Channel: claims)
 - 1796682947 | deadline decision/APY-010-1796681999/1796682899 | BLOCKED_OTHER_TASK | Option: Allow app/services/whatsapp/port.py (APY-023, integrated) in APY-010 scope: WhatsApp join reuses mesa.join so it publishes participante_unido; Why: Reviewer reject b606874 required it; removes duplicated join logic; no live claim holds the file; no money, accounts, publishing or scope expansion.
+- 1796683083 | APY-030 | blocked on Tests: parse | Why: done gate
