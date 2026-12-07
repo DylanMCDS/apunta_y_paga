@@ -1,12 +1,12 @@
 # worklog/WL-1796627806-Dylan-cc-APY-011-hack.kty5Aj.md · APY-011
 
 ## Live summary
-- Done: q 'uv run pytest -q app/tests/test_mapa.py && npm --prefix web test -- src/features/mapa && npm --prefix web run build' -> OK exit=0 on 2f20f26; critic SHIP 2f20f26 · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key... · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key...
-- Decision: release: blocked on APY-003 INTEGRATED (changes requested, David)
-- Why: uak done refuses until APY-003 merged
-- Failing: none
-- Commands: wt pr; uak done APY-011 --pr URL --evidence ...
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/17; run .uak/bin/smoke
+- Done: fix for cx2 reject committed locally 3e7fcaa: refetch on WS connect + test; Verify green
+- Decision: separate effect refetches only when connected=true (avoids stale-seq cancel on close)
+- Why: reject: reconnect without event left table stale
+- Failing: git push denied (needs approval) in this session; design-critic stale for 3e7fcaa
+- Commands: git push origin HEAD; design-critic on 3e7fcaa; uak done APY-011 --pr .../pull/17 --note ...
+- Next: push 3e7fcaa, rerun design-critic (logic-only change), uak done with --note
 
 ## History
 - 1796627806 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_mapa.py`, then `GET /negocio/mapa` from the seed shape.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -38,3 +38,4 @@
 - 1796683674 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/17; evidence: q 'uv run pytest -q app/tests/test_mapa.py && npm --prefix web test -- src/features/mapa && npm --prefix web run build' -> OK exit=0 on 2f20f26; critic SHIP 2f20f26 · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key... · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key...; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796684207 | REVIEW | Dylan-cx2 | review; reject; SHA 2f20f26aff950d5ec77f4c7e1a896c1ae46c7e1a; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1796684851 | REVIEW | Dylan-cc | heartbeat; lease until 1796699251 | Harness: claude-code | Model: claude-default
+- 1796684945 | REVIEW | Dylan-cc | checkpoint; next: push 3e7fcaa, rerun design-critic (logic-only change), uak done with --note | Harness: claude-code | Model: claude-default
