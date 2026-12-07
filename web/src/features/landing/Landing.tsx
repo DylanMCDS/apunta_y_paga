@@ -1,3 +1,6 @@
+import { useEffect, useState } from "react";
+
+import { api } from "../../lib/api";
 import { Button } from "../../lib/ui";
 
 // Every number here comes from IDEA.md §10 (or is marked as demo data). Sources are cited as IDEA.md cites them.
@@ -44,13 +47,21 @@ function irADemo() {
   location.assign("/negocio");
 }
 
+// Type sizes on this page: 48 (display), 20 (headings, lead), 16 (body), 14 (secondary). Nothing else.
 export function Landing() {
+  const [salud, setSalud] = useState("comprobando…");
+  useEffect(() => {
+    api<{ status: string }>("/health")
+      .then((body) => setSalud(body.status))
+      .catch(() => setSalud("sin conexión"));
+  }, []);
+
   return (
-    <main className="bg-bg text-text">
+    <div className="bg-bg text-text">
       <section className="mx-auto grid max-w-[1200px] gap-8 px-6 pt-8 pb-12 md:grid-cols-5 md:items-center md:pt-12">
         <div className="md:col-span-2">
-          <h1 className="text-xl font-semibold tracking-tight md:text-2xl">Apunta tu celular a la mesa. Cobra.</h1>
-          <p className="mt-4 text-base text-text-2 md:text-lg">
+          <h1 className="text-2xl font-semibold tracking-tight">Apunta tu celular a la mesa. Cobra.</h1>
+          <p className="mt-4 text-lg text-text-2">
             Cobra a toda la mesa con un CoDi que llega a la app del banco de cada cliente.
           </p>
           <div className="mt-8">
@@ -60,13 +71,16 @@ export function Landing() {
           </div>
         </div>
         <figure className="m-0 md:col-span-3">
-          <img
-            src="/landing/cobrar-mesa4.png"
-            width={1280}
-            height={656}
-            alt="Pantalla de Cobrar: la cámara detecta el letrero de la Mesa 4 con un marco morado. La tarjeta de cobro muestra a Ana con $101.20, a Luis con $101.20 y el total de $202.40."
-            className="block h-auto w-full rounded-[var(--radius-lg)] border border-line"
-          />
+          <picture>
+            <source media="(max-width: 767px)" srcSet="/landing/cobrar-mesa4-390.png" />
+            <img
+              src="/landing/cobrar-mesa4-1024.png"
+              width={976}
+              height={504}
+              alt="Pantalla de Cobrar: la cámara detecta el letrero de la Mesa 4 con un marco morado. La tarjeta de cobro muestra a Ana con $101.20, a Luis con $101.20, con subtotal $184.00, propina $18.40 y el total de $202.40."
+              className="block h-auto w-full rounded-[var(--radius-lg)] border border-line"
+            />
+          </picture>
           <figcaption className="mt-3 text-sm text-text-2">
             Captura real de la app con datos de demostración. Caso de la mesa 4 con dos personas (IDEA.md §3).
           </figcaption>
@@ -75,8 +89,8 @@ export function Landing() {
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-[1200px] px-6 py-12">
-          <h2 className="text-xl font-semibold">Qué es</h2>
-          <p className="mt-4 max-w-[760px] text-base leading-relaxed md:text-lg">
+          <h2 className="text-lg font-semibold">Qué es</h2>
+          <p className="mt-4 max-w-[760px] text-lg leading-relaxed">
             Para fondas, taquerías, barberías, talleres y bares que pierden minutos de personal por mesa con la terminal, la
             cuenta y el cambio, y pagan comisiones de tarjeta, Apunta y Cobra les permite apuntar el celular a una mesa y
             enviar un cobro CoDi que llega a la app del banco del cliente, confirmado en vivo por webhook.
@@ -91,12 +105,12 @@ export function Landing() {
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-[1200px] px-6 py-12">
-          <h2 className="text-xl font-semibold">Tres pasos</h2>
+          <h2 className="text-lg font-semibold">Tres pasos</h2>
           <ol className="mt-6 grid gap-8 md:grid-cols-3">
             {PASOS.map((paso) => (
               <li key={paso.n} className="border-t-2 border-text pt-4">
                 <span className="font-mono text-sm text-text-2 tnum">{paso.n}</span>
-                <h3 className="mt-1 text-xl font-semibold">{paso.verbo}</h3>
+                <h3 className="mt-1 text-lg font-semibold">{paso.verbo}</h3>
                 <p className="mt-2 text-base leading-relaxed text-text-2">{paso.texto}</p>
               </li>
             ))}
@@ -106,7 +120,7 @@ export function Landing() {
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-[1200px] px-6 py-12">
-          <h2 className="text-xl font-semibold">Los números, con su fuente</h2>
+          <h2 className="text-lg font-semibold">Los números, con su fuente</h2>
           <ul className="mt-6 grid gap-8 md:grid-cols-2">
             {NUMEROS.map((numero) => (
               <li key={numero.cifra}>
@@ -124,7 +138,7 @@ export function Landing() {
 
       <section className="border-t border-line">
         <div className="mx-auto max-w-[1200px] px-6 py-12">
-          <h2 className="text-xl font-semibold">Pruébala tú</h2>
+          <h2 className="text-lg font-semibold">Pruébala tú</h2>
           <p className="mt-4 max-w-[640px] text-base leading-relaxed text-text-2">
             Abre el mapa del negocio de demostración y revisa sus mesas. Los datos son de prueba.
           </p>
@@ -145,8 +159,11 @@ export function Landing() {
               hackatonmexico.com
             </a>
           </p>
+          <p>
+            Servidor: <span data-testid="health">{salud}</span>
+          </p>
         </div>
       </footer>
-    </main>
+    </div>
   );
 }
