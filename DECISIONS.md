@@ -68,3 +68,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796662143 | APY-003 | design-critic said REVISE, no SHIP, no uak done | Why: P1: 1280 map frame/legend cut at 720 fold; table labels cover tabletops; Mesa 4 selection outline is a misregistered diamond
 - 1796662336 | APY-003 | await critic SHIP before uak done | Why: previous REVISE fixed in a07ce70
 - 1796662355 | APY-003 | Cannot spawn design-critic: guard caps 1 parallel subagent at pace critical and reports one already running | Why: critic SHIP needed before uak done
+- 1796662888 | APY-003 | left out-of-Paths files in place, asked human to amend Paths | Why: .uak is not mine to edit; three dep is required
