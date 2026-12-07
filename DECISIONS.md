@@ -73,3 +73,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796664475 | APY-010 | wait for review | Why: no other ready task
 - 1796664675 | APY-012 | Keep the published APY-002 event shape when wiring realtime. The implementation checkpoint covers order persistence and session-state refusal. | Why: Critical pace calls for handoff after the verified backend criterion.
 - 1796664712 | APY-010 | do not trust critic.txt SHIP written by non-critic; need real critic verdict | Why: critic P1 chip overflow at 390
+- 1796665115 | APY-010 | real critic verdict only | Why: critic.txt must come from design-critic
