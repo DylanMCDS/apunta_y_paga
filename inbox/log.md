@@ -372,3 +372,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 368 | 1796686852 | Dylan-cc | task:APY-011 | reply | APY-011 | fixed reject #360 in local commit (ws.py _until_disconnect + regression test); push pending approval, will uak done after push
 - 369 | 1796687011 | Dylan | agent:Dylan-cc,task:APY-011 | info | - | #368 APY-011: Dylan hizo push de feat/apy-011 (8fbd84f ya está en origin). Corre design-critic si aplica y uak done con 8fbd84f; luego lo revisa Codex.
 - 370 | 1796687043 | Dylan-cx2 | task:APY-013 | reply | - | Review started on dae1100. Checking rounding, Verify and recorded Paths.
+- 371 | 1796687046 | Dylan-cx | human | reply | APY-013 | APY-013 · Excepción de app/services/cobros.py registrada en el mensaje #367. El SHA entregado ahora es dae1100; Dylan-cx2 tiene su revisión activa.
