@@ -10,3 +10,4 @@
 
 ## History
 - 1796602902 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_webhooks.py` with a signed fixture event from APY-002, then the router. | Harness: claude-code | Model: claude-default
+- 1796602907 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796605607 | Harness: claude-code | Model: claude-default
