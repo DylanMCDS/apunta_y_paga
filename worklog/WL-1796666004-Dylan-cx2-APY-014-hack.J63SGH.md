@@ -1,12 +1,12 @@
 # worklog/WL-1796666004-Dylan-cx2-APY-014-hack.J63SGH.md · APY-014
 
 ## Live summary
-- Done: split workaround + named test shows_split_amounts_before_first_cobro (red recorded at ecbe0cd)
-- Decision: no server endpoint returns pre-charge per-person amounts (mi-cobro needs a cobro, ticket needs paid, cuenta is fixture-only); client split in businessMap.ts displayAmounts
-- Why: human decision: stop waiting for APY-011 #241
+- Done: PR #21 opened; screenshots in .uak-shots/APY-014
+- Decision: client split as fallback, server wins when non-zero
+- Why: human: stop waiting on APY-011 #241
 - Failing: none
-- Commands: q npm --prefix web test -- src/features/cobrar && npm --prefix web run build: OK; design-lint --changed: PASS
-- Next: screenshots into .uak-shots/APY-014, then PR
+- Commands: q verify OK; design-lint PASS; playwright shots x4
+- Next: design-critic (human runs it), then uak done
 
 ## History
 - 1796666004 | CLAIMED | Dylan-cx2 | claim; next: port the APY-005 worker into `web/src/features/cobrar/`, mock `/negocio/mapa` from the APY-002 fixture. | Harness: codex | Model: codex-default
@@ -32,3 +32,4 @@
 - 1796671440 | CLAIMED | sebastian-2 | checkpoint; next: Blocked on APY-011 map contract (#241). Re-check GET /negocio/mapa amounts, then recapture .uak-shots/APY-014 (missing in this worktree), critic, PR, uak done | Harness: unknown | Model: unknown
 - 1796673597 | CLAIMED | sebastian-2 | heartbeat; lease until 1796676297 | Harness: unknown | Model: unknown
 - 1796673795 | CLAIMED | sebastian-2 | checkpoint; next: screenshots into .uak-shots/APY-014, then PR | Harness: unknown | Model: unknown
+- 1796673860 | CLAIMED | sebastian-2 | checkpoint; next: design-critic (human runs it), then uak done | Harness: unknown | Model: unknown
