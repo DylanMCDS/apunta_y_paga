@@ -1,12 +1,12 @@
 # worklog/WL-1796664533-Dylan-cx2-APY-012-hack.wuE5QX.md · APY-012
 
 ## Live summary
-- Done: Pushed ecaad2e. POST /sesiones/{id}/cargos persists frozen-price lines and publishes cuenta.actualizada on sesion:{id} with each committed running total. Requests to coordinate WS relay and customer live bill recorded as #235 and #236.
-- Decision: Use APY-002 WsEvent as published and dispatch onto the server event loop from the sync endpoint after confirm_order commits.
-- Why: The existing hub uses asyncio queues and its subscriptions run on the server loop. Critical pace calls for handoff at the green realtime criterion.
-- Failing: Full Verify backend segment passed 5 tests. Vitest exited 1: No test files found for src/features/catalogo. Build and UI gates are pending.
-- Commands: uak red APY-012 -> RED_OK on empty subscription assertion; q uv run ruff check app/routers/cargos.py app/tests/test_cargos.py -> exit 0; full Verify via q -> five backend passes, then Vitest exit 1; git push -> ecaad2e.
-- Next: Start catalog red tests in web/src/features/catalogo. Build waiter menu grid, steppers, running total, and confirmation from web/DESIGN.md and locked screen. Follow APY-010 live bill and APY-011 WS relay through kit messages. Run full Verify, smoke, browser screenshots, and design gate before PR.
+- Done: Pushed 48ce8cd. The waiter route /mesero/{sesion_id} loads available products for the session business, supports steppers and a running total, confirms orders, and preserves selections on a closed-session rejection. Reduced-motion screenshots saved in .uak-shots/APY-012/1280.png and 390.png.
+- Decision: Use the locked PageLayout flow and real seeded products from GET /api/sesiones/{id}/catalogo. Expose a web API alias for POST /api/sesiones/{id}/cargos while keeping the published POST route.
+- Why: The shared web API client prefixes paths with /api and the app discovers feature routes. Critical pace requires handoff after the verified catalog criterion.
+- Failing: No current Verify failure. The customer live bill and WS relay remain unverified on this branch. Built SPA deep links require shared-server support. Requests #235 and #236 cover the live bill and relay; #238 covers the map link; #239 covers the shared SPA fallback.
+- Commands: uak red APY-012 recorded frontend heading assertions and backend 404 assertions; q Verify exited 0 with 7 backend and 2 frontend tests and a successful build; design-lint PASS; Chromium 1280x720 and 390x844 confirmed $184.00, 48px controls, POST 201 and cart reset; git push succeeded.
+- Next: Run smoke --affected and design-critic on SHA 48ce8cd with saved screenshots. Follow kit messages on APY-010/APY-011 and the SPA fallback, verify the customer live bill without reload, then open the PR and run uak done with evidence.
 
 ## History
 - 1796664533 | CLAIMED | Dylan-cx2 | claim; next: write `app/tests/test_cargos.py` with the §3 order, then the service. | Harness: codex | Model: codex-default
@@ -14,3 +14,4 @@
 - 1796664679 | CLAIMED | Dylan-cx2 | handoff; next: Start with a test for publishing a committed total on sesion:{id}, wire cuenta.actualizada, then build the waiter catalog and coordinate the customer live bill through the kit. Run full Verify, smoke and design gates before PR. | Harness: codex | Model: codex-default
 - 1796665193 | CLAIMED | Dylan-cx2 | checkpoint; next: Start catalog red tests in web/src/features/catalogo. Build waiter menu grid, steppers, running total, and confirmation from web/DESIGN.md and locked screen. Follow APY-010 live bill and APY-011 WS relay through kit messages. Run full Verify, smoke, browser screenshots, and design gate before PR. | Harness: codex | Model: codex-default
 - 1796665197 | CLAIMED | Dylan-cx2 | handoff; next: Start catalog red tests in web/src/features/catalogo. Build waiter menu grid, steppers, running total, and confirmation from web/DESIGN.md and locked screen. Follow APY-010 live bill and APY-011 WS relay through kit messages. Run full Verify, smoke, browser screenshots, and design gate before PR. | Harness: codex | Model: codex-default
+- 1796665500 | CLAIMED | Dylan-cx2 | checkpoint; next: Run smoke --affected and design-critic on SHA 48ce8cd with saved screenshots. Follow kit messages on APY-010/APY-011 and the SPA fallback, verify the customer live bill without reload, then open the PR and run uak done with evidence. | Harness: codex | Model: codex-default
