@@ -1,12 +1,12 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: PR#16 7151f84 green, critic SHIP
-- Decision: release while APY-003 (rejected, David) unmerged
-- Why: done refuses until APY-003 INTEGRATED; 9 min wait timed out
-- Failing: done: CONFLICT APY-003 REVIEW
-- Commands: git fetch origin && git merge --no-edit origin/main; rerun Verify; uak done APY-010 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/16
-- Next: after APY-003 INTEGRATED: merge main, Verify, uak done. Gap: whatsapp port.py join lacks participante_unido
+- Done: PR #16 at 7151f84 green, critic SHIP; claim re-taken
+- Decision: wait for APY-003 integrated (REVIEW, rejected round 1, David owns fix)
+- Why: done refuses until base merged
+- Failing: wait timed out 540s; review APY-017 start: CONFLICT local/remote HEAD differ
+- Commands: uak wait APY-003 --for integrated; git merge origin/main; rerun Verify; uak done APY-010 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/16
+- Next: after APY-003 integrated: merge main, Verify, uak done
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -20,3 +20,4 @@
 - 1796629047 | AVAILABLE | Dylan-cc5 | release; claim released by Dylan-cc5; reason: -; summary kept | Harness: claude-code | Model: claude-default
 - 1796631100 | CLAIMED | Dylan-cc5 | claim; next: after APY-003 INTEGRATED: merge main, Verify, uak done. Gap: whatsapp port.py join lacks participante_unido; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
 - 1796632935 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796635635 | Harness: claude-code | Model: claude-default
+- 1796632953 | CLAIMED | Dylan-cc5 | checkpoint; next: after APY-003 integrated: merge main, Verify, uak done | Harness: claude-code | Model: claude-default
