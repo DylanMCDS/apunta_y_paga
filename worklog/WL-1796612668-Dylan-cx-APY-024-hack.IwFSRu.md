@@ -10,3 +10,4 @@
 
 ## History
 - 1796612668 | CLAIMED | Dylan-cx | claim; next: write `app/tests/test_startup.py` first (`uak red APY-024`): use a temp sqlite `DATABASE_URL`, clear `get_settings` cache, and enter `TestClient` as a context manager so lifespan runs (do not touch the default `./apunta.db`). Then add the lifespan/`init_db` + conditional seed, keep the change small, run Verify, open the PR, and `uak done`. | Harness: codex | Model: codex-default
+- 1796612689 | CLAIMED | Dylan | handover; Dylan-cx → Dylan-cc by Dylan | Harness: claude-code | Model: unknown
