@@ -14,3 +14,4 @@
 - 1796683052 | CLAIMED | Dylan-cc5 | handoff; next: add the COPY line, run Verify, open the PR, `uak done`. Codex reviews (cross-review). | Harness: claude-code | Model: claude-default
 - 1796683080 | BLOCKED | Dylan-cc5 | done refuses: Tests: prose 'none (build config)' parsed as test names; fix pushed PR #28 (feat/apy-030). Needs human uak plan APY-030 --amend Tests or direct merge | Harness: claude-code | Model: claude-default
 - 1796683083 | BLOCKED | Dylan-cc5 | checkpoint; next: human amends Tests or merges PR 28; then confirm /api/health 200 | Harness: claude-code | Model: claude-default
+- 1796683086 | BLOCKED | Dylan-cc5 | handoff; next: human amends Tests or merges PR 28; then confirm /api/health 200 | Harness: claude-code | Model: claude-default
