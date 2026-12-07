@@ -1,12 +1,12 @@
 # worklog/WL-1796602701-Dylan-cc4-APY-003-hack.NMd1Ct.md · APY-003
 
 ## Live summary
-- Done: VenueStage: height cap, labels above tabletop, floor-footprint outline; Cobrar viewfinder capped; shots recaptured 14b6887; web test+build green
+- Done: Verify on 8e11b72: test -s web/DESIGN.md && ls design-lock screens && uak lint -> LINT_OK exit=0; vitest web/src/lib/ui exit=0; shots recaptured on 8e11b72, design-critic SHIP 8e11b72 (critic.txt), map frame ends y=687 at 720
 - Decision: Cannot spawn design-critic: guard caps 1 parallel subagent at pace critical and reports one already running
 - Why: critic SHIP needed before uak done
 - Failing: UAK_GUARD blocked Agent: 1 subagents already running
 - Commands: vite already on 8131; python3 .uak-shots/shoot.py; design-critic on .uak-shots/APY-003 -> critic.txt; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18
-- Next: run design-critic when subagent slot free (shots are current), write critic.txt, uak done
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/18; run .uak/bin/smoke
 
 ## History
 - 1796602701 | CLAIMED | Dylan-cc4 | claim; next: run `/uak-design-lock` and send Dylan the 3 direction screenshots. | Harness: unknown | Model: unknown
@@ -58,3 +58,4 @@
 - 1796662147 | CLAIMED | Dylan-cc | handoff; next: fix VenueStage: cap stage height to viewport, offset labels beside tables, outline from table footprint; recapture; critic SHIP -> critic.txt; uak done | Harness: claude-code | Model: claude-default
 - 1796662336 | CLAIMED | Dylan-cc | checkpoint; next: critic SHIP -> critic.txt; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18 | Harness: claude-code | Model: claude-default
 - 1796662355 | CLAIMED | Dylan-cc | checkpoint; next: run design-critic when subagent slot free (shots are current), write critic.txt, uak done | Harness: claude-code | Model: claude-default
+- 1796662710 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/18; evidence: Verify on 8e11b72: test -s web/DESIGN.md && ls design-lock screens && uak lint -> LINT_OK exit=0; vitest web/src/lib/ui exit=0; shots recaptured on 8e11b72, design-critic SHIP 8e11b72 (critic.txt), map frame ends y=687 at 720; reviewer: - | Harness: claude-code | Model: claude-default
