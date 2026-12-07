@@ -64,3 +64,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796660706 | APY-003 | No SHIP claimed | Why: npm ci denied (approval needed); no sibling worktree has three or playwright in node_modules, so no tests or shots possible
 - 1796660723 | APY-003 | no SHIP claimed | Why: npm ci denied again, no node_modules
 - 1796661142 | APY-003 | no SHIP claimed, no recapture | Why: playwright/python commands need approval in this session
+- 1796661948 | APY-003 | cannot recapture: npx vite and python/playwright need approval, denied non-interactive | Why: shots at 10:14 predate 215fddb 10:18, stale as evidence

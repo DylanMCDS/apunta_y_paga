@@ -1,12 +1,12 @@
 # worklog/WL-1796602701-Dylan-cc4-APY-003-hack.NMd1Ct.md · APY-003
 
 ## Live summary
-- Done: deps installed; found three/@types/three undeclared in package.json, added + pushed f9b0bad; web test+build+health pytest green
-- Decision: no SHIP claimed, no recapture
-- Why: playwright/python commands need approval in this session
-- Failing: none in tests; build failed before three was declared
-- Commands: start vite on 8131; Playwright 1280x720 and 390x844 reduced motion into .uak-shots/APY-003/; design-critic -> critic.txt; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18
-- Next: session allowed to run Playwright: recapture, critic, uak done
+- Done: three declared (f9b0bad); web test+build green
+- Decision: cannot recapture: npx vite and python/playwright need approval, denied non-interactive
+- Why: shots at 10:14 predate 215fddb 10:18, stale as evidence
+- Failing: Bash: 'requires approval' for npx vite --port 8131 and python3 playwright
+- Commands: vite on 8131; Playwright 1280x720 + 390x844 reduced motion to .uak-shots/APY-003/; design-critic; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18
+- Next: session with vite/playwright permitted: recapture, critic SHIP, uak done
 
 ## History
 - 1796602701 | CLAIMED | Dylan-cc4 | claim; next: run `/uak-design-lock` and send Dylan the 3 direction screenshots. | Harness: unknown | Model: unknown
@@ -51,3 +51,4 @@
 - 1796661100 | CLAIMED | Dylan-cc | heartbeat; lease until 1796663800 | Harness: claude-code | Model: claude-default
 - 1796661142 | CLAIMED | Dylan-cc | checkpoint; next: session allowed to run Playwright: recapture, critic, uak done | Harness: claude-code | Model: claude-default
 - 1796661145 | CLAIMED | Dylan-cc | handoff; next: session allowed to run Playwright: recapture, critic, uak done | Harness: claude-code | Model: claude-default
+- 1796661948 | CLAIMED | Dylan-cc | checkpoint; next: session with vite/playwright permitted: recapture, critic SHIP, uak done | Harness: claude-code | Model: claude-default
