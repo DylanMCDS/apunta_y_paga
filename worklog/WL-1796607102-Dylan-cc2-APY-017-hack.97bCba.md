@@ -1,7 +1,7 @@
 # worklog/WL-1796607102-Dylan-cc2-APY-017-hack.97bCba.md · APY-017
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_reconcile.py -> OK exit=0 (3 passed); full suite exit=0 after merging origin/main · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO'
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_reconcile.py exit 0 (3 passed); full suite exit 0; origin/feat/apy-017 7fdd61e is tree-identical to my bcd9f74 (git diff empty) · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO'
 - Decision: Wait for APY-015 integration before uak done.
 - Why: The kit blocks done until APY-015 is INTEGRATED.
 - Failing: uak done waits for APY-015 merge
@@ -26,3 +26,4 @@
 - 1796625553 | AVAILABLE | Dylan-cc2 | release; claim released by Dylan-cc2; reason: -; summary kept | Harness: claude-code | Model: claude-default
 - 1796625584 | CLAIMED | Dylan-cc2 | claim; next: When APY-015 is INTEGRATED: merge latest main if needed, then uak done APY-017 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/13. PR already open. | Harness: claude-code | Model: claude-default
 - 1796625612 | REVIEW | Dylan-cc2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/13; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_reconcile.py -> OK exit=0 (3 passed); full suite exit=0 after merging origin/main · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO'; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796638610 | REVIEW | Dylan-cc2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/13; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_reconcile.py exit 0 (3 passed); full suite exit 0; origin/feat/apy-017 7fdd61e is tree-identical to my bcd9f74 (git diff empty) · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO'; reviewer: - | Harness: claude-code | Model: claude-default
