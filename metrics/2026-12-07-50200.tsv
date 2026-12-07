@@ -1,8 +1,5 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	119
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+#sum		fail	123
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
@@ -5000,3 +4997,6 @@
 1796668187	msg	-	0	-	3866	Dylan-cx2	codex
 1796668202	hook-inbox	-	0	-	1264	Dylan-cx2	codex
 1796668246	inbox	-	0	-	919	Dylan-cx2	codex
+1796668255	bb	-	0	-	4134	Dylan-cx2	codex
+1796668268	pace	-	0	-	35	-	cursor
+1796668270	hook-inbox	-	0	-	1039	Dylan-cx2	codex
