@@ -19,8 +19,20 @@ export function matchPath(pattern: string, pathname: string): Record<string, str
   if (p.length !== s.length) return null;
   const params: Record<string, string> = {};
   for (let i = 0; i < p.length; i++) {
-    if (p[i].startsWith(":")) params[p[i].slice(1)] = decodeURIComponent(s[i]);
+    if (p[i].startsWith(":")) {
+      const v = safeDecode(s[i]);
+      if (v === null) return null; // malformed escape ("/l/%"): no match, never a URIError
+      params[p[i].slice(1)] = v;
+    }
     else if (p[i] !== s[i]) return null;
   }
   return params;
+}
+
+function safeDecode(seg: string): string | null {
+  try {
+    return decodeURIComponent(seg);
+  } catch {
+    return null;
+  }
 }

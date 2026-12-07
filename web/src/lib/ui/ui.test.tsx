@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 import { resolve } from "../../App";
 import { matchPath } from "./router";
 import { pesos } from "./money";
-import { estadoDeSesion, VenueMap } from "./VenueMap";
+import { canUseStage, estadoDeSesion, VenueMap } from "./VenueMap";
 import { AppShell } from "./shell";
 
 test("matchPath reads params and rejects other paths", () => {
@@ -57,4 +57,24 @@ test("the theme toggle switches data-theme on html", () => {
   fireEvent.click(screen.getByRole("button", { name: /Cambiar a tema/ }));
   expect(document.documentElement.dataset.theme).not.toBe(first);
   expect(["claro", "oscuro"]).toContain(first);
+});
+
+test("a malformed token never throws: no match, falls back to the landing", () => {
+  expect(() => matchPath("/l/:token", "/l/%")).not.toThrow();
+  expect(matchPath("/l/:token", "/l/%")).toBeNull();
+  expect(matchPath("/l/:token", "/l/a%20b")).toEqual({ token: "a b" });
+  expect(resolve("/l/%").route.path).toBe("/");
+});
+
+test("without WebGL or with reduced motion the map is the still SVG, not the three.js stage", () => {
+  const real = window.matchMedia;
+  window.matchMedia = ((q: string) => ({ matches: q.includes("reduce"), media: q, addEventListener() {}, removeEventListener() {} })) as unknown as typeof window.matchMedia;
+  try {
+    expect(canUseStage()).toBe(false);
+    const { container } = render(<VenueMap mesas={[{ lugar_id: 1, nombre: "Mesa 1", plano_x: 0, plano_y: 0, estado: "libre" }]} />);
+    expect(container.querySelector("svg[aria-label='Mapa del local']")).not.toBeNull();
+    expect(container.querySelector("[data-stage='three']")).toBeNull();
+  } finally {
+    window.matchMedia = real;
+  }
 });
