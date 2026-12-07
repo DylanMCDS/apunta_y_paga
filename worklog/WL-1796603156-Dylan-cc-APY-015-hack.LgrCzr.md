@@ -1,12 +1,12 @@
 # worklog/WL-1796603156-Dylan-cc-APY-015-hack.LgrCzr.md · APY-015
 
 ## Live summary
-- Done: uv run pytest -q app/tests/test_cobros.py: 10 passed at d3733fb; real pey charge pending Dylan (no credentials) · red at c036471: E   assert [] == [1, 2] · red at c036471: E   assert [] == [1, 2] · red at c036471: E   assert [] == [1, 2]
-- Decision: Own branch and worktree
-- Why: Parallel work without touching the main checkout
-- Failing: git push origin feat/apy-015 needs approval (denied in this session); commit done locally, 24 tests green; pending: push, PR, uak done
-- Commands: `uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md`
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/9; run .uak/bin/smoke
+- Done: verified phone + same-day via 3bc35a6 fields; 10 tests green at d3733fb; reviews APY-008, APY-023 approved
+- Decision: real CoDi evidence left to Dylan
+- Why: no pey credentials
+- Failing: reject by Dylan-cx2 d3733fb: codi-charge.md real charge pending
+- Commands: uv run pytest -q app/tests/test_cobros.py
+- Next: wait for Dylan to fill docs/evidence/codi-charge.md or uak allow; then uak done again
 
 ## History
 - 1796603156 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_cobros.py` with the APY-002 Fake, then `client.py` from `docs/spikes/pey-codi.md` (or the OpenAPI spec if the spike is pending). | Harness: claude-code | Model: claude-default
@@ -24,3 +24,4 @@
 - 1796607115 | REVIEW | Dylan-cc | heartbeat; lease until 1796621515 | Harness: claude-code | Model: claude-default
 - 1796607132 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/9; evidence: uv run pytest -q app/tests/test_cobros.py: 10 passed at d3733fb; real pey charge pending Dylan (no credentials) · red at c036471: E   assert [] == [1, 2] · red at c036471: E   assert [] == [1, 2] · red at c036471: E   assert [] == [1, 2]; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796607216 | REVIEW | Dylan-cx2 | review; reject; SHA d3733fb8148c36eb2278cdf396e4f1d3dcfadd53; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
+- 1796607317 | REVIEW | Dylan-cc | checkpoint; next: wait for Dylan to fill docs/evidence/codi-charge.md or uak allow; then uak done again | Harness: claude-code | Model: claude-default
