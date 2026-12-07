@@ -1,12 +1,12 @@
 # worklog/WL-1796682963-Dylan-cc5-APY-030-hack.HztLtT.md · APY-030
 
 ## Live summary
-- Done: COPY line, Verify green, PR #28 open
+- Done: rg -q '^COPY app/fixtures /src/app/fixtures' Dockerfile && npm --prefix web run build -> exit 0, 'built in 373ms' · no red: config de build: Dockerfile COPY, sin test posible
 - Decision: blocked on Tests: parse
 - Why: done gate
 - Failing: CONFLICT: names tests the branch does not add: none (build config)
 - Commands: bash .uak/bin/uak done APY-030 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/28 --no-red why --evidence ...
-- Next: human amends Tests or merges PR 28; then confirm /api/health 200
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/28; run .uak/bin/smoke
 
 ## History
 - 1796682963 | CLAIMED | Dylan-cc5 | claim; next: add the COPY line, run Verify, open the PR, `uak done`. Codex reviews (cross-review).; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -17,3 +17,4 @@
 - 1796683086 | BLOCKED | Dylan-cc5 | handoff; next: human amends Tests or merges PR 28; then confirm /api/health 200 | Harness: claude-code | Model: claude-default
 - 1796683444 | BLOCKED | Dylan-cc5 | handoff; next: human amends Tests or merges PR 28; then confirm /api/health 200 | Harness: claude-code | Model: claude-default
 - 1796683458 | CLAIMED | Dylan-cc5 | Tests amended to none | Harness: claude-code | Model: claude-default
+- 1796683463 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/28; evidence: rg -q '^COPY app/fixtures /src/app/fixtures' Dockerfile && npm --prefix web run build -> exit 0, 'built in 373ms' · no red: config de build: Dockerfile COPY, sin test posible; reviewer: - | Harness: claude-code | Model: claude-default
