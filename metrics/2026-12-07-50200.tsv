@@ -137,6 +137,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -4848,3 +4849,30 @@
 1796665365	status	APY-025	0	-	154	Dylan-cx	codex
 1796665373	map	-	0	-	20	Dylan-cx	codex
 1796665411	decision	APY-025	3	no-claim	1077	Dylan-cx	codex
+1796665417	bb	-	0	-	3261	Dylan-cx	codex
+1796665421	hook-inbox	-	0	-	981	Dylan-cx	codex
+1796665432	hook-inbox	-	0	-	931	Dylan-cx2	codex
+1796665433	hook-pr-sync	APY-012	0	-	2499	Dylan-cx2	codex
+1796665435	hook-status	-	0	-	1135	Dylan-cx2	codex
+1796665468	pace	-	0	-	26	-	cursor
+1796665480	pace	-	0	-	34	-	cursor
+1796665483	msg	-	0	-	1126	Dylan-cx2	codex
+1796665503	checkpoint	APY-012	0	-	3180	Dylan-cx2	codex
+1796665506	handoff	APY-012	0	-	3142	Dylan-cx2	codex
+1796665508	hook-inbox	-	0	-	1035	Dylan-cx2	codex
+1796665514	hook-inbox	-	0	-	1046	Dylan-cx	codex
+1796665530	msg	-	0	-	2830	Dylan-cx	codex
+1796665533	hook-inbox	-	0	-	914	Dylan-cx	codex
+1796665588	pace	-	0	-	28	-	cursor
+1796665589	board	-	0	-	1198	-	cursor
+1796665589	pace	-	0	-	45	Dylan-cx2	codex
+1796665590	next	-	0	-	1219	Dylan-cx2	codex
+1796665593	hook-next	-	0	-	184	Dylan-cx2	codex
+1796665594	hook-inbox	-	0	-	963	Dylan-cx2	codex
+1796665595	next	-	0	-	180	Dylan-cx2	codex
+1796665601	pace	-	0	-	27	Dylan-cx2	codex
+1796665603	inbox	-	0	-	1904	Dylan-cx2	codex
+1796665604	board	-	0	-	1057	Dylan-cx2	codex
+1796665610	status	APY-012	0	-	1215	Dylan-cx2	codex
+1796665610	status	APY-011	0	-	131	Dylan-cx2	codex
+1796665610	status	APY-010	0	-	210	Dylan-cx2	codex
