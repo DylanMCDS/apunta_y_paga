@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796687698
+Updated: 1796687716
 AVAILABLE: APY-020 
 CLAIMED: APY-022 
 BLOCKED: -
@@ -10,7 +10,7 @@ INTEGRATED: (23; last 12) ... APY-015 APY-016 APY-017 APY-019 APY-021 APY-023 AP
 CANCELLED: APY-025 
 
 Claims (first 24; status --task ID shows detail):
-APY-010 | REVIEW | Dylan-cc5 | until 1796701973
+APY-010 | REVIEW | Dylan-cc5 | until 1796702116
 APY-011 | REVIEW | Dylan-cc | until 1796701571
 APY-013 | REVIEW | Dylan-cc5 | until 1796701978
 APY-018 | REVIEW | sebastian-1 | until 1796690195

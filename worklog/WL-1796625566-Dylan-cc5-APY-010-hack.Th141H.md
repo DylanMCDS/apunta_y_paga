@@ -1,7 +1,7 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: uv run pytest -q app/tests/test_whatsapp.py exit 0 (6 passed); port.py in scope per Dylan decision #293; web/src/features/mesa unchanged since critic SHIP b606874 · red at ccfe1b9: E   assert 404 == 200
+- Done: npm --prefix web test -- src/features/mesa: OK exit=0; npm --prefix web run build: built OK; uv run pytest -q app/tests/test_mesa.py app/tests/test_whatsapp.py green at 0707268 (backend unchanged) · red at ccfe1b9: E   assert 404 == 200
 - Decision: port.py uses mesa.join; --no-ui (backend only)
 - Why: reviewer reject items
 - Failing: none
@@ -78,3 +78,4 @@
 - 1796686680 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796701080 | Harness: claude-code | Model: claude-default
 - 1796687350 | REVIEW | Dylan-cx | review; reject; SHA 0707268d56cc28bbc6a8452b9c9917509b833225; reviewer Dylan-cx; cause other (checks unknown) | Harness: codex | Model: codex-default
 - 1796687573 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796701973 | Harness: claude-code | Model: claude-default
+- 1796687716 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: npm --prefix web test -- src/features/mesa: OK exit=0; npm --prefix web run build: built OK; uv run pytest -q app/tests/test_mesa.py app/tests/test_whatsapp.py green at 0707268 (backend unchanged) · red at ccfe1b9: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
