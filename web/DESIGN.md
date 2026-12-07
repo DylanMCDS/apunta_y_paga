@@ -40,7 +40,7 @@ Disabled: a disabled primary is a `--sunken` fill with `--text-2` text and a hai
 ## Screens: one recipe and one hero each
 | Screen | Recipe (skill `product-ui` §2) | Hero |
 |---|---|---|
-| Owner map `/negocio` (wow, locked: `mapa-*`) | map + panel | the isometric venue with 6 tables colored by state; panel = stats + ChargeCard |
+| Owner map `/negocio` (wow, locked: `mapa-*`) | map + panel | the isometric venue with 6 tables colored by state: a three.js stage (`VenueStage`, orthographic iso camera, primitives, soft sway, DPR<=2, 30 fps, paused when hidden; table labels are HTML buttons over the canvas) with the still SVG (`VenueMapStill`) when there is no WebGL or motion is reduced; panel = stats + ChargeCard |
 | Cobrar camera `/cobrar` (locked: `cobrar-*`) | map + panel (camera is the stage) | the viewfinder with the detected "Mesa 4" box; panel = ChargeCard |
 | Customer table page `/l/:token` (locked: `mesa-*`) | detail | the live bill total in mono, then tip and split |
 | Waiter catalog | flow | the product grid with quantity steppers |

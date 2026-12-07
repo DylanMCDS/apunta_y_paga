@@ -24,7 +24,7 @@ export function ChargeCard({
   const pendientes = partes.filter((p) => p.estado !== "pagado").length;
   return (
     <Surface size={size}>
-      <SectionHeader title={mesa} aside={<span className="tnum text-text">{pesos(total_cents)}</span>} size={size} />
+      <SectionHeader title={mesa} aside={<span className="tnum text-2xl font-semibold text-text">{pesos(total_cents)}</span>} size={size} />
       {nota && <p className="mt-1 text-sm text-text-2">{nota}</p>}
       <ul className="mt-4 divide-y divide-line border-y border-line">
         {partes.map((p) => (
