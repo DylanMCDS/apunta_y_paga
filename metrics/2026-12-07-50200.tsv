@@ -114,6 +114,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -3799,3 +3800,34 @@
 1796657679	decision	APY-011	3	no-claim	1160	Dylan-cx2	codex
 1796657680	status	APY-018	0	-	1158	Dylan-cc2	claude-code
 1796657681	status	APY-003	0	-	1282	Dylan-cx	codex
+1796657686	bb	-	0	-	2968	Dylan-cx2	codex
+1796657689	hook-inbox	-	0	-	931	Dylan-cc2	claude-code
+1796657689	hook-pr-sync	APY-018	0	-	1647	Dylan-cc2	claude-code
+1796657689	hook-status	-	0	-	139	Dylan-cc2	claude-code
+1796657690	map	-	0	-	22	Dylan-cx	codex
+1796657690	hook-heartbeat	APY-018	0	-	3073	Dylan-cc2	claude-code
+1796657691	hook-status	-	0	-	135	Dylan-cc2	claude-code
+1796657692	inbox	-	0	-	985	Dylan-cc2	claude-code
+1796657701	hook-inbox	-	0	-	1024	Dylan-cx	codex
+1796657716	hook-inbox	-	0	-	1132	Dylan-cc2	claude-code
+1796657733	red	APY-018	0	-	3476	Dylan-cc2	claude-code
+1796657901	pace	-	0	-	107	-	cursor
+1796657901	wait	APY-003	4	-	669004	Dylan-cc5	claude-code
+1796657903	hook-inbox	-	0	-	1077	Dylan-cc5	claude-code
+1796657903	hook-pr-sync	APY-010	0	-	1559	Dylan-cc5	claude-code
+1796657904	hook-status	-	0	-	1131	Dylan-cc5	claude-code
+1796657905	next	-	0	-	1193	Dylan-cc5	claude-code
+1796657908	map	-	0	-	20	Dylan-cx2	codex
+1796657911	hook-away	-	0	-	2884	Dylan-cc5	claude-code
+1796657925	hook-inbox	-	0	-	1085	Dylan-cc2	claude-code
+1796657928	hook-inbox	-	0	-	1025	Dylan-cx2	codex
+1796658247	board	-	0	-	1462	-	cursor
+1796658249	digest	-	0	-	1288	Dylan	cursor
+1796658249	wait	-	4	-	562501	Dylan-cx	codex
+1796658249	wait	-	4	-	562417	Dylan-cx2	codex
+1796658251	hook-inbox	-	0	-	1096	Dylan-cx	codex
+1796658251	dash	-	0	-	2255	-	cursor
+1796658260	pace	-	0	-	49	-	cursor
+1796658284	hook-pr-sync	APY-018	0	-	1481	Dylan-cc2	claude-code
+1796658285	hook-inbox	-	0	-	1037	Dylan-cc2	claude-code
+1796658286	hook-status	-	0	-	1267	Dylan-cc2	claude-code
