@@ -91,3 +91,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796671695 | APY-012 | pale controls were a capture artifact: computed styles show enabled buttons white, Confirm accent | Why: critic FIX on 5946ef2
 - 1796672800 | APY-018 | red not recorded: impl predates red, decision logged | Why: human to waive or retroactive red
 - 1796672944 | APY-018 | red not recorded (decision logged); no uak done | Why: human decides waive or retroactive red
+- 1796673089 | APY-018 | red still not recorded (logged); no uak done | Why: awaiting human and design-critic re-review
