@@ -6,7 +6,7 @@
 - Why: Dylan completed the pey production charge after the round-3 reject for missing evidence.
 - Failing: -
 - Commands: uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md
-- Next: Humano: New file outside Paths: docs/evidence/codi-charge.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation)
+- Next: Integrated in main: 0c89c1da2d5994712ae7b7488723e8be1427bc18 (recorded by David)
 
 ## History
 - 1796603156 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_cobros.py` with the APY-002 Fake, then `client.py` from `docs/spikes/pey-codi.md` (or the OpenAPI spec if the spike is pending). | Harness: claude-code | Model: claude-default
@@ -33,3 +33,4 @@
 - 1796615894 | REVIEW | Dylan-cc | checkpoint; next: uak done APY-015 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/9 --evidence 'real CoDi 0.10 MXN paid 2026-12-06 21:22, see docs/evidence/codi-charge.md' --note 'evidence and redacted bank screenshot added after round 3 reject'; then wait for review. | Harness: claude-code | Model: claude-default
 - 1796618205 | REVIEW | David | review; approve; SHA 36ea1a37af12bb52124dc67e8d96de9b403d88c4; reviewer David (checks unknown) | Harness: unknown | Model: unknown
 - 1796619045 | REVIEW | David | merge rechazado; New file outside Paths: docs/evidence/codi-charge.png. Move it into the task's Paths, or a human adds its dir to Additive-Paths in PROJECT.md (new files there need no reservation) | Harness: unknown | Model: unknown
+- 1796620195 | INTEGRATED | David | integrate; recorded by David; PR https://github.com/DylanMCDS/apunta_y_paga/pull/9; merged 0c89c1da2d5994712ae7b7488723e8be1427bc18; proof ancestry | Harness: unknown | Model: unknown
