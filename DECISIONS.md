@@ -61,3 +61,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796659017 | APY-018 | ticket 403 until sesion PAGADA/CERRADA; route /pago/:sesion with query params monto/negocio/metodo/qr/link/demo; endpoint also at /api/sesiones/{id}/ticket | Why: web client calls /api/*, other routers are at root
 - 1796660209 | APY-003 | No critic.txt written: subagent had no Bash and gave provisional FIX, so no SHIP is claimed | Why: uak done needs real 1280x720 and 390x844 shots of the current three.js build plus critic.txt SHIP
 - 1796660311 | APY-003 | No SHIP claimed; no recapture done | Why: web/node_modules missing in worktree; npm ci and git push were denied (need approval), so no tests, no Playwright shots
+- 1796660706 | APY-003 | No SHIP claimed | Why: npm ci denied (approval needed); no sibling worktree has three or playwright in node_modules, so no tests or shots possible

@@ -1,12 +1,12 @@
 # worklog/WL-1796602701-Dylan-cc4-APY-003-hack.NMd1Ct.md · APY-003
 
 ## Live summary
-- Done: Fixed critic notes in code: map label marginTop -14 (VenueStage.tsx), Cobrar total text-2xl (ChargeCard.tsx); committed locally, NOT pushed
-- Decision: No SHIP claimed; no recapture done
-- Why: web/node_modules missing in worktree; npm ci and git push were denied (need approval), so no tests, no Playwright shots
-- Failing: q npm --prefix web test: sh: 1: vitest: not found (exit 127)
-- Commands: npm ci --prefix web && git push origin feat/apy-003 && bash .uak/bin/q npm --prefix web test; then Playwright 1280x720 and 390x844 reduced motion into .uak-shots/APY-003/{1280,390}.png; design-critic SHIP -> critic.txt; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18
-- Next: Human/session with npm+push permission: install deps, push, run tests, recapture, critic, uak done
+- Done: Pushed 215fddb (label margin, Cobrar total text-2xl) to feat/apy-003
+- Decision: No SHIP claimed
+- Why: npm ci denied (approval needed); no sibling worktree has three or playwright in node_modules, so no tests or shots possible
+- Failing: npm ci --prefix web: requires approval
+- Commands: npm ci --prefix web && bash .uak/bin/q npm --prefix web test; Playwright 1280x720 + 390x844 reduced motion into .uak-shots/APY-003/; design-critic -> critic.txt; uak done APY-003 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/18
+- Next: Session with npm permission: install, test, recapture, critic, uak done
 
 ## History
 - 1796602701 | CLAIMED | Dylan-cc4 | claim; next: run `/uak-design-lock` and send Dylan the 3 direction screenshots. | Harness: unknown | Model: unknown
@@ -42,3 +42,4 @@
 - 1796660209 | CLAIMED | Dylan-cc | checkpoint; next: Fix provisional critic notes: Mesa 4 label over table edge on map, cobrar total too small; recapture; critic SHIP; uak done | Harness: claude-code | Model: claude-default
 - 1796660213 | CLAIMED | Dylan-cc | handoff; next: Fix provisional critic notes: Mesa 4 label over table edge on map, cobrar total too small; recapture; critic SHIP; uak done | Harness: claude-code | Model: claude-default
 - 1796660311 | CLAIMED | Dylan-cc | checkpoint; next: Human/session with npm+push permission: install deps, push, run tests, recapture, critic, uak done | Harness: claude-code | Model: claude-default
+- 1796660706 | CLAIMED | Dylan-cc | checkpoint; next: Session with npm permission: install, test, recapture, critic, uak done | Harness: claude-code | Model: claude-default
