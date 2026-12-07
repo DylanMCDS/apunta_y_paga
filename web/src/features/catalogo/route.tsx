@@ -103,14 +103,13 @@ function CatalogoMesero({ sesionId }: { sesionId: string }) {
       ) : (
         <>
           <Surface size="sm">
-            <h2 className="px-2 text-lg font-semibold lg:px-4">Menú</h2>
-            <ul aria-label="Productos disponibles" className="mt-2 grid gap-x-6 sm:grid-cols-2 lg:mt-4 lg:gap-x-8">
+            <ul aria-label="Productos disponibles" className="grid gap-x-6 sm:grid-cols-2 lg:gap-x-8">
               {catalogo.productos.map((producto) => {
                 const cantidad = cantidades[producto.id] ?? 0;
                 return (
                   <li
                     key={producto.id}
-                    className="flex items-center justify-between gap-2 border-t border-line px-2 py-3 lg:min-h-40 lg:px-4"
+                    className="flex items-center justify-between gap-2 border-t border-line px-2 py-3 lg:min-h-24 lg:px-4"
                   >
                     <div className="min-w-0">
                       <h3 className="font-semibold leading-tight lg:text-lg">{producto.nombre}</h3>
@@ -125,7 +124,15 @@ function CatalogoMesero({ sesionId }: { sesionId: string }) {
                       >
                         <Minus size={18} weight="bold" aria-hidden />
                       </Button>
-                      <span className="tnum min-w-[2ch] text-center" aria-label={`Cantidad de ${producto.nombre}`}>{cantidad}</span>
+                      <span
+                        data-seleccionado={cantidad > 0}
+                        className={`tnum min-w-[2ch] rounded-full px-2 py-0.5 text-center transition-colors ${
+                          cantidad > 0 ? "bg-accent-soft font-semibold text-accent" : "text-text-2"
+                        }`}
+                        aria-label={`Cantidad de ${producto.nombre}`}
+                      >
+                        {cantidad}
+                      </span>
                       <Button
                         className="w-12 px-0!"
                         aria-label={`Agregar ${producto.nombre}`}
@@ -152,7 +159,7 @@ function CatalogoMesero({ sesionId }: { sesionId: string }) {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-sm text-text-2">Total del pedido</p>
-                  <output aria-label="Total del pedido" className="tnum text-xl leading-tight font-semibold">
+                  <output aria-label="Total del pedido" className="tnum text-3xl leading-tight font-semibold lg:text-4xl">
                     {pesos(totalPedido)}
                   </output>
                 </div>

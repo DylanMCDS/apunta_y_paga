@@ -61,6 +61,17 @@ describe("catálogo del mesero", () => {
     expect(screen.getByLabelText("Total del pedido")).toHaveTextContent("$0.00");
   });
 
+  it("marca la cantidad seleccionada para que el pedido se vea crecer", async () => {
+    abrirCatalogo();
+    await screen.findByRole("heading", { name: "Pedido · Mesa 4" });
+    const cantidad = screen.getByLabelText("Cantidad de Taco al pastor");
+    expect(cantidad).toHaveAttribute("data-seleccionado", "false");
+    agregar("Taco al pastor");
+    expect(cantidad).toHaveAttribute("data-seleccionado", "true");
+    fireEvent.click(screen.getByRole("button", { name: "Quitar Taco al pastor" }));
+    expect(cantidad).toHaveAttribute("data-seleccionado", "false");
+  });
+
   it("conserva el pedido cuando la sesión deja de admitir cargos", async () => {
     abrirCatalogo(409);
     const encabezado = await screen.findByRole("heading", { name: "Pedido · Mesa 4" }).catch(() => null);
