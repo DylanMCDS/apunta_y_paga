@@ -16,8 +16,14 @@
 
 ## Physical measurements
 
-| Device / OS / browser | Black square | Camera / analysis resolution | Lighting / angle | Distance (m) | Processed FPS | ID 4 hit rates |
-| --- | ---: | --- | --- | ---: | ---: | --- |
-| Pending on team phones | 15 cm target | Pending | Pending | null | null | Pending |
+Dylan tested one team phone, an iPhone 15 running Safari on iOS 27.2.1, with its rear camera at 1× (720×1280 capture, 540×960 analysis). He used an indoor lamp and a printed ID 4 marker with a 15 cm black square. Distances were estimated by eye. Reported processing throughput was **29.5 FPS**.
 
-The print size is a trial setting. Detection distance and FPS on team phones are **unmeasured**. The browser smoke uses generated video and cannot establish range or handset performance.
+| Approximate distance | Marker angle | ID 4 hit rate |
+| ---: | --- | --- |
+| 4 m | Head-on | 100% (earlier run 92.5%, 273/295 frames) |
+| 4.5 m | Head-on | 100% |
+| 5 m | Head-on | 84% (246/293 frames) |
+| 4.5 m | 60° | 84.7% (250/295 frames) |
+| 5 m | 70° | 80% (236/295 frames) |
+
+The farthest reported run with at least 90% detection was approximately **4.5 m head-on**. The team reported one result at that distance. The protocol above calls for three consecutive qualifying samples to confirm the range and calculate a median FPS.
