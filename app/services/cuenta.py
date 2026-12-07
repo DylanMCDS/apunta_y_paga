@@ -13,7 +13,24 @@ class CuentaRefused(Exception):
         self.status, self.detail = status, detail
 
 
-def pedir_cuenta(session: Session, sesion_id: int, propina_pct: int) -> dict:
+def _por_consumo(cargos: list, propina_pct: int, keys: list[str]) -> dict[str, int]:
+    """Each charge goes to its asignado_a people (all of them if nobody is assigned)."""
+    base = {k: 0 for k in keys}
+    for c in cargos:
+        amount = c.cantidad * c.precio_unitario_congelado
+        who = [k for k in (str(a) for a in (c.asignado_a or [])) if k in base] or keys
+        share, left = divmod(amount, len(who))
+        for k in who:
+            base[k] += share
+        base[who[0]] += left
+    total = sum(base.values())
+    tip = (total * propina_pct + 50) // 100
+    out = {k: v + (v * propina_pct + 50) // 100 for k, v in base.items()}
+    out[keys[0]] += total + tip - sum(out.values())
+    return out
+
+
+def pedir_cuenta(session: Session, sesion_id: int, propina_pct: int, modo: str = "partes_iguales") -> dict:
     sesion = session.get(db.SesionT, sesion_id)
     if sesion is None:
         raise CuentaRefused(404, "sesión no encontrada")
@@ -30,14 +47,17 @@ def pedir_cuenta(session: Session, sesion_id: int, propina_pct: int) -> dict:
     )
     if not ids:
         raise CuentaRefused(422, "no hay participantes en la mesa")
-    total = sum(
-        c.cantidad * c.precio_unitario_congelado
-        for c in session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id))
-    )
+    cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id)))
+    total = sum(c.cantidad * c.precio_unitario_congelado for c in cargos)
+    keys = [str(i) for i in ids]
     # Same host rule as cobros (first participant takes leftover cents) so amounts match.
-    partes = split(total, propina_pct, [str(i) for i in ids], str(ids[0]))
+    if modo == "por_consumo":
+        partes = _por_consumo(cargos, propina_pct, keys)
+    else:
+        partes = split(total, propina_pct, keys, keys[0])
     sesion.estado = transition_sesion(sesion.estado, "CUENTA_PEDIDA")
     sesion.propina_pct = propina_pct
+    sesion.modo_division = "por_consumo" if modo == "por_consumo" else "partes_iguales"
     session.add(sesion)
     session.commit()
     ledger.publish_all(

@@ -9,6 +9,7 @@ const PROPINAS = [0, 10, 15, 20];
 
 export function Cuenta({ sesionId }: { sesionId: string }) {
   const [propina, setPropina] = useState(10);
+  const [modo, setModo] = useState<"partes_iguales" | "por_consumo">("partes_iguales");
   const [cuenta, setCuenta] = useState<Cuenta | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -20,7 +21,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
       setCuenta(
         await api<Cuenta>(`/sesiones/${encodeURIComponent(sesionId)}/pedir-cuenta`, {
           method: "POST",
-          body: JSON.stringify({ propina_pct: propina }),
+          body: JSON.stringify({ propina_pct: propina, ...(modo === "por_consumo" ? { modo } : {}) }),
         }),
       );
     } catch (e) {
@@ -36,11 +37,11 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
       <Surface>
         <SectionHeader title="División" />
         <div className="flex gap-2" role="group" aria-label="División">
-          <Button variant="primary" size="sm" aria-pressed={true}>
+          <Button variant={modo === "partes_iguales" ? "primary" : "secondary"} size="sm" aria-pressed={modo === "partes_iguales"} onClick={() => setModo("partes_iguales")}>
             Partes iguales
           </Button>
-          <Button size="sm" aria-pressed={false} disabled title="Próximamente">
-            Por consumo (pronto)
+          <Button variant={modo === "por_consumo" ? "primary" : "secondary"} size="sm" aria-pressed={modo === "por_consumo"} onClick={() => setModo("por_consumo")}>
+            Por consumo
           </Button>
         </div>
         <div className="mt-4">
@@ -64,15 +65,15 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
       {cuenta && (
         <Surface className="!p-8 sm:!p-10">
           <SectionHeader title="Tu cuenta" aside={<Chip tone="neutral">Pedida</Chip>} />
-          <p className="tnum mt-6 text-7xl font-semibold leading-none text-accent sm:text-8xl" data-testid="total">{pesos(cuenta.total + cuenta.propina)}</p>
-          <p className="mt-4 text-lg text-text-2">
+          <p className="tnum mt-6 text-4xl font-semibold leading-none text-accent" data-testid="total">{pesos(cuenta.total + cuenta.propina)}</p>
+          <p className="mt-4 text-text-2">
             Consumo {pesos(cuenta.total)} · Propina {pesos(cuenta.propina)}
           </p>
           <ul className="mt-8 flex flex-col gap-3" aria-label="Monto por persona">
             {Object.entries(cuenta.partes).map(([id, monto], i) => (
-              <li key={id} className="flex items-center justify-between border-t border-line pt-4 text-xl">
+              <li key={id} className="flex items-center justify-between border-t border-line pt-4">
                 <span>Persona {i + 1}</span>
-                <span className="tnum text-3xl font-semibold" data-testid="parte">{pesos(monto)}</span>
+                <span className="tnum font-semibold" data-testid="parte">{pesos(monto)}</span>
               </li>
             ))}
           </ul>

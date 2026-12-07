@@ -1,6 +1,6 @@
 """APY-013: the customer asks for the bill."""
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
@@ -19,6 +19,7 @@ def get_session():
 
 class PedirCuentaBody(BaseModel):
     propina_pct: int = Field(default=10, ge=0, le=100)
+    modo: Literal["partes_iguales", "por_consumo"] = "partes_iguales"
 
 
 class CuentaResponse(BaseModel):
@@ -36,7 +37,8 @@ def pedir_cuenta(
     body: PedirCuentaBody | None = None,
 ) -> CuentaResponse:
     try:
-        r = service.pedir_cuenta(session, sesion_id, (body or PedirCuentaBody()).propina_pct)
+        b = body or PedirCuentaBody()
+        r = service.pedir_cuenta(session, sesion_id, b.propina_pct, b.modo)
     except service.CuentaRefused as e:
         raise HTTPException(status_code=e.status, detail=e.detail)
     return CuentaResponse(**r)
