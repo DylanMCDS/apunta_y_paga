@@ -2,7 +2,7 @@
 
 State lives on the `claims` branch (`uak status`); this file holds only tasks. IDs are `APY-NNN`.
 Priority is `P0/P1/P2`. Type is `setup/contract/spike/feature/bug/integration/demo/docs`. Check the graph with `uak graph`.
-Source: `IDEA.md` (§4 flow steps, §6 contract, §7 spikes, §8 rubric). `Suggested agent` is a hint for `uak next`, not a reservation.
+Source: `IDEA.md` (§4 flow steps, §6 contract, §7 spikes, §8 rubric). `Suggested agent` is a hint for `uak next`, not a reservation. On 2026-12-06 Dylan reassigned APY-002, APY-003, APY-005 and APY-009 to his agents (teammates had not started; they keep their later-wave tasks).
 P1 items of IDEA.md §4 (voice order, "Pagar mi parte", WhatsApp ticket, N1 compass, menu scan) go in a later wave with `uak plan` only once every P0 is INTEGRATED.
 
 ## APY-001 · Walking skeleton: FastAPI + Vite app, every dependency, deploy files
@@ -33,7 +33,7 @@ P1 items of IDEA.md §4 (voice order, "Pagar mi parte", WhatsApp ticket, N1 comp
 - **Type:** contract
 - **Priority:** P0
 - **Rubric / Spec:** C3 · `IDEA.md` §6
-- **Suggested agent:** Fernando
+- **Suggested agent:** Dylan-cc
 - **Estimate:** 90 min
 - **Depends on:** APY-001
 - **Uses contract:** APY-004
@@ -54,7 +54,7 @@ P1 items of IDEA.md §4 (voice order, "Pagar mi parte", WhatsApp ticket, N1 comp
 - **Type:** setup
 - **Priority:** P0
 - **Rubric / Spec:** C4 · `IDEA.md` §0, §8 (run with `/uak-design-lock`)
-- **Suggested agent:** David
+- **Suggested agent:** Dylan-cc4
 - **Estimate:** 45 min
 - **Depends on:** None
 - **Uses contract:** APY-001
@@ -92,7 +92,7 @@ P1 items of IDEA.md §4 (voice order, "Pagar mi parte", WhatsApp ticket, N1 comp
 - **Type:** spike
 - **Priority:** P0
 - **Rubric / Spec:** C5 · `IDEA.md` §4 step 4, §7 row "Pointing (N2)"
-- **Suggested agent:** Sebastian
+- **Suggested agent:** Dylan-cx
 - **Estimate:** 45 min
 - **Depends on:** None
 - **Uses contract:** None
@@ -171,7 +171,7 @@ P1 items of IDEA.md §4 (voice order, "Pagar mi parte", WhatsApp ticket, N1 comp
 - **Type:** feature
 - **Priority:** P0
 - **Rubric / Spec:** C3 · `IDEA.md` §5 (money state machines, idea doc §14)
-- **Suggested agent:** David
+- **Suggested agent:** Dylan-cc2
 - **Estimate:** 2 h
 - **Depends on:** APY-001
 - **Uses contract:** APY-002

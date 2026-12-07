@@ -13,7 +13,7 @@
 | Clean rehearsal / plan B | Sat 2026-12-12 10:00 America/Mexico_City |
 | Internal submission | Sat 2026-12-12 11:00 America/Mexico_City (the Portal still accepts until 23:59, but the team deadline is 12:00) |
 | Humans | Dylan (GitHub DylanMCDS), Fernando (FerVarg24), David (devmoraless), Sebastian (Seebaastiaan) · submission owner: Dylan (DylanMCDS) (starts at T−8 h) |
-| Agents | Dylan-cc, Dylan-cc2, Dylan-cc3, Dylan-cc4, Dylan-cc5 (Dylan, Claude Code), Dylan-cx, Dylan-cx2 (Dylan, Codex); Fernando, David, Sebastian (each teammate's agent uses their own name; tool not yet stated). Dylan runs extra agents on purpose (7 on one machine; the extras mostly review, Max-Worktree-Agents 6) |
+| Agents | Dylan-cc, Dylan-cc2, Dylan-cc3, Dylan-cc4, Dylan-cc5 (Dylan, Claude Code), Dylan-cx, Dylan-cx2 (Dylan, Codex); Fernando, David, Sebastian (each teammate's agent uses their own name; tool not yet stated). Dylan runs 7 agents on one machine (Max-Worktree-Agents 8). On 2026-12-06 he reassigned ready wave-2 tasks APY-002, APY-003, APY-005 and APY-009 to his agents; Fernando, David and Sebastian keep their other tasks |
 | Machines | each person's own laptop (details not provided) · ports already taken: none known (doctor: common ports free) |
 
 ## Official rubric (weights sum to 100)
@@ -66,7 +66,7 @@ Strong-Hard-Cap: 3
 Subagents-Per-Session: 40
 Subagents-Per-Machine: 8
 Subagent-Burst-Per-Minute: 6
-Max-Worktree-Agents: 6
+Max-Worktree-Agents: 8
 Blackbox: on
 Live-URL: -
 Additive-Paths: -
