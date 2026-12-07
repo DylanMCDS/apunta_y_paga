@@ -40,3 +40,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796625537 | deadline lease/APY-017/1796624511 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1796625537 | deadline lease/APY-022/1796624860 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1796625599 | APY-008 | Leave APY-003 with its active reviewer and skip APY-010 while claimed. | Why: The kit reported an active review lease, APY-010 is claimed, and the current pace is critical.
+- 1796625697 | APY-010 | JSON under /api/l/{token}; /l/{token} serves SPA for browsers | Why: SPA route /l/:token collides with the JSON path; web api() prefixes /api
