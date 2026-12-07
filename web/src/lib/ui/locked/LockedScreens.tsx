@@ -63,28 +63,31 @@ export function CobrarLocked() {
       header={<PageHeader title="Cobrar" subtitle="Apunta la cámara al letrero de la mesa" actions={<DemoBadge />} />}
       stage={
         <div
-          className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] border border-line"
+          className="relative aspect-square overflow-hidden rounded-[var(--radius-lg)] border border-line md:aspect-[4/3]"
           style={{ background: "var(--sunken)" }}
           aria-label="Visor de la cámara (vista de referencia)"
         >
-          {/* still frame of the venue behind the sign */}
-          <div className="absolute inset-x-0 bottom-0 h-1/3" style={{ background: "var(--floor)" }} />
-          <div className="absolute left-1/2 top-[30%] h-[34%] w-[38%] -translate-x-1/2 rounded-[var(--radius-md)]" style={{ background: "var(--wall)" }} />
-          {/* the table sign with its marker */}
-          <div className="absolute left-1/2 top-[34%] grid -translate-x-1/2 place-items-center gap-1 rounded-[var(--radius-sm)] bg-surface p-3 shadow-card">
-            <svg width="64" height="64" viewBox="0 0 6 6" shapeRendering="crispEdges" aria-hidden>
-              <rect width="6" height="6" fill="var(--text)" />
-              {[
-                [1, 1], [3, 1], [4, 1], [2, 2], [1, 3], [2, 3], [4, 3], [3, 4], [4, 4],
-              ].map(([x, y]) => (
-                <rect key={`${x}${y}`} x={x} y={y} width="1" height="1" fill="var(--surface)" />
-              ))}
-            </svg>
-            <span className="text-xs font-semibold">Mesa 4</span>
+          {/* dim still frame of the venue: floor, back wall, other tables out of focus */}
+          <div className="absolute inset-x-0 bottom-0 h-[42%]" style={{ background: "var(--floor)" }} />
+          <div className="absolute inset-x-0 top-[50%] h-px" style={{ background: "var(--line)" }} />
+          <div className="absolute left-[6%] top-[44%] h-[12%] w-[20%] rounded-[var(--radius-sm)] opacity-60" style={{ background: "var(--wall)" }} />
+          <div className="absolute right-[6%] top-[42%] h-[14%] w-[22%] rounded-[var(--radius-sm)] opacity-60" style={{ background: "var(--wall)" }} />
+          <div className="absolute left-1/2 top-[56%] h-[24%] w-[56%] -translate-x-1/2 rounded-[var(--radius-md)]" style={{ background: "var(--wall)" }} />
+          {/* the detected sign, framed by the overlay; sizes follow the stage */}
+          <div className="absolute left-1/2 top-[50%] w-[30%] -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-md)] border-[3px] border-accent p-[4%]">
+            <div className="grid place-items-center gap-1 rounded-[var(--radius-sm)] bg-surface p-[10%] shadow-card">
+              <svg className="h-auto w-full" viewBox="0 0 6 6" shapeRendering="crispEdges" aria-hidden>
+                <rect width="6" height="6" fill="var(--text)" />
+                {[
+                  [1, 1], [3, 1], [4, 1], [2, 2], [1, 3], [2, 3], [4, 3], [3, 4], [4, 4],
+                ].map(([x, y]) => (
+                  <rect key={`${x}${y}`} x={x} y={y} width="1" height="1" fill="var(--surface)" />
+                ))}
+              </svg>
+              <span className="text-xs font-semibold">Mesa 4</span>
+            </div>
           </div>
-          {/* detection overlay */}
-          <div className="absolute left-1/2 top-[31%] h-[32%] w-[22%] -translate-x-1/2 rounded-[var(--radius-md)] border-[3px] border-accent" />
-          <div className="absolute left-1/2 top-[22%] -translate-x-1/2">
+          <div className="absolute inset-x-0 top-4 flex justify-center">
             <Chip tone="accent">Mesa 4 · detectada</Chip>
           </div>
           <div className="absolute inset-x-4 bottom-4 flex items-center justify-between">

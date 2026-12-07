@@ -102,7 +102,7 @@ export function VenueMap({
   const floor = pts([iso(0, 0), iso(W, 0), iso(W, D), iso(0, D)]);
   const [minX] = iso(0, D);
   const [maxX] = iso(W, 0);
-  const [, minY] = iso(0, 0, 12);
+  const [, minY] = iso(0, 0, 18);
   const [, maxY] = iso(W, D);
   const pad = 14;
   const viewBox = `${(minX - pad).toFixed(0)} ${(minY - pad).toFixed(0)} ${(maxX - minX + pad * 2).toFixed(0)} ${(maxY - minY + pad * 2).toFixed(0)}`;
@@ -122,12 +122,12 @@ export function VenueMap({
       <Box x={0} y={-2} w={W} d={2} h={6} fill="var(--wall)" />
       <Box x={-2} y={0} w={2} d={30} h={6} fill="var(--wall)" />
       <Box x={-2} y={44} w={2} d={D - 44} h={6} fill="var(--wall)" />
-      <text {...textAt(iso(-6, 37, 0))} className="tnum" fontSize={9} fill="var(--text-2)" textAnchor="middle">
+      <text {...textAt(iso(-8, 37, 0))} className="hidden md:inline" fontSize={14} fill="var(--text-2)" textAnchor="middle">
         Entrada
       </text>
       {/* bar counter along the back wall */}
       <Box x={60} y={2} w={36} d={6} h={7} fill="var(--wall)" />
-      <text {...textAt(iso(78, 5, 9))} fontSize={9} fill="var(--text-2)" textAnchor="middle">
+      <text {...textAt(iso(78, 5, 9))} className="hidden md:inline" fontSize={14} fill="var(--text-2)" textAnchor="middle">
         Barra
       </text>
 
@@ -163,15 +163,25 @@ export function VenueMap({
                 strokeWidth={2}
               />
             )}
-            <rect x={lx - 34} y={ly - 13} width={68} height={m.detalle ? 30 : 18} rx={6} fill="var(--surface)" stroke="var(--line)" />
-            <text x={lx} y={ly} fontSize={10} fontWeight={600} fill="var(--text)" textAnchor="middle">
-              {m.nombre}
-            </text>
-            {m.detalle && (
-              <text x={lx} y={ly + 12} fontSize={8} fill="var(--text-2)" textAnchor="middle" className="tnum">
-                {m.detalle}
+            {/* wide: name + detail label (sizes in viewBox units, ≈12px rendered at 1280) */}
+            <g className="hidden md:inline">
+              <rect x={lx - 58} y={ly - 22} width={116} height={m.detalle ? 46 : 28} rx={8} fill="var(--surface)" stroke="var(--line)" />
+              <text x={lx} y={ly - 2} fontSize={16} fontWeight={600} fill="var(--text)" textAnchor="middle">
+                {m.nombre}
               </text>
-            )}
+              {m.detalle && (
+                <text x={lx} y={ly + 16} fontSize={14} fill="var(--text-2)" textAnchor="middle" className="tnum">
+                  {m.detalle}
+                </text>
+              )}
+            </g>
+            {/* narrow: the table number only, big enough to read at 390 */}
+            <g className="md:hidden">
+              <circle cx={lx} cy={ly} r={22} fill="var(--surface)" stroke="var(--line)" strokeWidth={2} />
+              <text x={lx} y={ly + 11} fontSize={30} fontWeight={700} fill="var(--text)" textAnchor="middle" className="tnum">
+                {m.lugar_id}
+              </text>
+            </g>
           </g>
         );
       })}
