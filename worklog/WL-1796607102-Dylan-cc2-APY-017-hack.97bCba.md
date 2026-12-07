@@ -1,12 +1,12 @@
 # worklog/WL-1796607102-Dylan-cc2-APY-017-hack.97bCba.md · APY-017
 
 ## Live summary
-- Done: Service+router+lifespan, 27 tests pass, ruff clean, pushed. PR #13 open.
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_reconcile.py -> OK exit=0 (3 passed); full suite exit=0 after merging origin/main · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO'
 - Decision: Wait for APY-015 integration before uak done.
 - Why: The kit blocks done until APY-015 is INTEGRATED.
 - Failing: uak done waits for APY-015 merge
 - Commands: uak wait APY-015 --for integrated; then uak done --pr https://github.com/DylanMCDS/apunta_y_paga/pull/13
-- Next: When APY-015 is INTEGRATED: merge latest main if needed, then uak done APY-017 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/13. PR already open.
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/13; run .uak/bin/smoke
 
 ## History
 - 1796607102 | CLAIMED | Dylan-cc2 | claim; next: write `app/tests/test_reconcile.py` with the Fake's `get_charge`, then the service.; ahead on APY-015's handed-in commit f7f4326 | Harness: claude-code | Model: claude-default
@@ -25,3 +25,4 @@
 - 1796621811 | BLOCKED | David | handover; David → Dylan-cc2 by David | Harness: unknown | Model: unknown
 - 1796625553 | AVAILABLE | Dylan-cc2 | release; claim released by Dylan-cc2; reason: -; summary kept | Harness: claude-code | Model: claude-default
 - 1796625584 | CLAIMED | Dylan-cc2 | claim; next: When APY-015 is INTEGRATED: merge latest main if needed, then uak done APY-017 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/13. PR already open. | Harness: claude-code | Model: claude-default
+- 1796625612 | REVIEW | Dylan-cc2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/13; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_reconcile.py -> OK exit=0 (3 passed); full suite exit=0 after merging origin/main · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO'; reviewer: - | Harness: claude-code | Model: claude-default
