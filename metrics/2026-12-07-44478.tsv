@@ -1,5 +1,6 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796671267	hook-digest	-	0	-	1000	-	claude-code
 1796671302	next	-	0	-	4000	sebastian-1	claude-code
 1796671307	status	-	0	-	0	-	claude-code
@@ -29,3 +30,53 @@
 1796671695	checkpoint	APY-012	0	-	4000	sebastian-1	claude-code
 1796671735	done	APY-012	3	red-missing	4000	sebastian-1	claude-code
 1796672094	done	APY-012	0	-	8000	sebastian-1	claude-code
+1796672626	next	-	0	-	4000	sebastian-1	claude-code
+1796673880
+1796672630	next	-	1	-	1000	sebastian-2	claude-code
+1796672633	status	-	0	-	1000	-	claude-code
+1796673880
+1796672638	next	-	1	-	1000	sebastian-3	claude-code
+1796673880
+1796672639	status	APY-015	1	-	0	-	claude-code
+1796673880
+1796672639	status	APY-016	1	-	1000	-	claude-code
+1796673880
+1796672640	status	APY-018	1	-	0	-	claude-code
+1796673880
+1796672641	status	APY-019	1	-	0	-	claude-code
+1796673880
+1796672641	status	APY-023	1	-	1000	-	claude-code
+1796672634	wait	APY-012	4	-	541000	sebastian-1	claude-code
+1796672647	claim	APY-018	0	-	5000	sebastian-1	claude-code
+1796672653	inbox	-	0	-	2000	sebastian-1	claude-code
+1796672671	inbox	-	0	-	2000	sebastian-2	claude-code
+1796672675	status	APY-018	0	-	1000	sebastian-1	claude-code
+1796672677	next	-	0	-	1000	sebastian-1	claude-code
+1796673880
+1796672684	status	APY-003	1	-	0	sebastian-1	claude-code
+1796672684	recall	APY-018	0	-	2000	sebastian-1	claude-code
+1796672686	status	APY-018	0	-	1000	sebastian-1	claude-code
+1796672689	status	APY-003	0	-	0	sebastian-1	claude-code
+1796672690	status	APY-018	0	-	0	sebastian-1	claude-code
+1796672692	status	APY-018	0	-	1000	sebastian-1	claude-code
+1796672772	decision	APY-018	0	-	4000	sebastian-1	claude-code
+1796672800	checkpoint	APY-018	0	-	4000	sebastian-1	claude-code
+1796672944	checkpoint	APY-018	0	-	4000	sebastian-1	claude-code
+1796673089	checkpoint	APY-018	0	-	4000	sebastian-1	claude-code
+1796673301	checkpoint	APY-018	0	-	8000	sebastian-1	claude-code
+1796673471	checkpoint	APY-018	0	-	4000	sebastian-1	claude-code
+1796673578	done	APY-018	0	-	8000	sebastian-1	claude-code
+1796673589	status	-	0	-	3000	-	claude-code
+1796673880
+1796673593	next	-	1	-	0	sebastian-1	claude-code
+1796673597	heartbeat	APY-014	0	-	4000	sebastian-2	claude-code
+1796673880
+1796673601	next	-	1	-	1000	sebastian-3	claude-code
+1796673605	status	APY-025	0	-	1000	-	claude-code
+1796673614	status	APY-017	0	-	2000	-	claude-code
+1796673620	msg	-	0	-	4000	sebastian-1	claude-code
+1796673708	status	APY-014	0	-	4000	sebastian-2	claude-code
+1796673880	red	APY-014	0	-	3000	sebastian-2	claude-code
+1796673795	checkpoint	APY-014	0	-	4000	sebastian-2	claude-code
+1796673856	msg	-	0	-	4000	sebastian-2	claude-code
+1796673860	checkpoint	APY-014	0	-	4000	sebastian-2	claude-code
