@@ -1,11 +1,13 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
 import { Cobrar } from "./Cobrar";
+import type { DetectionFrame } from "./detection";
 
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 test("shows_tap_fallback_when_camera_denied", async () => {
@@ -33,4 +35,61 @@ test("shows_tap_fallback_when_camera_denied", async () => {
   fireEvent.click(await screen.findByRole("button", { name: /Mesa 4/ }));
   expect(await screen.findByText("Ana")).toBeVisible();
   expect(screen.getByText("Luis")).toBeVisible();
+});
+
+async function cameraWithMap() {
+  vi.useFakeTimers();
+  let running = true;
+  vi.stubGlobal("navigator", {
+    mediaDevices: { getUserMedia: async () => ({
+      getTracks: () => [{ stop: () => { running = false; } }],
+    }) },
+  });
+  vi.stubGlobal("fetch", async () => Response.json({
+    mesas: [{
+      lugar_id: 4, nombre: "Mesa 4", plano_x: 10, plano_y: 50, marker_id: 4,
+      estado: "cuenta", sesion_id: 7, total_cents: 10120,
+      participantes: [{ nombre: "Ana", monto_cents: 10120, pagado: false, cobro_estado: null }],
+    }],
+  }));
+
+  let receive: ((event: { data: DetectionFrame }) => void) | undefined;
+  class CameraWorker {
+    set onmessage(handler: typeof receive) { receive = handler; }
+    postMessage() {}
+    terminate() { receive = undefined; }
+  }
+  vi.stubGlobal("Worker", CameraWorker);
+  await act(async () => { render(<Cobrar />); });
+  return {
+    detect(id: number) {
+      const marker = { id, corners: [{ x: 20, y: 20 }, { x: 40, y: 40 }] };
+      act(() => receive?.({ data: { width: 200, height: 100, markers: [marker] } }));
+    },
+    isRunning: () => running,
+  };
+}
+
+test("shows the detected table and its account while the camera stays open", async () => {
+  const camera = await cameraWithMap();
+  camera.detect(99);
+  expect(screen.queryByText(/detectada/)).not.toBeInTheDocument();
+
+  camera.detect(4);
+  expect(screen.queryByText("Mesa 4 · detectada")).toBeVisible();
+  expect(screen.getByText("Ana")).toBeVisible();
+  act(() => vi.advanceTimersByTime(5_000));
+  expect(screen.getByLabelText("Visor de la cámara")).toBeVisible();
+  expect(camera.isRunning()).toBe(true);
+});
+
+test("opens the map after five seconds without a known marker", async () => {
+  const camera = await cameraWithMap();
+  act(() => vi.advanceTimersByTime(4_999));
+  camera.detect(99);
+  expect(screen.getByLabelText("Visor de la cámara")).toBeVisible();
+
+  act(() => vi.advanceTimersByTime(1));
+  expect(screen.queryByRole("button", { name: /Mesa 4/ })).toBeVisible();
+  expect(camera.isRunning()).toBe(false);
 });

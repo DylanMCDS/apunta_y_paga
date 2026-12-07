@@ -1,15 +1,24 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { api } from "../../lib/api";
-import { Button, ChargeCard, DemoBadge, PageHeader, PageLayout, Surface, VenueMap } from "../../lib/ui";
+import { Button, ChargeCard, Chip, DemoBadge, PageHeader, PageLayout, Surface, VenueMap } from "../../lib/ui";
 import { chargeParts, sampleMap, type BusinessMap } from "./businessMap";
+import { watchFrames } from "./camera";
+import { resolveDetection, type DetectionFrame } from "./detection";
 
 export function Cobrar() {
   const [map, setMap] = useState<BusinessMap | null>(null);
   const [fallback, setFallback] = useState<string | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
+  const [frame, setFrame] = useState<DetectionFrame | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const table = map?.mesas.find((mesa) => mesa.lugar_id === selected);
+  const detection = frame ? resolveDetection(frame, map?.mesas ?? []) : null;
+  const table = fallback ? map?.mesas.find((mesa) => mesa.lugar_id === selected) : detection?.mesa;
+
+  const onFrame = useEffectEvent((result: DetectionFrame) => {
+    setFrame(result.markers.length ? result : null);
+    return Boolean(resolveDetection(result, map?.mesas ?? []));
+  });
 
   useEffect(() => {
     const controller = new AbortController();
@@ -29,6 +38,11 @@ export function Cobrar() {
 
     let closed = false;
     let stream: MediaStream | undefined;
+    let stopFrames: (() => void) | undefined;
+    let timeout: number | undefined;
+    const showMap = () => {
+      if (!closed) setFallback("No se detectó un letrero. Toca una mesa del mapa.");
+    };
     async function openCamera(preview: HTMLVideoElement) {
       try {
         stream = await navigator.mediaDevices.getUserMedia({
@@ -40,6 +54,16 @@ export function Cobrar() {
           return;
         }
         preview.srcObject = stream;
+        timeout = window.setTimeout(showMap, 5_000);
+        stopFrames = watchFrames(preview, (result) => {
+          if (closed) return;
+          if (onFrame(result)) {
+            window.clearTimeout(timeout);
+            timeout = undefined;
+          } else {
+            timeout ??= window.setTimeout(showMap, 5_000);
+          }
+        }, showMap);
       } catch {
         if (!closed) setFallback("No se pudo abrir la cámara. Toca una mesa del mapa.");
       }
@@ -48,6 +72,8 @@ export function Cobrar() {
 
     return () => {
       closed = true;
+      window.clearTimeout(timeout);
+      stopFrames?.();
       stream?.getTracks().forEach((track) => track.stop());
       video.srcObject = null;
     };
@@ -66,8 +92,28 @@ export function Cobrar() {
           ) : <p>No hay mesas registradas.</p>}
         </div>
       ) : (
-        <div className="relative grid aspect-square place-items-center overflow-hidden rounded-[var(--radius-lg)] border border-line bg-sunken md:aspect-[4/3]" style={{ maxHeight: "calc(100svh - 200px)" }}>
+        <div className="relative grid aspect-square [container-type:size] place-items-center overflow-hidden rounded-[var(--radius-lg)] border border-line bg-sunken md:aspect-[4/3]" style={{ maxHeight: "calc(100svh - 200px)" }}>
           <video ref={videoRef} aria-label="Visor de la cámara" autoPlay playsInline muted className="absolute inset-0 h-full w-full object-contain" />
+          {frame && detection && (
+            <>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute"
+                style={{
+                  width: `min(100cqw, 100cqh * ${frame.width / frame.height})`,
+                  height: `min(100cqh, 100cqw * ${frame.height / frame.width})`,
+                }}
+              >
+                <div
+                  className="absolute rounded-[var(--radius-md)] border-2 border-accent"
+                  style={Object.fromEntries(Object.entries(detection.bounds).map(([side, value]) => [side, `${value}%`]))}
+                />
+              </div>
+              <div className="absolute top-4">
+                <Chip tone="accent">{detection.mesa.nombre} · detectada</Chip>
+              </div>
+            </>
+          )}
           <Button className="absolute right-4 bottom-4" onClick={() => setFallback("Toca una mesa del mapa.")}>
             Elegir en el mapa
           </Button>
