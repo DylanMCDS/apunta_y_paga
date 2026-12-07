@@ -39,10 +39,36 @@ export const sampleMap: BusinessMap = {
   }),
 };
 
+/** Tip of the demo bill (cuenta fixture, propina_pct 10). The mapa does not return the session's pct yet. */
+const PRE_CHARGE_TIP_PCT = 10;
+
+/** Equal split of total + tip; leftover cents go to the first participant (same rule as app/services/money.py split). */
+export function splitBillCents(totalCents: number, tipPct: number, participants: number): number[] {
+  if (participants <= 0) return [];
+  const tip = Math.floor((totalCents * tipPct + 50) / 100);
+  const grand = totalCents + tip;
+  const base = Math.floor(grand / participants);
+  const leftover = grand - base * participants;
+  return Array.from({ length: participants }, (_, index) => base + (index === 0 ? leftover : 0));
+}
+
+/**
+ * Per-person amounts for the charge card. Workaround for APY-011 request 241: mapa.py sums Cobro rows, so before the
+ * first cobro every monto_cents is 0 and the split is computed here. Delete this once the server returns the split;
+ * server amounts, when any is non-zero, always win.
+ */
+export function displayAmounts(table: Table): number[] {
+  const beforeFirstCobro = table.participantes.length > 0 &&
+    table.participantes.every((person) => person.monto_cents === 0 && person.cobro_estado === null && !person.pagado);
+  if (!beforeFirstCobro) return table.participantes.map((person) => person.monto_cents);
+  return splitBillCents(table.total_cents, PRE_CHARGE_TIP_PCT, table.participantes.length);
+}
+
 export function chargeParts(table: Table): Parte[] {
-  return table.participantes.map((person) => ({
+  const amounts = displayAmounts(table);
+  return table.participantes.map((person, index) => ({
     nombre: person.nombre,
-    monto_cents: person.monto_cents,
+    monto_cents: amounts[index],
     estado: person.pagado ? "pagado" : person.cobro_estado === "ENVIADO" ? "enviado" : "pendiente",
   }));
 }

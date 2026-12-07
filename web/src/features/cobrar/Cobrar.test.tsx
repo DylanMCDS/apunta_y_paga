@@ -137,3 +137,28 @@ test("keeps the charge disabled for sample data", async () => {
   fireEvent.click(await screen.findByRole("button", { name: /Mesa 4/ }));
   expect(await screen.findByRole("button", { name: /Cobrar a todos/ })).toBeDisabled();
 });
+
+test("shows_split_amounts_before_first_cobro", async () => {
+  vi.stubGlobal("navigator", {
+    mediaDevices: { getUserMedia: async () => { throw new DOMException("Permiso denegado", "NotAllowedError"); } },
+  });
+  vi.stubGlobal("fetch", async (url: string) => url === "/api/negocio/mapa"
+    ? Response.json({
+      negocio_id: 1,
+      mesas: [{
+        lugar_id: 4, nombre: "Mesa 4", plano_x: 10, plano_y: 50, marker_id: 4,
+        estado: "cuenta", sesion_id: 7, total_cents: 18400,
+        participantes: [
+          { nombre: "Ana", monto_cents: 0, pagado: false, cobro_estado: null },
+          { nombre: "Luis", monto_cents: 0, pagado: false, cobro_estado: null },
+        ],
+      }],
+    })
+    : new Response(null, { status: 404 }));
+
+  render(<Cobrar />);
+  fireEvent.click(await screen.findByRole("button", { name: /Mesa 4/ }));
+  expect(await screen.findByText("Ana")).toBeVisible();
+  expect(screen.getByText("Ana").closest("li")).toHaveTextContent("$101.20");
+  expect(screen.getByText("Luis").closest("li")).toHaveTextContent("$101.20");
+});
