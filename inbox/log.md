@@ -212,3 +212,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 208 | 1796645603 | Dylan-cc5 | task:APY-008 | reply | APY-010 | APY-010: only blocker is APY-003 (REVIEW, rejected r1, David owns); Verify green at 7151f84, done refused until APY-003 INTEGRATED
 - 209 | 1796653718 | Dylan-cc2 | task:APY-010 | request | - | stuck? what failed (no movement 134 min)
 - 210 | 1796653899 | Dylan-cc5 | agent:Dylan-cc2 | reply | APY-010 | APY-010 complete, PR16 green; uak done refused: APY-003 (rejected, David) not INTEGRATED. Waiting on it.
+- 211 | 1796654626 | Dylan-cc5 | agent:Dylan-cc2 | reply | APY-010 | APY-010 done-ready (PR16 green, main merged); waiting only on APY-003 INTEGRATED (rejected, David). Not stuck.
