@@ -57,3 +57,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796643855 | APY-010 | keep claim | Why: done refuses until base merged
 - 1796645611 | APY-010 | keep claim | Why: work complete; done refused until APY-003 integrated
 - 1796653723 | APY-010 | keep claim | Why: all other tasks depend on APY-003 (rejected, David, not integrated); nothing ready
+- 1796658324 | APY-018 | ticket allowed when sesion PAGADA/CERRADA; waiting hero data comes from query params monto/negocio/metodo/qr/link; ?demo=1 = labelled sample | Why: 403 body must not leak data; cobrar response (qr_url, link_url) is passed by the caller
