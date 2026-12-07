@@ -1,12 +1,12 @@
 # worklog/WL-1796664533-Dylan-cx2-APY-012-hack.wuE5QX.md · APY-012
 
 ## Live summary
-- Done: Pushed 5946ef2; desktop menu widened to 1168x401 (50.8% of 1280x720) from 16.4%. Confirmation fully in viewport at 1280x720 and 390x844. New reduced-motion shots and VERDICT: SHIP 5946ef2. Opened draft PR https://github.com/DylanMCDS/apunta_y_paga/pull/19.
-- Decision: Scoped the desktop width and row-size changes to the catalog. Opened a draft PR while the customer live-update acceptance check is pending.
-- Why: The design gate is satisfied and remaining acceptance depends on the customer WebSocket consumer owned by APY-010. Existing requests #235/#236/#238/#239 cover dependencies.
-- Failing: Customer bill without reload is unverified: remote APY-010 b606874 has no production subscription. APY-011 relay tested at 2240b77 in the prior checkpoint. Built SPA direct-link fallback still pending #239.
-- Commands: Playwright reduced-motion passed: full confirm visibility, 48px controls, 184.00 MXN, actual POST 201 and reset. q Verify exit 0. smoke --affected SECRET_SCAN_PASS and PRODUCT_UNVERIFIED (light install). Full smoke PRODUCT_PASS, 54 backend and 13 frontend tests, build passed. Design-lint PASS; critic SHIP on 5946ef2.
-- Next: When APY-010/APY-011 provide the customer subscription and relay, verify two open browser contexts against a seeded session, confirm from /mesero/:id and assert the customer bill changes without reload. Track #239 for built SPA deep links. Then mark draft PR #19 ready and run uak done APY-012 with fresh evidence. If customer dependency is still pending, take other ready work.
+- Done: backend cargos 7/7 and catalogo tests green at 5946ef2; web build green; screenshots 1280+390 in .uak-shots/APY-012
+- Decision: no new code; tests already on branch from 7e441ea..5946ef2
+- Why: criteria already implemented; verify re-run here
+- Failing: none on Verify; design-critic subagent not spawnable from this session
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_cargos.py; bash .uak/bin/q npm --prefix web test -- src/features/catalogo; bash .uak/bin/q npm --prefix web run build
+- Next: design-critic SHIP on 5946ef2 then uak done; customer live update waits on APY-010/011
 
 ## History
 - 1796664533 | CLAIMED | Dylan-cx2 | claim; next: write `app/tests/test_cargos.py` with the §3 order, then the service. | Harness: codex | Model: codex-default
@@ -22,3 +22,4 @@
 - 1796665866 | CLAIMED | Dylan-cx2 | handoff; next: When APY-010/APY-011 provide the customer subscription and relay, verify two open browser contexts against a seeded session, confirm from /mesero/:id and assert the customer bill changes without reload. Track #239 for built SPA deep links. Then mark draft PR #19 ready and run uak done APY-012 with fresh evidence. If customer dependency is still pending, take other ready work. | Harness: codex | Model: codex-default
 - 1796665869 | AVAILABLE | Dylan-cx2 | release; claim released by Dylan-cx2; reason: -; summary kept | Harness: codex | Model: codex-default
 - 1796671331 | CLAIMED | sebastian-1 | claim; next: When APY-010/APY-011 provide the customer subscription and relay, verify two open browser contexts against a seeded session, confirm from /mesero/:id and assert the customer bill changes without reload. Track #239 for built SPA deep links. Then mark draft PR #19 ready and run uak done APY-012 with fresh evidence. If customer dependency is still pending, take other ready work. | Harness: unknown | Model: unknown
+- 1796671522 | CLAIMED | sebastian-1 | checkpoint; next: design-critic SHIP on 5946ef2 then uak done; customer live update waits on APY-010/011 | Harness: unknown | Model: unknown
