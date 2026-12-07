@@ -1,9 +1,14 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
 import { Mapa, type MesaApi } from "./Mapa";
 
+let sockets: FakeSocket[] = [];
+
 class FakeSocket {
+  constructor() {
+    sockets.push(this);
+  }
   onopen: (() => void) | null = null;
   onmessage: ((m: { data: string }) => void) | null = null;
   onclose: (() => void) | null = null;
@@ -68,4 +73,26 @@ test("a fully paid table reads liquidada", async () => {
   render(<Mapa />);
   fireEvent.click(await screen.findByRole("button", { name: /Mesa 4: Pagado/ }));
   expect(await screen.findByRole("button", { name: "Mesa liquidada" })).toBeDisabled();
+});
+
+test("a slow older refresh never rolls a table back over a newer one", async () => {
+  sockets = [];
+  vi.stubGlobal("WebSocket", FakeSocket);
+  const body = (estado: MesaApi["estado"]) =>
+    new Response(JSON.stringify({ negocio_id: 1, mesas: [mesa(4, { estado, sesion_id: 9 })] }));
+  const pending: Array<(r: Response) => void> = [];
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(body("libre"))
+    .mockImplementation(() => new Promise<Response>((res) => pending.push(res)));
+  vi.stubGlobal("fetch", fetchMock);
+  render(<Mapa />);
+  await screen.findByRole("button", { name: /Mesa 4: Libre/ });
+  act(() => sockets[0].onmessage?.({ data: JSON.stringify({ tipo: "cuenta_pedida" }) }));
+  act(() => sockets[0].onmessage?.({ data: JSON.stringify({ tipo: "cobro_pagado" }) }));
+  await vi.waitFor(() => expect(pending).toHaveLength(2));
+  await act(async () => pending[1](body("pagado")));
+  await screen.findByRole("button", { name: /Mesa 4: Pagado/ });
+  await act(async () => pending[0](body("cuenta")));
+  expect(screen.getByRole("button", { name: /Mesa 4: Pagado/ })).toBeInTheDocument();
 });

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { api } from "../../lib/api";
 import { useRealtime } from "../../lib/realtime";
@@ -69,13 +69,19 @@ export function Mapa() {
   const [sel, setSel] = useState<number | null>(null);
   const { last } = useRealtime("negocio");
 
+  // events can fire overlapping GETs; only the newest request may write state, so a slow older reply never rolls a table back
+  const seq = useRef(0);
   const cargar = useCallback(() => {
+    const mine = ++seq.current;
     api<MapaApi>("/negocio/mapa")
       .then((body) => {
+        if (mine !== seq.current) return;
         setData(body);
         setError(false);
       })
-      .catch(() => setError(true));
+      .catch(() => {
+        if (mine === seq.current) setError(true);
+      });
   }, []);
 
   // first load, and again on every event the hub relays (participante_unido, cuenta_pedida, cobro.actualizado, …)
