@@ -1,12 +1,12 @@
 # worklog/WL-1796666004-Dylan-cx2-APY-014-hack.J63SGH.md · APY-014
 
 ## Live summary
-- Done: ecbe0cd pushed. Fresh critic SHIP ecbe0cd with 1280x720 and 390x844 reduced-motion Chromium screenshots. Browser fixture covered marker detection, fallback, keyboard focus, and one bodyless POST under double click. Full smoke PRODUCT_PASS.
-- Decision: Use a 4:3 camera stage at both widths so the charge action clears the fixed mobile navigation.
-- Why: 390px browser check previously measured charge action bottom 814 beyond nav top 779. The responsive fix and fresh critic confirm clearance.
-- Failing: APY-011 remote tip 2240b77 calculates participant monto_cents exclusively from Cobro rows, yielding 0 before first charge. UAK request #241 sent to APY-011/APY-013/APY-015; no resolution received. Browser checks used a routed map fixture. Real map contract, PR and done are pending.
-- Commands: bash .uak/bin/smoke exit 0: SECRET_SCAN_PASS, DESIGN_LINT_PASS, 47 pytest passed, 18 Vitest passed, PRODUCT_PASS. Criterion Verify and Chromium marker/charge assertions passed at this tip; git diff --check exit 0.
-- Next: Wait for upstream resolution to request #241 before resuming. Verify live GET /negocio/mapa supplies authoritative pre-charge amounts and check the real route end to end. If a code change is required, get a fresh critic for its new SHA. Then open PR and run uak done.
+- Done: Verified ecbe0cd (= origin/feat/apy-014): cobrar tests pass, web build OK; no new commits
+- Decision: Did not re-implement: cobrar already has the 4 named tests, worker, map and fallback; TDD red step not applicable to existing passing code
+- Why: Duplicating APY-003/Dylan-cx2 work would break the reuse rule and rewrite passing code
+- Failing: APY-011 origin/feat/apy-011 2240b77 app/services/mapa.py:64 monto_cents sums Cobro rows, so pre-charge participant amounts are 0; request #241 unanswered
+- Commands: npm --prefix web test -- src/features/cobrar: pass; npm --prefix web run build: OK exit=0
+- Next: Blocked on APY-011 map contract (#241). Re-check GET /negocio/mapa amounts, then recapture .uak-shots/APY-014 (missing in this worktree), critic, PR, uak done
 
 ## History
 - 1796666004 | CLAIMED | Dylan-cx2 | claim; next: port the APY-005 worker into `web/src/features/cobrar/`, mock `/negocio/mapa` from the APY-002 fixture. | Harness: codex | Model: codex-default
@@ -29,3 +29,4 @@
 - 1796670187 | CLAIMED | Dylan-cx2 | handoff; next: Wait for upstream resolution to request #241 before resuming. Verify live GET /negocio/mapa supplies authoritative pre-charge amounts and check the real route end to end. If a code change is required, get a fresh critic for its new SHA. Then open PR and run uak done. | Harness: codex | Model: codex-default
 - 1796670190 | AVAILABLE | Dylan-cx2 | release; claim released by Dylan-cx2; reason: -; summary kept | Harness: codex | Model: codex-default
 - 1796671344 | CLAIMED | sebastian-2 | claim; next: Wait for upstream resolution to request #241 before resuming. Verify live GET /negocio/mapa supplies authoritative pre-charge amounts and check the real route end to end. If a code change is required, get a fresh critic for its new SHA. Then open PR and run uak done. | Harness: unknown | Model: unknown
+- 1796671440 | CLAIMED | sebastian-2 | checkpoint; next: Blocked on APY-011 map contract (#241). Re-check GET /negocio/mapa amounts, then recapture .uak-shots/APY-014 (missing in this worktree), critic, PR, uak done | Harness: unknown | Model: unknown
