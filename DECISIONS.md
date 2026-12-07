@@ -116,3 +116,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796684593 | APY-013 | backend splits by asignado_a | Why: reject 69d212d
 - 1796684945 | APY-011 | separate effect refetches only when connected=true (avoids stale-seq cancel on close) | Why: reject: reconnect without event left table stale
 - 1796684947 | APY-013 | keep Persona N (API has no names) | Why: critic P1s
+- 1796685175 | APY-013 | backend preview needed for choose-state hero | Why: critic REVISE 949c234 P1: choose state has no amount hero (15% of frame)

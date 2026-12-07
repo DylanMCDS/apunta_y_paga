@@ -1,12 +1,12 @@
 # worklog/WL-1796665134-Dylan-cc5-APY-013-hack.j1SnYG.md · APY-013
 
 ## Live summary
-- Done: pushed 9fee5fa; re-shot choose+pedida at 1280/390; critic REVISE 9fee5fa
-- Decision: keep Persona N (API has no names)
-- Why: critic P1s
-- Failing: critic REVISE: choose state lacks live total hero + 4 lines; two accent fills (selected Por consumo + CTA) -> selected=ink outline, one filled button; buttons not inheriting IBM Plex font (UI kit); pedida total 48px; por-consumo rows look same as igual (label or show items)
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_cuenta.py; npm --prefix web test -- src/features/cuenta; npm --prefix web run build; uv run python .apy013_shots.py .uak-shots/APY-013 (vite on :8231)
-- Next: fix the critic P1s in Cuenta.tsx, commit+push, reshoot, critic on new SHA, uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 --note ...
+- Done: 738a275 fixes reject #348 (cobros uses cuenta.shares, test green); 949c234 UI: ink selection, 1 CTA, 48px total
+- Decision: backend preview needed for choose-state hero
+- Why: critic REVISE 949c234 P1: choose state has no amount hero (15% of frame)
+- Failing: critic REVISE 949c234; full pytest app: 7 failures in test_cobros/test_whatsapp (default-DB no such table: sesion), unverified if pre-existing
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_cuenta.py; npm --prefix web test -- src/features/cuenta; npm --prefix web run build; uv run python .apy013_shots.py .uak-shots/APY-013 (vite :8231 via npm --prefix web run dev -- --port 8231)
+- Next: add GET /sesiones/{id}/cuenta (preview: total + per-person for igual/por_consumo, tip pct) in app/routers/cuenta.py w/ test; show mono total + per-chip amounts in choose state in Cuenta.tsx; push; reshoot; critic ONCE on new SHA; uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 --note 'cobros uses cuenta.shares; UI per critic'
 
 ## History
 - 1796665134 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_cuenta.py`, then the service calling `split`. | Harness: claude-code | Model: claude-default
@@ -35,3 +35,4 @@
 - 1796684947 | REVIEW | Dylan-cc5 | checkpoint; next: fix the critic P1s in Cuenta.tsx, commit+push, reshoot, critic on new SHA, uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 --note ... | Harness: claude-code | Model: claude-default
 - 1796684956 | REVIEW | Dylan-cc5 | handoff; next: fix the critic P1s in Cuenta.tsx, commit+push, reshoot, critic on new SHA, uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 --note ... | Harness: claude-code | Model: claude-default
 - 1796685062 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796699462 | Harness: claude-code | Model: claude-default
+- 1796685175 | REVIEW | Dylan-cc5 | checkpoint; next: add GET /sesiones/{id}/cuenta (preview: total + per-person for igual/por_consumo, tip pct) in app/routers/cuenta.py w/ test; show mono total + per-chip amounts in choose state in Cuenta.tsx; push; reshoot; critic ONCE on new SHA; uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 --note 'cobros uses cuenta.shares; UI per critic' | Harness: claude-code | Model: claude-default
