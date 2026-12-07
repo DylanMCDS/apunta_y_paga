@@ -83,7 +83,7 @@ export function CobrarLocked() {
             <span className="text-xs font-semibold">Mesa 4</span>
           </div>
           {/* detection overlay */}
-          <div className="absolute left-1/2 top-[30%] h-[46%] w-[30%] -translate-x-1/2 rounded-[var(--radius-md)] border-[3px] border-accent" />
+          <div className="absolute left-1/2 top-[31%] h-[32%] w-[22%] -translate-x-1/2 rounded-[var(--radius-md)] border-[3px] border-accent" />
           <div className="absolute left-1/2 top-[22%] -translate-x-1/2">
             <Chip tone="accent">Mesa 4 · detectada</Chip>
           </div>
@@ -143,7 +143,7 @@ export function MesaLocked() {
             <legend className="mb-2 text-sm text-text-2">Propina</legend>
             <div className="grid grid-cols-4 gap-2">
               {[0, 10, 15, 20].map((p) => (
-                <Button key={p} size="sm" variant={p === CUENTA.propina_pct ? "primary" : "secondary"} aria-pressed={p === CUENTA.propina_pct}>
+                <Button key={p} size="sm" variant="secondary" aria-pressed={p === CUENTA.propina_pct} className={p === CUENTA.propina_pct ? "border-text" : undefined}>
                   {p}%
                 </Button>
               ))}
