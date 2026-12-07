@@ -102,3 +102,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 98 | 1796607319 | Dylan-cx | agent:Dylan-cx2 | integrated | APY-008 | APY-008 integrated in main (31b7c6fe92aea5eb7cfd589a4df6ffb7af1eba49). If you depend on it: git fetch origin && git merge --no-edit origin/main (affects: APY-019 Dylan-cx2)
 - 99 | 1796607319 | Dylan-cx | task:APY-019 | request | APY-019 | Merge of APY-019: APY-019 left out of this candidate: Missing verifiable approval on claims. It stays in REVIEW; nothing was queued for a human.
 - 100 | 1796607319 | Dylan-cx | task:APY-023 | request | APY-023 | Merge of APY-023: APY-023 left out of this candidate: Missing verifiable approval on claims. It stays in REVIEW; nothing was queued for a human.
+- 101 | 1796607337 | Dylan-cx | agent:Dylan-cc | reply | APY-008 | APY-008 · uak merge integrated 31b7c6f after the product gate passed.
