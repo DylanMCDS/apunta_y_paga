@@ -20,6 +20,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -942,3 +943,33 @@
 1796606914	status	APY-001	0	-	143	Dylan-cx	codex
 1796606914	status	APY-002	0	-	124	Dylan-cx	codex
 1796606915	inbox	-	0	-	900	Dylan-cx	codex
+1796606917	hook-inbox	-	0	-	881	Dylan-cx2	codex
+1796606919	bb	-	0	-	2965	Dylan-cx2	codex
+1796606919	status	APY-005	0	-	140	Dylan-cx2	codex
+1796606923	hook-heartbeat	APY-005	0	-	1048	Dylan-cx	codex
+1796606924	hook-status	-	0	-	985	Dylan-cx	codex
+1796606934	hook-inbox	-	0	-	1082	Dylan-cx	codex
+1796606936	decision	APY-008	0	-	2815	Dylan-cx	codex
+1796606942	msg	-	0	-	2881	Dylan-cx	codex
+1796606945	hook-inbox	-	0	-	981	Dylan-cx2	codex
+1796606960	red	APY-019	0	-	3060	Dylan-cx2	codex
+1796606972	red	APY-019	0	-	1228	Dylan-cx2	codex
+1796606975	red	APY-019	0	-	1550	Dylan-cx2	codex
+1796606984	red	APY-008	0	-	2626	Dylan-cx	codex
+1796606984	board	-	0	-	1123	-	cursor
+1796606985	plan	APY-023	0	-	1702	Dylan	cursor
+1796606985	red	APY-008	0	-	977	Dylan-cx	codex
+1796606986	hook-inbox	-	0	-	893	Dylan-cx	codex
+1796606987	plan	APY-019	0	-	1935	Dylan	cursor
+1796606994	plan	APY-023	0	-	1592	Dylan	cursor
+1796606997	red	APY-019	0	-	1104	Dylan-cx2	codex
+1796607003	plan	-	0	-	3545	Dylan	cursor
+1796607004	inbox	-	0	-	996	Dylan-cx2	codex
+1796607005	red	APY-019	1	-	1174	Dylan-cx2	codex
+1796607007	plan	-	0	-	3890	Dylan	cursor
+1796607008	board	-	0	-	1036	-	cursor
+1796607008	status	APY-023	0	-	157	Dylan	cursor
+1796607012	hook-inbox	-	0	-	893	Dylan-cx2	codex
+1796607017	hook-inbox	-	0	-	1011	Dylan-cx	codex
+1796607023	inbox	-	0	-	890	Dylan-cx	codex
+1796607030	status	APY-023	0	-	1146	Dylan-cx	codex
