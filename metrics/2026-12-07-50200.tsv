@@ -1,50 +1,40 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	155
+#sum		fail	156
 #sum	plan	ok	3
 #sum	lint	ok	2
-#sum	next	ok	9
+#sum	next	ok	10
 #sum	start	ok	1
 #sum	hook-digest	ok	1
 #sum	register-reviewer	ok	1
 #sum	claim	ok	4
 #sum	inbox	ok	8
 #sum	hook-next	ok	5
-#sum	hook-inbox	ok	32
+#sum	hook-inbox	ok	35
 #sum	hook-pr-sync	ok	4
 #sum	hook-status	ok	8
 #sum	hook-heartbeat	ok	4
 #sum	map	ok	2
 #sum	red	fail	2
-#sum	status	ok	8
-#sum	bb	ok	3
+#sum	status	ok	9
+#sum	bb	ok	4
 #sum	red	ok	1
 #sum	decision	ok	1
 #sum	done	ok	4
-#sum	wait	ok	5
-#sum	review	ok	5
+#sum	wait	ok	6
+#sum	review	ok	6
 #sum	checkpoint	ok	3
 #sum	merge	fail	2
 #sum	deploy	ok	1
 #sum	init-smoke	fail	1
-#sum	init-smoke	ok	1
+#sum	init-smoke	ok	2
 #sum	merge	ok	1
-#sum	msg	ok	4
+#sum	msg	ok	5
 #sum	review	fail	3
 #sum	done	fail	1
 #sum	status	fail	1
 #sum	timeline	fail	1
 #sum	log	fail	1
 #sum	board	ok	1
-1796601940	init-smoke	-	0	-	68	Dylan	cursor
-1796601943	wait	-	0	-	78006	Dylan-cx2	codex
-1796601943	hook-inbox	-	0	-	342	Dylan-cx2	cursor
-1796601943	review	APY-004	0	-	464	Dylan-cc3	claude-code
-1796601945	next	-	0	-	492	Dylan-cx2	codex
-1796601945	msg	-	0	-	1750	Dylan-cc3	claude-code
-1796601946	status	APY-004	0	-	448	Dylan-cx2	codex
-1796601946	hook-inbox	-	0	-	477	Dylan-cx	cursor
-1796601946	hook-inbox	-	0	-	427	Dylan-cc	claude-code
-1796601947	bb	-	0	-	1822	Dylan-cc3	claude-code
 1796601950	done	APY-004	0	-	4858	Dylan-cx	codex
 1796601951	hook-inbox	-	0	-	419	Dylan-cc	claude-code
 1796601955	review	APY-004	0	-	2081	Dylan-cc	claude-code
@@ -5035,3 +5025,13 @@
 1796675507	board	-	0	-	980	-	cursor
 1796675563	pace	-	0	-	31	-	cursor
 1796675683	pace	-	0	-	50	-	cursor
+1796676246	board	-	0	-	1441	-	cursor
+1796676248	digest	-	0	-	1301	Dylan	cursor
+1796676250	dash	-	0	-	2817	-	cursor
+1796676352	pace	-	0	-	34	-	cursor
+1796676359	board	-	0	-	922	-	cursor
+1796676360	digest	-	0	-	1224	Dylan	cursor
+1796676362	dash	-	0	-	2382	-	cursor
+1796676472	pace	-	0	-	31	-	cursor
+1796676592	pace	-	0	-	30	-	cursor
+1796676712	pace	-	0	-	32	-	cursor
