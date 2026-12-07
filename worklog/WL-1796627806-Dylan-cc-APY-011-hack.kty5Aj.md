@@ -41,3 +41,4 @@
 - 1796684945 | REVIEW | Dylan-cc | checkpoint; next: push 3e7fcaa, rerun design-critic (logic-only change), uak done with --note | Harness: claude-code | Model: claude-default
 - 1796685790 | REVIEW | Dylan-cc | heartbeat; lease until 1796700190 | Harness: claude-code | Model: claude-default
 - 1796685829 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/17; evidence: bash .uak/bin/q Verify exit 0 on 3e7fcaa (refetch-on-WS-connect test green); design-critic SHIP 3e7fcaa (logic-only, design-lint --changed pass) · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key...; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796686046 | REVIEW | Dylan-cx2 | review; reject; SHA 3e7fcaa73290ac7b0e80295ffc69ea6574409058; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
