@@ -83,3 +83,60 @@ describe("catálogo del mesero", () => {
     expect(screen.getByRole("button", { name: "Confirmar pedido" })).toBeDisabled();
   });
 });
+
+describe("reintentos del pedido", () => {
+  it("reenvía la misma clave de idempotencia al reintentar tras un fallo de red", async () => {
+    const claves: (string | null)[] = [];
+    let intentos = 0;
+    vi.stubGlobal("fetch", async (path: string, init?: RequestInit) => {
+      if (path === "/api/sesiones/7/catalogo") {
+        return Response.json({ mesa: "Mesa 4", negocio: "El Fogón", demo_data: true, productos });
+      }
+      if (path === "/api/sesiones/7/cargos" && init?.method === "POST") {
+        claves.push(new Headers(init.headers).get("Idempotency-Key"));
+        intentos += 1;
+        if (intentos === 1) throw new TypeError("Failed to fetch");
+        return Response.json({ total_cents: 2800 }, { status: 201 });
+      }
+      return Response.json({}, { status: 404 });
+    });
+    render(<route.Component params={{ sesionId: "7" }} />);
+    await screen.findByRole("heading", { name: "Pedido · Mesa 4" });
+    agregar("Taco al pastor");
+
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar pedido" }));
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar pedido" }));
+    expect(await screen.findByText("Pedido confirmado. Cuenta de la mesa: $28.00")).toBeInTheDocument();
+
+    expect(claves).toHaveLength(2);
+    expect(claves[0]).toBeTruthy();
+    expect(claves[1]).toBe(claves[0]);
+  });
+
+  it("usa una clave nueva para la siguiente ronda confirmada", async () => {
+    const claves: (string | null)[] = [];
+    vi.stubGlobal("fetch", async (path: string, init?: RequestInit) => {
+      if (path === "/api/sesiones/7/catalogo") {
+        return Response.json({ mesa: "Mesa 4", negocio: "El Fogón", demo_data: true, productos });
+      }
+      if (path === "/api/sesiones/7/cargos" && init?.method === "POST") {
+        claves.push(new Headers(init.headers).get("Idempotency-Key"));
+        return Response.json({ total_cents: 2800 }, { status: 201 });
+      }
+      return Response.json({}, { status: 404 });
+    });
+    render(<route.Component params={{ sesionId: "7" }} />);
+    await screen.findByRole("heading", { name: "Pedido · Mesa 4" });
+
+    agregar("Taco al pastor");
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar pedido" }));
+    await screen.findByText("Pedido confirmado. Cuenta de la mesa: $28.00");
+    agregar("Taco al pastor");
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar pedido" }));
+    await vi.waitFor(() => expect(claves).toHaveLength(2));
+
+    expect(claves[0]).toBeTruthy();
+    expect(claves[1]).not.toBe(claves[0]);
+  });
+});
