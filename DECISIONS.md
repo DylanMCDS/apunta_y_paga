@@ -115,3 +115,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796683256 | plan --amend | Dylan/Dylan | amended: APY-030 | Why: scope or criteria fixed before review
 - 1796684593 | APY-013 | backend splits by asignado_a | Why: reject 69d212d
 - 1796684945 | APY-011 | separate effect refetches only when connected=true (avoids stale-seq cancel on close) | Why: reject: reconnect without event left table stale
+- 1796684947 | APY-013 | keep Persona N (API has no names) | Why: critic P1s

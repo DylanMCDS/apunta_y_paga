@@ -1,12 +1,12 @@
 # worklog/WL-1796665134-Dylan-cc5-APY-013-hack.j1SnYG.md · APY-013
 
 ## Live summary
-- Done: Por consumo enabled (modo=por_consumo), type sizes cut, Verify exit 0, DESIGN_LINT_PASS, committed 9fee5fa
-- Decision: backend splits by asignado_a
-- Why: reject 69d212d
-- Failing: push denied; critic subagent denied Bash
-- Commands: git push origin HEAD; critic on 9fee5fa; uak done APY-013 --pr .../pull/27 --evidence ...
-- Next: push 9fee5fa, capture shots + critic.txt SHIP, rerun uak done
+- Done: pushed 9fee5fa; re-shot choose+pedida at 1280/390; critic REVISE 9fee5fa
+- Decision: keep Persona N (API has no names)
+- Why: critic P1s
+- Failing: critic REVISE: choose state lacks live total hero + 4 lines; two accent fills (selected Por consumo + CTA) -> selected=ink outline, one filled button; buttons not inheriting IBM Plex font (UI kit); pedida total 48px; por-consumo rows look same as igual (label or show items)
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_cuenta.py; npm --prefix web test -- src/features/cuenta; npm --prefix web run build; uv run python .apy013_shots.py .uak-shots/APY-013 (vite on :8231)
+- Next: fix the critic P1s in Cuenta.tsx, commit+push, reshoot, critic on new SHA, uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 --note ...
 
 ## History
 - 1796665134 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_cuenta.py`, then the service calling `split`. | Harness: claude-code | Model: claude-default
@@ -32,3 +32,4 @@
 - 1796684271 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796698671 | Harness: claude-code | Model: claude-default
 - 1796684593 | REVIEW | Dylan-cc5 | checkpoint; next: push 9fee5fa, capture shots + critic.txt SHIP, rerun uak done | Harness: claude-code | Model: claude-default
 - 1796684937 | REVIEW | Dylan-cx | review; reject; SHA 9fee5fa680aaa153f7d36fbad04c6c0e619afd6c; reviewer Dylan-cx; cause other (checks unknown) | Harness: codex | Model: codex-default
+- 1796684947 | REVIEW | Dylan-cc5 | checkpoint; next: fix the critic P1s in Cuenta.tsx, commit+push, reshoot, critic on new SHA, uak done APY-013 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/27 --note ... | Harness: claude-code | Model: claude-default
