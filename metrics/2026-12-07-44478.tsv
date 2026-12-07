@@ -3,6 +3,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796671267	hook-digest	-	0	-	1000	-	claude-code
 1796671302	next	-	0	-	4000	sebastian-1	claude-code
 1796671307	status	-	0	-	0	-	claude-code
@@ -114,3 +115,8 @@
 1796675212	inbox	-	0	-	2000	sebastian-2	claude-code
 1796675541	checkpoint	APY-021	0	-	4000	sebastian-2	claude-code
 1796675548	msg	-	0	-	4000	sebastian-2	claude-code
+1796675716	decision	APY-018	2	error	2000	Sebastian	claude-code
+1796675788	decision	APY-018	0	-	4000	Sebastian	claude-code
+1796675795	done	APY-018	0	-	9000	sebastian-1	claude-code
+1796675847	checkpoint	APY-021	0	-	4000	sebastian-2	claude-code
+1796675851	msg	-	0	-	4000	sebastian-2	claude-code
