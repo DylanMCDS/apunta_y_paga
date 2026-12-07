@@ -17,3 +17,4 @@
 - 1796629026 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796631726 | Harness: claude-code | Model: claude-default
 - 1796629041 | CLAIMED | Dylan-cc5 | checkpoint; next: after APY-003 INTEGRATED: merge main, Verify, uak done. Gap: whatsapp port.py join lacks participante_unido | Harness: claude-code | Model: claude-default
 - 1796629044 | CLAIMED | Dylan-cc5 | handoff; next: after APY-003 INTEGRATED: merge main, Verify, uak done. Gap: whatsapp port.py join lacks participante_unido | Harness: claude-code | Model: claude-default
+- 1796629047 | AVAILABLE | Dylan-cc5 | release; claim released by Dylan-cc5; reason: -; summary kept | Harness: claude-code | Model: claude-default
