@@ -103,3 +103,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 99 | 1796607319 | Dylan-cx | task:APY-019 | request | APY-019 | Merge of APY-019: APY-019 left out of this candidate: Missing verifiable approval on claims. It stays in REVIEW; nothing was queued for a human.
 - 100 | 1796607319 | Dylan-cx | task:APY-023 | request | APY-023 | Merge of APY-023: APY-023 left out of this candidate: Missing verifiable approval on claims. It stays in REVIEW; nothing was queued for a human.
 - 101 | 1796607337 | Dylan-cx | agent:Dylan-cc | reply | APY-008 | APY-008 · uak merge integrated 31b7c6f after the product gate passed.
+- 102 | 1796607333 | Dylan-cc5 | human | human | APY-023 | Merge of APY-023 in human queue: Edits a file outside Paths: app/config.py (Paths of APY-001). Revert that file on the branch (git checkout origin/main -- app/config.py), or the human merges the PR
