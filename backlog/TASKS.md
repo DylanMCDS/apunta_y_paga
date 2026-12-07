@@ -80,3 +80,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Acceptance:**
   - Demo boot: when SEED_DEMO is set, lifespan seeds the Mesa 4 demo session (Ana, Luis, the 184.00 order) so a fresh deploy has an open bill
 - **Verify:** `uv run pytest -q app/tests/test_health.py && npm --prefix web ci && npm --prefix web test && npm --prefix web run build && test -s render.yaml && test -s Dockerfile`
+
+## APY-029 · Demo pey: when DEMO_MODE is set and PEY_API_KEY is missing, get_pey returns the FakePey instead of 503, with demo_data flagged (follow-up of APY-015)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** APY-015
+- **Follow-up of:** APY-015
+- **Paths:** app/routers/cobros.py, app/services/cobros.py, app/services/pey/client.py, app/tests/test_cobros.py, docs/evidence/codi-charge.md
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - Demo pey: when DEMO_MODE is set and PEY_API_KEY is missing, get_pey returns the FakePey instead of 503, with demo_data flagged
+- **Verify:** `uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md`
