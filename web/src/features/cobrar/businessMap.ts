@@ -64,10 +64,11 @@ export function displayAmounts(table: Table): number[] {
   return splitBillCents(table.total_cents, PRE_CHARGE_TIP_PCT, table.participantes.length);
 }
 
-/** Card header: total = sum of the people's rows; the secondary line keeps the subtotal from total_cents. */
+/** Card header: total = sum of the people's rows; the secondary line shows subtotal and tip as amounts (tip = total - subtotal). */
 export function chargeSummary(table: Table): { total_cents: number; nota: string } {
   const total_cents = displayAmounts(table).reduce((sum, cents) => sum + cents, 0);
-  return { total_cents, nota: `Subtotal ${pesos(table.total_cents)} · Propina ${PRE_CHARGE_TIP_PCT}%` };
+  const subtotal_cents = table.total_cents;
+  return { total_cents, nota: `Subtotal ${pesos(subtotal_cents)} · Propina ${pesos(total_cents - subtotal_cents)}` };
 }
 
 export function chargeParts(table: Table): Parte[] {

@@ -183,7 +183,7 @@ test("card_total_matches_sum_of_people", async () => {
   render(<Cobrar />);
   fireEvent.click(await screen.findByRole("button", { name: /Mesa 4/ }));
   expect(await screen.findByText("$202.40")).toBeVisible();
-  expect(screen.getByText("Subtotal $184.00 · Propina 10%")).toBeVisible();
+  expect(screen.getByText("Subtotal $184.00 · Propina $18.40")).toBeVisible();
 });
 
 test("card_total_follows_server_amounts", async () => {
@@ -206,5 +206,28 @@ test("card_total_follows_server_amounts", async () => {
   render(<Cobrar />);
   fireEvent.click(await screen.findByRole("button", { name: /Mesa 4/ }));
   expect(await screen.findByText("$184.00")).toBeVisible();
-  expect(screen.getByText("Subtotal $184.00 · Propina 10%")).toBeVisible();
+  expect(screen.getByText("Subtotal $184.00 · Propina $0.00")).toBeVisible();
+});
+
+test("card_line_shows_tip_as_amount_not_percent", async () => {
+  vi.stubGlobal("navigator", {
+    mediaDevices: { getUserMedia: async () => { throw new DOMException("Permiso denegado", "NotAllowedError"); } },
+  });
+  vi.stubGlobal("fetch", async (url: string) => url === "/api/negocio/mapa"
+    ? Response.json({
+      mesas: [{
+        lugar_id: 4, nombre: "Mesa 4", plano_x: 10, plano_y: 50, marker_id: 4,
+        estado: "cuenta", sesion_id: 7, total_cents: 18400,
+        participantes: [
+          { nombre: "Ana", monto_cents: 0, pagado: false, cobro_estado: null },
+          { nombre: "Luis", monto_cents: 0, pagado: false, cobro_estado: null },
+        ],
+      }],
+    })
+    : new Response(null, { status: 404 }));
+
+  render(<Cobrar />);
+  fireEvent.click(await screen.findByRole("button", { name: /Mesa 4/ }));
+  expect(await screen.findByText("Subtotal $184.00 · Propina $18.40")).toBeVisible();
+  expect(screen.queryByText(/Propina \d+%/)).not.toBeInTheDocument();
 });
