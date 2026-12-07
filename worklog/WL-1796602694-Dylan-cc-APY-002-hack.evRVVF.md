@@ -1,13 +1,14 @@
 # worklog/WL-1796602694-Dylan-cc-APY-002-hack.evRVVF.md · APY-002
 
 ## Live summary
-- Done: Claim created; implementation pending
+- Done: uv run pytest -q app/tests/test_contract.py: 3 passed; red first on assertion; ruff clean; full app suite 5 passed · red at 9bb6093: E   AssertionError: assert ['STUB'] == ['ABIERTA', '...A', 'CERRADA'] · red at 9bb6093: E   AssertionError: assert ['STUB'] == ['ABIERTA', '...A', 'CERRADA'] · red at 9bb6093: E   AssertionError: assert ['STUB'] == ['ABIERTA', '...A', 'CERRADA']
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
 - Commands: `uv run pytest -q app/tests/test_contract.py`
-- Next: write `app/tests/test_contract.py` with the 3 names, then `app/schemas/__init__.py` from IDEA.md §6, then `uak red APY-002`.
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/6; run .uak/bin/smoke
 
 ## History
 - 1796602694 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_contract.py` with the 3 names, then `app/schemas/__init__.py` from IDEA.md §6, then `uak red APY-002`. | Harness: unknown | Model: unknown
 - 1796602732 | CLAIMED | Dylan-cc | heartbeat; lease until 1796605432 | Harness: claude-code | Model: claude-default
+- 1796602829 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/6; evidence: uv run pytest -q app/tests/test_contract.py: 3 passed; red first on assertion; ruff clean; full app suite 5 passed · red at 9bb6093: E   AssertionError: assert ['STUB'] == ['ABIERTA', '...A', 'CERRADA'] · red at 9bb6093: E   AssertionError: assert ['STUB'] == ['ABIERTA', '...A', 'CERRADA'] · red at 9bb6093: E   AssertionError: assert ['STUB'] == ['ABIERTA', '...A', 'CERRADA']; reviewer: - | Harness: claude-code | Model: claude-default
