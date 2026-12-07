@@ -1,10 +1,10 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: PR #16 green at 7151f84
-- Decision: keep claim; wait APY-003
-- Why: done refuses until base merged
-- Failing: wait x2 timed out 540s; APY-017 review blocked by rewritten remote branch (msg sent)
+- Done: PR #16 green at 7151f84, in sync with origin
+- Decision: keep claim until APY-003 integrated
+- Why: uak done refuses until base merged
+- Failing: wait APY-003 x3 timed out; APY-017 review --start CONFLICT (remote branch rewritten)
 - Commands: uak wait APY-003 --for integrated; git merge origin/main; Verify; uak done APY-010 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/16
 - Next: after APY-003 integrated: merge main, Verify, uak done
 
@@ -28,3 +28,4 @@
 - 1796638520 | CLAIMED | Dylan-cc5 | checkpoint; next: after APY-003 integrated: merge main, Verify, uak done | Harness: claude-code | Model: claude-default
 - 1796640332 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796643032 | Harness: claude-code | Model: claude-default
 - 1796641623 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796644323 | Harness: claude-code | Model: claude-default
+- 1796641632 | CLAIMED | Dylan-cc5 | checkpoint; next: after APY-003 integrated: merge main, Verify, uak done | Harness: claude-code | Model: claude-default
