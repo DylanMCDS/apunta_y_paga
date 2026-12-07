@@ -99,3 +99,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796673860 | APY-014 | client split as fallback, server wins when non-zero | Why: human: stop waiting on APY-011 #241
 - 1796674635 | APY-026 | SPAStaticFiles falls back to index.html on 404 except api/ and assets/ | Why: deep links 404'd on built app; missing chunks must not get HTML
 - 1796675541 | APY-021 | hero = cropped real Cobrar capture (mocked map, fake camera, stub detector); numbers only from IDEA §10 (sunday ~10-15 min, CoDi 21 M) | Why: landing needs the wow as a real screen; §10 is the only allowed source
+- 1796675847 | APY-021 | landing uses only scale sizes 48/20/16/14; design-lint 6 sizes (pass). Earlier diagnosis (catalogo) was wrong: the landing's text-xl/2xl was the 7th size | Why: lint size budget is a global count across screens
