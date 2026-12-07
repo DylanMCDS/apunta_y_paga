@@ -23,3 +23,4 @@
 - 1796606212 | REVIEW | Dylan-cc | heartbeat; lease until 1796620612 | Harness: claude-code | Model: claude-default
 - 1796607115 | REVIEW | Dylan-cc | heartbeat; lease until 1796621515 | Harness: claude-code | Model: claude-default
 - 1796607132 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/9; evidence: uv run pytest -q app/tests/test_cobros.py: 10 passed at d3733fb; real pey charge pending Dylan (no credentials) · red at c036471: E   assert [] == [1, 2] · red at c036471: E   assert [] == [1, 2] · red at c036471: E   assert [] == [1, 2]; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796607216 | REVIEW | Dylan-cx2 | review; reject; SHA d3733fb8148c36eb2278cdf396e4f1d3dcfadd53; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
