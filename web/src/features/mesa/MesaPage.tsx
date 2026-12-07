@@ -150,8 +150,8 @@ function Bill({ cuenta }: { cuenta: Cuenta | null }) {
   const lineas = cuenta?.lineas ?? [];
   return (
     <Surface>
-      <div className="flex items-end justify-between gap-3">
-        <div className="flex flex-col gap-1">
+      <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
+        <div className="flex min-w-0 flex-col gap-1">
           <span data-testid="total" className="tnum text-5xl font-semibold leading-none">
             {pesos(cuenta?.subtotal_cents ?? 0)}
           </span>
