@@ -56,3 +56,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Acceptance:**
   - SPA fallback in app/main.py so client routes (mapa, Cobrar, /negocio, /l/…) serve index.html on the production StaticFiles mount; keep 404 for unknown /api/* paths
 - **Verify:** `uv run pytest -q app/tests/test_health.py && npm --prefix web ci && npm --prefix web test && npm --prefix web run build && test -s render.yaml && test -s Dockerfile`
+
+## APY-027 · Idempotent order confirm: re-confirming the same order must not double cargos (seeded Mesa 4 goes 18400 -> 36800) (follow-up of APY-012)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** APY-012
+- **Follow-up of:** APY-012
+- **Paths:** app/routers/cargos.py, app/services/cargos.py, app/tests/test_cargos.py, web/src/features/catalogo/
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - Idempotent order confirm: re-confirming the same order must not double cargos (seeded Mesa 4 goes 18400 -> 36800)
+- **Verify:** `uv run pytest -q app/tests/test_cargos.py && npm --prefix web test -- src/features/catalogo && npm --prefix web run build`
