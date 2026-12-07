@@ -165,3 +165,12 @@ def test_event_for_another_negocio_or_wrong_amount_changes_no_cobro(env):
     assert post(event("tx-2", amount=1.0), msg_id="m2").status_code == 200
     s = state(env)
     assert s["cobros"] == {1: "ENVIADO", 2: "ENVIADO"} and s["movs"] == 0
+
+
+def test_non_ascii_signature_is_rejected_not_an_error():
+    from app.services.pey import webhook
+
+    now = time.time()
+    assert (
+        webhook.verify(SECRET, "m", str(int(now)), "v1,ñandú", b"{}", now=now) is False
+    )

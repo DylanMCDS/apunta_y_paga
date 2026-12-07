@@ -59,7 +59,7 @@ def verify(
     expected = base64.b64encode(mac.digest()).decode()
     for part in signature.split():
         version, _, value = part.partition(",")
-        if version == "v1" and hmac.compare_digest(value, expected):
+        if version == "v1" and hmac.compare_digest(value.encode(), expected.encode()):
             return True
     return False
 
