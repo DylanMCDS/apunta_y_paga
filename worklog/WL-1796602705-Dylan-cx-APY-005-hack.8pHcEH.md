@@ -16,3 +16,4 @@
 - 1796603020 | BLOCKED | Dylan-cx | checkpoint; next: Record team-phone measurements using docs/spikes/aruco.md, update and push PR #8, mark it ready, then run uak done. | Harness: codex | Model: codex-default
 - 1796604659 | BLOCKED | Dylan-cx | heartbeat; lease until 1796607359 | Harness: codex | Model: codex-default
 - 1796606021 | BLOCKED | Dylan-cx | heartbeat; lease until 1796608721 | Harness: codex | Model: codex-default
+- 1796606062 | CLAIMED | Dylan-cx | Unblocked by physical measurements from Dylan: one iPhone 15, approximately 4.5 m head-on at >=90% and 29.5 processed FPS. | Harness: codex | Model: codex-default
