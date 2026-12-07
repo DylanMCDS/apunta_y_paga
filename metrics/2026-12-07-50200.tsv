@@ -1,5 +1,5 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	168
+#sum		fail	169
 #sum	plan	ok	3
 #sum	lint	ok	4
 #sum	next	ok	50
@@ -7,9 +7,9 @@
 #sum	hook-digest	ok	1
 #sum	register-reviewer	ok	1
 #sum	claim	ok	10
-#sum	inbox	ok	49
+#sum	inbox	ok	50
 #sum	hook-next	ok	17
-#sum	hook-inbox	ok	153
+#sum	hook-inbox	ok	154
 #sum	hook-pr-sync	ok	26
 #sum	hook-status	ok	36
 #sum	hook-heartbeat	ok	15
@@ -48,8 +48,6 @@
 #sum	dash	ok	2
 #sum	decision	fail	1
 #sum	timeline	ok	1
-1796603998	inbox	-	0	-	362	Dylan-cc4	claude-code
-1796603999	hook-inbox	-	0	-	294	Dylan-cc4	claude-code
 1796603999	hook-pr-sync	APY-003	0	-	728	Dylan-cc4	claude-code
 1796603999	hook-status	-	0	-	102	Dylan-cc4	claude-code
 1796604292	dash	-	0	-	2666	-	cursor
@@ -5048,3 +5046,5 @@
 1796682692	status	APY-013	0	-	125	Dylan-cx	codex
 1796682694	timeline	APY-013	0	-	1945	Dylan-cx	codex
 1796682695	review	APY-013	3	conflict	2361	Dylan-cx2	codex
+1796682698	review	APY-013	3	conflict	2241	Dylan-cx	codex
+1796682700	bb	-	0	-	3025	Dylan-cx2	codex
