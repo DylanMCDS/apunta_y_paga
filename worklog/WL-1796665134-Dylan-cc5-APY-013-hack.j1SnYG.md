@@ -11,3 +11,4 @@
 ## History
 - 1796665134 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_cuenta.py`, then the service calling `split`. | Harness: claude-code | Model: claude-default
 - 1796667401 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796681801 | Harness: codex | Model: gpt-6.2-sol
+- 1796679767 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796682467 | Harness: claude-code | Model: claude-default
