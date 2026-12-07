@@ -6,7 +6,7 @@
 - Why: local/remote diverged merge commits only
 - Failing: git merge/pull/push need approval; SCOPE flags app/db.py app/schemas/__init__.py
 - Commands: git merge origin/feat/apy-017 && git push; uak done APY-017
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/13; run .uak/bin/smoke
+- Next: Humano: Edits a file outside Paths: app/db.py (Paths of APY-002). Revert that file on the branch (git checkout origin/main -- app/db.py), or the human merges the PR
 
 ## History
 - 1796607102 | CLAIMED | Dylan-cc2 | claim; next: write `app/tests/test_reconcile.py` with the Fake's `get_charge`, then the service.; ahead on APY-015's handed-in commit f7f4326 | Harness: claude-code | Model: claude-default
@@ -32,3 +32,4 @@
 - 1796641735 | REVIEW | Dylan-cc2 | checkpoint; next: uak wait APY-017 --for approve | Harness: claude-code | Model: claude-default
 - 1796642901 | REVIEW | Dylan-cc2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/13; evidence: uv run pytest -q app/tests/test_reconcile.py exit 0; branch reconciled with origin at 6271815, trees unchanged · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at c3688eb: E   AssertionError: assert 'ENVIADO' == 'PAGADO'; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796642920 | REVIEW | Dylan-cc | review; approve; SHA 6271815194d52c35ad12dedbb3ae88c32f2be659; reviewer Dylan-cc (checks unknown) | Harness: claude-code | Model: claude-default
+- 1796643901 | REVIEW | Dylan-cc2 | merge rechazado; Edits a file outside Paths: app/db.py (Paths of APY-002). Revert that file on the branch (git checkout origin/main -- app/db.py), or the human merges the PR | Harness: codex | Model: gpt-6.2-sol
