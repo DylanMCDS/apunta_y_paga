@@ -13,6 +13,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -639,3 +640,33 @@
 1796603441	decision	-	2	invalid-id	63	Dylan-cc	claude-code
 1796603442	log	APY-015	3	conflict	414	Dylan-cc	claude-code
 1796603446	msg	-	0	-	1759	Dylan-cc	claude-code
+1796603500	hook-next	-	0	-	466	Dylan-cx	codex
+1796603501	hook-inbox	-	0	-	384	Dylan-cx	codex
+1796603504	next	-	0	-	145	Dylan-cx	codex
+1796603504	hook-inbox	-	0	-	358	Dylan-cx	codex
+1796603508	status	APY-005	0	-	111	Dylan-cx	codex
+1796603511	status	-	0	-	103	Dylan-cx	codex
+1796603511	inbox	-	0	-	347	Dylan-cx	codex
+1796603516	graph	-	0	-	332	Dylan-cx	codex
+1796603519	timeline	APY-005	0	-	613	Dylan-cx	codex
+1796603693	hook-inbox	-	0	-	341	Dylan-cc4	claude-code
+1796603693	hook-pr-sync	APY-003	0	-	774	Dylan-cc4	claude-code
+1796603694	hook-status	-	0	-	436	Dylan-cc4	claude-code
+1796603694	hook-heartbeat	APY-003	0	-	1876	Dylan-cc4	claude-code
+1796603698	hook-inbox	-	0	-	355	Dylan-cc4	claude-code
+1796603939	wait	-	4	-	539836	Dylan-cc5	claude-code
+1796603941	next	-	0	-	666	Dylan-cc5	claude-code
+1796603941	hook-pr-sync	APY-016	0	-	423	Dylan-cc5	claude-code
+1796603941	hook-heartbeat	APY-016	0	-	440	Dylan-cc5	claude-code
+1796603941	hook-inbox	-	0	-	362	Dylan-cc5	claude-code
+1796603941	hook-status	-	0	-	122	Dylan-cc5	claude-code
+1796603993	hook-pr-sync	APY-009	0	-	293	Dylan-cc2	claude-code
+1796603993	hook-heartbeat	APY-009	0	-	364	Dylan-cc2	claude-code
+1796603993	hook-inbox	-	0	-	342	Dylan-cc2	claude-code
+1796603993	hook-status	-	0	-	421	Dylan-cc2	claude-code
+1796603993	hook-inbox	-	0	-	370	Dylan-cc3	claude-code
+1796603996	wait	APY-003	4	-	899547	Dylan-cc4	claude-code
+1796603998	inbox	-	0	-	362	Dylan-cc4	claude-code
+1796603999	hook-inbox	-	0	-	294	Dylan-cc4	claude-code
+1796603999	hook-pr-sync	APY-003	0	-	728	Dylan-cc4	claude-code
+1796603999	hook-status	-	0	-	102	Dylan-cc4	claude-code
