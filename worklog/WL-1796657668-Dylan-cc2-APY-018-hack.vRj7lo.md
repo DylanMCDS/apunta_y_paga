@@ -1,12 +1,12 @@
 # worklog/WL-1796657668-Dylan-cc2-APY-018-hack.vRj7lo.md · APY-018
 
 ## Live summary
-- Done: critic FIX applied (05884c3); shots recaptured 1280x720/390
+- Done: critic FIX 05884c3 round 2 applied (d8e52bf): two-column stage, paid share hero, copy link visible, sample QR labelled; 4 shots recaptured
 - Decision: red still not recorded (logged); no uak done
-- Why: awaiting human and design-critic re-review
+- Why: awaiting design-critic re-review and human decision on red
 - Failing: none
-- Commands: Verify OK on 05884c3
-- Next: design-critic re-review of 05884c3, then decision on red
+- Commands: Verify OK on d8e52bf
+- Next: design-critic re-review of d8e52bf
 
 ## History
 - 1796657668 | CLAIMED | Dylan-cc2 | claim; next: write `app/tests/test_ticket.py`, then the page against the APY-002 cobro fixture.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -21,3 +21,4 @@
 - 1796672800 | CLAIMED | sebastian-1 | checkpoint; next: screenshots 1280/390 main + paid, then PR; no uak done | Harness: unknown | Model: unknown
 - 1796672944 | CLAIMED | sebastian-1 | checkpoint; next: await design-critic SHIP and human decision on red; then uak done | Harness: unknown | Model: unknown
 - 1796673089 | CLAIMED | sebastian-1 | checkpoint; next: design-critic re-review of 05884c3, then decision on red | Harness: unknown | Model: unknown
+- 1796673301 | CLAIMED | sebastian-1 | checkpoint; next: design-critic re-review of d8e52bf | Harness: unknown | Model: unknown
