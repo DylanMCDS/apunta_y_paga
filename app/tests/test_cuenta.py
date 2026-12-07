@@ -97,6 +97,19 @@ def test_por_consumo_rounding_never_gives_a_negative_share(env):
     assert sum(out.values()) == 11  # 10 + round(10 * 10%)
 
 
+def test_por_consumo_big_tip_on_tiny_items_stays_non_negative_and_sums(env):
+    from types import SimpleNamespace
+
+    from app.services.cuenta import shares
+
+    keys = [str(i) for i in range(1, 7)]
+    cargos = [SimpleNamespace(cantidad=1, precio_unitario_congelado=1, asignado_a=[int(k)]) for k in keys]
+    for pct in (50, 10, 15, 33):
+        out = shares(cargos, pct, keys, por_consumo=True)
+        assert all(v >= 1 for v in out.values())
+        assert sum(out.values()) == 6 + (6 * pct + 50) // 100
+
+
 def test_por_consumo_charges_match_the_bill(env):
     from sqlmodel import select
 

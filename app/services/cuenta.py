@@ -25,10 +25,14 @@ def _por_consumo(cargos: list, propina_pct: int, keys: list[str]) -> dict[str, i
         base[who[0]] += left
     total = sum(base.values())
     tip = (total * propina_pct + 50) // 100
-    out = {k: v + (v * propina_pct + 50) // 100 for k, v in base.items()}
-    # Rounding leftover (can be negative) goes to the largest share so nobody gets below 0.
-    out[max(keys, key=lambda k: out[k])] += total + tip - sum(out.values())
-    return out
+    # Largest remainder: floor each person's tip share, then hand the leftover cents one by one
+    # to the biggest fractional parts. Never negative and the sum equals total + tip exactly.
+    floors = {k: (v * propina_pct) // 100 for k, v in base.items()}
+    rems = {k: (v * propina_pct) % 100 for k, v in base.items()}
+    left = tip - sum(floors.values())
+    for k in sorted(keys, key=lambda k: (-rems[k], keys.index(k)))[: max(left, 0)]:
+        floors[k] += 1
+    return {k: base[k] + floors[k] for k in keys}
 
 
 def shares(cargos: list, propina_pct: int, keys: list[str], *, por_consumo: bool) -> dict[str, int]:
