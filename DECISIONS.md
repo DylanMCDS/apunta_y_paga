@@ -70,3 +70,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796662355 | APY-003 | Cannot spawn design-critic: guard caps 1 parallel subagent at pace critical and reports one already running | Why: critic SHIP needed before uak done
 - 1796662888 | APY-003 | left out-of-Paths files in place, asked human to amend Paths | Why: .uak is not mine to edit; three dep is required
 - 1796663398 | APY-025 | follow-up of APY-001 by David: Add three (three.js) to web deps for the APY-003 isometric map scene | Why: same Paths, no scope change
+- 1796664475 | APY-010 | wait for review | Why: no other ready task
