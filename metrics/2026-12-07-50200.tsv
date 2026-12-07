@@ -98,6 +98,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796601169	plan	APY-022	0	-	1673	Dylan	cursor
 1796601170	plan	APY-022	0	-	1467	Dylan	cursor
 1796601178	plan	APY-022	0	-	1526	Dylan	cursor
@@ -3190,3 +3191,31 @@
 1796643854	hook-heartbeat	APY-010	0	-	3252	Dylan-cc5	claude-code
 1796643854	hook-status	-	0	-	1568	Dylan-cc5	claude-code
 1796643859	checkpoint	APY-010	0	-	3700	Dylan-cc5	claude-code
+1796643862	bb	-	0	-	3380	Dylan-cc5	claude-code
+1796643872	msg	-	0	-	7814	Dylan-cc5	claude-code
+1796643872	board	-	0	-	1176	-	cursor
+1796643872	status	APY-017	0	-	178	-	cursor
+1796643876	inbox	-	0	-	3893	Dylan-cc5	claude-code
+1796642969	bb	-	0	-	3055	Dylan-cx2	codex
+1796642971	hook-inbox	-	0	-	1071	Dylan-cx2	codex
+1796642981	msg	-	0	-	2904	Dylan-cx2	codex
+1796642993	map	-	0	-	91	Dylan-cx2	codex
+1796642993	map	-	0	-	25	Dylan-cx2	codex
+1796642994	hook-inbox	-	0	-	957	Dylan-cx2	codex
+1796642994	hook-inbox	-	0	-	1012	Dylan-cx2	codex
+1796643054	pace	-	0	-	43	-	cursor
+1796643174	pace	-	0	-	26	-	cursor
+1796643294	pace	-	0	-	25	-	cursor
+1796643850	wait	APY-003	4	-	1014820	Dylan-cc5	claude-code
+1796643850	wait	-	4	-	863991	Dylan-cx2	codex
+1796643877	hook-inbox	-	0	-	1113	Dylan-cc5	claude-code
+1796643884	hook-away	-	0	-	3583	Dylan-cc5	claude-code
+1796643890	merge	APY-017	3	-	3935	Dylan	cursor
+1796643914	merge	APY-017	0	-	19093	Dylan-cc2	cursor
+1796643931	pace	-	0	-	36	-	cursor
+1796643932	board	-	0	-	1094	-	cursor
+1796643932	pace	-	0	-	31	Dylan-cc	claude-code
+1796643933	board	-	1	-	1527	-	cursor
+1796643933	pace	-	0	-	33	Dylan-cc2	claude-code
+1796643933	next	-	0	-	1077	Dylan-cc	claude-code
+1796643934	next	-	0	-	1266	Dylan-cc2	claude-code
