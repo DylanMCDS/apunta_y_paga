@@ -15,3 +15,4 @@
 - 1796603018 | BLOCKED | Dylan-cx | Draft PR #8, 1a60bb2. Verify and synthetic camera smoke pass. Acceptance remains blocked on measured distance and processed FPS on the team phones; the coding environment exposes neither a team phone nor USB/video devices. | Harness: codex | Model: codex-default
 - 1796603020 | BLOCKED | Dylan-cx | checkpoint; next: Record team-phone measurements using docs/spikes/aruco.md, update and push PR #8, mark it ready, then run uak done. | Harness: codex | Model: codex-default
 - 1796604659 | BLOCKED | Dylan-cx | heartbeat; lease until 1796607359 | Harness: codex | Model: codex-default
+- 1796606021 | BLOCKED | Dylan-cx | heartbeat; lease until 1796608721 | Harness: codex | Model: codex-default
