@@ -11,3 +11,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796602962 | APY-005 | Use js-aruco2 2.0.0 with ARUCO_4X4_1000, exact matches and a 15 cm trial marker. | Why: A statically served spike supports offline camera processing and shares the dictionary with the OpenCV sign generator.
 - 1796603020 | APY-005 | Use js-aruco2 2.0.0 with ARUCO_4X4_1000, exact matches and a 15 cm trial marker. | Why: A static same-origin spike and OpenCV-compatible fixture exercise the complete local detector path.
 - 1796603094 | APY-003 | wait for human pick | Why: AGENTS: direction chosen by human
+- 1796605315 | APY-007 | Preserved the already published checklist commit and corrected the hand-in to its SHA | Why: The assigned worktree and open PR head were identical after index repair
