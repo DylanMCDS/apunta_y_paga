@@ -51,4 +51,11 @@ def pedir_cuenta(session: Session, sesion_id: int, propina_pct: int) -> dict:
             )
         ]
     )
-    return {"total": total, "propina": sum(partes.values()) - total, "partes": partes}
+    negocio = session.get(db.NegocioT, lugar.negocio_id)
+    return {
+        "total": total,
+        "propina": sum(partes.values()) - total,
+        "partes": partes,
+        "negocio": negocio.nombre if negocio else "",
+        "lugar": lugar.nombre,
+    }

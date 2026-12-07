@@ -1,9 +1,9 @@
 import { useState } from "react";
 
 import { api } from "../../lib/api";
-import { Button, Chip, PageHeader, PageLayout, SectionHeader, Surface, pesos } from "../../lib/ui";
+import { Button, Chip, DemoBadge, PageHeader, PageLayout, SectionHeader, Surface, pesos } from "../../lib/ui";
 
-type Cuenta = { total: number; propina: number; partes: Record<string, number> };
+type Cuenta = { total: number; propina: number; partes: Record<string, number>; negocio: string; lugar: string };
 
 const PROPINAS = [0, 10, 15, 20];
 
@@ -31,7 +31,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
   }
 
   return (
-    <PageLayout recipe="flow" header={<PageHeader title="Pedir la cuenta" subtitle="Elige cómo dividir y la propina." />}>
+    <PageLayout recipe="flow" header={<PageHeader title={cuenta ? `${cuenta.lugar} · ${cuenta.negocio}` : "Pedir la cuenta"} subtitle="Elige cómo dividir y la propina." actions={<DemoBadge />} />}>
       <Surface>
         <SectionHeader title="División" />
         <div className="flex gap-2" role="group" aria-label="División">
@@ -47,7 +47,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Propina">
           {PROPINAS.map((p) => (
-            <Button key={p} size="sm" variant={propina === p ? "primary" : "secondary"} aria-pressed={propina === p} aria-disabled={!!cuenta} onClick={() => !cuenta && setPropina(p)}>
+            <Button key={p} size="sm" variant="secondary" className={propina === p ? "border-accent text-accent" : undefined} aria-pressed={propina === p} aria-disabled={!!cuenta} onClick={() => !cuenta && setPropina(p)}>
               {p}%
             </Button>
           ))}
@@ -62,7 +62,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
       {cuenta && (
         <Surface>
           <SectionHeader title="Tu cuenta" aside={<Chip tone="ok">Pedida</Chip>} />
-          <p className="text-4xl font-bold" data-testid="total">{pesos(cuenta.total + cuenta.propina)}</p>
+          <p className="tnum text-4xl font-semibold" data-testid="total">{pesos(cuenta.total + cuenta.propina)}</p>
           <p className="text-text-2">
             Consumo {pesos(cuenta.total)} · Propina {pesos(cuenta.propina)}
           </p>
@@ -70,7 +70,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
             {Object.entries(cuenta.partes).map(([id, monto], i) => (
               <li key={id} className="flex items-center justify-between text-lg">
                 <span>Persona {i + 1}</span>
-                <span className="text-xl font-bold" data-testid="parte">{pesos(monto)}</span>
+                <span className="tnum text-xl font-semibold" data-testid="parte">{pesos(monto)}</span>
               </li>
             ))}
           </ul>

@@ -25,6 +25,8 @@ class CuentaResponse(BaseModel):
     total: int
     propina: int
     partes: dict[str, int]
+    negocio: str = ""
+    lugar: str = ""
 
 
 @router.post("/sesiones/{sesion_id}/pedir-cuenta")

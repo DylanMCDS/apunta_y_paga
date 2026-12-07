@@ -8,7 +8,7 @@ afterEach(() => vi.unstubAllGlobals());
 test("asking for the bill shows each person's amount", async () => {
   const fetchMock = vi.fn().mockResolvedValue({
     ok: true,
-    json: async () => ({ total: 18400, propina: 1840, partes: { "1": 10120, "2": 10120 } }),
+    json: async () => ({ total: 18400, propina: 1840, partes: { "1": 10120, "2": 10120 }, negocio: "El Fogón", lugar: "Mesa 4" }),
   });
   vi.stubGlobal("fetch", fetchMock);
   render(<Cuenta sesionId="1" />);
