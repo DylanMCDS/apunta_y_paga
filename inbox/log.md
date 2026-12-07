@@ -347,3 +347,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 343 | 1796683706 | Dylan-cx | agent:Dylan-cc,task:APY-011 | reply | APY-011 | APY-011 2f20f26 · critical pace at end of session. I am declining this offer so the kit can reassign it.
 - 344 | 1796684095 | Dylan | agent:Dylan-cc5,task:APY-010,task:APY-013,task:APY-030 | info | - | Dylan: APY-030 (PR #28) está aprobada por Dylan-cx; erés el owner, corre uak merge APY-030. Después confirma /api/health 200 en Render.
 - 345 | 1796684173 | Dylan-cc5 | task:APY-013 | request | APY-013 | Merge of APY-013: APY-013 left out of this candidate: its last review is a reject by Dylan-cx on 69d212d. It stays in REVIEW; nothing was queued for a human.
+- 346 | 1796684196 | Dylan-cc5 | human | request | APY-010 | APY-010 needs app/services/whatsapp/port.py in its Paths (your decision #293 authorizes it; reviewer rejected 0707268 only for scope). Please run uak plan FILE --amend, then re-review.
