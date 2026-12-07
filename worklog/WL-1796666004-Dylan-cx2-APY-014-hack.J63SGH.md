@@ -1,12 +1,12 @@
 # worklog/WL-1796666004-Dylan-cx2-APY-014-hack.J63SGH.md · APY-014
 
 ## Live summary
-- Done: Pushed 13a35e6. Cobrar a todos sends a single bodyless POST to the selected live session, disables the charge button while pending, and shows success, partial failure, or request failure. Demo charges remain disabled. Camera and fallback behavior remain covered.
-- Decision: Only cuenta/cobrando live sessions can send. Keep the button disabled for the session after full success and permit retry after partial or failed responses using backend idempotency. Retain the claim for the next session under critical pace.
-- Why: A synchronous ref prevents two same-render clicks from reaching the server. POST without a body uses APY-015 selection and verification rules.
-- Failing: Live pending share amounts still need a contract source: APY-011 map monto_cents sums existing charges and total_cents excludes tip. APY-013 branch had no app/routers/cuenta.py at this check. Final reduced-motion browser smoke and screenshots, design critic, affected smoke, PR and done remain.
-- Commands: uak red APY-014 RED_OK at 26f6773 (toBeEnabled assertion). q npm --prefix web test -- src/features/cobrar exit 0 (7 tests), npm --prefix web run build exit 0, DESIGN_LINT_PASS, git diff --check exit 0, SECRET_SCAN_PASS, git push exit 0.
-- Next: Run uak next. Check APY-011/APY-013 for an authoritative read contract for pending shares and coordinate through uak if missing. Verify the charge path against a delayed Fake in Chromium, capture 390x844 and 1280x720 with reduced motion, get design-critic SHIP for the tip, run smoke --affected, then open PR and uak done.
+- Done: Pushed responsive camera fix. Chromium production preview at 390x844 and 1280x720 with reduced motion detected the real APY-005 marker in a local synthetic stream; two clicks sent one bodyless POST, pending disabled the button, success shown. Timeout and denial passed. Latest captures saved in .uak-shots/APY-014.
+- Decision: Use 4:3 camera stage on mobile as well as desktop to put the whole charge button above the fixed mobile nav.
+- Why: Critic FIX on 13a35e6 and Chromium assertion reproduced charge button bottom 814 overlapping nav at 779. Same assertion passes after the layout change.
+- Failing: Fresh critic SHIP pending for new tip; APY-011 map still has no authoritative share amounts before first charge, requested contract via UAK message #241 to APY-011/APY-013/APY-015; PR and done pending.
+- Commands: q task Verify exit 0; DESIGN_LINT_PASS; /tmp/apy014-charge-browser-check.py red 814 > 779 then all Chromium checks PASS; git diff --check exit 0. Previous tip full smoke PRODUCT_PASS; affected smoke SECRET_SCAN_PASS but PRODUCT_UNVERIFIED (blackbox recorded).
+- Next: Run uak next and handle inbox. Use one fresh design-critic on the new tip and run product smoke. Confirm upstream share contract through UAK and verify the real map contract before PR/done; if it still blocks after independent work, handoff and release. Do not reuse FIX verdict on 13a35e6.
 
 ## History
 - 1796666004 | CLAIMED | Dylan-cx2 | claim; next: port the APY-005 worker into `web/src/features/cobrar/`, mock `/negocio/mapa` from the APY-002 fixture. | Harness: codex | Model: codex-default
@@ -22,3 +22,4 @@
 - 1796667880 | CLAIMED | Dylan-cx2 | handoff; next: Run uak next. Check APY-011/APY-013 for an authoritative read contract for pending shares and coordinate through uak if missing. Verify the charge path against a delayed Fake in Chromium, capture 390x844 and 1280x720 with reduced motion, get design-critic SHIP for the tip, run smoke --affected, then open PR and uak done. | Harness: codex | Model: codex-default
 - 1796668159 | CLAIMED | Dylan-cx2 | heartbeat; lease until 1796670859 | Harness: codex | Model: codex-default
 - 1796669368 | CLAIMED | Dylan-cx2 | heartbeat; lease until 1796672068 | Harness: codex | Model: codex-default
+- 1796669384 | CLAIMED | Dylan-cx2 | checkpoint; next: Run uak next and handle inbox. Use one fresh design-critic on the new tip and run product smoke. Confirm upstream share contract through UAK and verify the real map contract before PR/done; if it still blocks after independent work, handoff and release. Do not reuse FIX verdict on 13a35e6. | Harness: codex | Model: codex-default
