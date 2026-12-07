@@ -40,6 +40,7 @@ class ClienteT(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     telefono_e164: str = Field(unique=True)
     nombre_opcional: str | None = None
+    verificado_en: datetime | None = None  # set once the phone passed the OTP (APY-010); APY-015 reads it
 
 
 class SesionT(SQLModel, table=True):
@@ -49,6 +50,7 @@ class SesionT(SQLModel, table=True):
     estado: str = "ABIERTA"
     modo_division: str = "partes_iguales"
     propina_pct: int = 0
+    abierta_en: datetime | None = None  # when the table session was opened (UTC, naive); APY-015 same-day check
 
 
 class ParticipanteT(SQLModel, table=True):
