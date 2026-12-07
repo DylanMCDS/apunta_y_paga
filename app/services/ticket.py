@@ -15,7 +15,11 @@ class NoSesion(Exception):
     pass
 
 
-def build_ticket(session: Session, sesion_id: int) -> dict:
+class NoCobro(Exception):
+    pass
+
+
+def build_ticket(session: Session, sesion_id: int, participante_id: int | None = None) -> dict:
     sesion = session.get(db.SesionT, sesion_id)
     if sesion is None:
         raise NoSesion(sesion_id)
@@ -45,6 +49,15 @@ def build_ticket(session: Session, sesion_id: int) -> dict:
     ).all()
     subtotal = sum(line["subtotal_cents"] for line in lineas)
     propina = sum(c.propina for c in cobros)
+    mi_parte = None
+    if participante_id is not None:
+        mine = [c for c in cobros if c.participante_id == participante_id]
+        if mine:
+            mi_parte = {
+                "participante_id": participante_id,
+                "monto_cents": mine[-1].monto,
+                "propina_cents": mine[-1].propina,
+            }
     return {
         "sesion_id": sesion_id,
         "negocio": negocio.nombre,
@@ -55,4 +68,28 @@ def build_ticket(session: Session, sesion_id: int) -> dict:
         "propina_cents": propina,
         "total_cents": subtotal + propina,
         "referencias": [c.pey_referencia for c in cobros if c.pey_referencia],
+        "mi_parte": mi_parte,
+    }
+
+
+def mi_cobro(session: Session, sesion_id: int, participante_id: int) -> dict:
+    """The participant's own cobro, before and after PAGADO: what the waiting hero shows."""
+    cobro = session.exec(
+        select(db.CobroT)
+        .where(db.CobroT.sesion_id == sesion_id, db.CobroT.participante_id == participante_id)
+        .order_by(db.CobroT.id)
+    ).all()
+    if not cobro:
+        raise NoCobro(participante_id)
+    c = cobro[-1]
+    sesion = session.get(db.SesionT, sesion_id)
+    lugar = session.get(db.LugarT, sesion.lugar_id)
+    negocio = session.get(db.NegocioT, lugar.negocio_id)
+    return {
+        "participante_id": participante_id,
+        "estado": c.estado,
+        "metodo": c.metodo,
+        "monto_cents": c.monto,
+        "propina_cents": c.propina,
+        "negocio": negocio.nombre,
     }

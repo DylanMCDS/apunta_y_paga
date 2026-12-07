@@ -80,3 +80,63 @@ def test_ticket_also_served_under_api_prefix_for_the_web(env):
 
 def test_ticket_unknown_sesion_is_404(env):
     assert env.get("/sesiones/99/ticket").status_code == 404
+
+
+@pytest.fixture
+def mesa():
+    """A paid table of two: subtotal 18400, each participant paid 10120 (tip 920 each): total 20240."""
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+    SQLModel.metadata.create_all(engine)
+    with Session(engine) as s:
+        s.add(db.NegocioT(id=1, nombre="El Fogón", giro="taqueria"))
+        s.add(db.LugarT(id=4, negocio_id=1, nombre="Mesa 4", plano_x=1, plano_y=1))
+        s.add(db.ProductoT(id=1, negocio_id=1, nombre="Tacos al pastor", tipo="comida", precio_base=9500))
+        s.add(db.ProductoT(id=2, negocio_id=1, nombre="Refresco", tipo="bebida", precio_base=2000))
+        s.add(db.SesionT(id=4, lugar_id=4, estado="PAGADA"))
+        s.add(db.ClienteT(id=1, telefono_e164="+5215500000001"))
+        s.add(db.ClienteT(id=2, telefono_e164="+5215500000002"))
+        s.commit()
+        s.add(db.ParticipanteT(id=41, sesion_id=4, cliente_id=1))
+        s.add(db.ParticipanteT(id=42, sesion_id=4, cliente_id=2))
+        s.add(db.CargoT(sesion_id=4, producto_id=1, cantidad=2, precio_unitario_congelado=9000))
+        s.add(db.CargoT(sesion_id=4, producto_id=2, cantidad=1, precio_unitario_congelado=400))
+        s.commit()
+        for cid, part, ref in ((41, 41, "ref-41"), (42, 42, "ref-42")):
+            s.add(
+                db.CobroT(
+                    id=cid, sesion_id=4, participante_id=part, monto=10120, propina=920,
+                    metodo="codi_push", estado="PAGADO", pey_referencia=ref,
+                    idempotency_key=f"k{cid}",
+                )
+            )
+        s.commit()
+
+    def override():
+        with Session(engine) as s:
+            yield s
+
+    app.dependency_overrides[webhooks.get_session] = override
+    yield TestClient(app)
+    app.dependency_overrides.clear()
+
+
+def test_ticket_returns_paid_share_for_participant(mesa):
+    t = mesa.get("/sesiones/4/ticket?participante_id=41").json()
+    assert t["mi_parte"]["participante_id"] == 41
+    assert t["mi_parte"]["monto_cents"] == 10120  # the cobro amount: $101.20
+    assert t["total_cents"] == 20240  # the whole table: $202.40
+
+
+def test_mi_cobro_returns_amount_before_pagado(env):
+    r = env.get("/sesiones/2/mi-cobro?participante_id=21")
+    assert r.status_code == 200
+    assert r.json() == {
+        "participante_id": 21,
+        "estado": "ENVIADO",
+        "metodo": "codi_push",
+        "monto_cents": 20000,
+        "propina_cents": 2000,
+        "negocio": "El Fogón",
+    }
