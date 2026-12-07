@@ -1,37 +1,5 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	86
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+#sum		fail	119
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
@@ -5000,3 +4968,35 @@
 1796667880	checkpoint	APY-014	0	-	2764	Dylan-cx2	codex
 1796667883	handoff	APY-014	0	-	2880	Dylan-cx2	codex
 1796667885	hook-inbox	-	0	-	1048	Dylan-cx2	codex
+1796668114	board	-	0	-	1568	-	cursor
+1796668115	digest	-	0	-	1706	Dylan	cursor
+1796668119	dash	-	0	-	3095	-	cursor
+1796668148	pace	-	0	-	48	-	cursor
+1796668149	board	-	0	-	1162	-	cursor
+1796668149	board	-	0	-	1148	-	cursor
+1796668149	pace	-	0	-	36	Dylan-cx2	codex
+1796668150	pace	-	0	-	34	Dylan-cx	codex
+1796668151	next	-	0	-	1931	Dylan-cx2	codex
+1796668152	next	-	0	-	1989	Dylan-cx	codex
+1796668154	board	-	0	-	1085	Dylan-cc5	cursor
+1796668157	hook-next	-	0	-	165	Dylan-cx	codex
+1796668157	hook-next	-	0	-	177	Dylan-cx2	codex
+1796668158	hook-inbox	-	0	-	1053	Dylan-cx2	codex
+1796668158	hook-inbox	-	0	-	1271	Dylan-cx	codex
+1796668159	next	-	0	-	235	Dylan-cx2	codex
+1796668159	next	-	0	-	236	Dylan-cx	codex
+1796668161	hook-pr-sync	APY-014	0	-	1612	Dylan-cx2	codex
+1796668161	hook-status	-	0	-	115	Dylan-cx2	codex
+1796668162	hook-heartbeat	APY-014	0	-	2920	Dylan-cx2	codex
+1796668162	hook-status	-	0	-	121	Dylan-cx2	codex
+1796668163	board	-	0	-	1024	Dylan-cx	codex
+1796668167	hook-inbox	-	0	-	913	Dylan-cx	codex
+1796668168	map	-	0	-	105	Dylan-cx2	codex
+1796668168	map	-	0	-	28	Dylan-cx2	codex
+1796668168	status	APY-013	0	-	132	Dylan-cx2	codex
+1796668168	status	APY-011	0	-	134	Dylan-cx2	codex
+1796668174	status	APY-014	0	-	1160	Dylan-cx2	codex
+1796668182	hook-inbox	-	0	-	2365	Dylan-cx2	codex
+1796668187	msg	-	0	-	3866	Dylan-cx2	codex
+1796668202	hook-inbox	-	0	-	1264	Dylan-cx2	codex
+1796668246	inbox	-	0	-	919	Dylan-cx2	codex
