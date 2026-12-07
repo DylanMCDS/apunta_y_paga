@@ -1,7 +1,7 @@
 # worklog/WL-1796627806-Dylan-cc-APY-011-hack.kty5Aj.md · APY-011
 
 ## Live summary
-- Done: bash .uak/bin/q 'uv run pytest -q app/tests/test_mapa.py && npm --prefix web test -- src/features/mapa && npm --prefix web run build' -> OK exit=0 on 442833a; critic SHIP 442833a · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key...
+- Done: uv run pytest -q app/tests/test_mapa.py && npm --prefix web test -- src/features/mapa && npm --prefix web run build exit 0 on 442833a (Dylan-cc session 15:42); critic SHIP 442833a; criteria mapa_lists_6_tables_with_marker_ids, table_state_follows_session_events, ws_negocio_relays_cobro_pagado. Branch pushed by Dylan (fast-forward). · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key...
 - Decision: release: blocked on APY-003 INTEGRATED (changes requested, David)
 - Why: uak done refuses until APY-003 merged
 - Failing: none
@@ -32,3 +32,4 @@
 - 1796667398 | CLAIMED | Dylan-cc | heartbeat; lease until 1796681798 | Harness: codex | Model: gpt-6.2-sol
 - 1796679762 | CLAIMED | Dylan-cc | heartbeat; lease until 1796682462 | Harness: claude-code | Model: claude-default
 - 1796680262 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/17; evidence: bash .uak/bin/q 'uv run pytest -q app/tests/test_mapa.py && npm --prefix web test -- src/features/mapa && npm --prefix web run build' -> OK exit=0 on 442833a; critic SHIP 442833a · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key...; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796680520 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/17; evidence: uv run pytest -q app/tests/test_mapa.py && npm --prefix web test -- src/features/mapa && npm --prefix web run build exit 0 on 442833a (Dylan-cc session 15:42); critic SHIP 442833a; criteria mapa_lists_6_tables_with_marker_ids, table_state_follows_session_events, ws_negocio_relays_cobro_pagado. Branch pushed by Dylan (fast-forward). · red at ccfe1b9: FAILED app/tests/test_mapa.py::test_mapa_lists_6_tables_with_marker_ids - Key...; reviewer: - | Harness: claude-code | Model: claude-default
