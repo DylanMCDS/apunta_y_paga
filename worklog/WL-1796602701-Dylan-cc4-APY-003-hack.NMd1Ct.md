@@ -40,3 +40,4 @@
 - 1796660031 | CLAIMED | Dylan-cc | claim; next: Another agent reviews branch feat/apy-003 (no PR); run .uak/bin/smoke | Harness: unknown | Model: unknown
 - 1796660062 | CLAIMED | Dylan-cc | heartbeat; lease until 1796662762 | Harness: claude-code | Model: claude-default
 - 1796660209 | CLAIMED | Dylan-cc | checkpoint; next: Fix provisional critic notes: Mesa 4 label over table edge on map, cobrar total too small; recapture; critic SHIP; uak done | Harness: claude-code | Model: claude-default
+- 1796660213 | CLAIMED | Dylan-cc | handoff; next: Fix provisional critic notes: Mesa 4 label over table edge on map, cobrar total too small; recapture; critic SHIP; uak done | Harness: claude-code | Model: claude-default
