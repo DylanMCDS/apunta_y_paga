@@ -26,3 +26,4 @@
 - 1796641627 | CLAIMED | Dylan-cc | heartbeat; lease until 1796644327 | Harness: claude-code | Model: claude-default
 - 1796642822 | CLAIMED | Dylan-cc | heartbeat; lease until 1796645522 | Harness: claude-code | Model: claude-default
 - 1796642858 | CLAIMED | Dylan-cc | checkpoint; next: when APY-003 INTEGRATED: open PR from feat/apy-011, uak done | Harness: claude-code | Model: claude-default
+- 1796642861 | CLAIMED | Dylan-cc | handoff; next: when APY-003 INTEGRATED: open PR from feat/apy-011, uak done | Harness: claude-code | Model: claude-default
