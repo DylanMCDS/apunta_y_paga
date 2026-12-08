@@ -17,7 +17,7 @@ Small on-site businesses (fondas, taquerías, barbershops, workshops, bars) lose
 - **CoDi push** (`POST /codi/pn`): the Mensaje de Cobro goes to the participant's verified phone number, with the amount and a concept for the table.
 - **CoDi QR** (`POST /codi/qr`): fallback when the push cannot be created. The QR is shown on the table page.
 - **Webhooks:** `codi.pn.payment_received` and `codi.qr.payment_received` arrive at `POST /webhooks/pey/{negocio_id}`. We verify the Standard Webhooks signature over the raw body before parsing, deduplicate by event id, and only then move the charge to PAID. Nothing marks a charge as paid from the client.
-- **Reconciliation:** **PENDING until APY-017 merges** (`GET /transaction/{id}` for charges whose webhook did not arrive). Rewrite this bullet to match what ships. Transaction ids are unique in the ledger, so a payment seen twice is booked once.
+- **Reconciliation:** every 60 s a background job looks at charges still waiting (ENVIADO) after 2 minutes and settles them from pey's own view, the same way a webhook would (PAID or EXPIRED). The production lookup of a charge in the pey client is not wired yet, so today only the webhook confirms payments; rewrite this bullet when it is. Transaction ids are unique in the ledger, so a payment seen twice is booked once.
 - **Money logic** is deterministic code: split with leftover cents to the host, tip, frozen prices, an append-only ledger and state machines. No LLM touches an amount.
 - **Safety rule:** a charge only goes to a number verified by the customer who is an active participant of a session opened today at that business.
 
