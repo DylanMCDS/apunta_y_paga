@@ -464,3 +464,61 @@ def test_reissue_allowed_once_push_validity_has_passed(env):
         s.commit()
     r = reissue(1)
     assert r.status_code == 200 and r.json()["cobro"]["metodo"] == "codi_qr"
+
+
+def _real_pey_double():
+    """PeyClient over a local transport: push PENDING, QR creation returns its qrString once."""
+    import httpx
+
+    from app.services.pey.client import PeyClient
+
+    calls = []
+
+    def handler(request):
+        calls.append((request.method, request.url.path))
+        if request.url.path == "/codi/pn":
+            return httpx.Response(200, json={"transactionId": f"01PN{len(calls)}", "codiId": "1"})
+        if request.url.path == "/codi/qr":
+            return httpx.Response(200, json={"id": "01QR", "qrString": "CODI-QR-PAYLOAD"})
+        if request.url.path.startswith("/transaction/01PN"):
+            return httpx.Response(200, json={"id": "01PN", "status": "PENDING", "amount": 101.2})
+        return httpx.Response(404, json={})
+
+    return PeyClient("test-key", transport=httpx.MockTransport(handler)), calls
+
+
+def _age_push(engine, participante_id=1, seconds=400):
+    with Session(engine) as s:
+        c = s.exec(select(db.CobroT).where(db.CobroT.participante_id == participante_id)).one()
+        c.enviado_en = datetime.now(UTC) - timedelta(seconds=seconds)
+        s.add(c)
+        s.commit()
+
+
+def test_reissue_retry_with_real_client_returns_the_same_qr(env):
+    engine, _fake = env
+    client, calls = _real_pey_double()
+    app.dependency_overrides[cobros.get_pey] = lambda: client
+    assert cobrar().status_code == 200
+    _age_push(engine)
+    first = reissue(1)
+    assert first.status_code == 200 and first.json()["qr_url"] == "CODI-QR-PAYLOAD"
+    second = reissue(1)
+    assert second.status_code == 200
+    assert second.json()["qr_url"] == "CODI-QR-PAYLOAD"
+    assert [c for c in calls if c[1] == "/codi/qr"] == [("POST", "/codi/qr")]  # one QR charge
+
+
+def test_reissue_retry_without_the_qr_payload_is_409_not_an_empty_200(env):
+    engine, _fake = env
+    client, calls = _real_pey_double()
+    app.dependency_overrides[cobros.get_pey] = lambda: client
+    assert cobrar().status_code == 200
+    _age_push(engine)
+    assert reissue(1).status_code == 200
+    from app.services import cobros as cobros_service
+
+    cobros_service.forget_qr_payloads()  # e.g. the process restarted
+    r = reissue(1)
+    assert r.status_code == 409
+    assert [c for c in calls if c[1] == "/codi/qr"] == [("POST", "/codi/qr")]
