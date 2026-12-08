@@ -228,7 +228,7 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
               </span>
               {demo && <DemoBadge />}
             </div>
-            <h2 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-tight sm:text-5xl">{hero}</h2>
+            <h2 className="mt-5 text-xl font-semibold leading-[1.1] tracking-tight sm:text-2xl">{hero}</h2>
             <p className="mt-3 text-text-2" role="status">
               Esta pantalla se convierte en tu ticket al pagar.
             </p>
@@ -296,7 +296,7 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
       <Surface>
         <div className="flex items-end justify-between gap-3">
           <div className="flex flex-col gap-1">
-            <span className="tnum text-5xl font-semibold leading-none text-ok">{pesos(paid)}</span>
+            <span className="tnum text-2xl font-semibold leading-none text-ok">{pesos(paid)}</span>
             <span className="text-sm text-text-2">{mine !== undefined ? "Tu parte, pagada" : "Total pagado"}</span>
             {mine !== undefined && (
               <span className="mt-1 flex items-baseline gap-2 text-sm text-text-2">
