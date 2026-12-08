@@ -29,9 +29,10 @@ Las referencias del Fake se reinician al reiniciar el proceso. Estos datos son s
 
 ## «No me llegó»: reenviar la parte como QR (APY-032)
 
-`POST /sesiones/{id}/cobros/{participante_id}/qr` toma el cobro CoDi push `ENVIADO` de esa persona y crea un cobro CoDi QR por el mismo monto (clave `<clave>-qr`). La fila se reemplaza en su lugar: queda `metodo=codi_qr` con la referencia del QR, y se anota un movimiento `push_reemplazado_por_qr`. Respuesta: `{cobro, qr_url, demo_data}`.
+`POST /sesiones/{id}/cobros/{participante_id}/qr` cambia el cobro CoDi push `ENVIADO` de esa persona por un cobro CoDi QR por el mismo monto (clave `<clave>-qr`), **solo cuando pey reporta el push como `EXPIRADO` o `RECHAZADO`**. Así el banco ya no puede pagar el push y una parte nunca tiene dos formas de pago vivas. La fila se reemplaza en su lugar: queda `metodo=codi_qr` con la referencia del QR, y se anota un movimiento `push_reemplazado_por_qr`. Respuesta: `{cobro, qr_url, demo_data}`.
 
+- Push aún vigente en pey: 409 «el cobro push sigue vigente», sin cobro nuevo (`test_reissue_refused_while_push_is_still_payable`).
+- pey no puede confirmar el estado del push: 409, sin cobro nuevo. Hoy `PeyClient.get_charge` del cliente real no está implementado (APY-017), así que con la clave real el reenvío se niega siempre; en `DEMO_MODE` lo hace el Fake.
 - Una segunda llamada devuelve el mismo QR y no crea otro cobro en pey.
-- Un pago tardío del push viejo ya no coincide con ningún cobro y no se registra (`test_late_push_payment_after_reissue_is_not_recorded_twice`).
-- Riesgo abierto [Por validar con docs.pey.mx]: no conocemos una llamada de pey para cancelar el push. Si la persona paga el push tarde **y** el QR, el banco cobra dos veces aunque el sistema registre uno; ese dinero se devuelve a mano. Mostrar el QR solo cuando la persona confirma que no le llegó.
-- 409 si el cobro ya no está `ENVIADO` (p. ej. `PAGADO`) o no es push; 404 si no hay cobro; 502/504 si pey falla (el push queda intacto).
+- Un pago tardío con la referencia vieja no coincide con ningún cobro y no se registra.
+- 409 si el cobro ya no está `ENVIADO` o no es push; 404 si no hay cobro; 502/504 si pey falla al crear el QR (el push queda intacto).

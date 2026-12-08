@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 from sqlmodel import Session, select
 
 from app import db
-from app.schemas import Metodo
+from app.schemas import CobroEstado, Metodo
 from app.services import ledger
 from app.services.cuenta import shares as split_shares
 from app.services.pey.client import PeyError, PeyUncertain
@@ -181,9 +181,9 @@ def reissue_as_qr(
 ) -> Reissued:
     """«No me llegó»: replace a CoDi push with a CoDi QR for the same share.
 
-    The row keeps its idempotency key and gets the QR reference, so a late payment of the
-    old push matches no cobro and is never recorded twice (pey has no cancel call we know of:
-    see docs/evidence/codi-charge.md). A second call returns the same QR, no new charge.
+    Only once pey reports the push EXPIRADO or RECHAZADO, so the bank can no longer pay it and
+    one share never has two payable instruments. The row keeps its idempotency key and gets the
+    QR reference. A second call returns the same QR, no new charge.
     """
     cobro = session.exec(
         select(db.CobroT).where(
@@ -203,6 +203,13 @@ def reissue_as_qr(
         return Reissued(cobro, qr)
     if cobro.metodo != Metodo.codi_push.value:
         raise CobroRefused(409, "solo un cobro CoDi push se puede reenviar como QR")
+    # Never two payable instruments for one share: pey must say the push can no longer be paid.
+    try:
+        push_estado = pey.get_charge(cobro.pey_referencia).estado
+    except Exception:  # noqa: BLE001 - cannot confirm (e.g. real get_charge not wired yet)
+        raise CobroRefused(409, "no se pudo confirmar que el push venció; pídele al mesero")
+    if push_estado not in (CobroEstado.EXPIRADO, CobroEstado.RECHAZADO):
+        raise CobroRefused(409, "el cobro push sigue vigente; revisa tu app o espera a que venza")
     try:
         charge = pey.create_charge(
             ChargeRequest(
