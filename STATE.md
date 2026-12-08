@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796704086
+Updated: 1796704142
 AVAILABLE: APY-020 
 CLAIMED: APY-022 APY-031 
 BLOCKED: -
@@ -13,16 +13,16 @@ Claims (first 24; status --task ID shows detail):
 APY-010 | REVIEW | Dylan-cc5 | until 1796718431
 APY-013 | REVIEW | Dylan-cc5 | until 1796718435
 APY-018 | REVIEW | sebastian-1 | until 1796717435
-APY-022 | CLAIMED | David | until 1796704087
+APY-022 | CLAIMED | David | until 1796704087 (EXPIRED: release --expired --read-summary TOKEN)
 APY-031 | CLAIMED | sebastian-2 | until 1796706786
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796688168 | APY-010 | frontend-only; pay tab explains CoDi charge (no customer pay endpoint) | Why: reject #379 Acceptance wants split/pay/menu
 - 1796699941 | APY-010 | wrapper per Dylan #413 | Why: reject #411 vs no Paths amend
 - 1796701387 | APY-022 | keep claim, human items remain | Why: video, miembros roles, demo amount limit, prior-code confirmation are Dylan's
 - 1796701870 | APY-010 | text by method for all open states | Why: reject #428
 - 1796704075 | APY-031 | follow-up of APY-027 by sebastian-2: Catalog total uses the type scale (28/48): text-3xl/lg:text-4xl are off-scale and push the app to 8 type sizes, failin
+- 1796704142 | deadline lease/APY-022/1796704087 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
