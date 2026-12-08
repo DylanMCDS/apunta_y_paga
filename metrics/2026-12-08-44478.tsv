@@ -6,6 +6,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796679048	followup	APY-026	0	-	4000	sebastian-2	claude-code
 1796679056	followup	APY-015	0	-	8000	sebastian-1	claude-code
 1796679064	status	APY-028	0	-	4000	sebastian-2	claude-code
@@ -183,3 +184,5 @@
 1796752221	inbox	-	0	-	49000	sebastian-1	claude-code
 1796752270	next	-	0	-	909000	sebastian-2	claude-code
 1796752404	wait	APY-032	1	remote-unreachable	887000	sebastian-2	claude-code
+1796753192	wait	APY-032	0	-	978000	sebastian-2	claude-code
+1796753179	inbox	-	1	remote-unreachable	1129000	sebastian-2	claude-code
