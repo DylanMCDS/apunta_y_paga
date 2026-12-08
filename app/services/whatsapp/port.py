@@ -10,7 +10,6 @@ from urllib.parse import quote
 from sqlmodel import Session, select
 
 from app import db
-from app.services import mesa
 
 
 class WhatsAppPort(Protocol):
@@ -77,7 +76,34 @@ def process_inbound(session: Session, payload: dict) -> list[tuple[str, str]]:
         if letrero is None:
             continue
         phone = "+" + sender
-        mesa.join(session, letrero, phone)  # Meta authenticated the sender's number; publishes participante_unido
+        cliente = session.exec(
+            select(db.ClienteT).where(db.ClienteT.telefono_e164 == phone)
+        ).first()
+        if cliente is None:
+            cliente = db.ClienteT(telefono_e164=phone)
+            session.add(cliente)
+        if cliente.verificado_en is None:
+            cliente.verificado_en = _now()  # Meta authenticated the sender's number
+        sesion = session.exec(
+            select(db.SesionT)
+            .where(
+                db.SesionT.lugar_id == letrero.lugar_id, db.SesionT.estado == "ABIERTA"
+            )
+            .order_by(db.SesionT.id)
+        ).first()
+        if sesion is None:
+            sesion = db.SesionT(lugar_id=letrero.lugar_id, abierta_en=_now())
+            session.add(sesion)
+        session.flush()
+        linked = session.exec(
+            select(db.ParticipanteT).where(
+                db.ParticipanteT.sesion_id == sesion.id,
+                db.ParticipanteT.cliente_id == cliente.id,
+            )
+        ).first()
+        if linked is None:
+            session.add(db.ParticipanteT(sesion_id=sesion.id, cliente_id=cliente.id))
+        session.commit()
         replies.append(
             (
                 phone,

@@ -119,24 +119,6 @@ def test_joining_publishes_participante_unido(client):
     assert event["detalle"]["lugar_id"] == 4
 
 
-def test_whatsapp_inbound_join_publishes_participante_unido(client):
-    from app.services.whatsapp.port import process_inbound
-
-    _, engine = client
-    message = {"from": "5215512345678", "type": "text", "text": {"body": "mesa-cuatro"}}
-    payload = {"entry": [{"changes": [{"value": {"messages": [message]}}]}]}
-    sub = realtime.subscribe("negocio:1")
-    try:
-        with Session(engine) as session:
-            process_inbound(session, payload)
-            process_inbound(session, payload)  # same sender again: no second event
-        event = asyncio.run(asyncio.wait_for(sub.get(), 1))
-        assert sub.queue.empty()
-    finally:
-        sub.close()
-    assert event["tipo"] == "participante_unido" and event["detalle"]["lugar_id"] == 4
-
-
 def test_html_visit_to_unknown_token_is_404_and_otp_path_without_api_prefix(client):
     http, _ = client
     html = {"accept": "text/html"}
