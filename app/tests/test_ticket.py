@@ -140,3 +140,11 @@ def test_mi_cobro_returns_amount_before_pagado(env):
         "propina_cents": 2000,
         "negocio": "El Fogón",
     }
+
+
+def test_mi_cobro_push_only_has_no_links_to_fall_back_on(env):
+    # The charge reply's qr/link are not stored (APY-015 request): the cobro carries no link to fall back on.
+    body = env.get("/sesiones/2/mi-cobro?participante_id=21").json()
+    assert body["metodo"] == "codi_push"
+    assert body.get("qr_url") is None
+    assert body.get("link_url") is None

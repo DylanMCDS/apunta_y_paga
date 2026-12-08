@@ -174,3 +174,20 @@ test("ticket_hero_uses_server_paid_share", async () => {
   expect(await screen.findByText("Total de la mesa")).toBeInTheDocument();
   expect(screen.getByText("$101.20")).toBeInTheDocument();
 });
+
+test("no_me_llego_with_push_only_offers_an_actionable_fallback", async () => {
+  mockRoutes({
+    "/ticket": { status: 403, body: { detail: "x" } },
+    "/mi-cobro": {
+      status: 200,
+      body: {
+        participante_id: 21, estado: "ENVIADO", metodo: "codi_push",
+        monto_cents: 20000, propina_cents: 0, negocio: "El Fogón", qr_url: null, link_url: null,
+      },
+    },
+  });
+  render(<Pago sesionId="1" participanteId="21" />);
+  (await screen.findByRole("button", { name: "No me llegó" })).click();
+  expect(await screen.findByText(/Pídele al mesero que te reenvíe el cobro/)).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Reintentar" })).toBeInTheDocument();
+});

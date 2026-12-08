@@ -25,6 +25,9 @@ type MiCobro = {
   monto_cents: number;
   propina_cents: number;
   negocio: string;
+  /** Stored by the charge when pey returned them; absent or null for a push-only cobro. */
+  qr_url?: string | null;
+  link_url?: string | null;
 };
 
 type Props = {
@@ -208,6 +211,8 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
     const amount = cobro?.monto_cents ?? monto;
     const shop = cobro?.negocio ?? negocio;
     const method = cobro?.metodo ?? metodo;
+    const qr = qrUrl ?? cobro?.qr_url ?? undefined;
+    const link = linkUrl ?? cobro?.link_url ?? undefined;
     const showFallback = method === "codi_qr" || method === "link" || notReceived;
     const hero =
       amount !== undefined
@@ -232,12 +237,12 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
             <p className="mt-3 text-text-2" role="status">
               Esta pantalla se convierte en tu ticket al pagar.
             </p>
-            {showFallback && (qrUrl || qrDemo || linkUrl) && (
+            {showFallback && (
               <div className="mt-6 flex flex-col-reverse gap-4 border-t border-line pt-5 sm:flex-row sm:items-center">
-                {(qrUrl || qrDemo) && (
+                {(qr || qrDemo) && (
                   <figure className="flex shrink-0 flex-col items-start gap-2">
-                    {qrUrl ? (
-                      <img src={qrUrl} alt="Código QR de CoDi" className="size-28 rounded-lg bg-white p-1.5" />
+                    {qr ? (
+                      <img src={qr} alt="Código QR de CoDi" className="size-28 rounded-lg bg-white p-1.5" />
                     ) : (
                       <SampleQR />
                     )}
@@ -251,19 +256,34 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
                 )}
                 <div className="flex min-w-0 flex-col gap-3">
                   <SectionHeader title="O paga con CoDi" />
-                  <p className="text-sm text-text-2">Escanea el código con tu app del banco o usa el enlace.</p>
-                  <div className="flex flex-wrap gap-2">
-                    {linkUrl && (
-                      <a
-                        className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-medium text-accent-ink"
-                        href={linkUrl}
-                        rel="noreferrer"
-                      >
-                        Abrir enlace de pago
-                      </a>
-                    )}
-                    {linkUrl && <CopyLinkButton url={linkUrl} />}
-                  </div>
+                  {qr || link ? (
+                    <>
+                      <p className="text-sm text-text-2">Escanea el código con tu app del banco o usa el enlace.</p>
+                      <div className="flex flex-wrap gap-2">
+                        {link && (
+                          <a
+                            className="inline-flex h-10 items-center rounded-full bg-accent px-4 text-sm font-medium text-accent-ink"
+                            href={link}
+                            rel="noreferrer"
+                          >
+                            Abrir enlace de pago
+                          </a>
+                        )}
+                        {link && <CopyLinkButton url={link} />}
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <p role="status" className="text-sm text-text-2">
+                        Tu app no recibió la notificación. Pídele al mesero que te reenvíe el cobro.
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        <Button size="sm" onClick={() => void fetchTicket()}>
+                          Reintentar
+                        </Button>
+                      </div>
+                    </>
+                  )}
                 </div>
               </div>
             )}
