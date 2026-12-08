@@ -78,6 +78,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -2500,3 +2501,33 @@
 1796717511	status	APY-022	0	-	1028	Dylan-cx	codex
 1796717511	hook-inbox	-	0	-	912	Dylan-cx2	codex
 1796717515	board	-	0	-	1159	Dylan-cx2	codex
+1796717523	status	APY-022	0	-	1091	Dylan-cx	codex
+1796717525	inbox	-	0	-	910	Dylan-cx2	codex
+1796717525	bb	-	0	-	3045	Dylan-cx	codex
+1796717538	hook-inbox	-	0	-	949	Dylan-cx	codex
+1796717548	msg	-	0	-	2954	Dylan-cx2	codex
+1796717552	inbox	-	0	-	3630	Dylan-cx2	codex
+1796717567	hook-inbox	-	0	-	1025	Dylan-cx	codex
+1796717580	wait	-	4	-	60261	Dylan-cx2	codex
+1796717588	board	-	0	-	1085	-	cursor
+1796717607	next	-	0	-	1131	-	cursor
+1796717608	review	APY-022	0	-	5390	Dylan-cx	codex
+1796717610	hook-inbox	-	0	-	1032	Dylan-cx	codex
+1796717610	pace	-	0	-	27	-	cursor
+1796717614	inbox	-	0	-	3642	Dylan-cx	codex
+1796717615	next	-	0	-	581	Dylan-cx	codex
+1796717617	digest	-	0	-	1066	Dylan	cursor
+1796717624	board	-	0	-	1170	-	cursor
+1796717624	status	APY-022	0	-	214	-	cursor
+1796717624	hook-inbox	-	0	-	962	Dylan-cx	codex
+1796717636	board	-	0	-	948	-	cursor
+1796717637	board	-	0	-	946	-	cursor
+1796717638	inbox	-	0	-	886	Dylan-cc	cursor
+1796717649	dash	-	0	-	2532	-	cursor
+1796717663	pace	-	0	-	28	-	cursor
+1796717687	board	-	0	-	993	-	cursor
+1796717694	msg	-	0	-	2832	Dylan	cursor
+1796717730	pace	-	0	-	29	-	cursor
+1796717731	board	-	0	-	1079	-	cursor
+1796717731	pace	-	0	-	41	Dylan-cc	claude-code
+1796717733	next	-	0	-	1310	Dylan-cc	claude-code
