@@ -63,3 +63,4 @@
 - 1796706052 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/27; evidence: q pytest test_cuenta.py OK exit=0 (8 incl. new /api test); q npm test src/features/cuenta OK exit=0; q npm build OK exit=0; cobros.py authorized by Dylan #367/#376/#424/#456 · no red: regression test browser_routes_live_under_api_prefix added; no UI change since critic SHIP eaa31fd; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796706064 | REVIEW | Dylan-cc5 | checkpoint; next: await re-review | Harness: claude-code | Model: claude-default
 - 1796706137 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796720537 | Harness: claude-code | Model: claude-default
+- 1796706836 | REVIEW | Dylan-cx2 | review; reject; SHA 10c722f88c58a389e73296ea8a25c29b84295948; reviewer Dylan-cx2; cause timing (checks unknown) | Harness: codex | Model: codex-default
