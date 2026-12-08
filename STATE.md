@@ -1,9 +1,9 @@
 # STATE
 
 Phase: execution
-Updated: 1796737240
+Updated: 1796737314
 AVAILABLE: -
-CLAIMED: -
+CLAIMED: APY-032 
 BLOCKED: APY-020 
 REVIEW: APY-018 APY-022 
 INTEGRATED: (27; last 12) ... APY-016 APY-017 APY-019 APY-021 APY-023 APY-024 APY-026 APY-027 APY-028 APY-029 APY-030 APY-031 
@@ -13,6 +13,7 @@ Claims (first 24; status --task ID shows detail):
 APY-018 | REVIEW | sebastian-1 | until 1796751623
 APY-020 | BLOCKED | Dylan-cc5 | until 1796715137 (EXPIRED: release --expired --read-summary TOKEN)
 APY-022 | REVIEW | Dylan-cc | until 1796749923
+APY-032 | CLAIMED | sebastian-2 | until 1796740014
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
