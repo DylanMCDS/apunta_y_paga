@@ -4,6 +4,7 @@ WORKDIR /src/web
 COPY web/package.json web/package-lock.json* ./
 RUN if [ -f package-lock.json ]; then npm ci --no-audit --no-fund --loglevel=error; else npm install --no-audit --no-fund --loglevel=error; fi
 COPY web/ ./
+COPY app/fixtures /src/app/fixtures
 RUN npm run build
 
 FROM python:3.12-slim

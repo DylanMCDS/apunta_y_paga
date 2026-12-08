@@ -1,0 +1,10 @@
+{
+  "picked": ["v1", "v2"],
+  "notes": {
+    "v1": "Light theme (Paper & ink). Keep as the default/light theme.",
+    "v2": "Dark theme (Night ledger). Same layout and 3D map; ship as the dark theme with a light/dark toggle (respect prefers-color-scheme)."
+  },
+  "decision": "Lock both as one design system with two themes (claro/oscuro) sharing tokens, layout and components; only color tokens differ.",
+  "by": "Dylan",
+  "at": "2026-12-07T03:36:00Z"
+}
