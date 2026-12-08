@@ -522,3 +522,32 @@ def test_reissue_retry_without_the_qr_payload_is_409_not_an_empty_200(env):
     r = reissue(1)
     assert r.status_code == 409
     assert [c for c in calls if c[1] == "/codi/qr"] == [("POST", "/codi/qr")]
+
+
+def test_concurrent_reissue_creates_only_one_qr(env):
+    import httpx
+
+    from app.services.pey.client import PeyClient
+
+    engine, _fake = env
+    qr_posts, inner = [], {}
+
+    def handler(request):
+        if request.url.path == "/codi/pn":
+            return httpx.Response(200, json={"transactionId": f"01PN{len(qr_posts)}x{id(request)}"})
+        if request.url.path.startswith("/transaction/"):
+            return httpx.Response(200, json={"id": "01PN", "status": "PENDING", "amount": 101.2})
+        if request.url.path == "/codi/qr":
+            qr_posts.append(request)
+            if len(qr_posts) == 1:  # a second «No me llegó» arrives while pey creates the first QR
+                inner["r"] = reissue(1)
+            return httpx.Response(200, json={"id": f"01QR{len(qr_posts)}", "qrString": "QR"})
+        return httpx.Response(404, json={})
+
+    client = PeyClient("test-key", transport=httpx.MockTransport(handler))
+    app.dependency_overrides[cobros.get_pey] = lambda: client
+    assert cobrar().status_code == 200
+    _age_push(engine)
+    assert reissue(1).status_code == 200
+    assert inner["r"].status_code == 409
+    assert len(qr_posts) == 1  # never two payable QRs for one share
