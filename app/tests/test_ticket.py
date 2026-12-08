@@ -148,3 +148,43 @@ def test_mi_cobro_push_only_has_no_links_to_fall_back_on(env):
     assert body["metodo"] == "codi_push"
     assert body.get("qr_url") is None
     assert body.get("link_url") is None
+
+
+def _set_metodo(env, metodo, ref):
+    # the env fixture's engine lives behind the overridden session dependency
+    gen = app.dependency_overrides[webhooks.get_session]()
+    s = next(gen)
+    c = s.get(db.CobroT, 2)
+    c.metodo, c.pey_referencia = metodo, ref
+    s.add(c)
+    s.commit()
+    gen.close()
+
+
+def test_mi_cobro_returns_qr_payload_for_qr_cobro(env):
+    from app.routers import cobros
+    from app.services.pey.fake import FakePey
+    from app.services.pey.port import ChargeRequest
+
+    fake = FakePey()
+    charge = fake.create_charge(ChargeRequest(idempotency_key="k2", amount_cents=20000, metodo="codi_qr"))
+    _set_metodo(env, "codi_qr", charge.reference)
+    app.dependency_overrides[cobros.get_pey] = lambda: fake
+    body = env.get("/sesiones/2/mi-cobro?participante_id=21").json()
+    assert body["metodo"] == "codi_qr"
+    assert body["qr_url"] == charge.qr_url and body["qr_url"]
+    assert body["link_url"] is None
+
+
+def test_mi_cobro_qr_cobro_without_pey_answers_without_payload(env):
+    from app.routers import cobros
+    from fastapi import HTTPException
+
+    def down():
+        raise HTTPException(status_code=503, detail="pey no configurado")
+
+    _set_metodo(env, "codi_qr", "ref-x")
+    app.dependency_overrides[cobros.get_pey] = down
+    r = env.get("/sesiones/2/mi-cobro?participante_id=21")
+    assert r.status_code == 200
+    assert r.json()["qr_url"] is None and r.json()["link_url"] is None
