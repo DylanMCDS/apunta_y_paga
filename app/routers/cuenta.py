@@ -30,6 +30,7 @@ class CuentaResponse(BaseModel):
     lugar: str = ""
 
 
+@router.get("/api/sesiones/{sesion_id}/cuenta")
 @router.get("/sesiones/{sesion_id}/cuenta")
 def previa_cuenta(
     sesion_id: int,
@@ -44,6 +45,7 @@ def previa_cuenta(
     return CuentaResponse(**r)
 
 
+@router.post("/api/sesiones/{sesion_id}/pedir-cuenta")
 @router.post("/sesiones/{sesion_id}/pedir-cuenta")
 def pedir_cuenta(
     sesion_id: int,

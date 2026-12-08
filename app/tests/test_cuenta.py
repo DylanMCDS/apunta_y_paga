@@ -83,6 +83,15 @@ def test_preview_shows_amounts_without_moving_the_session(env):
     assert TestClient(app).get("/sesiones/99/cuenta").status_code == 404
 
 
+def test_browser_routes_live_under_api_prefix(env):
+    # The web client always calls /api/...; the unprefixed paths alone gave 404/405 in the browser.
+    client = TestClient(app)
+    r = client.get("/api/sesiones/1/cuenta?propina_pct=10")
+    assert r.status_code == 200 and r.json()["total"] == 18400
+    assert client.post("/api/sesiones/1/pedir-cuenta", json={"propina_pct": 10}).status_code == 200
+    assert client.post("/api/sesiones/1/pedir-cuenta", json={"propina_pct": 10}).status_code == 409
+
+
 def test_por_consumo_rounding_never_gives_a_negative_share(env):
     from types import SimpleNamespace
 
