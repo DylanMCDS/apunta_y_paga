@@ -137,3 +137,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796713436 | APY-022 | remote feat/apy-022 has newer devmoraless docs commits (ce98419) covering same files; my push rejected non-ff and git merge needs permission approval | Why: David is working this branch remotely; my commit is superseded
 - 1796715814 | deadline lease/APY-020/1796715137 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1796737240 | APY-032 | follow-up of APY-015 by sebastian-2: Re-issue a participant share as CoDi QR when the push was not received, marking the push superseded so it cannot be paid twice | Why: same Paths, no scope change
+- 1796737664 | APY-033 | follow-up of APY-013 by sebastian-2: Cuenta hero totals text-4xl -> text-2xl: main breaks design-lint (7 type sizes) and blocks every merge | Why: same Paths, no scope change

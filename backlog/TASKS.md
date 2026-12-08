@@ -131,3 +131,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Acceptance:**
   - Re-issue a participant share as CoDi QR when the push was not received, marking the push superseded so it cannot be paid twice
 - **Verify:** `uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md`
+
+## APY-033 · Cuenta hero totals text-4xl -> text-2xl: main breaks design-lint (7 type sizes) and blocks every merge (follow-up of APY-013)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** APY-013
+- **Follow-up of:** APY-013
+- **Paths:** app/routers/cuenta.py, app/services/cuenta.py, app/tests/test_cuenta.py, web/src/features/cuenta/
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - Cuenta hero totals text-4xl -> text-2xl: main breaks design-lint (7 type sizes) and blocks every merge
+- **Verify:** `uv run pytest -q app/tests/test_cuenta.py && npm --prefix web test -- src/features/cuenta && npm --prefix web run build`
