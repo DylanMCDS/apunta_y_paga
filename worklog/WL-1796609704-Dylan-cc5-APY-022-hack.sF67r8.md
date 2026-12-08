@@ -1,12 +1,12 @@
 # worklog/WL-1796609704-Dylan-cc5-APY-022-hack.sF67r8.md · APY-022
 
 ## Live summary
-- Done: docs refresh commit 8246399 local only
+- Done: q Verify (test -s x5, descripcion 494<=500 words, instrucciones 450<=1000): OK exit=0; branch in sync with origin/feat/apy-022
 - Decision: remote feat/apy-022 has newer devmoraless docs commits (ce98419) covering same files; my push rejected non-ff and git merge needs permission approval
 - Why: David is working this branch remotely; my commit is superseded
 - Failing: git push rejected (behind remote); git merge denied by permission prompt
 - Commands: git push origin feat/apy-022
-- Next: owner should drop 8246399 or merge origin/feat/apy-022 keeping remote docs, then uak done
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/15; run .uak/bin/smoke
 
 ## History
 - 1796609704 | CLAIMED | Dylan-cc5 | claim; next: draft `descripcion.md` from IDEA.md §1 and §8, then record the video once APY-015 has a real charge.; ahead on APY-015's handed-in commit d3733fb | Harness: claude-code | Model: claude-default
@@ -27,3 +27,4 @@
 - 1796713442 | AVAILABLE | Dylan-cc | release; claim released by Dylan-cc; reason: -; summary kept | Harness: claude-code | Model: claude-default
 - 1796713959 | CLAIMED | Dylan-cc | claim; next: owner should drop 8246399 or merge origin/feat/apy-022 keeping remote docs, then uak done; lessons shown #4,#2 | Harness: codex | Model: gpt-6.2-sol
 - 1796714019 | CLAIMED | Dylan-cc | heartbeat; lease until 1796716719 | Harness: claude-code | Model: claude-default
+- 1796714034 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/15; evidence: q Verify (test -s x5, descripcion 494<=500 words, instrucciones 450<=1000): OK exit=0; branch in sync with origin/feat/apy-022; reviewer: - | Harness: claude-code | Model: claude-default
