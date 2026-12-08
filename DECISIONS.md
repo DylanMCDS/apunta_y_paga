@@ -130,3 +130,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796705257 | APY-008 | Respect the other reviewer lock and report APY-010 checks through the kit | Why: The task tip moved while testing and its new SHA already has a reviewer
 - 1796706064 | APY-013 | dual paths like cargos.py | Why: reject #462 browser 404/405
 - 1796706067 | APY-010 | text-2xl not 4xl | Why: reject #459 type scale
+- 1796706782 | APY-008 | Terminar sin esperar. Sin revisiones ni merges elegibles; APY-020 depende de APY-010 y APY-013. | Why: Chromium reprodujo el incumplimiento de cuenta en vivo; kit rechazó una segunda revisión sobre el mismo SHA de APY-013.
