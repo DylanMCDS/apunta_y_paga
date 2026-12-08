@@ -6,7 +6,7 @@
 - Why: David is working this branch remotely; my commit is superseded
 - Failing: git push rejected (behind remote); git merge denied by permission prompt
 - Commands: git push origin feat/apy-022
-- Next: Humano: Smoke red or product unverified: PRODUCT_FAIL: adapter exit=1 (log: /workspace/apunta_y_paga/.git/uak-out/gate-APY-022-smoke-1796730205.log)
+- Next: Integrated in main: 21da33344819b581c199ccb661fb5128637c583e
 
 ## History
 - 1796609704 | CLAIMED | Dylan-cc5 | claim; next: draft `descripcion.md` from IDEA.md §1 and §8, then record the video once APY-015 has a real charge.; ahead on APY-015's handed-in commit d3733fb | Harness: claude-code | Model: claude-default
@@ -49,3 +49,4 @@
 - 1796733691 | REVIEW | Dylan-cc | heartbeat; lease until 1796748091 | Harness: claude-code | Model: claude-default
 - 1796735523 | REVIEW | Dylan-cc | heartbeat; lease until 1796749923 | Harness: claude-code | Model: claude-default
 - 1796737509 | REVIEW | Dylan-cc | heartbeat; lease until 1796751909 | Harness: claude-code | Model: claude-default
+- 1796739357 | INTEGRATED | Dylan-cx | merge; smoke and Verify PASS (smoke: full); commit 21da33344819b581c199ccb661fb5128637c583e; reviewer Dylan-cx | Harness: codex | Model: codex-default
