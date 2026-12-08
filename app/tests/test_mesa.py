@@ -180,3 +180,32 @@ def test_whatsapp_inbound_join_publishes_participante_unido_once(client):
     assert event["tipo"] == "participante_unido"
     assert event["topic"] == "negocio:1"
     assert event["detalle"]["lugar_id"] == 4
+
+
+def test_join_from_worker_thread_wakes_subscriber_on_its_own_loop(client):
+    import anyio
+
+    from app.services import mesa
+
+    _, engine = client
+
+    async def scenario():
+        sub = realtime.subscribe("negocio:1")
+        try:
+            waiting = asyncio.ensure_future(sub.get())
+            await asyncio.sleep(0)
+
+            def join_in_thread():
+                with Session(engine) as session:
+                    letrero = session.exec(
+                        select(db.LetreroT).where(db.LetreroT.qr_token == "mesa-cuatro")
+                    ).one()
+                    mesa.join(session, letrero, PHONE)
+
+            await anyio.to_thread.run_sync(join_in_thread)
+            return await asyncio.wait_for(waiting, 1)
+        finally:
+            sub.close()
+
+    event = asyncio.run(scenario(), debug=True)
+    assert event["tipo"] == "participante_unido"

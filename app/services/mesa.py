@@ -5,6 +5,7 @@ import hmac
 import re
 from datetime import UTC, datetime
 
+from anyio import from_thread
 from sqlmodel import Session, col, select
 
 from app import db
@@ -139,6 +140,37 @@ def bill(session: Session, sesion_id: int) -> dict:
     return {"lineas": lineas, "subtotal_cents": sum(x["subtotal_cents"] for x in lineas)}
 
 
+def _publish(topic: str, event: dict) -> None:
+    """Publish on the app's event loop: sync endpoints run in a threadpool and asyncio queues are not thread-safe."""
+    delivered = False
+
+    def deliver() -> None:
+        nonlocal delivered
+        delivered = True
+        realtime.publish(topic, event)
+
+    try:
+        from_thread.run_sync(deliver)
+    except RuntimeError:
+        if delivered:
+            raise
+        realtime.publish(topic, event)  # no anyio loop (sync caller): publish directly
+
+
+def _announce_joined(sesion: db.SesionT, lugar: db.LugarT, participante: db.ParticipanteT) -> None:
+    topic = f"negocio:{lugar.negocio_id}"
+    _publish(
+        topic,
+        {
+            "tipo": "participante_unido",
+            "topic": topic,
+            "sesion_id": sesion.id,
+            "estado": sesion.estado,
+            "detalle": {"lugar_id": lugar.id, "participante_id": participante.id},
+        },
+    )
+
+
 def join(session: Session, letrero: db.LetreroT, phone: str) -> tuple[db.ClienteT, db.ParticipanteT]:
     """Verify the phone, open or reuse the table session and add an active participant."""
     cliente = session.exec(
@@ -162,16 +194,7 @@ def join(session: Session, letrero: db.LetreroT, phone: str) -> tuple[db.Cliente
     session.commit()
     if created:
         lugar = session.get(db.LugarT, letrero.lugar_id)
-        realtime.publish(
-            f"negocio:{lugar.negocio_id}",
-            {
-                "tipo": "participante_unido",
-                "topic": f"negocio:{lugar.negocio_id}",
-                "sesion_id": sesion.id,
-                "estado": sesion.estado,
-                "detalle": {"lugar_id": lugar.id, "participante_id": participante.id},
-            },
-        )
+        _announce_joined(sesion, lugar, participante)
     return cliente, participante
 
 
@@ -191,16 +214,7 @@ def _announce_whatsapp_joins() -> None:
                 continue
             sesion = session.get(db.SesionT, participante.sesion_id)
             lugar = session.get(db.LugarT, sesion.lugar_id)
-            realtime.publish(
-                f"negocio:{lugar.negocio_id}",
-                {
-                    "tipo": "participante_unido",
-                    "topic": f"negocio:{lugar.negocio_id}",
-                    "sesion_id": sesion.id,
-                    "estado": sesion.estado,
-                    "detalle": {"lugar_id": lugar.id, "participante_id": participante.id},
-                },
-            )
+            _announce_joined(sesion, lugar, participante)
         return replies
 
     process_inbound._announces_joins = True  # type: ignore[attr-defined]
