@@ -1,7 +1,7 @@
 # worklog/WL-1796665134-Dylan-cc5-APY-013-hack.j1SnYG.md · APY-013
 
 ## Live summary
-- Done: eaa31fd: design-lint DESIGN_LINT_PASS; npm --prefix web test -- src/features/cuenta exit 0; build exit 0; critic SHIP eaa31fd · no red: styling-only; red recorded in earlier rounds · no red: styling-only; red recorded in earlier rounds
+- Done: q pytest test_cuenta.py OK exit=0 (7 passed); q npm test src/features/cuenta OK exit=0; q npm build OK exit=0. cobros.py change authorized by Dylan in #367/#376/#424/#456 · no red: resubmit of eaa31fd, no code change; red recorded in earlier rounds
 - Decision: cobros.py edit needed for #348
 - Why: bill=charge
 - Failing: none
@@ -58,3 +58,4 @@
 - 1796701824 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796716224 | Harness: claude-code | Model: claude-default
 - 1796704035 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796718435 | Harness: claude-code | Model: claude-default
 - 1796705693 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796720093 | Harness: claude-code | Model: claude-default
+- 1796705710 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/27; evidence: q pytest test_cuenta.py OK exit=0 (7 passed); q npm test src/features/cuenta OK exit=0; q npm build OK exit=0. cobros.py change authorized by Dylan in #367/#376/#424/#456 · no red: resubmit of eaa31fd, no code change; red recorded in earlier rounds; reviewer: - | Harness: claude-code | Model: claude-default
