@@ -24,3 +24,4 @@
 - 1796712650 | CLAIMED | Dylan-cc | checkpoint; next: push feat/apy-022, wait for Dylan's human items, then done | Harness: claude-code | Model: claude-default
 - 1796713436 | CLAIMED | Dylan-cc | checkpoint; next: owner should drop 8246399 or merge origin/feat/apy-022 keeping remote docs, then uak done | Harness: claude-code | Model: claude-default
 - 1796713439 | CLAIMED | Dylan-cc | handoff; next: owner should drop 8246399 or merge origin/feat/apy-022 keeping remote docs, then uak done | Harness: claude-code | Model: claude-default
+- 1796713442 | AVAILABLE | Dylan-cc | release; claim released by Dylan-cc; reason: -; summary kept | Harness: claude-code | Model: claude-default
