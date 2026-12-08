@@ -4,6 +4,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796679048	followup	APY-026	0	-	4000	sebastian-2	claude-code
 1796679056	followup	APY-015	0	-	8000	sebastian-1	claude-code
 1796679064	status	APY-028	0	-	4000	sebastian-2	claude-code
@@ -140,3 +141,27 @@
 1796738697	wait	APY-032	4	-	540000	sebastian-2	claude-code
 1796738815	plan	-	0	-	10000	Sebastian	claude-code
 1796738851	done	APY-018	3	critic-stale	9000	sebastian-1	claude-code
+1796738989	done	APY-018	0	-	15000	sebastian-1	claude-code
+1796739185	wait	APY-018	3	-	181000	sebastian-1	claude-code
+1796739191	wait	APY-032	3	-	6000	sebastian-2	claude-code
+1796739203	inbox	-	0	-	5000	sebastian-1	claude-code
+1796739208	inbox	-	0	-	6000	sebastian-2	claude-code
+1796750606	red	APY-018	0	-	1000	sebastian-1	claude-code
+1796739416	done	APY-018	0	-	14000	sebastian-1	claude-code
+1796739436	status	APY-032	0	-	5000	sebastian-2	claude-code
+1796750606	red	APY-032	0	-	7000	sebastian-2	claude-code
+1796739474	done	APY-032	0	-	13000	sebastian-2	claude-code
+1796739496	inbox	-	0	-	12000	sebastian-1	claude-code
+1796739508	inbox	-	0	-	20000	sebastian-2	claude-code
+1796739636	wait	APY-018	0	-	154000	sebastian-1	claude-code
+1796739643	wait	APY-018	0	-	156000	sebastian-1	claude-code
+1796739731	wait	APY-032	3	-	86000	sebastian-2	claude-code
+1796739804	merge	APY-018	0	-	68000	sebastian-1	claude-code
+1796739811	inbox	-	0	-	5000	sebastian-2	claude-code
+1796739822	inbox	-	0	-	5000	sebastian-2	claude-code
+1796739854	status	APY-032	0	-	6000	sebastian-2	claude-code
+1796750606	red	APY-032	0	-	7000	sebastian-2	claude-code
+1796739918	msg	-	0	-	8000	sebastian-2	claude-code
+1796739936	done	APY-032	0	-	14000	sebastian-2	claude-code
+1796739950	inbox	-	0	-	13000	sebastian-2	claude-code
+1796740474	wait	APY-032	4	-	616000	sebastian-2	claude-code
