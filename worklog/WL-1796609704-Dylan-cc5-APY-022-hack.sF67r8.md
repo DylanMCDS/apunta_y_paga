@@ -17,3 +17,4 @@
 - 1796620799 | AVAILABLE | Dylan | release; claim released by Dylan; reason: -; summary kept | Harness: claude-code | Model: unknown
 - 1796622031 | CLAIMED | David | claim; next: Put the Render URL https://apunta-y-paga.onrender.com in instrucciones.md; record the submission video (real CoDi charge already evidenced in APY-015); after APY-015 is INTEGRATED, uak done. PR #15. | Harness: unknown | Model: unknown
 - 1796622160 | CLAIMED | David | checkpoint; next: Dylan: video URL, miembros, confirm 'no prior code', amount limit; after APY-017 rewrite reconciliation bullet; then uak done --pr https://github.com/DylanMCDS/apunta_y_paga/pull/15 | Harness: unknown | Model: unknown
+- 1796701268 | CLAIMED | David | heartbeat; lease until 1796703968 | Harness: unknown | Model: unknown
