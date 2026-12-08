@@ -149,6 +149,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -4521,3 +4522,33 @@
 1796755898	pace	-	0	-	33	Dylan-cx2	codex
 1796755899	next	-	0	-	1379	Dylan-cx	codex
 1796755899	next	-	0	-	1271	Dylan-cx2	codex
+1796755904	hook-next	-	0	-	169	Dylan-cx2	codex
+1796755905	hook-inbox	-	0	-	1100	Dylan-cx2	codex
+1796755908	next	-	0	-	175	Dylan-cx	codex
+1796755909	hook-inbox	-	0	-	1072	Dylan-cx	codex
+1796755912	status	APY-010	0	-	148	Dylan-cx	codex
+1796755913	board	-	0	-	1146	Dylan-cx	codex
+1796755914	timeline	APY-010	0	-	2127	Dylan-cx	codex
+1796755915	next	-	0	-	164	Dylan-cx2	codex
+1796755917	review	APY-010	3	conflict	1003	Dylan-cx	codex
+1796755919	board	-	0	-	1042	Dylan-cx2	codex
+1796755921	inbox	-	0	-	1056	Dylan-cx	codex
+1796755921	status	APY-010	0	-	1311	Dylan-cx	codex
+1796755928	status	APY-010	0	-	158	Dylan-cx	codex
+1796755929	hook-inbox	-	0	-	913	Dylan-cx	codex
+1796755937	map	-	0	-	96	Dylan-cx	codex
+1796755992	wait	-	4	-	60449	Dylan-cx2	codex
+1796756017	pace	-	0	-	32	-	cursor
+1796756018	board	-	0	-	983	-	cursor
+1796756356	board	-	0	-	1314	-	cursor
+1796756357	digest	-	0	-	1471	Dylan	cursor
+1796756360	dash	-	0	-	2235	-	cursor
+1796756372	board	-	0	-	923	-	cursor
+1796756438	pace	-	0	-	40	-	cursor
+1796756439	board	-	0	-	1100	-	cursor
+1796756440	board	-	0	-	1051	-	cursor
+1796756440	board	-	0	-	1138	-	cursor
+1796756441	pace	-	0	-	32	Dylan-cx2	codex
+1796756441	pace	-	0	-	34	Dylan-cx	codex
+1796756442	next	-	0	-	1200	Dylan-cx2	codex
+1796756442	next	-	0	-	1214	Dylan-cx	codex
