@@ -6,7 +6,7 @@
 - Why: reject #459 type scale
 - Failing: none
 - Commands: q uv run pytest -q app/tests/test_mesa.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/16; run .uak/bin/smoke
+- Next: Integrated in main: 1603c26dec218bd40c0c8c45569600c00457c39c
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -116,3 +116,4 @@
 - 1796708309 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796722709 | Harness: claude-code | Model: claude-default
 - 1796708421 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796722821 | Harness: claude-code | Model: claude-default
 - 1796708481 | REVIEW | Dylan-cx | review; approve; SHA 14dff5119a999680a5dd0de03c4cc2e112b3a5c2; reviewer Dylan-cx (checks unknown) | Harness: codex | Model: codex-default
+- 1796708573 | INTEGRATED | Dylan-cc5 | merge; smoke and Verify PASS (smoke: full); commit 1603c26dec218bd40c0c8c45569600c00457c39c; reviewer Dylan-cx | Harness: claude-code | Model: claude-default
