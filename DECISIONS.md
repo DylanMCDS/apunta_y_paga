@@ -122,3 +122,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796688168 | APY-010 | frontend-only; pay tab explains CoDi charge (no customer pay endpoint) | Why: reject #379 Acceptance wants split/pay/menu
 - 1796699941 | APY-010 | wrapper per Dylan #413 | Why: reject #411 vs no Paths amend
 - 1796701387 | APY-022 | keep claim, human items remain | Why: video, miembros roles, demo amount limit, prior-code confirmation are Dylan's
+- 1796701870 | APY-010 | text by method for all open states | Why: reject #428
