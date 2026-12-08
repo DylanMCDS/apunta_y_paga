@@ -61,6 +61,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -1951,3 +1952,41 @@
 1796712329	pace	-	0	-	25	Dylan-cc	claude-code
 1796712329	next	-	0	-	161	Dylan-cc	claude-code
 1796712329	next	-	1	-	222	Dylan-cc5	claude-code
+1796712330	hook-next	-	0	-	155	Dylan-cc	claude-code
+1796712330	hook-next	-	0	-	218	Dylan-cc5	claude-code
+1796712332	hook-inbox	-	0	-	994	Dylan-cc5	claude-code
+1796712335	board	-	0	-	1008	Dylan-cc5	claude-code
+1796712336	hook-inbox	-	0	-	1073	Dylan-cc5	claude-code
+1796712337	next	-	0	-	1219	Dylan-cc	claude-code
+1796712338	board	-	0	-	1008	Dylan-cc	claude-code
+1796712339	integrate	APY-013	0	-	4826	Dylan	cursor
+1796712339	hook-inbox	-	0	-	1047	Dylan-cc	claude-code
+1796712343	hook-inbox	-	0	-	1099	Dylan-cc	claude-code
+1796712343	board	-	0	-	1150	-	cursor
+1796712344	hook-away	-	0	-	5192	Dylan-cc5	claude-code
+1796712346	hook-away	-	0	-	2724	Dylan-cc	claude-code
+1796712406	board	-	0	-	1058	-	cursor
+1796712407	digest	-	0	-	1082	Dylan	cursor
+1796712413	hook-pr-sync	APY-014	0	-	953	Dylan-cx2	codex
+1796712413	board	-	0	-	1045	Dylan-cx2	codex
+1796712413	hook-inbox	-	0	-	1008	Dylan-cx2	codex
+1796712416	hook-status	-	0	-	2822	Dylan-cx2	codex
+1796712423	status	APY-022	0	-	126	Dylan	cursor
+1796712440	log	APY-020	0	-	2915	Dylan-cc5	cursor
+1796712441	release	APY-022	3	read-token	1004	Dylan	cursor
+1796712448	pace	-	0	-	33	-	cursor
+1796712452	board	-	0	-	983	-	cursor
+1796712453	status	APY-022	0	-	1179	Dylan	cursor
+1796712463	release	APY-022	0	-	2896	Dylan	cursor
+1796712464	board	-	0	-	1180	-	cursor
+1796712478	msg	-	0	-	3074	Dylan	cursor
+1796712481	msg	-	0	-	2819	Dylan	cursor
+1796712490	wait	-	4	-	62236	Dylan-cx2	codex
+1796712491	hook-inbox	-	0	-	913	Dylan-cx2	codex
+1796712568	pace	-	0	-	31	-	cursor
+1796712569	board	-	0	-	1158	-	cursor
+1796712570	pace	-	0	-	27	Dylan-cx	codex
+1796712570	board	-	1	-	1603	-	cursor
+1796712570	pace	-	0	-	30	Dylan-cc	claude-code
+1796712571	next	-	0	-	1156	Dylan-cx	codex
+1796712572	next	-	0	-	1626	Dylan-cc	claude-code
