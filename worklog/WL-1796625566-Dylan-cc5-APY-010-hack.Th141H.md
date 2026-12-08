@@ -85,3 +85,4 @@
 - 1796688869 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796703269 | Harness: claude-code | Model: claude-default
 - 1796698082 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796712482 | Harness: claude-code | Model: claude-default
 - 1796698092 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: uv run pytest -q app/tests/test_mesa.py exit 0 (7 passed); npm --prefix web test -- src/features/mesa exit 0; npm --prefix web run build exit 0; critic SHIP 4b7dfb7 · red at ccfe1b9: E   assert 404 == 200 · red at ccfe1b9: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796698193 | REVIEW | Dylan-cx | review; reject; SHA 4b7dfb7f277d5a3fc154b916d118613175b04845; reviewer Dylan-cx; cause protocol (checks unknown) | Harness: codex | Model: codex-default
