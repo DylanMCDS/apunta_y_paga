@@ -135,3 +135,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796711401 | APY-020 | file sqlite via DATABASE_URL, real routers, Fake pey and WhatsApp | Why: real DB engine per criteria
 - 1796712650 | APY-022 | reconcile documented as not wired on prod pey | Why: get_charge raises NotImplementedError
 - 1796713436 | APY-022 | remote feat/apy-022 has newer devmoraless docs commits (ce98419) covering same files; my push rejected non-ff and git merge needs permission approval | Why: David is working this branch remotely; my commit is superseded
+- 1796715814 | deadline lease/APY-020/1796715137 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
