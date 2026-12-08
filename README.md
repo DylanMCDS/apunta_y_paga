@@ -2,7 +2,7 @@
 
 Point your phone at a table and charge it. A CoDi request lands in the customer's bank app and the table flips to "pagado" live, confirmed by the pey webhook. Built for Hackatón México 2026.
 
-> **Status: draft.** Screenshots and the real-charge evidence are PENDING (see `docs/evidence/codi-charge.md`).
+> **Status: draft.** A real CoDi charge is recorded in `docs/evidence/codi-charge.md`. Screenshots are PENDING (Dylan).
 
 ## Screenshots
 

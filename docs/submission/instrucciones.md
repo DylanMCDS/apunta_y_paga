@@ -35,4 +35,4 @@ uv run uvicorn app.main:app
 uv run pytest -q
 ```
 
-Without `PEY_API_KEY` the app uses a fake pey adapter for development only. It does not count as a real charge.
+Without `PEY_API_KEY`, `DEMO_MODE=1` runs a demo pey adapter whose charges are flagged `demo_data: true`. It does not count as a real charge.

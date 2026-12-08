@@ -1,6 +1,6 @@
 # Apunta y Cobra: project description
 
-**Status: DRAFT.** The real-charge claims below become true only when Dylan records the real CoDi charge (APY-015 evidence, `docs/evidence/codi-charge.md`, currently PENDING). Do not submit before then.
+**Status: DRAFT for Dylan's review.** The real CoDi charge is recorded in `docs/evidence/codi-charge.md` (2026-12-06, 0.10 MXN, paid from a real bank app).
 
 Small on-site businesses (fondas, taquerías, barbershops, workshops, bars) lose staff minutes at every table to the card terminal, split bills and change. Apunta y Cobra lets the owner point a phone at a table and charge it with a CoDi request that lands in the customer's bank app, confirmed live.
 
@@ -17,7 +17,7 @@ Small on-site businesses (fondas, taquerías, barbershops, workshops, bars) lose
 - **CoDi push** (`POST /codi/pn`): the Mensaje de Cobro goes to the participant's verified phone number, with the amount and a concept for the table.
 - **CoDi QR** (`POST /codi/qr`): fallback when the push cannot be created. The QR is shown on the table page.
 - **Webhooks:** `codi.pn.payment_received` and `codi.qr.payment_received` arrive at `POST /webhooks/pey/{negocio_id}`. We verify the Standard Webhooks signature over the raw body before parsing, deduplicate by event id, and only then move the charge to PAID. Nothing marks a charge as paid from the client.
-- **Reconciliation:** **PENDING until APY-017 merges** (`GET /transaction/{id}` for charges whose webhook did not arrive). Rewrite this bullet to match what ships. Transaction ids are unique in the ledger, so a payment seen twice is booked once.
+- **Reconciliation:** A background job (`POST /internal/reconciliar`) re-checks charges still `ENVIADO` after two minutes and applies the result like a webhook. Against the Fake pey it settles them; **against production pey the lookup (`GET /transaction/{id}`) is not wired yet**, so a charge whose webhook never arrives stays `ENVIADO` and only logs a warning. Transaction ids are unique in the ledger, so a payment seen twice is booked once.
 - **Money logic** is deterministic code: split with leftover cents to the host, tip, frozen prices, an append-only ledger and state machines. No LLM touches an amount.
 - **Safety rule:** a charge only goes to a number verified by the customer who is an active participant of a session opened today at that business.
 

@@ -31,7 +31,7 @@ External services: pey API (CoDi charges and webhooks) and the Meta WhatsApp Clo
 
 - The business "Taquería El Fogón", its 6 tables, the menu and prices, and customers Ana and Luis are invented (`demo_data: true`).
 - Number verification: without Meta credentials, a simulated one-time code and a Fake WhatsApp adapter are used. They do not send real messages.
-- The CoDi charge shown in the video is **not** demo data: it is a real Mensaje de Cobro created through the pey API. **PENDING: Dylan records it.**
+- The CoDi charge shown in the video is **not** demo data: it is a real Mensaje de Cobro created through the pey API. Evidence: `docs/evidence/codi-charge.md`; **PENDING: Dylan records the video.**
 
 ## Not claimed
 
