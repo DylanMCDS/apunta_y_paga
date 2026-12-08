@@ -191,3 +191,37 @@ test("no_me_llego_with_push_only_offers_an_actionable_fallback", async () => {
   expect(await screen.findByText(/Pídele al mesero que te reenvíe el cobro/)).toBeInTheDocument();
   expect(screen.getByRole("button", { name: "Reintentar" })).toBeInTheDocument();
 });
+
+test("qr_method_uses_server_payload_from_mi_cobro", async () => {
+  mockRoutes({
+    "/ticket": { status: 403, body: { detail: "x" } },
+    "/mi-cobro": {
+      status: 200,
+      body: {
+        participante_id: 21, estado: "ENVIADO", metodo: "link",
+        monto_cents: 10120, propina_cents: 0, negocio: "El Fogón",
+        qr_url: null, link_url: "https://pago.test/c/real",
+      },
+    },
+  });
+  render(<Pago sesionId="2" participanteId="21" />);
+  const a = await screen.findByRole("link", { name: "Abrir enlace de pago" });
+  expect(a).toHaveAttribute("href", "https://pago.test/c/real");
+});
+
+test("qr_method_without_payload_does_not_claim_the_push_failed", async () => {
+  mockRoutes({
+    "/ticket": { status: 403, body: { detail: "x" } },
+    "/mi-cobro": {
+      status: 200,
+      body: {
+        participante_id: 21, estado: "ENVIADO", metodo: "codi_qr",
+        monto_cents: 10120, propina_cents: 0, negocio: "El Fogón", qr_url: null, link_url: null,
+      },
+    },
+  });
+  render(<Pago sesionId="2" participanteId="21" />);
+  expect(await screen.findByText(/Pídele al mesero que te muestre el código/)).toBeInTheDocument();
+  expect(screen.queryByText(/no recibió la notificación/)).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Reintentar" })).toBeInTheDocument();
+});
