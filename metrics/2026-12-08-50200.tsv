@@ -64,6 +64,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -2080,3 +2081,36 @@
 1796713050	board	-	0	-	1059	-	cursor
 1796713050	pace	-	0	-	36	Dylan-cx2	codex
 1796713051	next	-	0	-	1101	Dylan-cx2	codex
+1796713053	hook-next	-	0	-	147	Dylan-cx2	codex
+1796713059	next	-	0	-	156	Dylan-cx2	codex
+1796713061	hook-inbox	-	0	-	1029	Dylan-cx2	codex
+1796713063	board	-	0	-	1095	Dylan-cx2	codex
+1796713129	wait	-	4	-	60330	Dylan-cx2	codex
+1796713167	pace	-	0	-	29	-	cursor
+1796713169	pace	-	0	-	28	-	cursor
+1796713170	board	-	0	-	1052	-	cursor
+1796713170	pace	-	0	-	30	Dylan-cx	codex
+1796713171	next	-	0	-	1106	Dylan-cx	codex
+1796713173	hook-next	-	0	-	147	Dylan-cx	codex
+1796713176	next	-	0	-	139	Dylan-cx	codex
+1796713180	status	APY-010	0	-	124	Dylan-cx	codex
+1796713182	timeline	APY-010	0	-	2121	Dylan-cx	codex
+1796713186	review	APY-010	3	conflict	1104	Dylan-cx	codex
+1796713189	map	-	0	-	33	Dylan-cx	codex
+1796713190	board	-	0	-	985	Dylan-cx	codex
+1796713190	status	APY-010	0	-	1044	Dylan-cx	codex
+1796713196	inbox	-	0	-	987	Dylan-cx	codex
+1796713247	digest	-	0	-	1188	Dylan	cursor
+1796713289	pace	-	0	-	35	-	cursor
+1796713310	dash	-	0	-	2285	-	cursor
+1796713319	board	-	0	-	1053	-	cursor
+1796713409	pace	-	0	-	32	-	cursor
+1796713410	board	-	0	-	946	-	cursor
+1796713410	board	-	0	-	1013	-	cursor
+1796713410	board	-	0	-	981	-	cursor
+1796713410	pace	-	0	-	29	Dylan-cx	codex
+1796713410	pace	-	0	-	28	Dylan-cx2	codex
+1796713410	pace	-	0	-	31	Dylan-cc	claude-code
+1796713411	next	-	0	-	1077	Dylan-cx	codex
+1796713412	next	-	0	-	1188	Dylan-cx2	codex
+1796713412	next	-	0	-	1200	Dylan-cc	claude-code
