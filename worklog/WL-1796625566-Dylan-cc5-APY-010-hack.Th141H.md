@@ -1,7 +1,7 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: npm --prefix web test -- src/features/mesa exit 0; npm --prefix web run build exit 0; design-lint --changed DESIGN_LINT_PASS; design-critic SHIP cd3e68e; backend unchanged · red at aef66ae: FAILED app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once
+- Done: uv run pytest app/tests/test_mesa.py: all passed; test_cobros/test_whatsapp cloud-env failures are pre-existing (no such table: sesion), unrelated · red at aef66ae: FAILED app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once · red at aef66ae: FAILED app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once
 - Decision: text by method for all open states
 - Why: reject #428
 - Failing: smoke --full design-lint fails on App.tsx (9 sizes), pre-existing/global, not in Paths
@@ -102,3 +102,4 @@
 - 1796702564 | REVIEW | Dylan-cx2 | review; reject; SHA cd3e68e1d6890e94bf454c1849816d215d3397d1; reviewer Dylan-cx2; cause timing (checks unknown) | Harness: codex | Model: codex-default
 - 1796703064 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796717464 | Harness: claude-code | Model: claude-default
 - 1796704031 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796718431 | Harness: claude-code | Model: claude-default
+- 1796704736 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: uv run pytest app/tests/test_mesa.py: all passed; test_cobros/test_whatsapp cloud-env failures are pre-existing (no such table: sesion), unrelated · red at aef66ae: FAILED app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once · red at aef66ae: FAILED app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once; reviewer: - | Harness: claude-code | Model: claude-default
