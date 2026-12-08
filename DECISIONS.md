@@ -120,3 +120,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796685773 | APY-013 | cobros.py edit needed for #348 | Why: bill=charge
 - 1796686849 | APY-011 | _until_disconnect task races the poll loop | Why: reject #360: normal close left relay+hub subscription alive
 - 1796688168 | APY-010 | frontend-only; pay tab explains CoDi charge (no customer pay endpoint) | Why: reject #379 Acceptance wants split/pay/menu
+- 1796699941 | APY-010 | wrapper per Dylan #413 | Why: reject #411 vs no Paths amend

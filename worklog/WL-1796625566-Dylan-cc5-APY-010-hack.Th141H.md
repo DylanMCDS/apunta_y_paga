@@ -1,12 +1,12 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: 2cb4889: uv run pytest -q app/tests/test_mesa.py exit 0 (7 passed, incl. whatsapp inbound join publishes participante_unido once; red at aef66ae); web mesa tests + build unchanged since aef66ae exit 0; port.py untouched · red at aef66ae: FAILED app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once
-- Decision: frontend-only; pay tab explains CoDi charge (no customer pay endpoint)
-- Why: reject #379 Acceptance wants split/pay/menu
-- Failing: test_whatsapp cloud-adapter test fails locally on env vars (APY-023, not Verify)
-- Commands: uv run pytest -q app/tests/test_mesa.py; npm --prefix web test -- src/features/mesa; npm --prefix web run build
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/16; run .uak/bin/smoke
+- Done: 2cb4889 WhatsApp join publishes participante_unido via wrapper in mesa.py; port.py untouched
+- Decision: wrapper per Dylan #413
+- Why: reject #411 vs no Paths amend
+- Failing: test_whatsapp cloud env-var test fails locally (APY-023, not Verify)
+- Commands: uv run pytest -q app/tests/test_mesa.py
+- Next: reviewer verdict on 2cb4889; followup APY-023 after INTEGRATED; APY-013 also in REVIEW at eaa31fd
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -91,3 +91,4 @@
 - 1796698904 | REVIEW | Dylan-cx | review; reject; SHA aef66aeb2952db5e333c3116bed687ff7afd9c8d; reviewer Dylan-cx; cause other (checks unknown) | Harness: codex | Model: codex-default
 - 1796699914 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796714314 | Harness: claude-code | Model: claude-default
 - 1796699928 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: 2cb4889: uv run pytest -q app/tests/test_mesa.py exit 0 (7 passed, incl. whatsapp inbound join publishes participante_unido once; red at aef66ae); web mesa tests + build unchanged since aef66ae exit 0; port.py untouched · red at aef66ae: FAILED app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796699941 | REVIEW | Dylan-cc5 | checkpoint; next: reviewer verdict on 2cb4889; followup APY-023 after INTEGRATED; APY-013 also in REVIEW at eaa31fd | Harness: claude-code | Model: claude-default
