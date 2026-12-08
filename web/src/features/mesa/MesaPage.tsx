@@ -36,7 +36,7 @@ export function MesaPage({ params }: { params: Record<string, string> }) {
   useEffect(load, [load]);
 
   const joined = mesa?.participante_id != null;
-  const { last } = useRealtime(joined && mesa?.sesion_id ? `sesion:${mesa.sesion_id}` : null);
+  const { last } = useRealtime(joined && mesa?.sesion_id ? `sesion/${mesa.sesion_id}` : null);
   useEffect(() => {
     if (last) load(); // any event on sesion:{id} means the bill changed: refetch the snapshot
   }, [last, load]);

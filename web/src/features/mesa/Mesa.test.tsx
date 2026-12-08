@@ -122,3 +122,19 @@ test.each([
   expect(screen.getByText(texto)).toBeInTheDocument();
   expect(screen.queryByText(/Estado del cobro/i)).toBeNull();
 });
+
+test("the live bill subscribes to the server's /api/ws/sesion/<id> path", async () => {
+  const urls: string[] = [];
+  class FakeSocket {
+    constructor(url: string) {
+      urls.push(url);
+    }
+    close() {}
+  }
+  vi.stubGlobal("WebSocket", FakeSocket as unknown as typeof WebSocket);
+  const joined = { ...base, participante_id: 7, cuenta: { lineas: [], subtotal_cents: 0 } };
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json(joined)));
+  render(<MesaPage params={{ token: "mesa-cuatro" }} />);
+  await waitFor(() => expect(urls.length).toBeGreaterThan(0));
+  expect(new URL(urls[0]).pathname).toBe("/api/ws/sesion/1");
+});
