@@ -66,6 +66,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -2131,3 +2132,37 @@
 1796713430	board	-	0	-	1119	Dylan-cc	claude-code
 1796713430	board	-	0	-	1117	Dylan-cx	codex
 1796713430	status	APY-010	0	-	1230	Dylan-cx	codex
+1796713435	bb	-	0	-	2929	Dylan-cx	codex
+1796713436	status	APY-018	0	-	217	Dylan-cx	codex
+1796713438	timeline	APY-018	0	-	2301	Dylan-cx	codex
+1796713439	checkpoint	APY-022	0	-	2883	Dylan-cc	claude-code
+1796713440	hook-inbox	-	0	-	909	Dylan-cx	codex
+1796713442	handoff	APY-022	0	-	2993	Dylan-cc	claude-code
+1796713445	release	APY-022	0	-	2950	Dylan-cc	claude-code
+1796713447	hook-inbox	-	0	-	925	Dylan-cc	claude-code
+1796713450	hook-inbox	-	0	-	941	Dylan-cx	codex
+1796713452	hook-away	-	0	-	2767	Dylan-cc	claude-code
+1796713488	wait	-	4	-	61275	Dylan-cx2	codex
+1796713489	hook-inbox	-	0	-	934	Dylan-cx2	codex
+1796713529	pace	-	0	-	31	-	cursor
+1796713535	board	-	0	-	1099	-	cursor
+1796713537	status	APY-022	0	-	1168	-	cursor
+1796713571	board	-	0	-	1054	-	cursor
+1796713615	pace	-	0	-	32	-	cursor
+1796713649	pace	-	0	-	24	-	cursor
+1796713650	board	-	0	-	948	-	cursor
+1796713650	board	-	0	-	1010	-	cursor
+1796713651	pace	-	0	-	26	Dylan-cx	codex
+1796713651	pace	-	0	-	26	Dylan-cc	claude-code
+1796713652	next	-	0	-	1166	Dylan-cx	codex
+1796713652	next	-	0	-	1149	Dylan-cc	claude-code
+1796713652	hook-next	-	0	-	123	Dylan-cc	claude-code
+1796713656	next	-	0	-	139	Dylan-cc	claude-code
+1796713657	hook-next	-	0	-	146	Dylan-cx	codex
+1796713659	board	-	0	-	1047	Dylan-cc	claude-code
+1796713660	next	-	0	-	148	Dylan-cx	codex
+1796713663	status	APY-010	0	-	124	Dylan-cx	codex
+1796713664	status	APY-022	1	-	133	Dylan-cc	claude-code
+1796713665	timeline	APY-010	0	-	2089	Dylan-cx	codex
+1796713668	review	APY-010	3	conflict	1042	Dylan-cx	codex
+1796713670	hook-away	-	0	-	2713	Dylan-cc	claude-code
