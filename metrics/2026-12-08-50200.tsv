@@ -136,6 +136,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -4130,3 +4131,44 @@
 1796749434	hook-inbox	-	0	-	1058	Dylan-cx	codex
 1796749478	wait	-	4	-	60579	Dylan-cx2	codex
 1796749480	hook-inbox	-	0	-	999	Dylan-cx2	codex
+1796750129	board	-	0	-	1312	-	cursor
+1796750129	pace	-	0	-	40	-	cursor
+1796750130	digest	-	0	-	1302	Dylan	cursor
+1796750131	board	-	0	-	1113	-	cursor
+1796750132	board	-	0	-	1085	-	cursor
+1796750132	pace	-	0	-	34	Dylan-cc	claude-code
+1796750132	board	-	1	-	1439	-	cursor
+1796750132	board	-	1	-	1487	-	cursor
+1796750132	pace	-	0	-	30	Dylan-cx2	codex
+1796750132	pace	-	0	-	37	Dylan-cx	codex
+1796750133	dash	-	0	-	2706	-	cursor
+1796750133	next	-	0	-	1382	Dylan-cc	claude-code
+1796750134	next	-	0	-	1323	Dylan-cx2	codex
+1796750134	next	-	0	-	2154	Dylan-cx	codex
+1796750138	hook-next	-	0	-	1308	Dylan-cc	claude-code
+1796750138	hook-next	-	0	-	158	Dylan-cx2	codex
+1796750139	hook-next	-	0	-	240	Dylan-cx	codex
+1796750139	hook-inbox	-	0	-	1016	Dylan-cc	claude-code
+1796750139	hook-inbox	-	0	-	1048	Dylan-cx2	codex
+1796750140	next	-	0	-	161	Dylan-cc	claude-code
+1796750140	hook-inbox	-	0	-	920	Dylan-cx	codex
+1796750140	next	-	0	-	148	Dylan-cx2	codex
+1796750141	hook-pr-sync	APY-014	0	-	933	Dylan-cx2	codex
+1796750141	hook-status	-	0	-	131	Dylan-cx2	codex
+1796750142	board	-	0	-	1147	Dylan-cc	claude-code
+1796750142	next	-	0	-	160	Dylan-cx	codex
+1796750143	hook-pr-sync	APY-008	0	-	948	Dylan-cx	codex
+1796750143	hook-heartbeat	APY-008	0	-	1048	Dylan-cx	codex
+1796750143	hook-status	-	0	-	134	Dylan-cx	codex
+1796750143	hook-status	-	0	-	141	Dylan-cx	codex
+1796750146	board	-	0	-	995	Dylan-cx2	codex
+1796750147	hook-away	-	0	-	3205	Dylan-cc	claude-code
+1796750149	status	APY-010	0	-	172	Dylan-cx	codex
+1796750152	timeline	APY-010	0	-	2435	Dylan-cx	codex
+1796750156	board	-	0	-	1185	-	cursor
+1796750156	review	APY-010	3	conflict	1192	Dylan-cx	codex
+1796750162	board	-	0	-	1069	Dylan-cx	codex
+1796750162	status	APY-010	0	-	1161	Dylan-cx	codex
+1796750163	hook-inbox	-	0	-	959	Dylan-cx	codex
+1796750168	map	-	0	-	30	Dylan-cx	codex
+1796750169	status	APY-010	0	-	1129	Dylan-cx	codex
