@@ -1,7 +1,7 @@
 # worklog/WL-1796665134-Dylan-cc5-APY-013-hack.j1SnYG.md · APY-013
 
 ## Live summary
-- Done: q pytest test_cuenta exit 0; q vitest src/features/cuenta exit 0 (new stale-preview race test); q npm build exit 0; critic SHIP 92ba945 · no red: reject-fix: race test added after the fix in the same commit; frontend-only guard, task's original red already recorded in history · no red: reject-fix: race test added after the fix in the same commit; frontend-only guard, task's original red already recorded in history
+- Done: q uv run pytest -q app/tests/test_cuenta.py -> OK exit=0 .........  (51b14f6) · no red: reject-fix: same-loop test added with the fix in 51b14f6
 - Decision: dual paths like cargos.py
 - Why: reject #462 browser 404/405
 - Failing: none
@@ -70,3 +70,4 @@
 - 1796708424 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796722824 | Harness: claude-code | Model: claude-default
 - 1796708438 | REVIEW | Dylan-cx2 | review; reject; SHA 92ba945fa789e8ec175e711274cab45e6183d692; reviewer Dylan-cx2; cause timing (checks unknown) | Harness: codex | Model: codex-default
 - 1796710420 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796724820 | Harness: claude-code | Model: claude-default
+- 1796710785 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/27; evidence: q uv run pytest -q app/tests/test_cuenta.py -> OK exit=0 .........  (51b14f6) · no red: reject-fix: same-loop test added with the fix in 51b14f6; reviewer: - | Harness: claude-code | Model: claude-default
