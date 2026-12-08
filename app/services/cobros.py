@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from zoneinfo import ZoneInfo
 
-from sqlmodel import Session, select
+from sqlmodel import Session, select, update
 
 from app import db
 from app.schemas import CobroEstado, Metodo
@@ -179,6 +179,8 @@ PUSH_VALIDITY_S = 360 + 30
 # after a restart answers 409 instead of an empty QR or a second payable one.
 _qr_payloads: dict[str, str] = {}
 
+REISSUING = "reemitiendo:"  # pey_referencia prefix while one request creates the QR
+
 
 def forget_qr_payloads() -> None:
     _qr_payloads.clear()
@@ -223,6 +225,8 @@ def reissue_as_qr(
         return Reissued(cobro, qr)
     if cobro.metodo != Metodo.codi_push.value:
         raise CobroRefused(409, "solo un cobro CoDi push se puede reenviar como QR")
+    if (cobro.pey_referencia or "").startswith(REISSUING):
+        raise CobroRefused(409, "el QR se está generando; espera un momento")
     # Never two payable instruments for one share: pey must say the push can no longer be paid.
     try:
         push_estado = pey.get_charge(cobro.pey_referencia).estado
@@ -232,6 +236,21 @@ def reissue_as_qr(
         raise CobroRefused(409, "el cobro push ya se pagó")
     if push_estado not in (CobroEstado.EXPIRADO, CobroEstado.RECHAZADO) and not _push_expired(cobro):
         raise CobroRefused(409, "el cobro push sigue vigente; revisa tu app o espera a que venza")
+    # Claim the row before pey is called: a conditional UPDATE on the push reference lets exactly
+    # one concurrent request through (pey's QR creation has no idempotency key).
+    push_ref = cobro.pey_referencia
+    claimed = session.exec(
+        update(db.CobroT)
+        .where(
+            db.CobroT.id == cobro.id,
+            db.CobroT.metodo == Metodo.codi_push.value,
+            db.CobroT.pey_referencia == push_ref,
+        )
+        .values(pey_referencia=f"{REISSUING}{push_ref}")
+    )
+    session.commit()
+    if claimed.rowcount != 1:
+        raise CobroRefused(409, "el QR se está generando; espera un momento")
     try:
         charge = pey.create_charge(
             ChargeRequest(
@@ -241,9 +260,15 @@ def reissue_as_qr(
             )
         )
     except PeyUncertain:
-        raise CobroRefused(504, "pey no respondió; revisa antes de reintentar")
+        # pey may have created the QR: keep the claim so no second QR is made; staff resolves it.
+        raise CobroRefused(504, "pey no respondió; pídele al mesero que revise el cobro")
     except PeyError:
+        session.exec(
+            update(db.CobroT).where(db.CobroT.id == cobro.id).values(pey_referencia=push_ref)
+        )
+        session.commit()
         raise CobroRefused(502, "pey no pudo crear el QR")
+    session.refresh(cobro)
     session.add(
         db.MovimientoT(
             cobro_id=cobro.id, tipo="push_reemplazado_por_qr", monto=cobro.monto, actor="cliente"
