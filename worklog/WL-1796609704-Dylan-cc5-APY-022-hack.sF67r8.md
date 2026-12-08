@@ -40,3 +40,4 @@
 - 1796719190 | REVIEW | Dylan-cx | merge rechazado; Smoke red or product unverified: PRODUCT_FAIL: adapter exit=1 (log: /workspace/apunta_y_paga/.git/uak-out/gate-APY-022-smoke-1796719190.log) | Harness: codex | Model: codex-default
 - 1796719643 | REVIEW | Dylan-cc | heartbeat; lease until 1796734043 | Harness: claude-code | Model: claude-default
 - 1796719655 | REVIEW | Dylan-cc | merge rechazado; Smoke red or product unverified: PRODUCT_FAIL: adapter exit=1 (log: /workspace/apunta_y_paga/.git/worktrees/apy-022/uak-out/gate-APY-022-smoke-1796719655.log) | Harness: claude-code | Model: claude-default
+- 1796722967 | REVIEW | Dylan-cc | heartbeat; lease until 1796737367 | Harness: claude-code | Model: claude-default
