@@ -174,6 +174,15 @@ def _charge_one(pey: PeyPort, key: str, amount: int, phone: str) -> db.CobroT | 
 # the margin covers clock skew between us and the bank.
 PUSH_VALIDITY_S = 360 + 30
 
+# QR payloads by pey reference. pey hands back qrString only when the QR is created and the cobro
+# table has no column for it (app/db.py is outside APY-032), so it lives in this process: a retry
+# after a restart answers 409 instead of an empty QR or a second payable one.
+_qr_payloads: dict[str, str] = {}
+
+
+def forget_qr_payloads() -> None:
+    _qr_payloads.clear()
+
 
 def _push_expired(cobro: db.CobroT) -> bool:
     if cobro.enviado_en is None:
@@ -193,9 +202,9 @@ def reissue_as_qr(
 ) -> Reissued:
     """«No me llegó»: replace a CoDi push with a CoDi QR for the same share.
 
-    Only once pey reports the push EXPIRADO or RECHAZADO, so the bank can no longer pay it and
-    one share never has two payable instruments. The row keeps its idempotency key and gets the
-    QR reference. A second call returns the same QR, no new charge.
+    Only once the push can no longer be paid (validity passed without PAID, or pey reports it
+    EXPIRADO/RECHAZADO), so one share never has two payable instruments. The row keeps its idempotency key and gets the
+    QR reference. A second call returns the same QR, no new charge, or 409 if it is gone.
     """
     cobro = session.exec(
         select(db.CobroT).where(
@@ -207,11 +216,10 @@ def reissue_as_qr(
         raise CobroRefused(404, "no hay cobro para esta persona")
     if cobro.estado != "ENVIADO":
         raise CobroRefused(409, f"el cobro ya está {cobro.estado}")
-    if cobro.metodo == Metodo.codi_qr.value:  # already re-issued: same QR, no pey charge
-        try:
-            qr = pey.get_charge(cobro.pey_referencia).qr_url
-        except Exception:  # noqa: BLE001 - real client cannot look it up yet
-            qr = None
+    if cobro.metodo == Metodo.codi_qr.value:  # already re-issued: same QR, never a second charge
+        qr = _qr_payloads.get(cobro.pey_referencia)
+        if qr is None:  # pey returns qrString only at creation; a second QR could be paid too
+            raise CobroRefused(409, "el QR ya se emitió; pídele al mesero que te lo muestre")
         return Reissued(cobro, qr)
     if cobro.metodo != Metodo.codi_push.value:
         raise CobroRefused(409, "solo un cobro CoDi push se puede reenviar como QR")
@@ -243,6 +251,8 @@ def reissue_as_qr(
     )
     cobro.metodo = Metodo.codi_qr.value
     cobro.pey_referencia = charge.reference
+    if charge.qr_url:
+        _qr_payloads[charge.reference] = charge.qr_url
     cobro.enviado_en = datetime.now(UTC)
     session.add(cobro)
     session.commit()

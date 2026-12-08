@@ -33,6 +33,6 @@ Las referencias del Fake se reinician al reiniciar el proceso. Estos datos son s
 
 - Push aún vigente en pey: 409 «el cobro push sigue vigente», sin cobro nuevo (`test_reissue_refused_while_push_is_still_payable`).
 - `PeyClient.get_charge` consulta `GET /transaction/{transactionId}` (pey publica solo `PENDING` y `PAID`; el vencimiento es local, ver `docs/spikes/pey-codi.md`). Si pey no responde o no reconoce la referencia: 409, sin cobro nuevo. Push pagado: 409.
-- Una segunda llamada devuelve el mismo QR y no crea otro cobro en pey.
+- Una segunda llamada devuelve el mismo QR y no crea otro cobro en pey. pey entrega el `qrString` solo al crear el QR y la tabla de cobros no tiene columna para guardarlo, así que se guarda en memoria del proceso; tras reiniciar, el reintento responde 409 («pídele al mesero que te lo muestre») en vez de un QR vacío o un segundo QR pagable. Guardarlo en la base requiere una columna en `app/db.py`, fuera de esta tarea.
 - Un pago tardío con la referencia vieja no coincide con ningún cobro y no se registra.
 - 409 si el cobro ya no está `ENVIADO` o no es push; 404 si no hay cobro; 502/504 si pey falla al crear el QR (el push queda intacto).
