@@ -1,12 +1,13 @@
 # worklog/WL-1796737314-sebastian-2-APY-032-hack.gYUQg9.md · APY-032
 
 ## Live summary
-- Done: Claim created; implementation pending
+- Done: 2bac8ddc: uv run pytest -q app/tests/test_cobros.py all passed (4 new); docs/evidence/codi-charge.md non-empty; full app suite passed · red at 48bff30: E   assert 501 == 200
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
 - Commands: `uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md`
-- Next: Write its tests, see them fail (uak red APY-032), then implement until this passes: `uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md`
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/31; run .uak/bin/smoke
 
 ## History
 - 1796737314 | CLAIMED | sebastian-2 | claim; next: Write its tests, see them fail (uak red APY-032), then implement until this passes: `uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md`; lessons shown #2 | Harness: unknown | Model: unknown
+- 1796737456 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/31; evidence: 2bac8ddc: uv run pytest -q app/tests/test_cobros.py all passed (4 new); docs/evidence/codi-charge.md non-empty; full app suite passed · red at 48bff30: E   assert 501 == 200; reviewer: - | Harness: unknown | Model: unknown
