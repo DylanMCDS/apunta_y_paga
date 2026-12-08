@@ -7,6 +7,9 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from sqlmodel import Session, select
+from starlette.exceptions import HTTPException
+from starlette.responses import Response
+from starlette.types import Scope
 
 from app import db, routers
 from app.config import get_settings
@@ -21,7 +24,8 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         with Session(engine) as session:
             empty = session.exec(select(db.NegocioT.id)).first() is None
         if empty:
-            seed_database(engine)
+            # Fresh deploy (SQLite is ephemeral): also open the Mesa 4 demo bill so there is something to charge.
+            seed_database(engine, demo_session=True)
     yield
 
 
@@ -39,7 +43,24 @@ for module in pkgutil.iter_modules(routers.__path__):
     if router is not None:
         app.include_router(router)
 
+
+class SPAStaticFiles(StaticFiles):
+    """Client routes (/negocio, /cobrar, /l/<token>) get index.html; api/ and assets/ keep their 404."""
+
+    async def get_response(self, path: str, scope: Scope) -> Response:
+        try:
+            return await super().get_response(path, scope)
+        except HTTPException as exc:
+            if exc.status_code != 404 or path.split("/", 1)[0] in ("api", "assets"):
+                raise
+            return await super().get_response("index.html", scope)
+
+
+def mount_web(target: FastAPI, dist: Path) -> None:
+    target.mount("/", SPAStaticFiles(directory=dist, html=True), name="web")
+
+
 # The frontend build is mounted last: /api/* always wins over static files.
 WEB_DIST = Path(__file__).resolve().parent.parent / "web" / "dist"
 if WEB_DIST.is_dir():
-    app.mount("/", StaticFiles(directory=WEB_DIST, html=True), name="web")
+    mount_web(app, WEB_DIST)

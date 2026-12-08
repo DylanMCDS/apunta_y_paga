@@ -1,5 +1,155 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
-@theme {
-  --font-sans: ui-sans-serif, system-ui, sans-serif; /* placeholder: the design lock sets the faces */
+/*
+ * Apunta y Cobra · design tokens (APY-003, locked from Dylan's R3 pick).
+ * One system, two themes: claro = "Paper & ink" (R3 v1), oscuro = "Night ledger" (R3 v2).
+ * Only color tokens differ between themes. Type, space, radius and layout are shared.
+ * Theme: the OS (prefers-color-scheme) unless the toggle set [data-theme] on <html>.
+ */
+
+:root,
+[data-theme="claro"] {
+  color-scheme: light;
+  --bg: #f6f4ef; /* paper */
+  --surface: #ffffff;
+  --sunken: #eeebe4; /* the map stage */
+  --line: #e2ded4; /* hairlines */
+  --text: #1b1916; /* ink */
+  --text-2: #5c584f;
+  --accent: #7e14ff;
+  --accent-ink: #ffffff;
+  --accent-soft: #ede6ff;
+  --ok: #1d7a53;
+  --ok-ink: #ffffff;
+  --warn: #e9b145;
+  --warn-ink: #1b1916;
+  --bad: #b42318;
+  --bad-ink: #ffffff;
+  --st-libre: #dcd7cb;
+  --st-comiendo: #c9b6ff;
+  --st-cuenta: #e9b145;
+  --st-cobrando: #7e14ff;
+  --st-pagado: #1d7a53;
+  --wall: #cfc9bb;
+  --floor: #e9e5db;
+  --shadow: 0 1px 2px #1b19160f, 0 8px 24px #1b19160d;
+}
+
+[data-theme="oscuro"] {
+  color-scheme: dark;
+  --bg: #0e1014; /* night */
+  --surface: #161920;
+  --sunken: #0a0c0f;
+  --line: #262a33;
+  --text: #ecebe6;
+  --text-2: #a19e97;
+  --accent: #a77bff;
+  --accent-ink: #0e1014;
+  --accent-soft: #241c38;
+  --ok: #5ee3ad; /* mint = pagado */
+  --ok-ink: #0e1014;
+  --warn: #f1c04f;
+  --warn-ink: #0e1014;
+  --bad: #ff7b6c;
+  --bad-ink: #0e1014;
+  --st-libre: #2f343e;
+  --st-comiendo: #6e5aa8;
+  --st-cuenta: #f1c04f;
+  --st-cobrando: #a77bff;
+  --st-pagado: #5ee3ad;
+  --wall: #232731;
+  --floor: #13161c;
+  --shadow: 0 1px 2px #00000066, 0 8px 24px #00000059;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --bg: #0e1014;
+    --surface: #161920;
+    --sunken: #0a0c0f;
+    --line: #262a33;
+    --text: #ecebe6;
+    --text-2: #a19e97;
+    --accent: #a77bff;
+    --accent-ink: #0e1014;
+    --accent-soft: #241c38;
+    --ok: #5ee3ad;
+    --ok-ink: #0e1014;
+    --warn: #f1c04f;
+    --warn-ink: #0e1014;
+    --bad: #ff7b6c;
+    --bad-ink: #0e1014;
+    --st-libre: #2f343e;
+    --st-comiendo: #6e5aa8;
+    --st-cuenta: #f1c04f;
+    --st-cobrando: #a77bff;
+    --st-pagado: #5ee3ad;
+    --wall: #232731;
+    --floor: #13161c;
+    --shadow: 0 1px 2px #00000066, 0 8px 24px #00000059;
+  }
+}
+
+/* Tailwind utilities read the tokens: bg-bg, bg-surface, text-text-2, border-line, bg-accent… */
+@theme inline {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad: var(--bad);
+  --color-bad-ink: var(--bad-ink);
+  --shadow-card: var(--shadow);
+  /* type scale (px): 12 / 14 / 16 / 20 / 28 / 48 */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-2xl: 48px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tnum {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* "pidió la cuenta" blinks; it holds still under reduced motion */
+@keyframes aya-blink {
+  50% {
+    opacity: 0.45;
+  }
+}
+.aya-blink {
+  animation: aya-blink 1.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .aya-blink {
+    animation: none;
+  }
 }
