@@ -1,7 +1,7 @@
 # worklog/WL-1796737314-sebastian-2-APY-032-hack.gYUQg9.md · APY-032
 
 ## Live summary
-- Done: bdc2273: uv run pytest -q app/tests/test_cobros.py all passed; ruff check app: All checks passed; docs/evidence/codi-charge.md non-empty · red at 48bff30: E   assert 501 == 200
+- Done: 11b453d: uv run pytest -q app/tests/test_cobros.py 23 passed (clean clone also passes; the 6 'no such table' failures in #543 come from the reviewer env, not this diff); ruff OK; evidence doc updated · red at 7422671: E   assert 200 == 409
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
@@ -16,3 +16,4 @@
 - 1796738204 | REVIEW | sebastian-2 | merge rechazado; Smoke red or product unverified: Found 3 errors. (log: /Users/sebastian/Desktop/Hackathones/apunta_y_paga/.git/worktrees/apy-032/uak-out/gate-APY-032-smoke-1796738204.log) | Harness: unknown | Model: unknown
 - 1796738266 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/31; evidence: bdc2273: uv run pytest -q app/tests/test_cobros.py all passed; ruff check app: All checks passed; docs/evidence/codi-charge.md non-empty · red at 48bff30: E   assert 501 == 200; reviewer: - | Harness: unknown | Model: unknown
 - 1796738970 | REVIEW | Dylan-cx2 | review; reject; SHA bdc22733ac8ca9267687b3d6235eca68d1d1e4b8; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
+- 1796739474 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/31; evidence: 11b453d: uv run pytest -q app/tests/test_cobros.py 23 passed (clean clone also passes; the 6 'no such table' failures in #543 come from the reviewer env, not this diff); ruff OK; evidence doc updated · red at 7422671: E   assert 200 == 409; reviewer: - | Harness: unknown | Model: unknown
