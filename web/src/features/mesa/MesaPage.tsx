@@ -296,15 +296,19 @@ function Menu({ sesionId }: { sesionId: number | null }) {
 }
 
 const ESTADO_COBRO: Record<string, string> = {
-  CREADO: "Enviado a tu celular: apruébalo en tu app del banco.",
-  PENDIENTE: "Enviado a tu celular: apruébalo en tu app del banco.",
   PAGADO: "Pagado. ¡Gracias!",
   FALLIDO: "No se pudo cobrar. Avisa al mesero para reintentar.",
+  RECHAZADO: "El banco rechazó el pago. Avisa al mesero para reintentar.",
+  ERROR: "No se pudo cobrar. Avisa al mesero para reintentar.",
+  EXPIRADO: "El cobro expiró. Avisa al mesero para generar otro.",
+  CANCELADO: "El cobro se canceló. Avisa al mesero si aún quieres pagar.",
 };
 
+const COBRO_ABIERTO = ["CREADO", "ENVIADO", "PENDIENTE"];
+
 function textoCobro(cobro: Cobro): string {
-  const abierto = cobro.estado === "CREADO" || cobro.estado === "PENDIENTE";
-  if (abierto && cobro.metodo !== "codi_push") {
+  if (COBRO_ABIERTO.includes(cobro.estado)) {
+    if (cobro.metodo === "codi_push") return "Enviado a tu celular: apruébalo en tu app del banco.";
     return "Pídele al mesero tu código QR, enlace de pago o cobro en efectivo: aquí verás cuando quede pagado.";
   }
   return ESTADO_COBRO[cobro.estado] ?? `Estado del cobro: ${cobro.estado}.`;

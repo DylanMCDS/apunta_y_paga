@@ -107,3 +107,18 @@ test.each(["codi_qr", "link", "efectivo"])("Pagar with a %s charge does not clai
   expect(screen.queryByText(/apruébalo en tu app del banco/i)).toBeNull();
   expect(screen.getByText(/pídele al mesero/i)).toBeInTheDocument();
 });
+
+test.each([
+  ["codi_push", /apruébalo en tu app del banco/i],
+  ["codi_qr", /pídele al mesero/i],
+  ["link", /pídele al mesero/i],
+  ["efectivo", /pídele al mesero/i],
+])("Pagar with an ENVIADO %s charge shows the payment instruction, not the raw state", async (metodo, texto) => {
+  const cobro = { monto_cents: 5000, estado: "ENVIADO", metodo };
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ ...base, estado: "COBRANDO", participante_id: 7, cuenta: { lineas: [], subtotal_cents: 10000 }, cobro })));
+  render(<MesaPage params={{ token: "mesa-cuatro" }} />);
+
+  fireEvent.click(await screen.findByRole("tab", { name: "Pagar" }));
+  expect(screen.getByText(texto)).toBeInTheDocument();
+  expect(screen.queryByText(/Estado del cobro/i)).toBeNull();
+});
