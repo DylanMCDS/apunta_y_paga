@@ -110,6 +110,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -3437,3 +3438,37 @@
 1796737977	review	APY-033	0	-	4284	Dylan-cx	codex
 1796737979	hook-inbox	-	0	-	1118	Dylan-cx	codex
 1796737979	next	-	0	-	175	Dylan-cx	codex
+1796738835	board	-	0	-	1537	-	cursor
+1796738836	digest	-	0	-	1720	Dylan	cursor
+1796738839	dash	-	0	-	3046	-	cursor
+1796738903	pace	-	0	-	52	-	cursor
+1796738904	board	-	0	-	1317	-	cursor
+1796738905	board	-	1	-	1393	-	cursor
+1796738905	pace	-	0	-	38	Dylan-cx	codex
+1796738905	pace	-	0	-	78	Dylan-cx2	codex
+1796738906	next	-	0	-	1340	Dylan-cx	codex
+1796738906	next	-	0	-	1338	Dylan-cx2	codex
+1796738911	hook-next	-	0	-	1196	Dylan-cx2	codex
+1796738911	hook-next	-	0	-	1199	Dylan-cx	codex
+1796738912	hook-inbox	-	0	-	1135	Dylan-cx2	codex
+1796738912	next	-	0	-	147	Dylan-cx2	codex
+1796738913	hook-inbox	-	0	-	1056	Dylan-cx	codex
+1796738913	next	-	0	-	138	Dylan-cx	codex
+1796738913	hook-pr-sync	APY-014	0	-	1013	Dylan-cx2	codex
+1796738913	hook-status	-	0	-	131	Dylan-cx2	codex
+1796738916	status	APY-010	0	-	123	Dylan-cx	codex
+1796738918	status	APY-032	0	-	164	Dylan-cx2	codex
+1796738919	timeline	APY-010	0	-	2408	Dylan-cx	codex
+1796738919	board	-	0	-	1072	Dylan-cx2	codex
+1796738920	timeline	APY-032	0	-	2109	Dylan-cx2	codex
+1796738924	review	APY-010	3	conflict	1041	Dylan-cx	codex
+1796738924	status	APY-010	0	-	1067	Dylan-cx	codex
+1796738924	status	APY-032	0	-	1170	Dylan-cx	codex
+1796738926	timeline	APY-032	0	-	2013	Dylan-cx	codex
+1796738927	review	APY-032	0	-	4061	Dylan-cx2	codex
+1796738930	status	APY-032	0	-	1050	Dylan-cx2	codex
+1796738931	status	APY-032	0	-	168	Dylan-cx	codex
+1796738931	status	APY-032	0	-	188	Dylan-cx2	codex
+1796738936	decision	APY-010	3	no-claim	1269	Dylan-cx	codex
+1796738938	hook-inbox	-	0	-	1109	Dylan-cx	codex
+1796738938	board	-	0	-	995	-	cursor
