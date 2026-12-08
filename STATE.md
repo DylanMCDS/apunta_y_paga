@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796737223
+Updated: 1796737240
 AVAILABLE: -
 CLAIMED: -
 BLOCKED: APY-020 
@@ -16,11 +16,11 @@ APY-022 | REVIEW | Dylan-cc | until 1796749923
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796708522 | APY-008 | Cerrar sin esperar: no hay revisión ni merge elegible ahora. | Why: APY-010 acaba de aprobarse y su dueño tiene la ventana de merge. APY-020 depende de A
 - 1796711401 | APY-020 | file sqlite via DATABASE_URL, real routers, Fake pey and WhatsApp | Why: real DB engine per criteria
 - 1796712650 | APY-022 | reconcile documented as not wired on prod pey | Why: get_charge raises NotImplementedError
 - 1796713436 | APY-022 | remote feat/apy-022 has newer devmoraless docs commits (ce98419) covering same files; my push rejected non-ff and git merge needs permission approval | Why
 - 1796715814 | deadline lease/APY-020/1796715137 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1796737240 | APY-032 | follow-up of APY-015 by sebastian-2: Re-issue a participant share as CoDi QR when the push was not received, marking the push superseded so it cannot be pa
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

@@ -119,3 +119,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Acceptance:**
   - Catalog total uses the type scale (28/48): text-3xl/lg:text-4xl are off-scale and push the app to 8 type sizes, failing the repo design-lint gate
 - **Verify:** `uv run pytest -q app/tests/test_cargos.py && npm --prefix web test -- src/features/catalogo && npm --prefix web run build`
+
+## APY-032 · Re-issue a participant share as CoDi QR when the push was not received, marking the push superseded so it cannot be paid twice (follow-up of APY-015)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** APY-015
+- **Follow-up of:** APY-015
+- **Paths:** app/routers/cobros.py, app/services/cobros.py, app/services/pey/client.py, app/tests/test_cobros.py, docs/evidence/codi-charge.md
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - Re-issue a participant share as CoDi QR when the push was not received, marking the push superseded so it cannot be paid twice
+- **Verify:** `uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md`
