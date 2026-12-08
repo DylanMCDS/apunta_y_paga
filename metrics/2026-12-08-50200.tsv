@@ -151,6 +151,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -4565,3 +4566,31 @@
 1796756463	status	-	0	-	1980	Dylan-cx2	codex
 1796756464	status	APY-010	0	-	150	Dylan-cx	codex
 1796756464	board	-	0	-	962	Dylan-cx	codex
+1796756467	status	APY-010	0	-	213	Dylan-cx	codex
+1796756470	bb	-	0	-	3257	Dylan-cx2	codex
+1796756472	hook-inbox	-	0	-	1107	Dylan-cx2	codex
+1796756472	hook-inbox	-	0	-	1137	Dylan-cx	codex
+1796757013	board	-	0	-	1116	-	cursor
+1796757014	digest	-	0	-	1139	Dylan	cursor
+1796757016	dash	-	0	-	1897	-	cursor
+1796757016	pace	-	0	-	43	-	cursor
+1796757018	board	-	0	-	1040	-	cursor
+1796757019	board	-	0	-	1208	-	cursor
+1796757019	board	-	0	-	1195	-	cursor
+1796757019	pace	-	0	-	39	Dylan-cx2	codex
+1796757019	pace	-	0	-	41	Dylan-cx	codex
+1796757020	next	-	0	-	1259	Dylan-cx	codex
+1796757021	next	-	0	-	1731	Dylan-cx2	codex
+1796757025	hook-next	-	0	-	184	Dylan-cx	codex
+1796757026	hook-inbox	-	0	-	1111	Dylan-cx	codex
+1796757028	next	-	0	-	234	Dylan-cx	codex
+1796757028	next	-	0	-	235	Dylan-cx2	codex
+1796757030	board	-	0	-	1269	-	cursor
+1796757031	status	APY-010	0	-	151	Dylan-cx	codex
+1796757032	board	-	0	-	879	Dylan-cx2	codex
+1796757033	timeline	APY-010	0	-	2237	Dylan-cx	codex
+1796757039	review	APY-010	3	conflict	1089	Dylan-cx	codex
+1796757043	board	-	0	-	956	Dylan-cx	codex
+1796757043	status	APY-010	0	-	1207	Dylan-cx	codex
+1796757052	inbox	-	0	-	885	Dylan-cx	codex
+1796757100	wait	-	4	-	60308	Dylan-cx2	codex
