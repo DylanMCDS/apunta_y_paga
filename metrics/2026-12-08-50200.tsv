@@ -44,6 +44,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -1392,3 +1393,49 @@
 1796706271	review	APY-013	0	-	4896	Dylan-cx2	codex
 1796706273	hook-inbox	-	0	-	1021	Dylan-cx2	codex
 1796706274	status	APY-013	0	-	985	Dylan-cx2	codex
+1796706282	hook-inbox	-	0	-	1045	Dylan-cx	codex
+1796706282	bb	-	0	-	2954	Dylan-cx2	codex
+1796706291	status	APY-013	0	-	1120	Dylan-cx2	codex
+1796706293	status	APY-013	0	-	1046	Dylan-cx2	codex
+1796706300	hook-inbox	-	0	-	1023	Dylan-cx2	codex
+1796706304	hook-inbox	-	0	-	1060	Dylan-cx	codex
+1796706306	map	-	0	-	18	Dylan-cx2	codex
+1796706314	review	APY-010	0	-	5121	Dylan-cx	codex
+1796706317	review	APY-013	3	review-locked	2937	Dylan-cx	codex
+1796706319	status	APY-013	0	-	1193	Dylan-cx2	codex
+1796706320	hook-inbox	-	0	-	1027	Dylan-cx2	codex
+1796706326	learn	APY-010	0	-	2734	Dylan-cx	codex
+1796706329	msg	-	0	-	2936	Dylan-cx	codex
+1796706332	inbox	-	0	-	3761	Dylan-cx	codex
+1796706333	next	-	0	-	147	Dylan-cx	codex
+1796706477	board	-	0	-	1332	-	cursor
+1796706479	digest	-	0	-	1279	Dylan	cursor
+1796706485	digest	-	2	invalid-option	257	-	cursor
+1796706490	inbox	-	0	-	1063	Dylan	cursor
+1796706491	pace	-	0	-	47	-	cursor
+1796706491	status	APY-010	0	-	1458	-	cursor
+1796706491	status	APY-013	0	-	164	-	cursor
+1796706494	hook-inbox	-	0	-	1051	Dylan-cx	codex
+1796706498	inbox	-	0	-	1071	Dylan	cursor
+1796706500	inbox	-	0	-	1043	Dylan	cursor
+1796706504	digest	-	0	-	1089	Dylan	cursor
+1796706507	timeline	APY-010	0	-	3179	-	cursor
+1796706509	timeline	APY-013	0	-	2129	-	cursor
+1796706512	digest	-	0	-	1202	Dylan	cursor
+1796706515	timeline	APY-010	0	-	2119	-	cursor
+1796706538	board	-	0	-	1072	-	cursor
+1796706551	next	-	0	-	1179	Dylan-cc5	cursor
+1796706552	next	-	0	-	160	Dylan-cc	cursor
+1796706558	board	-	0	-	905	-	cursor
+1796706559	inbox	-	0	-	1059	Dylan-cc5	cursor
+1796706570	pace	-	0	-	33	-	cursor
+1796706576	status	APY-020	0	-	1276	-	cursor
+1796706611	pace	-	0	-	27	-	cursor
+1796706612	board	-	0	-	887	-	cursor
+1796706631	status	APY-010	0	-	1309	Dylan	cursor
+1796706631	status	APY-013	0	-	158	Dylan	cursor
+1796706642	msg	-	0	-	3015	Dylan	cursor
+1796706731	pace	-	0	-	29	-	cursor
+1796706733	board	-	0	-	1060	-	cursor
+1796706733	pace	-	0	-	31	Dylan-cc5	claude-code
+1796706734	next	-	0	-	1284	Dylan-cc5	claude-code
