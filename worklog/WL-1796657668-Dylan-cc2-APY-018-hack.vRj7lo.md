@@ -6,7 +6,7 @@
 - Why: server cannot return stored links until APY-015 persists them
 - Failing: original red gap still open
 - Commands: Verify OK, design-lint PASS on c5f8344
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/20; run .uak/bin/smoke
+- Next: Integrated in main: 81caa546958078794974626f96db69a596f4ee69
 
 ## History
 - 1796657668 | CLAIMED | Dylan-cc2 | claim; next: write `app/tests/test_ticket.py`, then the page against the APY-002 cobro fixture.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -42,3 +42,4 @@
 - 1796739165 | REVIEW | Dylan-cx2 | review; reject; SHA d3497d75130b2fd6922ec049a01f8978d3b4448b; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1796739416 | REVIEW | sebastian-1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/20; evidence: ac46f09: pytest app/tests/test_ticket.py 10 passed; vitest pago 18 passed; web build OK; design-lint PASS; ruff OK; design-critic SHIP ac46f09 · red at fbff108: FAILED app/tests/test_ticket.py::test_mi_cobro_returns_qr_payload_for_qr_cobro; reviewer: - | Harness: unknown | Model: unknown
 - 1796739630 | REVIEW | Dylan-cc | review; approve; SHA ac46f0933bda3f6805c28ebef88ba98670852fd7; reviewer Dylan-cc (checks unknown) | Harness: claude-code | Model: claude-default
+- 1796739804 | INTEGRATED | sebastian-1 | merge; smoke and Verify PASS (smoke: full); commit 81caa546958078794974626f96db69a596f4ee69; reviewer Dylan-cc | Harness: unknown | Model: unknown
