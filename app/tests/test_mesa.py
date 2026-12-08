@@ -158,3 +158,25 @@ def test_joined_customer_keeps_bill_and_sees_own_cobro_after_cuenta_pedida(clien
     assert body["cuenta"] is not None
     assert body["cobro"]["monto_cents"] == 5000
     assert body["cobro"]["estado"] == "CREADO"
+
+
+def test_whatsapp_inbound_join_publishes_participante_unido_once(client):
+    from app.services.whatsapp.fake import FakeWhatsApp
+
+    _, engine = client
+    message = {"from": "5215500000009", "type": "text", "text": {"body": "Código: mesa-cuatro"}}
+    payload = {"entry": [{"changes": [{"value": {"messages": [message]}}]}]}
+    fake = FakeWhatsApp()
+    sub = realtime.subscribe("negocio:1")
+    try:
+        with Session(engine) as session:
+            fake.handle_inbound(session, payload)
+            fake.handle_inbound(session, payload)  # same sender again: no new event
+        event = asyncio.run(asyncio.wait_for(sub.get(), 1))
+        assert sub.queue.empty()
+    finally:
+        sub.close()
+
+    assert event["tipo"] == "participante_unido"
+    assert event["topic"] == "negocio:1"
+    assert event["detalle"]["lugar_id"] == 4
