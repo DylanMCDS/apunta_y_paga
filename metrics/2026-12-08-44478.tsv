@@ -1,4 +1,5 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796679048	followup	APY-026	0	-	4000	sebastian-2	claude-code
 1796679056	followup	APY-015	0	-	8000	sebastian-1	claude-code
 1796679064	status	APY-028	0	-	4000	sebastian-2	claude-code
@@ -23,3 +24,27 @@
 1796679213	msg	-	0	-	13000	sebastian-1	claude-code
 1796679236	done	APY-029	0	-	8000	sebastian-1	claude-code
 1796679283	done	APY-028	0	-	9000	sebastian-2	claude-code
+1796702906	status	-	0	-	3000	-	claude-code
+1796702909	inbox	-	0	-	1000	sebastian-1	claude-code
+1796702910	inbox	-	0	-	2000	sebastian-2	claude-code
+1796703594
+1796702917	status	APY-021	1	-	0	-	claude-code
+1796703594
+1796702918	status	APY-027	1	-	0	-	claude-code
+1796703594
+1796702918	status	APY-028	1	-	1000	-	claude-code
+1796703594
+1796702919	status	APY-029	1	-	1000	-	claude-code
+1796703594
+1796702920	status	APY-011	1	-	0	-	claude-code
+1796703594
+1796702921	status	APY-030	1	-	1000	-	claude-code
+1796702921	status	APY-018	0	-	1000	-	claude-code
+1796702922	inbox	-	0	-	1000	sebastian-1	claude-code
+1796702948	heartbeat	APY-018	0	-	3000	sebastian-1	claude-code
+1796702952	done	APY-018	3	critic-stale	4000	sebastian-1	claude-code
+1796702966	next	-	0	-	2000	sebastian-2	claude-code
+1796702971	inbox	-	0	-	5000	sebastian-1	claude-code
+1796702977	inbox	-	0	-	6000	sebastian-2	claude-code
+1796703035	done	APY-018	0	-	10000	sebastian-1	claude-code
+1796703096	wait	APY-018	4	-	541000	sebastian-1	claude-code
