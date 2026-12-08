@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796761900
+Updated: 1796761932
 AVAILABLE: -
 CLAIMED: -
 BLOCKED: APY-020 
@@ -14,11 +14,11 @@ APY-020 | BLOCKED | Dylan-cc5 | until 1796715137 (EXPIRED: release --expired --r
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796715814 | deadline lease/APY-020/1796715137 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1796737240 | APY-032 | follow-up of APY-015 by sebastian-2: Re-issue a participant share as CoDi QR when the push was not received, marking the push superseded so it cannot be pa
 - 1796737664 | APY-033 | follow-up of APY-013 by sebastian-2: Cuenta hero totals text-4xl -> text-2xl: main breaks design-lint (7 type sizes) and blocks every merge | Why: same Pat
 - 1796738593 | deadline decision/APY-018-1796737201/1796738101 | REVERSIBLE_AND_LOG | Option: narrow: push not received shows instructions + Reintentar (waiter resends); QR/link fa
 - 1796738815 | plan --amend | Sebastian/Sebastian | amended: APY-018 | Why: scope or criteria fixed before review
+- 1796761932 | plan | Dylan/Dylan | tasks added: APY-034 APY-035 APY-036 APY-037 APY-038 APY-039 APY-040 APY-041 APY-042 APY-043 APY-044 APY-045 APY-046 APY-047 APY-048 APY-049 APY
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
