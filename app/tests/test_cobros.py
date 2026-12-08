@@ -336,9 +336,15 @@ def reissue(participante_id, sesion=1):
     return TestClient(app).post(f"/sesiones/{sesion}/cobros/{participante_id}/qr")
 
 
+def expire_push(fake, participante_id=1, sesion=1, estado="EXPIRADO"):
+    """pey reports the push as no longer payable (expired or rejected at the bank)."""
+    fake.charges[f"sesion-{sesion}-participante-{participante_id}"].estado = estado
+
+
 def test_reissue_push_as_qr_returns_qr_and_replaces_push_reference(env):
-    engine, _fake = env
+    engine, fake = env
     assert cobrar().status_code == 200
+    expire_push(fake)
     push_ref = next(c.pey_referencia for c in rows(engine)[0] if c.participante_id == 1)
     r = reissue(1)
     assert r.status_code == 200
@@ -356,8 +362,9 @@ def test_reissue_push_as_qr_returns_qr_and_replaces_push_reference(env):
 
 
 def test_late_push_payment_after_reissue_is_not_recorded_twice(env):
-    engine, _fake = env
+    engine, fake = env
     assert cobrar().status_code == 200
+    expire_push(fake)
     push_ref = next(c.pey_referencia for c in rows(engine)[0] if c.participante_id == 1)
     assert reissue(1).status_code == 200
     from app.services import ledger
@@ -375,6 +382,7 @@ def test_late_push_payment_after_reissue_is_not_recorded_twice(env):
 def test_reissue_twice_does_not_create_a_second_qr_charge(env):
     _engine, fake = env
     assert cobrar().status_code == 200
+    expire_push(fake)
     first = reissue(1).json()
     second = reissue(1)
     assert second.status_code == 200
@@ -394,4 +402,32 @@ def test_reissue_refused_when_paid_or_missing(env):
         s.commit()
     assert reissue(1).status_code == 409
     assert reissue(99).status_code == 404
+    assert len(fake.charges) == 2
+
+
+def test_reissue_refused_while_push_is_still_payable(env):
+    engine, fake = env
+    assert cobrar().status_code == 200
+    r = reissue(1)  # pey still reports the push ENVIADO: a QR now could be paid on top of it
+    assert r.status_code == 409
+    assert len(fake.charges) == 2
+    assert all(c.metodo == "codi_push" for c in rows(engine)[0])
+
+
+def test_reissue_allowed_after_bank_rejected_the_push(env):
+    _engine, fake = env
+    assert cobrar().status_code == 200
+    expire_push(fake, estado="RECHAZADO")
+    assert reissue(1).status_code == 200
+
+
+def test_reissue_refused_when_pey_cannot_confirm_push_state(env):
+    _engine, fake = env
+    assert cobrar().status_code == 200
+
+    def boom(reference):
+        raise NotImplementedError
+
+    fake.get_charge = boom
+    assert reissue(1).status_code == 409
     assert len(fake.charges) == 2
