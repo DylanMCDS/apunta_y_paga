@@ -67,3 +67,19 @@ def cobrar(
         fallidos=result.fallidos,
         demo_data=isinstance(pey, FakePey),
     )
+
+
+class ReissueResponse(BaseModel):
+    cobro: Cobro
+    qr_url: str | None = None
+    demo_data: bool = False
+
+
+@router.post("/sesiones/{sesion_id}/cobros/{participante_id}/qr")
+def reissue_as_qr(
+    sesion_id: int,
+    participante_id: int,
+    session: Annotated[Session, Depends(get_session)],
+    pey: Annotated[object, Depends(get_pey)],
+) -> ReissueResponse:
+    raise HTTPException(status_code=501, detail="not yet")  # APY-032 stub

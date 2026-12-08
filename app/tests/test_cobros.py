@@ -327,3 +327,71 @@ def test_demo_fake_charge_is_paid_by_signed_webhook(demo_env, monkeypatch):
     cs, _ = rows(demo_env)
     estados = {c.pey_referencia: c.estado for c in cs}
     assert estados == {"fake-1": "PAGADO", "fake-2": "ENVIADO"}
+
+
+# APY-032: «No me llegó» on a CoDi push re-issues that share as a CoDi QR.
+
+
+def reissue(participante_id, sesion=1):
+    return TestClient(app).post(f"/sesiones/{sesion}/cobros/{participante_id}/qr")
+
+
+def test_reissue_push_as_qr_returns_qr_and_replaces_push_reference(env):
+    engine, fake = env
+    assert cobrar().status_code == 200
+    push_ref = next(c.pey_referencia for c in rows(engine)[0] if c.participante_id == 1)
+    r = reissue(1)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["cobro"]["metodo"] == "codi_qr" and body["cobro"]["estado"] == "ENVIADO"
+    assert body["cobro"]["monto"] == 10120
+    assert body["qr_url"] and body["demo_data"] is True
+    cs, _ = rows(engine)
+    mine = next(c for c in cs if c.participante_id == 1)
+    assert mine.metodo == "codi_qr" and mine.pey_referencia != push_ref
+    assert len(cs) == 2  # replaced in place: still one cobro per person
+    with Session(engine) as s:
+        tipos = [m.tipo for m in s.exec(select(db.MovimientoT)).all()]
+    assert tipos == ["push_reemplazado_por_qr"]
+
+
+def test_late_push_payment_after_reissue_is_not_recorded_twice(env):
+    engine, fake = env
+    assert cobrar().status_code == 200
+    push_ref = next(c.pey_referencia for c in rows(engine)[0] if c.participante_id == 1)
+    assert reissue(1).status_code == 200
+    from app.services import ledger
+    from app.services.pey.webhook import Payment
+
+    with Session(engine) as s:
+        events = ledger.apply_payment(
+            s, 1, Payment(referencia=push_ref, amount_cents=10120)
+        )
+        s.commit()
+    assert events is None
+    assert all(c.estado == "ENVIADO" for c in rows(engine)[0])
+
+
+def test_reissue_twice_does_not_create_a_second_qr_charge(env):
+    engine, fake = env
+    assert cobrar().status_code == 200
+    first = reissue(1).json()
+    second = reissue(1)
+    assert second.status_code == 200
+    assert second.json()["cobro"]["pey_referencia"] == first["cobro"]["pey_referencia"]
+    assert second.json()["qr_url"] == first["qr_url"]
+    assert len(fake.charges) == 3  # 2 pushes + 1 QR
+
+
+def test_reissue_refused_when_paid_or_missing(env):
+    engine, fake = env
+    assert reissue(1).status_code == 404  # nothing charged yet
+    assert cobrar().status_code == 200
+    with Session(engine) as s:
+        c = s.exec(select(db.CobroT).where(db.CobroT.participante_id == 1)).one()
+        c.estado = "PAGADO"
+        s.add(c)
+        s.commit()
+    assert reissue(1).status_code == 409
+    assert reissue(99).status_code == 404
+    assert len(fake.charges) == 2
