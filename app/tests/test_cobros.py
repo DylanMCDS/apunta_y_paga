@@ -337,7 +337,7 @@ def reissue(participante_id, sesion=1):
 
 
 def test_reissue_push_as_qr_returns_qr_and_replaces_push_reference(env):
-    engine, fake = env
+    engine, _fake = env
     assert cobrar().status_code == 200
     push_ref = next(c.pey_referencia for c in rows(engine)[0] if c.participante_id == 1)
     r = reissue(1)
@@ -356,7 +356,7 @@ def test_reissue_push_as_qr_returns_qr_and_replaces_push_reference(env):
 
 
 def test_late_push_payment_after_reissue_is_not_recorded_twice(env):
-    engine, fake = env
+    engine, _fake = env
     assert cobrar().status_code == 200
     push_ref = next(c.pey_referencia for c in rows(engine)[0] if c.participante_id == 1)
     assert reissue(1).status_code == 200
@@ -373,7 +373,7 @@ def test_late_push_payment_after_reissue_is_not_recorded_twice(env):
 
 
 def test_reissue_twice_does_not_create_a_second_qr_charge(env):
-    engine, fake = env
+    _engine, fake = env
     assert cobrar().status_code == 200
     first = reissue(1).json()
     second = reissue(1)
