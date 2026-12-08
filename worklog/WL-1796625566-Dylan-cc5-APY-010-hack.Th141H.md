@@ -1,12 +1,12 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: MesaPage tabs Cuenta/Dividir/Menú/Pagar; critic SHIP; done at 9efdf9b
+- Done: uv run pytest -q app/tests/test_mesa.py exit 0 (7 passed); npm --prefix web test -- src/features/mesa exit 0; npm --prefix web run build exit 0; critic SHIP 4b7dfb7 · red at ccfe1b9: E   assert 404 == 200 · red at ccfe1b9: E   assert 404 == 200
 - Decision: frontend-only; pay tab explains CoDi charge (no customer pay endpoint)
 - Why: reject #379 Acceptance wants split/pay/menu
 - Failing: test_whatsapp cloud-adapter test fails locally on env vars (APY-023, not Verify)
 - Commands: uv run pytest -q app/tests/test_mesa.py; npm --prefix web test -- src/features/mesa; npm --prefix web run build
-- Next: wait for review of 9efdf9b; fix on reject
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/16; run .uak/bin/smoke
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -84,3 +84,4 @@
 - 1796688239 | REVIEW | Dylan-cx2 | review; reject; SHA 9efdf9b1012efc23d6a47750a3321dd12112e55c; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1796688869 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796703269 | Harness: claude-code | Model: claude-default
 - 1796698082 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796712482 | Harness: claude-code | Model: claude-default
+- 1796698092 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: uv run pytest -q app/tests/test_mesa.py exit 0 (7 passed); npm --prefix web test -- src/features/mesa exit 0; npm --prefix web run build exit 0; critic SHIP 4b7dfb7 · red at ccfe1b9: E   assert 404 == 200 · red at ccfe1b9: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
