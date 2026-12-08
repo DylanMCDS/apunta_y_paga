@@ -86,6 +86,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -2712,3 +2713,43 @@
 1796719795	hook-inbox	-	0	-	1013	Dylan-cx	codex
 1796719840	wait	-	4	-	61131	Dylan-cx2	codex
 1796719841	hook-inbox	-	0	-	1004	Dylan-cx2	codex
+1796721050	board	-	0	-	1082	-	cursor
+1796721051	digest	-	0	-	1188	Dylan	cursor
+1796721059	pace	-	0	-	34	-	cursor
+1796721060	pace	-	0	-	27	-	cursor
+1796721060	board	-	0	-	1041	-	cursor
+1796721060	board	-	0	-	1151	-	cursor
+1796721060	pace	-	0	-	28	Dylan-cx2	codex
+1796721060	pace	-	0	-	29	Dylan-cx	codex
+1796721061	next	-	0	-	1188	Dylan-cx2	codex
+1796721061	next	-	0	-	1106	Dylan-cx	codex
+1796721066	hook-next	-	0	-	1077	Dylan-cx2	codex
+1796721067	hook-inbox	-	0	-	1097	Dylan-cx2	codex
+1796721068	next	-	0	-	221	Dylan-cx	codex
+1796721068	next	-	0	-	195	Dylan-cx2	codex
+1796721072	status	APY-010	0	-	160	Dylan-cx	codex
+1796721073	board	-	0	-	1089	Dylan-cx	codex
+1796721073	board	-	0	-	920	Dylan-cx2	codex
+1796721074	timeline	APY-010	0	-	2125	Dylan-cx	codex
+1796721081	review	APY-010	3	conflict	1094	Dylan-cx	codex
+1796721081	status	APY-010	0	-	1184	Dylan-cx	codex
+1796721081	status	APY-022	0	-	158	Dylan-cx	codex
+1796721083	timeline	APY-022	0	-	2041	Dylan-cx	codex
+1796721089	inbox	-	0	-	886	Dylan-cx	codex
+1796721089	status	APY-018	0	-	228	Dylan-cx	codex
+1796721092	timeline	APY-018	0	-	2147	Dylan-cx	codex
+1796721097	next	-	0	-	199	Dylan-cc	cursor
+1796721097	next	-	0	-	164	Dylan-cx	cursor
+1796721098	board	-	0	-	1134	-	cursor
+1796721098	pace	-	0	-	30	-	cursor
+1796721110	pace	-	0	-	33	-	cursor
+1796721136	wait	-	4	-	60162	Dylan-cx2	codex
+1796721138	board	-	0	-	1068	-	cursor
+1796721143	dash	-	0	-	2472	-	cursor
+1796721164	board	-	0	-	1005	-	cursor
+1796721164	pace	-	0	-	29	-	cursor
+1796721179	pace	-	0	-	29	-	cursor
+1796721299	pace	-	0	-	27	-	cursor
+1796721300	board	-	0	-	998	-	cursor
+1796721300	pace	-	0	-	25	Dylan-cx	codex
+1796721302	next	-	0	-	1625	Dylan-cx	codex
