@@ -6,7 +6,7 @@
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
 - Commands: `uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md`
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/31; run .uak/bin/smoke
+- Next: Integrated in main: 331aa8bade90e0d4f158a4aba0af541e5c55dea6
 
 ## History
 - 1796737314 | CLAIMED | sebastian-2 | claim; next: Write its tests, see them fail (uak red APY-032), then implement until this passes: `uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md`; lessons shown #2 | Harness: unknown | Model: unknown
@@ -24,3 +24,4 @@
 - 1796750953 | REVIEW | Dylan-cx2 | review; reject; SHA 0f90bba1e3a62c8542d0bcf8482cdc7f9e2361a1; reviewer Dylan-cx2; cause timing (checks unknown) | Harness: codex | Model: codex-default
 - 1796751310 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/31; evidence: a14d7698: uv run pytest -q app/tests/test_cobros.py 28 passed; full app suite passed; ruff OK · red at c9a2328: E   assert 200 == 409; reviewer: - | Harness: unknown | Model: unknown
 - 1796752626 | REVIEW | Dylan-cc | review; approve; SHA a14d7698988714bb6daeeaeb6ed391d4000e63f1; reviewer Dylan-cc (checks unknown) | Harness: claude-code | Model: claude-default
+- 1796754000 | INTEGRATED | Dylan-cx | merge; smoke and Verify PASS (smoke: full); commit 331aa8bade90e0d4f158a4aba0af541e5c55dea6; reviewer Dylan-cc | Harness: codex | Model: codex-default
