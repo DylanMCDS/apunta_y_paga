@@ -19,3 +19,4 @@
 - 1796622160 | CLAIMED | David | checkpoint; next: Dylan: video URL, miembros, confirm 'no prior code', amount limit; after APY-017 rewrite reconciliation bullet; then uak done --pr https://github.com/DylanMCDS/apunta_y_paga/pull/15 | Harness: unknown | Model: unknown
 - 1796701268 | CLAIMED | David | heartbeat; lease until 1796703968 | Harness: unknown | Model: unknown
 - 1796701387 | CLAIMED | David | checkpoint; next: Dylan fills miembros/limit/confirmation and video URL; then uak done --pr https://github.com/DylanMCDS/apunta_y_paga/pull/15 | Harness: unknown | Model: unknown
+- 1796712460 | AVAILABLE | Dylan | release; claim released by Dylan; reason: -; summary kept | Harness: claude-code | Model: gpt-6.2-sol
