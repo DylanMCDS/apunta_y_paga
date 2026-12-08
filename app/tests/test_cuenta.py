@@ -136,3 +136,25 @@ def test_por_consumo_charges_match_the_bill(env):
     with Session(env) as s:
         charge_session(s, 1, pey, None)
     assert sorted(c.amount_cents for c in pey.charges.values()) == [20240]
+
+
+def test_pedir_cuenta_delivers_cuenta_pedida_to_pending_subscriber_on_loop(env):
+    import asyncio
+
+    import httpx
+
+    async def scenario():
+        sub = realtime.subscribe("negocio:1")
+        try:
+            waiter = asyncio.create_task(sub.get())
+            await asyncio.sleep(0)
+            transport = httpx.ASGITransport(app=app)
+            async with httpx.AsyncClient(transport=transport, base_url="http://t") as c:
+                res = await c.post("/sesiones/1/pedir-cuenta", json=None)
+            assert res.status_code == 200
+            return await asyncio.wait_for(waiter, 2)
+        finally:
+            sub.close()
+
+    event = asyncio.run(scenario(), debug=True)
+    assert event["tipo"] == "cuenta_pedida"

@@ -47,11 +47,12 @@ def previa_cuenta(
 
 @router.post("/api/sesiones/{sesion_id}/pedir-cuenta")
 @router.post("/sesiones/{sesion_id}/pedir-cuenta")
-def pedir_cuenta(
+async def pedir_cuenta(
     sesion_id: int,
     session: Annotated[Session, Depends(get_session)],
     body: PedirCuentaBody | None = None,
 ) -> CuentaResponse:
+    # async so the publish to realtime queues runs on the event loop thread
     try:
         b = body or PedirCuentaBody()
         r = service.pedir_cuenta(session, sesion_id, b.propina_pct, b.modo)
