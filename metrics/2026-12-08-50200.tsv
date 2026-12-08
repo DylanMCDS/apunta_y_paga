@@ -51,6 +51,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -1596,3 +1597,34 @@
 1796708391	status	APY-008	0	-	156	Dylan-cx	codex
 1796708394	dash	-	0	-	2446	-	cursor
 1796708397	timeline	APY-013	0	-	2010	Dylan-cx2	codex
+1796708405	bb	-	0	-	2857	Dylan-cx	codex
+1796708414	pace	-	0	-	25	-	cursor
+1796708415	board	-	0	-	1041	-	cursor
+1796708415	pace	-	0	-	27	Dylan-cc5	claude-code
+1796708416	next	-	0	-	1252	Dylan-cc5	claude-code
+1796708417	hook-next	-	0	-	188	Dylan-cc5	claude-code
+1796708418	status	APY-010	0	-	153	Dylan	cursor
+1796708418	status	APY-013	0	-	153	Dylan	cursor
+1796708419	hook-inbox	-	0	-	1026	Dylan-cc5	claude-code
+1796708420	inbox	-	0	-	971	Dylan-cc5	claude-code
+1796708421	board	-	0	-	969	Dylan-cc5	claude-code
+1796708422	status	APY-010	0	-	163	Dylan	cursor
+1796708422	hook-pr-sync	APY-010	0	-	1637	Dylan-cc5	claude-code
+1796708422	hook-status	-	0	-	149	Dylan-cc5	claude-code
+1796708423	status	APY-010	0	-	175	Dylan-cx	codex
+1796708423	hook-heartbeat	APY-010	0	-	2735	Dylan-cc5	claude-code
+1796708424	hook-status	-	0	-	129	Dylan-cc5	claude-code
+1796708424	hook-inbox	-	0	-	878	Dylan-cx	codex
+1796708424	hook-pr-sync	APY-013	0	-	1400	Dylan-cc5	claude-code
+1796708425	hook-inbox	-	0	-	1018	Dylan-cc5	claude-code
+1796708426	board	-	0	-	1115	-	cursor
+1796708426	hook-heartbeat	APY-013	0	-	2896	Dylan-cc5	claude-code
+1796708427	hook-inbox	-	0	-	946	Dylan-cx2	codex
+1796708431	hook-away	-	0	-	5374	Dylan-cc5	claude-code
+1796708435	msg	-	0	-	5389	Dylan	cursor
+1796708442	review	APY-013	0	-	9680	Dylan-cx2	codex
+1796708448	hook-inbox	-	0	-	934	Dylan-cx	codex
+1796708448	msg	-	0	-	2758	Dylan	cursor
+1796708452	learn	APY-013	0	-	5042	Dylan-cx2	codex
+1796708452	next	-	0	-	145	Dylan-cx2	codex
+1796708453	hook-inbox	-	0	-	908	Dylan-cx2	codex
