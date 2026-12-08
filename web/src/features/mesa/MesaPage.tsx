@@ -154,7 +154,7 @@ function Bill({ cuenta }: { cuenta: Cuenta | null }) {
     <Surface>
       <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2">
         <div className="flex min-w-0 flex-col gap-1">
-          <span data-testid="total" className="tnum text-4xl font-semibold leading-none">
+          <span data-testid="total" className="tnum text-2xl font-semibold leading-none">
             {pesos(cuenta?.subtotal_cents ?? 0)}
           </span>
           <span className="text-sm text-text-2">Tu cuenta, en vivo</span>
