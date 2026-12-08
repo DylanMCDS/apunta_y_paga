@@ -132,6 +132,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -4014,3 +4015,34 @@
 1796747111	status	APY-010	0	-	1157	Dylan-cx	codex
 1796747115	status	APY-010	0	-	168	Dylan-cx	codex
 1796747115	status	APY-032	0	-	232	Dylan-cx	codex
+1796747214	pace	-	0	-	106	-	cursor
+1796747537	board	-	0	-	1157	-	cursor
+1796747539	digest	-	0	-	1282	Dylan	cursor
+1796747541	dash	-	0	-	2546	-	cursor
+1796747560	board	-	0	-	964	-	cursor
+1796747614	pace	-	0	-	38	-	cursor
+1796747615	board	-	0	-	966	-	cursor
+1796747616	board	-	0	-	1018	-	cursor
+1796747616	board	-	0	-	1048	-	cursor
+1796747616	pace	-	0	-	27	Dylan-cc	claude-code
+1796747616	pace	-	0	-	27	Dylan-cx	codex
+1796747617	next	-	0	-	1298	Dylan-cc	claude-code
+1796747617	next	-	0	-	1318	Dylan-cx	codex
+1796747620	hook-next	-	0	-	309	Dylan-cc	claude-code
+1796747621	hook-inbox	-	0	-	956	Dylan-cc	claude-code
+1796747623	hook-next	-	0	-	148	Dylan-cx	codex
+1796747624	next	-	0	-	200	Dylan-cc	claude-code
+1796747625	next	-	0	-	155	Dylan-cx	codex
+1796747626	board	-	0	-	995	Dylan-cc	claude-code
+1796747629	status	APY-010	0	-	145	Dylan-cx	codex
+1796747630	hook-inbox	-	0	-	968	Dylan-cc	claude-code
+1796747632	timeline	APY-010	0	-	2338	Dylan-cx	codex
+1796747633	hook-away	-	0	-	2953	Dylan-cc	claude-code
+1796747636	review	APY-010	3	conflict	1202	Dylan-cx	codex
+1796747641	board	-	0	-	1140	Dylan-cx	codex
+1796747642	status	APY-010	0	-	1409	Dylan-cx	codex
+1796747646	status	APY-032	0	-	240	Dylan-cx	codex
+1796747648	hook-inbox	-	0	-	1130	Dylan-cx	codex
+1796747651	timeline	APY-010	0	-	2147	Dylan-cx	codex
+1796747653	timeline	APY-032	0	-	1986	Dylan-cx	codex
+1796747735	pace	-	0	-	29	-	cursor
