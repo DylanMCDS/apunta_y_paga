@@ -28,7 +28,7 @@ uv run uvicorn app.main:app
 uv run pytest -q
 ```
 
-Environment variables: `PEY_API_KEY`, `PEY_WEBHOOK_SECRET`, `PEY_BASE_URL`, `DATABASE_URL`, `DEMO_MODE`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET`. Without them the app uses Fake adapters (development only; a fake charge is not a real one).
+Environment variables: `PEY_API_KEY`, `PEY_WEBHOOK_SECRET`, `PEY_BASE_URL`, `DATABASE_URL`, `DEMO_MODE`, `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN`, `WHATSAPP_APP_SECRET`. With empty pey credentials the charges endpoints answer 503 unless you set `DEMO_MODE=1` in `.env`: then the app uses the Fake pey (responses flagged `demo_data: true`; development only, a fake charge is not a real one). With `PEY_API_KEY` set, the real client is used even in `DEMO_MODE`.
 
 ## Demo data
 
