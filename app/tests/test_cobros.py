@@ -1,5 +1,10 @@
 """APY-015: POST /sesiones/{id}/cobrar through the pey port. Fake data only (demo_data)."""
 
+import base64
+import hashlib
+import hmac
+import json
+import time
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -10,8 +15,8 @@ from sqlmodel import Session, SQLModel, create_engine, select
 from app import db
 from app.config import get_settings
 from app.main import app
-from app.routers import cobros
-from app.services.pey.client import PeyError
+from app.routers import cobros, webhooks
+from app.services.pey.client import PeyClient, PeyError
 from app.services.pey.fake import FakePey
 
 
@@ -219,3 +224,106 @@ def test_without_api_key_answers_503_not_a_fake_success(monkeypatch):
     assert r.status_code == 503
     assert r.json()["detail"] == "pey no configurado"
     get_settings.cache_clear()
+
+
+# --- APY-029: DEMO_MODE without PEY_API_KEY uses the shared FakePey (demo_data) ---
+
+WH_KEY = b"demo-webhook-key"
+WH_SECRET = "whsec_" + base64.b64encode(WH_KEY).decode()
+
+
+@pytest.fixture
+def demo_env(monkeypatch):
+    monkeypatch.setenv("PEY_API_KEY", "")
+    monkeypatch.setenv("DEMO_MODE", "true")
+    get_settings.cache_clear()
+    cobros.demo_pey.cache_clear()
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+    SQLModel.metadata.create_all(engine)
+    build(engine)
+
+    def override():
+        with Session(engine) as s:
+            yield s
+
+    app.dependency_overrides[cobros.get_session] = override
+    app.dependency_overrides[webhooks.get_session] = override
+    app.dependency_overrides.pop(cobros.get_pey, None)
+    yield engine
+    app.dependency_overrides.clear()
+    get_settings.cache_clear()
+    cobros.demo_pey.cache_clear()
+
+
+def test_demo_mode_without_key_uses_fake_pey(demo_env):
+    r = cobrar()
+    assert r.status_code == 200
+    cs, estado = rows(demo_env)
+    assert sorted(c.participante_id for c in cs) == [1, 2]
+    assert all(c.pey_referencia.startswith("fake-") for c in cs)
+    assert estado == "COBRANDO"
+
+
+def test_demo_charge_is_flagged_demo_data(demo_env):
+    r = cobrar()
+    assert r.status_code == 200
+    assert r.json()["demo_data"] is True
+
+
+def test_real_key_wins_over_demo_mode(monkeypatch):
+    monkeypatch.setenv("PEY_API_KEY", "test-key")
+    monkeypatch.setenv("DEMO_MODE", "true")
+    get_settings.cache_clear()
+    app.dependency_overrides.clear()
+    try:
+        pey = cobros.get_pey()
+        assert isinstance(pey, PeyClient)
+        assert not isinstance(pey, FakePey)
+    finally:
+        get_settings.cache_clear()
+
+
+def test_no_demo_no_key_still_503(monkeypatch):
+    monkeypatch.setenv("PEY_API_KEY", "")
+    monkeypatch.setenv("DEMO_MODE", "false")
+    get_settings.cache_clear()
+    app.dependency_overrides.clear()
+    try:
+        r = cobrar()
+        assert r.status_code == 503
+        assert r.json()["detail"] == "pey no configurado"
+    finally:
+        get_settings.cache_clear()
+
+
+def test_demo_fake_is_one_shared_instance_per_process(demo_env):
+    assert isinstance(cobros.get_pey(), FakePey)
+    assert cobros.get_pey() is cobros.get_pey()
+
+
+def test_demo_fake_charge_is_paid_by_signed_webhook(demo_env, monkeypatch):
+    monkeypatch.setenv("PEY_WEBHOOK_SECRET", WH_SECRET)
+    get_settings.cache_clear()
+    assert cobrar().status_code == 200  # 2 x 101.20 on fake-1 and fake-2
+    body = json.dumps(
+        {
+            "type": "codi.pn.payment_received",
+            "transactionId": "fake-1",
+            "amount": 101.2,
+            "datePaid": int(time.time()),
+        }
+    ).encode()
+    ts = int(time.time())
+    mac = hmac.new(WH_KEY, f"demo-msg-1.{ts}.".encode() + body, hashlib.sha256)
+    headers = {
+        "webhook-id": "demo-msg-1",
+        "webhook-timestamp": str(ts),
+        "webhook-signature": "v1," + base64.b64encode(mac.digest()).decode(),
+    }
+    r = TestClient(app).post("/webhooks/pey/1", content=body, headers=headers)
+    assert r.status_code == 200 and r.json()["status"] == "ok"
+    cs, _ = rows(demo_env)
+    estados = {c.pey_referencia: c.estado for c in cs}
+    assert estados == {"fake-1": "PAGADO", "fake-2": "ENVIADO"}
