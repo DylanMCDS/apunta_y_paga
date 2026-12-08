@@ -1,12 +1,12 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: cd3e68e Pagar: ENVIADO/CREADO/PENDIENTE show instruction per method; 4 new ENVIADO tests; vitest mesa + build OK; design-lint --changed PASS
+- Done: npm --prefix web test -- src/features/mesa exit 0; npm --prefix web run build exit 0; design-lint --changed DESIGN_LINT_PASS; design-critic SHIP cd3e68e; backend unchanged · red at aef66ae: FAILED app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once
 - Decision: text by method for all open states
 - Why: reject #428
 - Failing: smoke --full design-lint fails on App.tsx (9 sizes), pre-existing/global, not in Paths
 - Commands: npm --prefix web test -- src/features/mesa
-- Next: critic SHIP then uak done APY-010 --note
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/16; run .uak/bin/smoke
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -98,3 +98,4 @@
 - 1796700874 | REVIEW | Dylan-cx | review; reject; SHA 929da68806671e3b0e278cbf50a6eac2c932cf1d; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1796701816 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796716216 | Harness: claude-code | Model: claude-default
 - 1796701870 | REVIEW | Dylan-cc5 | checkpoint; next: critic SHIP then uak done APY-010 --note | Harness: claude-code | Model: claude-default
+- 1796701914 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: npm --prefix web test -- src/features/mesa exit 0; npm --prefix web run build exit 0; design-lint --changed DESIGN_LINT_PASS; design-critic SHIP cd3e68e; backend unchanged · red at aef66ae: FAILED app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once; reviewer: - | Harness: claude-code | Model: claude-default
