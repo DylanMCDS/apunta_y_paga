@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796711320
+Updated: 1796711401
 AVAILABLE: -
 CLAIMED: APY-020 APY-022 
 BLOCKED: -
@@ -12,16 +12,16 @@ CANCELLED: APY-025
 Claims (first 24; status --task ID shows detail):
 APY-013 | REVIEW | Dylan-cc5 | until 1796725701
 APY-018 | REVIEW | sebastian-1 | until 1796719537
-APY-020 | CLAIMED | Dylan-cc5 | until 1796713998
+APY-020 | CLAIMED | Dylan-cc5 | until 1796714101
 APY-022 | CLAIMED | David | until 1796704087 (EXPIRED: release --expired --read-summary TOKEN)
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796705257 | APY-008 | Respect the other reviewer lock and report APY-010 checks through the kit | Why: The task tip moved while testing and its new SHA already has a reviewer
 - 1796706064 | APY-013 | dual paths like cargos.py | Why: reject #462 browser 404/405
 - 1796706067 | APY-010 | text-2xl not 4xl | Why: reject #459 type scale
 - 1796706782 | APY-008 | Terminar sin esperar. Sin revisiones ni merges elegibles; APY-020 depende de APY-010 y APY-013. | Why: Chromium reprodujo el incumplimiento de cuenta en vi
 - 1796708522 | APY-008 | Cerrar sin esperar: no hay revisión ni merge elegible ahora. | Why: APY-010 acaba de aprobarse y su dueño tiene la ventana de merge. APY-020 depende de A
+- 1796711401 | APY-020 | file sqlite via DATABASE_URL, real routers, Fake pey and WhatsApp | Why: real DB engine per criteria
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
