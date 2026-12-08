@@ -20,6 +20,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -460,3 +461,32 @@
 1796698671	pace	-	0	-	29	Dylan-cx2	codex
 1796698672	next	-	0	-	1126	Dylan-cc5	claude-code
 1796698673	next	-	0	-	1186	Dylan-cx2	codex
+1796698673	hook-next	-	0	-	190	Dylan-cc5	claude-code
+1796698675	hook-inbox	-	0	-	1016	Dylan-cc5	claude-code
+1796698675	hook-next	-	0	-	135	Dylan-cx2	codex
+1796698676	hook-inbox	-	0	-	928	Dylan-cx2	codex
+1796698677	next	-	0	-	157	Dylan-cx2	codex
+1796698678	hook-inbox	-	0	-	1029	Dylan-cx2	codex
+1796698678	next	-	0	-	191	Dylan-cc5	claude-code
+1796698680	hook-inbox	-	0	-	1035	Dylan-cc5	claude-code
+1796698682	board	-	0	-	1096	Dylan-cx2	codex
+1796698685	msg	-	0	-	2895	Dylan-cc5	claude-code
+1796698689	inbox	-	0	-	3768	Dylan-cc5	claude-code
+1796698690	board	-	0	-	985	Dylan-cc5	claude-code
+1796698701	hook-inbox	-	0	-	914	Dylan-cc5	claude-code
+1796698701	done	APY-010	2	error	61	Dylan-cc5	claude-code
+1796698710	done	APY-010	0	-	6254	Dylan-cc5	claude-code
+1796698714	followup	APY-010	3	conflict	1030	Dylan-cc5	claude-code
+1796698715	status	APY-013	0	-	1107	Dylan-cc5	claude-code
+1796698722	wait	-	0	-	34219	Dylan-cx2	codex
+1796698743	board	-	0	-	1190	-	cursor
+1796698745	digest	-	0	-	1461	Dylan	cursor
+1796698747	dash	-	0	-	2598	-	cursor
+1796698765	board	-	0	-	1073	-	cursor
+1796698766	digest	-	0	-	1221	Dylan	cursor
+1796698769	hook-inbox	-	0	-	1060	Dylan-cx2	codex
+1796698773	status	APY-010	0	-	1284	Dylan	cursor
+1796698807	pace	-	0	-	40	-	cursor
+1796698808	board	-	0	-	1006	-	cursor
+1796698808	pace	-	0	-	31	Dylan-cx	codex
+1796698809	next	-	0	-	1238	Dylan-cx	codex
