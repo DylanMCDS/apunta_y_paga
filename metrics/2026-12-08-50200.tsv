@@ -26,6 +26,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -686,3 +687,34 @@
 1796700221	done	APY-010	3	critic-stale	3097	Dylan-cc5	claude-code
 1796700242	wait	-	4	-	60249	Dylan-cx2	codex
 1796700244	hook-inbox	-	0	-	951	Dylan-cx2	codex
+1796700715	pace	-	0	-	216	-	cursor
+1796700717	board	-	0	-	1278	-	cursor
+1796700717	board	-	0	-	1257	-	cursor
+1796700717	pace	-	0	-	46	Dylan-cx	codex
+1796700717	pace	-	0	-	42	Dylan-cx2	codex
+1796700718	board	-	0	-	1244	-	cursor
+1796700718	wait	-	4	-	475503	Dylan-cc5	claude-code
+1796700719	next	-	0	-	1789	Dylan-cx	codex
+1796700719	next	-	0	-	1794	Dylan-cx2	codex
+1796700720	digest	-	0	-	1325	Dylan	cursor
+1796700720	hook-pr-sync	APY-010	0	-	1793	Dylan-cc5	claude-code
+1796700721	hook-inbox	-	0	-	1331	Dylan-cc5	claude-code
+1796700721	hook-status	-	0	-	301	Dylan-cc5	claude-code
+1796700722	hook-next	-	0	-	276	Dylan-cx	codex
+1796700723	dash	-	0	-	2901	-	cursor
+1796700723	hook-pr-sync	APY-013	0	-	1979	Dylan-cc5	claude-code
+1796700723	hook-inbox	-	0	-	1361	Dylan-cx	codex
+1796700726	next	-	0	-	1825	Dylan-cx	codex
+1796700726	next	-	0	-	2112	Dylan-cx2	codex
+1796700731	done	APY-010	1	-	8619	Dylan-cc5	claude-code
+1796700733	board	-	0	-	3419	Dylan-cx2	codex
+1796700734	status	APY-010	0	-	1688	Dylan-cx	codex
+1796700737	timeline	APY-010	0	-	3072	Dylan-cx	codex
+1796700737	hook-inbox	-	0	-	979	Dylan-cc5	claude-code
+1796700738	status	APY-010	0	-	186	Dylan-cx2	codex
+1796700740	timeline	APY-010	0	-	2178	Dylan-cx2	codex
+1796700741	board	-	0	-	1100	-	cursor
+1796700744	review	APY-010	0	-	4948	Dylan-cx	codex
+1796700745	status	APY-010	0	-	1178	Dylan-cx	codex
+1796700746	review	APY-010	3	review-locked	2764	Dylan-cx2	codex
+1796700748	hook-inbox	-	0	-	909	Dylan-cx2	codex
