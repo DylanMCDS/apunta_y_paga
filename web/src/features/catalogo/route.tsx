@@ -172,7 +172,7 @@ function CatalogoMesero({ sesionId }: { sesionId: string }) {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-sm text-text-2">Total del pedido</p>
-                  <output aria-label="Total del pedido" className="tnum text-3xl leading-tight font-semibold lg:text-4xl">
+                  <output aria-label="Total del pedido" className="tnum text-xl leading-tight font-semibold lg:text-2xl">
                     {pesos(totalPedido)}
                   </output>
                 </div>
