@@ -52,6 +52,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -1628,3 +1629,38 @@
 1796708452	learn	APY-013	0	-	5042	Dylan-cx2	codex
 1796708452	next	-	0	-	145	Dylan-cx2	codex
 1796708453	hook-inbox	-	0	-	908	Dylan-cx2	codex
+1796708457	bb	-	0	-	3058	Dylan-cx	codex
+1796708466	inbox	-	0	-	990	Dylan	cursor
+1796708478	hook-inbox	-	0	-	1054	Dylan-cx	codex
+1796708481	board	-	0	-	1096	-	cursor
+1796708486	review	APY-010	0	-	5390	Dylan-cx	codex
+1796708490	msg	-	0	-	5369	Dylan	cursor
+1796708493	msg	-	0	-	2937	Dylan-cx	codex
+1796708497	inbox	-	0	-	3927	Dylan-cx	codex
+1796708497	next	-	0	-	175	Dylan-cx	codex
+1796708498	hook-inbox	-	0	-	1012	Dylan-cx	codex
+1796708503	board	-	0	-	1174	Dylan-cx	codex
+1796708515	msg	-	0	-	2822	Dylan-cx	codex
+1796708518	wait	-	4	-	62049	Dylan-cx2	codex
+1796708519	hook-inbox	-	0	-	889	Dylan-cx2	codex
+1796708523	hook-inbox	-	0	-	1015	Dylan-cx	codex
+1796708525	checkpoint	APY-008	0	-	2964	Dylan-cx	codex
+1796708531	hook-inbox	-	0	-	851	Dylan-cx	codex
+1796708534	pace	-	0	-	28	-	cursor
+1796708535	board	-	0	-	1078	-	cursor
+1796708535	pace	-	0	-	30	Dylan-cc5	claude-code
+1796708535	next	-	1	-	214	Dylan-cc5	claude-code
+1796708536	hook-next	-	0	-	212	Dylan-cc5	claude-code
+1796708538	hook-inbox	-	0	-	1149	Dylan-cc5	claude-code
+1796708538	next	-	0	-	328	Dylan-cc5	claude-code
+1796708577	merge	APY-010	0	-	37595	Dylan-cc5	claude-code
+1796708582	inbox	-	0	-	3742	Dylan-cc5	claude-code
+1796708583	hook-inbox	-	0	-	1079	Dylan-cc5	claude-code
+1796708585	board	-	0	-	1153	Dylan-cc5	claude-code
+1796708587	hook-inbox	-	0	-	1044	Dylan-cc5	claude-code
+1796708589	status	APY-013	0	-	1238	Dylan-cc5	claude-code
+1796708593	hook-inbox	-	0	-	1059	Dylan-cc5	claude-code
+1796708607	hook-pr-sync	APY-013	0	-	1638	Dylan-cc5	claude-code
+1796708608	hook-status	-	0	-	1075	Dylan-cc5	claude-code
+1796708654	pace	-	0	-	31	-	cursor
+1796708761	done	APY-013	3	red-missing	2717	Dylan-cc5	claude-code
