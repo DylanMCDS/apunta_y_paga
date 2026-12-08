@@ -170,6 +170,18 @@ def _charge_one(pey: PeyPort, key: str, amount: int, phone: str) -> db.CobroT | 
     return None
 
 
+# pey's push expiration defaults to 360 s and we never send a longer one (docs/spikes/pey-codi.md);
+# the margin covers clock skew between us and the bank.
+PUSH_VALIDITY_S = 360 + 30
+
+
+def _push_expired(cobro: db.CobroT) -> bool:
+    if cobro.enviado_en is None:
+        return False
+    sent = cobro.enviado_en if cobro.enviado_en.tzinfo else cobro.enviado_en.replace(tzinfo=UTC)
+    return (datetime.now(UTC) - sent).total_seconds() >= PUSH_VALIDITY_S
+
+
 @dataclass
 class Reissued:
     cobro: db.CobroT
@@ -206,9 +218,11 @@ def reissue_as_qr(
     # Never two payable instruments for one share: pey must say the push can no longer be paid.
     try:
         push_estado = pey.get_charge(cobro.pey_referencia).estado
-    except Exception:  # noqa: BLE001 - cannot confirm (e.g. real get_charge not wired yet)
+    except Exception:  # noqa: BLE001 - pey down or unknown reference: cannot confirm
         raise CobroRefused(409, "no se pudo confirmar que el push venció; pídele al mesero")
-    if push_estado not in (CobroEstado.EXPIRADO, CobroEstado.RECHAZADO):
+    if push_estado == CobroEstado.PAGADO:
+        raise CobroRefused(409, "el cobro push ya se pagó")
+    if push_estado not in (CobroEstado.EXPIRADO, CobroEstado.RECHAZADO) and not _push_expired(cobro):
         raise CobroRefused(409, "el cobro push sigue vigente; revisa tu app o espera a que venza")
     try:
         charge = pey.create_charge(

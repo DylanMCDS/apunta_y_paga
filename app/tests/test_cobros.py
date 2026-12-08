@@ -455,7 +455,7 @@ def test_real_client_get_charge_maps_transaction_status():
 
 
 def test_reissue_allowed_once_push_validity_has_passed(env):
-    engine, fake = env
+    engine, _fake = env
     assert cobrar().status_code == 200  # pey still says PENDING: expiry is local (docs/spikes/pey-codi.md)
     with Session(engine) as s:
         c = s.exec(select(db.CobroT).where(db.CobroT.participante_id == 1)).one()
