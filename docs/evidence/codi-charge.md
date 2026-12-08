@@ -26,3 +26,12 @@ El Fake no emite eventos por sí solo. Para simular el pago:
 3. Enviar al webhook `POST /webhooks/pey/{negocio_id}` un evento firmado con Standard Webhooks: cuerpo `{"type": "codi.pn.payment_received", "transactionId": "fake-1", "amount": 101.2, "datePaid": <unix>}`, cabeceras `webhook-id`, `webhook-timestamp` y `webhook-signature: v1,<base64 HMAC-SHA256 de "<webhook-id>.<webhook-timestamp>.<cuerpo>">`. La prueba `test_demo_fake_charge_is_paid_by_signed_webhook` en `app/tests/test_cobros.py` hace este flujo completo.
 
 Las referencias del Fake se reinician al reiniciar el proceso. Estos datos son sintéticos y no sustituyen la evidencia real de arriba.
+
+## «No me llegó»: reenviar la parte como QR (APY-032)
+
+`POST /sesiones/{id}/cobros/{participante_id}/qr` toma el cobro CoDi push `ENVIADO` de esa persona y crea un cobro CoDi QR por el mismo monto (clave `<clave>-qr`). La fila se reemplaza en su lugar: queda `metodo=codi_qr` con la referencia del QR, y se anota un movimiento `push_reemplazado_por_qr`. Respuesta: `{cobro, qr_url, demo_data}`.
+
+- Una segunda llamada devuelve el mismo QR y no crea otro cobro en pey.
+- Un pago tardío del push viejo ya no coincide con ningún cobro y no se registra (`test_late_push_payment_after_reissue_is_not_recorded_twice`).
+- Riesgo abierto [Por validar con docs.pey.mx]: no conocemos una llamada de pey para cancelar el push. Si la persona paga el push tarde **y** el QR, el banco cobra dos veces aunque el sistema registre uno; ese dinero se devuelve a mano. Mostrar el QR solo cuando la persona confirma que no le llegó.
+- 409 si el cobro ya no está `ENVIADO` (p. ej. `PAGADO`) o no es push; 404 si no hay cobro; 502/504 si pey falla (el push queda intacto).
