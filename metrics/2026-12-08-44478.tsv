@@ -2,6 +2,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796679048	followup	APY-026	0	-	4000	sebastian-2	claude-code
 1796679056	followup	APY-015	0	-	8000	sebastian-1	claude-code
 1796679064	status	APY-028	0	-	4000	sebastian-2	claude-code
@@ -86,3 +87,26 @@
 1796705178	dash	-	0	-	4818	-	claude-code
 1796705769	wait	APY-018	4	-	621000	sebastian-1	claude-code
 1796709538	hook-digest	-	0	-	1000	-	claude-code
+1796736905	next	-	0	-	10000	sebastian-1	claude-code
+1796736915	next	-	0	-	2000	sebastian-2	claude-code
+1796736921	status	APY-018	0	-	1000	sebastian-1	claude-code
+1796736923	inbox	-	0	-	11000	sebastian-1	claude-code
+1796736935	inbox	-	0	-	5000	sebastian-2	claude-code
+1796736946	status	APY-015	0	-	5000	sebastian-1	claude-code
+1796737020	status	APY-010	0	-	6000	sebastian-2	claude-code
+1796737032	msg	-	0	-	7000	sebastian-1	claude-code
+1796737039	inbox	-	0	-	13000	sebastian-1	claude-code
+1796737052	next	-	0	-	1000	sebastian-2	claude-code
+1796737201	decision	APY-018	0	-	7000	Sebastian	claude-code
+1796737570	done	APY-018	2	error	0	sebastian-1	claude-code
+1796737223	done	APY-018	0	-	14000	sebastian-1	claude-code
+1796737240	followup	APY-015	0	-	8000	sebastian-2	claude-code
+1796737251	wait	APY-018	3	-	5000	sebastian-1	claude-code
+1796737261	inbox	-	0	-	5000	sebastian-1	claude-code
+1796737309	status	APY-032	0	-	5000	sebastian-2	claude-code
+1796737314	claim	APY-032	0	-	9000	sebastian-2	claude-code
+1796737323	inbox	-	0	-	5000	sebastian-2	claude-code
+1796737328	status	APY-032	0	-	1000	sebastian-2	claude-code
+1796737380	status	APY-032	0	-	5000	sebastian-2	claude-code
+1796737570	red	APY-032	0	-	14000	sebastian-2	claude-code
+1796737456	done	APY-032	0	-	14000	sebastian-2	claude-code
