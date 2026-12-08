@@ -35,6 +35,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -1035,3 +1036,35 @@
 1796703068	board	-	0	-	1129	Dylan-cc5	claude-code
 1796703072	inbox	-	0	-	950	Dylan-cc5	claude-code
 1796703072	status	APY-010	0	-	217	Dylan-cc5	claude-code
+1796703708	board	-	0	-	1318	-	cursor
+1796703709	digest	-	0	-	1445	Dylan	cursor
+1796703712	dash	-	0	-	3107	-	cursor
+1796703732	board	-	0	-	1108	-	cursor
+1796703776	pace	-	0	-	36	-	cursor
+1796703777	board	-	0	-	1132	-	cursor
+1796703778	board	-	0	-	1039	-	cursor
+1796703778	board	-	0	-	1067	-	cursor
+1796703778	board	-	0	-	1048	-	cursor
+1796703778	pace	-	0	-	27	Dylan-cc	claude-code
+1796703778	pace	-	0	-	31	Dylan-cx2	codex
+1796703778	pace	-	0	-	31	Dylan-cx	codex
+1796703779	next	-	0	-	1180	Dylan-cx	codex
+1796703779	next	-	0	-	1180	Dylan-cx2	codex
+1796703779	next	-	0	-	1310	Dylan-cc	claude-code
+1796703782	hook-next	-	0	-	1052	Dylan-cc	claude-code
+1796703783	hook-inbox	-	0	-	1022	Dylan-cc	claude-code
+1796703786	next	-	0	-	184	Dylan-cc	claude-code
+1796703786	next	-	0	-	160	Dylan-cx	codex
+1796703786	next	-	0	-	156	Dylan-cx2	codex
+1796703789	status	APY-010	0	-	215	Dylan-cx	codex
+1796703790	status	APY-018	1	-	213	Dylan-cc	claude-code
+1796703790	status	APY-018	0	-	181	Dylan-cx2	codex
+1796703791	board	-	0	-	1144	Dylan-cx2	codex
+1796703791	timeline	APY-010	0	-	2142	Dylan-cx	codex
+1796703792	timeline	APY-018	0	-	2085	Dylan-cx2	codex
+1796703796	review	APY-010	0	-	2248	Dylan-cx	codex
+1796703797	review	APY-018	0	-	4714	Dylan-cc	claude-code
+1796703798	status	APY-018	0	-	1077	Dylan-cc	claude-code
+1796703800	status	APY-018	0	-	1031	Dylan-cx	codex
+1796703800	review	APY-018	3	review-locked	2690	Dylan-cx2	codex
+1796703802	timeline	APY-018	0	-	2026	Dylan-cx	codex
