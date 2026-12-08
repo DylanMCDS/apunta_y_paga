@@ -107,3 +107,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** none (build config); a red is the current Render build log failure.
 - **Verify:** `rg -q '^COPY app/fixtures /src/app/fixtures' Dockerfile && npm --prefix web run build`
 - **Next step:** add the COPY line, run Verify, open the PR, `uak done`. Codex reviews (cross-review).
+
+## APY-031 · Catalog total uses the type scale (28/48): text-3xl/lg:text-4xl are off-scale and push the app to 8 type sizes, failing the repo design-lint gate (follow-up of APY-027)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** APY-027
+- **Follow-up of:** APY-027
+- **Paths:** app/routers/cargos.py, app/services/cargos.py, app/tests/test_cargos.py, web/src/features/catalogo/
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - Catalog total uses the type scale (28/48): text-3xl/lg:text-4xl are off-scale and push the app to 8 type sizes, failing the repo design-lint gate
+- **Verify:** `uv run pytest -q app/tests/test_cargos.py && npm --prefix web test -- src/features/catalogo && npm --prefix web run build`

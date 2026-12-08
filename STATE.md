@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796704049
+Updated: 1796704075
 AVAILABLE: APY-020 
 CLAIMED: APY-022 
 BLOCKED: -
@@ -17,11 +17,11 @@ APY-022 | CLAIMED | David | until 1796704087
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796686849 | APY-011 | _until_disconnect task races the poll loop | Why: reject #360: normal close left relay+hub subscription alive
 - 1796688168 | APY-010 | frontend-only; pay tab explains CoDi charge (no customer pay endpoint) | Why: reject #379 Acceptance wants split/pay/menu
 - 1796699941 | APY-010 | wrapper per Dylan #413 | Why: reject #411 vs no Paths amend
 - 1796701387 | APY-022 | keep claim, human items remain | Why: video, miembros roles, demo amount limit, prior-code confirmation are Dylan's
 - 1796701870 | APY-010 | text by method for all open states | Why: reject #428
+- 1796704075 | APY-031 | follow-up of APY-027 by sebastian-2: Catalog total uses the type scale (28/48): text-3xl/lg:text-4xl are off-scale and push the app to 8 type sizes, failin
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
