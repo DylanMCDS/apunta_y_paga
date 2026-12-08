@@ -177,8 +177,9 @@ def test_mi_cobro_returns_qr_payload_for_qr_cobro(env):
 
 
 def test_mi_cobro_qr_cobro_without_pey_answers_without_payload(env):
-    from app.routers import cobros
     from fastapi import HTTPException
+
+    from app.routers import cobros
 
     def down():
         raise HTTPException(status_code=503, detail="pey no configurado")

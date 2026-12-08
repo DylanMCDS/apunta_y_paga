@@ -1,10 +1,14 @@
 """APY-018: the ticket of a paid table. Frozen prices only; money is integer cents."""
 
+import logging
+
 from sqlmodel import Session, select
 
 from app import db
 
 PAID = {"PAGADA", "CERRADA"}
+
+log = logging.getLogger(__name__)
 
 
 class NotPaid(Exception):
@@ -72,7 +76,7 @@ def build_ticket(session: Session, sesion_id: int, participante_id: int | None =
     }
 
 
-def mi_cobro(session: Session, sesion_id: int, participante_id: int) -> dict:
+def mi_cobro(session: Session, sesion_id: int, participante_id: int, pey=None) -> dict:
     """The participant's own cobro, before and after PAGADO: what the waiting hero shows."""
     cobro = session.exec(
         select(db.CobroT)
@@ -85,7 +89,7 @@ def mi_cobro(session: Session, sesion_id: int, participante_id: int) -> dict:
     sesion = session.get(db.SesionT, sesion_id)
     lugar = session.get(db.LugarT, sesion.lugar_id)
     negocio = session.get(db.NegocioT, lugar.negocio_id)
-    return {
+    out = {
         "participante_id": participante_id,
         "estado": c.estado,
         "metodo": c.metodo,
@@ -93,3 +97,12 @@ def mi_cobro(session: Session, sesion_id: int, participante_id: int) -> dict:
         "propina_cents": c.propina,
         "negocio": negocio.nombre,
     }
+    if c.metodo in ("codi_qr", "link"):  # the payload lives at pey: look it up, never invent it
+        out["qr_url"] = out["link_url"] = None
+        if pey is not None and c.pey_referencia:
+            try:
+                charge = pey.get_charge(c.pey_referencia)
+                out["qr_url"], out["link_url"] = charge.qr_url, charge.link_url
+            except Exception:  # noqa: BLE001 - lookup unavailable: the screen asks the waiter
+                log.warning("pey lookup failed for cobro %s", c.id)
+    return out
