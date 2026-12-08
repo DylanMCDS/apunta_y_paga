@@ -56,7 +56,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
         {previa && previa.total > 0 && (
           <div className="mb-6">
             <p className="text-text-2">Total con propina</p>
-            <p className="tnum mt-2 text-4xl font-semibold leading-none text-accent" data-testid="previa-total">{pesos(previa.total + previa.propina)}</p>
+            <p className="tnum mt-2 text-2xl font-semibold leading-none text-accent" data-testid="previa-total">{pesos(previa.total + previa.propina)}</p>
             <p className="mt-3 text-text-2">
               Consumo {pesos(previa.total)} · Propina {pesos(previa.propina)}
               {Object.keys(previa.partes).length > 0 && ` · ${Object.keys(previa.partes).length} personas`}
@@ -101,7 +101,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
       {cuenta && (
         <Surface className="!p-8 sm:!p-10">
           <SectionHeader title="Tu cuenta" aside={<Chip tone="neutral">Pedida</Chip>} />
-          <p className="tnum mt-6 text-4xl font-semibold leading-none text-accent" data-testid="total">{pesos(cuenta.total + cuenta.propina)}</p>
+          <p className="tnum mt-6 text-2xl font-semibold leading-none text-accent" data-testid="total">{pesos(cuenta.total + cuenta.propina)}</p>
           <p className="mt-4 text-text-2">
             Consumo {pesos(cuenta.total)} · Propina {pesos(cuenta.propina)}
           </p>
