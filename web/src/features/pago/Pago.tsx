@@ -255,7 +255,7 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
                   </figure>
                 )}
                 <div className="flex min-w-0 flex-col gap-3">
-                  <SectionHeader title="O paga con CoDi" />
+                  <SectionHeader title={qr || link || qrDemo ? "O paga con CoDi" : "No te llegó el cobro"} />
                   {qr || link ? (
                     <>
                       <p className="text-sm text-text-2">Escanea el código con tu app del banco o usa el enlace.</p>
