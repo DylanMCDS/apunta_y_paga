@@ -255,7 +255,13 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
                   </figure>
                 )}
                 <div className="flex min-w-0 flex-col gap-3">
-                  <SectionHeader title={qr || link || qrDemo ? "O paga con CoDi" : "No te llegó el cobro"} />
+                  <SectionHeader title={
+                      qr || link || qrDemo
+                        ? "O paga con CoDi"
+                        : method === "codi_qr" || method === "link"
+                          ? "Código no disponible"
+                          : "No te llegó el cobro"
+                    } />
                   {qr || link ? (
                     <>
                       <p className="text-sm text-text-2">Escanea el código con tu app del banco o usa el enlace.</p>
@@ -275,7 +281,9 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
                   ) : (
                     <>
                       <p role="status" className="text-sm text-text-2">
-                        Tu app no recibió la notificación. Pídele al mesero que te reenvíe el cobro.
+                        {method === "codi_qr" || method === "link"
+                          ? "El código aún no está listo. Pídele al mesero que te muestre el código de pago."
+                          : "Tu app no recibió la notificación. Pídele al mesero que te reenvíe el cobro."}
                       </p>
                       <div className="flex flex-wrap gap-2">
                         <Button size="sm" onClick={() => void fetchTicket()}>
