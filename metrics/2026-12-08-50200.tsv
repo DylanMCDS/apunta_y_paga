@@ -71,6 +71,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -2280,3 +2281,21 @@
 1796714269	wait	-	4	-	60166	Dylan-cx2	codex
 1796714274	status	APY-010	0	-	1159	Dylan-cx	codex
 1796714275	board	-	0	-	968	Dylan-cx	codex
+1796714278	status	APY-022	0	-	189	Dylan-cx	codex
+1796714279	status	APY-018	0	-	182	Dylan-cx	codex
+1796714279	inbox	-	0	-	1032	Dylan-cx	codex
+1796714281	bb	-	0	-	3064	Dylan-cx	codex
+1796714282	board	-	0	-	1076	-	cursor
+1796714290	msg	-	0	-	2949	Dylan-cx	codex
+1796714294	inbox	-	0	-	3584	Dylan-cx	codex
+1796714300	msg	-	0	-	3140	Dylan	cursor
+1796714304	hook-inbox	-	0	-	991	Dylan-cx	codex
+1796714307	next	-	0	-	136	Dylan-cx	codex
+1796714312	map	-	0	-	25	Dylan-cx	codex
+1796714313	status	APY-022	0	-	1340	Dylan-cx	codex
+1796714315	msg	-	0	-	3052	Dylan-cx	codex
+1796714319	inbox	-	0	-	3998	Dylan-cx	codex
+1796714331	hook-inbox	-	0	-	956	Dylan-cx	codex
+1796714370	pace	-	0	-	31	-	cursor
+1796714376	msg	-	0	-	2951	Dylan-cx	codex
+1796714378	hook-inbox	-	0	-	1049	Dylan-cx	codex
