@@ -1,7 +1,7 @@
 # worklog/WL-1796657668-Dylan-cc2-APY-018-hack.vRj7lo.md · APY-018
 
 ## Live summary
-- Done: d3497d7: pytest app/tests/test_ticket.py 8 passed; vitest pago OK; web build OK; design-lint PASS files=22; design-critic SHIP d3497d7 · no red: human waiver recorded (uak decision APY-018)
+- Done: ac46f09: pytest app/tests/test_ticket.py 10 passed; vitest pago 18 passed; web build OK; design-lint PASS; ruff OK; design-critic SHIP ac46f09 · red at fbff108: FAILED app/tests/test_ticket.py::test_mi_cobro_returns_qr_payload_for_qr_cobro
 - Decision: QR/link not stored by cobros (APY-015 request sent); red recorded for repro tests only
 - Why: server cannot return stored links until APY-015 persists them
 - Failing: original red gap still open
@@ -40,3 +40,4 @@
 - 1796737223 | REVIEW | sebastian-1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/20; evidence: c5f8344: pytest app/tests/test_ticket.py 8 passed; vitest pago OK; build OK; design-critic SHIP c5f8344 · no red: human waiver recorded (uak decision APY-018); reviewer: - | Harness: unknown | Model: unknown
 - 1796738989 | REVIEW | sebastian-1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/20; evidence: d3497d7: pytest app/tests/test_ticket.py 8 passed; vitest pago OK; web build OK; design-lint PASS files=22; design-critic SHIP d3497d7 · no red: human waiver recorded (uak decision APY-018); reviewer: - | Harness: unknown | Model: unknown
 - 1796739165 | REVIEW | Dylan-cx2 | review; reject; SHA d3497d75130b2fd6922ec049a01f8978d3b4448b; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
+- 1796739416 | REVIEW | sebastian-1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/20; evidence: ac46f09: pytest app/tests/test_ticket.py 10 passed; vitest pago 18 passed; web build OK; design-lint PASS; ruff OK; design-critic SHIP ac46f09 · red at fbff108: FAILED app/tests/test_ticket.py::test_mi_cobro_returns_qr_payload_for_qr_cobro; reviewer: - | Harness: unknown | Model: unknown
