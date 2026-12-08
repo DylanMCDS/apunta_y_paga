@@ -33,3 +33,4 @@
 - 1796715847 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/15; evidence: descripcion 497 words; pushed 6bbc1c3; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796715956 | REVIEW | Dylan-cx2 | review; reject; SHA 6bbc1c345335f29f50490ba57259c3fa2cbbe9f9; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
 - 1796716214 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/15; evidence: Verify (5 test -s + descripcion<=500, instrucciones<=1000) exit 0 at 235e039; wc -w: descripcion 497, instrucciones 450; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796717603 | REVIEW | Dylan-cx | review; reject; SHA 235e0399661594ec25b1ef10af2a1da834688191; reviewer Dylan-cx; cause wording-false (checks unknown) | Harness: codex | Model: codex-default
