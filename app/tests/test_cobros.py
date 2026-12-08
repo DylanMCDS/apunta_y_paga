@@ -327,3 +327,227 @@ def test_demo_fake_charge_is_paid_by_signed_webhook(demo_env, monkeypatch):
     cs, _ = rows(demo_env)
     estados = {c.pey_referencia: c.estado for c in cs}
     assert estados == {"fake-1": "PAGADO", "fake-2": "ENVIADO"}
+
+
+# APY-032: «No me llegó» on a CoDi push re-issues that share as a CoDi QR.
+
+
+def reissue(participante_id, sesion=1):
+    return TestClient(app).post(f"/sesiones/{sesion}/cobros/{participante_id}/qr")
+
+
+def expire_push(fake, participante_id=1, sesion=1, estado="EXPIRADO"):
+    """pey reports the push as no longer payable (expired or rejected at the bank)."""
+    fake.charges[f"sesion-{sesion}-participante-{participante_id}"].estado = estado
+
+
+def test_reissue_push_as_qr_returns_qr_and_replaces_push_reference(env):
+    engine, fake = env
+    assert cobrar().status_code == 200
+    expire_push(fake)
+    push_ref = next(c.pey_referencia for c in rows(engine)[0] if c.participante_id == 1)
+    r = reissue(1)
+    assert r.status_code == 200
+    body = r.json()
+    assert body["cobro"]["metodo"] == "codi_qr" and body["cobro"]["estado"] == "ENVIADO"
+    assert body["cobro"]["monto"] == 10120
+    assert body["qr_url"] and body["demo_data"] is True
+    cs, _ = rows(engine)
+    mine = next(c for c in cs if c.participante_id == 1)
+    assert mine.metodo == "codi_qr" and mine.pey_referencia != push_ref
+    assert len(cs) == 2  # replaced in place: still one cobro per person
+    with Session(engine) as s:
+        tipos = [m.tipo for m in s.exec(select(db.MovimientoT)).all()]
+    assert tipos == ["push_reemplazado_por_qr"]
+
+
+def test_late_push_payment_after_reissue_is_not_recorded_twice(env):
+    engine, fake = env
+    assert cobrar().status_code == 200
+    expire_push(fake)
+    push_ref = next(c.pey_referencia for c in rows(engine)[0] if c.participante_id == 1)
+    assert reissue(1).status_code == 200
+    from app.services import ledger
+    from app.services.pey.webhook import Payment
+
+    with Session(engine) as s:
+        events = ledger.apply_payment(
+            s, 1, Payment(referencia=push_ref, amount_cents=10120)
+        )
+        s.commit()
+    assert events is None
+    assert all(c.estado == "ENVIADO" for c in rows(engine)[0])
+
+
+def test_reissue_twice_does_not_create_a_second_qr_charge(env):
+    _engine, fake = env
+    assert cobrar().status_code == 200
+    expire_push(fake)
+    first = reissue(1).json()
+    second = reissue(1)
+    assert second.status_code == 200
+    assert second.json()["cobro"]["pey_referencia"] == first["cobro"]["pey_referencia"]
+    assert second.json()["qr_url"] == first["qr_url"]
+    assert len(fake.charges) == 3  # 2 pushes + 1 QR
+
+
+def test_reissue_refused_when_paid_or_missing(env):
+    engine, fake = env
+    assert reissue(1).status_code == 404  # nothing charged yet
+    assert cobrar().status_code == 200
+    with Session(engine) as s:
+        c = s.exec(select(db.CobroT).where(db.CobroT.participante_id == 1)).one()
+        c.estado = "PAGADO"
+        s.add(c)
+        s.commit()
+    assert reissue(1).status_code == 409
+    assert reissue(99).status_code == 404
+    assert len(fake.charges) == 2
+
+
+def test_reissue_refused_while_push_is_still_payable(env):
+    engine, fake = env
+    assert cobrar().status_code == 200
+    r = reissue(1)  # pey still reports the push ENVIADO: a QR now could be paid on top of it
+    assert r.status_code == 409
+    assert len(fake.charges) == 2
+    assert all(c.metodo == "codi_push" for c in rows(engine)[0])
+
+
+def test_reissue_allowed_after_bank_rejected_the_push(env):
+    _engine, fake = env
+    assert cobrar().status_code == 200
+    expire_push(fake, estado="RECHAZADO")
+    assert reissue(1).status_code == 200
+
+
+def test_reissue_refused_when_pey_cannot_confirm_push_state(env):
+    _engine, fake = env
+    assert cobrar().status_code == 200
+
+    def boom(reference):
+        raise NotImplementedError
+
+    fake.get_charge = boom
+    assert reissue(1).status_code == 409
+    assert len(fake.charges) == 2
+
+
+def test_real_client_get_charge_maps_transaction_status():
+    import httpx
+
+    from app.services.pey.client import PeyClient
+
+    status = {"value": "PENDING"}
+    seen = {}
+
+    def handler(request):
+        seen["path"] = request.url.path
+        return httpx.Response(200, json={"id": "01TX", "status": status["value"], "amount": 101.2})
+
+    client = PeyClient("test-key", transport=httpx.MockTransport(handler))
+    charge = client.get_charge("01TX")
+    assert seen["path"] == "/transaction/01TX"
+    assert charge.reference == "01TX" and charge.amount_cents == 10120
+    assert charge.estado == "ENVIADO"
+    status["value"] = "PAID"
+    assert client.get_charge("01TX").estado == "PAGADO"
+
+
+def test_reissue_allowed_once_push_validity_has_passed(env):
+    engine, _fake = env
+    assert cobrar().status_code == 200  # pey still says PENDING: expiry is local (docs/spikes/pey-codi.md)
+    with Session(engine) as s:
+        c = s.exec(select(db.CobroT).where(db.CobroT.participante_id == 1)).one()
+        c.enviado_en = datetime.now(UTC) - timedelta(seconds=400)
+        s.add(c)
+        s.commit()
+    r = reissue(1)
+    assert r.status_code == 200 and r.json()["cobro"]["metodo"] == "codi_qr"
+
+
+def _real_pey_double():
+    """PeyClient over a local transport: push PENDING, QR creation returns its qrString once."""
+    import httpx
+
+    from app.services.pey.client import PeyClient
+
+    calls = []
+
+    def handler(request):
+        calls.append((request.method, request.url.path))
+        if request.url.path == "/codi/pn":
+            return httpx.Response(200, json={"transactionId": f"01PN{len(calls)}", "codiId": "1"})
+        if request.url.path == "/codi/qr":
+            return httpx.Response(200, json={"id": "01QR", "qrString": "CODI-QR-PAYLOAD"})
+        if request.url.path.startswith("/transaction/01PN"):
+            return httpx.Response(200, json={"id": "01PN", "status": "PENDING", "amount": 101.2})
+        return httpx.Response(404, json={})
+
+    return PeyClient("test-key", transport=httpx.MockTransport(handler)), calls
+
+
+def _age_push(engine, participante_id=1, seconds=400):
+    with Session(engine) as s:
+        c = s.exec(select(db.CobroT).where(db.CobroT.participante_id == participante_id)).one()
+        c.enviado_en = datetime.now(UTC) - timedelta(seconds=seconds)
+        s.add(c)
+        s.commit()
+
+
+def test_reissue_retry_with_real_client_returns_the_same_qr(env):
+    engine, _fake = env
+    client, calls = _real_pey_double()
+    app.dependency_overrides[cobros.get_pey] = lambda: client
+    assert cobrar().status_code == 200
+    _age_push(engine)
+    first = reissue(1)
+    assert first.status_code == 200 and first.json()["qr_url"] == "CODI-QR-PAYLOAD"
+    second = reissue(1)
+    assert second.status_code == 200
+    assert second.json()["qr_url"] == "CODI-QR-PAYLOAD"
+    assert [c for c in calls if c[1] == "/codi/qr"] == [("POST", "/codi/qr")]  # one QR charge
+
+
+def test_reissue_retry_without_the_qr_payload_is_409_not_an_empty_200(env):
+    engine, _fake = env
+    client, calls = _real_pey_double()
+    app.dependency_overrides[cobros.get_pey] = lambda: client
+    assert cobrar().status_code == 200
+    _age_push(engine)
+    assert reissue(1).status_code == 200
+    from app.services import cobros as cobros_service
+
+    cobros_service.forget_qr_payloads()  # e.g. the process restarted
+    r = reissue(1)
+    assert r.status_code == 409
+    assert [c for c in calls if c[1] == "/codi/qr"] == [("POST", "/codi/qr")]
+
+
+def test_concurrent_reissue_creates_only_one_qr(env):
+    import httpx
+
+    from app.services.pey.client import PeyClient
+
+    engine, _fake = env
+    qr_posts, inner = [], {}
+
+    def handler(request):
+        if request.url.path == "/codi/pn":
+            return httpx.Response(200, json={"transactionId": f"01PN{len(qr_posts)}x{id(request)}"})
+        if request.url.path.startswith("/transaction/"):
+            return httpx.Response(200, json={"id": "01PN", "status": "PENDING", "amount": 101.2})
+        if request.url.path == "/codi/qr":
+            qr_posts.append(request)
+            if len(qr_posts) == 1:  # a second «No me llegó» arrives while pey creates the first QR
+                inner["r"] = reissue(1)
+            return httpx.Response(200, json={"id": f"01QR{len(qr_posts)}", "qrString": "QR"})
+        return httpx.Response(404, json={})
+
+    client = PeyClient("test-key", transport=httpx.MockTransport(handler))
+    app.dependency_overrides[cobros.get_pey] = lambda: client
+    assert cobrar().status_code == 200
+    _age_push(engine)
+    assert reissue(1).status_code == 200
+    assert inner["r"].status_code == 409
+    assert len(qr_posts) == 1  # never two payable QRs for one share

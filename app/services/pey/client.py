@@ -8,6 +8,7 @@ from decimal import Decimal
 
 import httpx
 
+from app.schemas import CobroEstado
 from app.services.pey.port import Charge, ChargeRequest
 
 DEFAULT_BASE_URL = "https://api.pey.mx"
@@ -82,7 +83,32 @@ class PeyClient:
         )
 
     def get_charge(self, reference: str) -> Charge:
-        raise NotImplementedError("reconciliation lands with APY-017")
+        """A CoDi push by its transactionId: GET /transaction/{id} (docs/spikes/pey-codi.md).
+
+        pey publishes only PENDING and PAID; push expiry is local (send time + expiration),
+        so PENDING maps to ENVIADO and the caller decides when it expired."""
+        try:
+            r = self._http.get(f"/transaction/{reference}")
+        except httpx.TimeoutException as e:
+            raise PeyUncertain("pey no respondió a tiempo") from e
+        except httpx.HTTPError as e:
+            raise PeyError("pey no disponible") from e
+        if r.status_code >= 400:
+            raise PeyError(f"pey respondió {r.status_code}")
+        try:
+            data = r.json()
+        except ValueError as e:
+            raise PeyError("respuesta de pey inválida") from e
+        status = str(data.get("status", "")).upper()
+        if status not in ("PENDING", "PAID"):
+            raise PeyError(f"estado de pey desconocido: {status or 'vacío'}")
+        return Charge(
+            reference=str(data.get("id") or reference),
+            idempotency_key="",
+            amount_cents=int((Decimal(str(data.get("amount", 0))) * 100).to_integral_value()),
+            metodo="codi_push",
+            estado=CobroEstado.PAGADO if status == "PAID" else CobroEstado.ENVIADO,
+        )
 
     def verify_signature(self, body: bytes, signature: str) -> bool:
         raise NotImplementedError("webhooks are verified in app/services/pey/webhook.py")

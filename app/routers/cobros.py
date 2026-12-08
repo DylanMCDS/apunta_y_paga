@@ -67,3 +67,28 @@ def cobrar(
         fallidos=result.fallidos,
         demo_data=isinstance(pey, FakePey),
     )
+
+
+class ReissueResponse(BaseModel):
+    cobro: Cobro
+    qr_url: str | None = None
+    demo_data: bool = False
+
+
+@router.post("/sesiones/{sesion_id}/cobros/{participante_id}/qr")
+def reissue_as_qr(
+    sesion_id: int,
+    participante_id: int,
+    session: Annotated[Session, Depends(get_session)],
+    pey: Annotated[object, Depends(get_pey)],
+) -> ReissueResponse:
+    """«No me llegó»: the push share becomes a CoDi QR (the push reference is dropped)."""
+    try:
+        result = service.reissue_as_qr(session, sesion_id, participante_id, pey)
+    except service.CobroRefused as e:
+        raise HTTPException(status_code=e.status, detail=e.detail)
+    return ReissueResponse(
+        cobro=Cobro.model_validate(result.cobro.model_dump()),
+        qr_url=result.qr_url,
+        demo_data=isinstance(pey, FakePey),
+    )
