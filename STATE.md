@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1796701370
+Updated: 1796701387
 AVAILABLE: APY-020 
 CLAIMED: APY-022 
 BLOCKED: -
@@ -13,15 +13,15 @@ Claims (first 24; status --task ID shows detail):
 APY-010 | REVIEW | Dylan-cc5 | until 1796715196
 APY-013 | REVIEW | Dylan-cc5 | until 1796715198
 APY-018 | REVIEW | sebastian-1 | until 1796690195
-APY-022 | CLAIMED | David | until 1796703968
+APY-022 | CLAIMED | David | until 1796704087
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796685175 | APY-013 | backend preview needed for choose-state hero | Why: critic REVISE 949c234 P1: choose state has no amount hero (15% of frame)
 - 1796685773 | APY-013 | cobros.py edit needed for #348 | Why: bill=charge
 - 1796686849 | APY-011 | _until_disconnect task races the poll loop | Why: reject #360: normal close left relay+hub subscription alive
 - 1796688168 | APY-010 | frontend-only; pay tab explains CoDi charge (no customer pay endpoint) | Why: reject #379 Acceptance wants split/pay/menu
 - 1796699941 | APY-010 | wrapper per Dylan #413 | Why: reject #411 vs no Paths amend
+- 1796701387 | APY-022 | keep claim, human items remain | Why: video, miembros roles, demo amount limit, prior-code confirmation are Dylan's
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
