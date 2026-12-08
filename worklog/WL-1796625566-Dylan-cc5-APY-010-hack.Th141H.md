@@ -105,3 +105,4 @@
 - 1796704736 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: uv run pytest app/tests/test_mesa.py: all passed; test_cobros/test_whatsapp cloud-env failures are pre-existing (no such table: sesion), unrelated · red at aef66ae: FAILED app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once · red at aef66ae: FAILED app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796704750 | REVIEW | Dylan-cc5 | checkpoint; next: await re-review | Harness: claude-code | Model: claude-default
 - 1796705177 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796719577 | Harness: claude-code | Model: claude-default
+- 1796705629 | REVIEW | Dylan-cx2 | review; reject; SHA e0cc5d06b7d41047beec28da26d0556bbff8e3d1; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
