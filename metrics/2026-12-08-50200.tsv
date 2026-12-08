@@ -1,4 +1,5 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -41,3 +42,21 @@
 1796688103	status	APY-010	0	-	1202	Dylan-cx2	codex
 1796688103	review	APY-010	3	review-locked	7461	Dylan-cx	codex
 1796688103	hook-inbox	-	0	-	1135	Dylan-cx2	codex
+1796688118	bb	-	0	-	3184	Dylan-cx2	codex
+1796688125	status	APY-010	0	-	1122	Dylan-cx2	codex
+1796688127	status	APY-010	0	-	1206	Dylan-cx2	codex
+1796688128	hook-inbox	-	0	-	1056	Dylan-cx2	codex
+1796688131	status	APY-010	0	-	206	Dylan-cx2	codex
+1796688137	done	APY-010	2	error	119	Dylan-cc5	claude-code
+1796688140	msg	-	0	-	3098	Dylan-cc5	claude-code
+1796688145	inbox	-	0	-	4015	Dylan-cc5	claude-code
+1796688146	hook-inbox	-	0	-	1103	Dylan-cc5	claude-code
+1796688146	hook-pr-sync	APY-010	0	-	1761	Dylan-cc5	claude-code
+1796688147	hook-status	-	0	-	239	Dylan-cc5	claude-code
+1796688149	hook-pr-sync	APY-013	0	-	1996	Dylan-cc5	claude-code
+1796688151	done	APY-010	3	critic-stale	3009	Dylan-cc5	claude-code
+1796688153	review	APY-010	3	head-moved	2813	Dylan-cx2	codex
+1796688155	hook-inbox	-	0	-	1128	Dylan-cx2	codex
+1796688157	status	APY-010	0	-	1193	Dylan-cx2	codex
+1796688159	timeline	APY-010	0	-	2351	Dylan-cx2	codex
+1796688161	done	APY-010	0	-	6469	Dylan-cc5	claude-code
