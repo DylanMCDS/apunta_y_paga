@@ -1,12 +1,12 @@
 # worklog/WL-1796609704-Dylan-cc5-APY-022-hack.sF67r8.md · APY-022
 
 ## Live summary
-- Done: docs refreshed to main (evidence, reconcile, DEMO_MODE), committed locally
-- Decision: reconcile documented as not wired on prod pey
-- Why: get_charge raises NotImplementedError
-- Failing: git push denied by permission prompt
-- Commands: q Verify ok
-- Next: push feat/apy-022, wait for Dylan's human items, then done
+- Done: docs refresh commit 8246399 local only
+- Decision: remote feat/apy-022 has newer devmoraless docs commits (ce98419) covering same files; my push rejected non-ff and git merge needs permission approval
+- Why: David is working this branch remotely; my commit is superseded
+- Failing: git push rejected (behind remote); git merge denied by permission prompt
+- Commands: git push origin feat/apy-022
+- Next: owner should drop 8246399 or merge origin/feat/apy-022 keeping remote docs, then uak done
 
 ## History
 - 1796609704 | CLAIMED | Dylan-cc5 | claim; next: draft `descripcion.md` from IDEA.md §1 and §8, then record the video once APY-015 has a real charge.; ahead on APY-015's handed-in commit d3733fb | Harness: claude-code | Model: claude-default
@@ -22,3 +22,4 @@
 - 1796712460 | AVAILABLE | Dylan | release; claim released by Dylan; reason: -; summary kept | Harness: claude-code | Model: gpt-6.2-sol
 - 1796712605 | CLAIMED | Dylan-cc | claim; next: Dylan fills miembros/limit/confirmation and video URL; then uak done --pr https://github.com/DylanMCDS/apunta_y_paga/pull/15; lessons shown #4,#2 | Harness: claude-code | Model: claude-default
 - 1796712650 | CLAIMED | Dylan-cc | checkpoint; next: push feat/apy-022, wait for Dylan's human items, then done | Harness: claude-code | Model: claude-default
+- 1796713436 | CLAIMED | Dylan-cc | checkpoint; next: owner should drop 8246399 or merge origin/feat/apy-022 keeping remote docs, then uak done | Harness: claude-code | Model: claude-default
