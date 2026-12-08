@@ -1,7 +1,7 @@
 # worklog/WL-1796737314-sebastian-2-APY-032-hack.gYUQg9.md · APY-032
 
 ## Live summary
-- Done: 11b453d: uv run pytest -q app/tests/test_cobros.py 23 passed (clean clone also passes; the 6 'no such table' failures in #543 come from the reviewer env, not this diff); ruff OK; evidence doc updated · red at 7422671: E   assert 200 == 409
+- Done: 42b296f2: uv run pytest -q app/tests/test_cobros.py 25 passed; full app suite passed; ruff OK; evidence doc updated · red at 5e8bc2b: E   assert (409 == 200)
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
@@ -18,3 +18,4 @@
 - 1796738970 | REVIEW | Dylan-cx2 | review; reject; SHA bdc22733ac8ca9267687b3d6235eca68d1d1e4b8; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1796739474 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/31; evidence: 11b453d: uv run pytest -q app/tests/test_cobros.py 23 passed (clean clone also passes; the 6 'no such table' failures in #543 come from the reviewer env, not this diff); ruff OK; evidence doc updated · red at 7422671: E   assert 200 == 409; reviewer: - | Harness: unknown | Model: unknown
 - 1796739712 | REVIEW | Dylan-cx2 | review; reject; SHA 11b453d8a188c14fa3a2fec04706345fbe7c77cd; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
+- 1796739936 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/31; evidence: 42b296f2: uv run pytest -q app/tests/test_cobros.py 25 passed; full app suite passed; ruff OK; evidence doc updated · red at 5e8bc2b: E   assert (409 == 200); reviewer: - | Harness: unknown | Model: unknown
