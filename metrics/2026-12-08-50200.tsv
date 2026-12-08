@@ -143,6 +143,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -4349,3 +4350,49 @@
 1796752627	pace	-	0	-	31	Dylan-cx2	codex
 1796752628	next	-	0	-	1287	Dylan-cx	codex
 1796752629	next	-	0	-	1478	Dylan-cx2	codex
+1796752632	hook-next	-	0	-	159	Dylan-cx	codex
+1796752632	hook-next	-	0	-	165	Dylan-cx2	codex
+1796752632	review	APY-032	0	-	6053	Dylan-cc	claude-code
+1796752633	hook-inbox	-	0	-	998	Dylan-cx2	codex
+1796752633	hook-inbox	-	0	-	1098	Dylan-cx	codex
+1796752634	hook-inbox	-	0	-	1044	Dylan-cc	claude-code
+1796752636	next	-	0	-	1216	Dylan-cx2	codex
+1796752638	merge	APY-032	3	-	4074	Dylan-cc	claude-code
+1796752641	next	-	0	-	1168	Dylan-cx	codex
+1796752641	hook-pr-sync	APY-014	0	-	1030	Dylan-cx2	codex
+1796752642	board	-	0	-	1141	Dylan-cx2	codex
+1796752642	hook-status	-	0	-	172	Dylan-cx2	codex
+1796752642	hook-inbox	-	0	-	1021	Dylan-cx2	codex
+1796752643	hook-inbox	-	0	-	1149	Dylan-cc	claude-code
+1796752645	status	APY-010	0	-	208	Dylan-cx	codex
+1796752647	inbox	-	0	-	1113	Dylan-cx2	codex
+1796752648	timeline	APY-010	0	-	2880	Dylan-cx	codex
+1796752648	msg	-	0	-	3300	Dylan-cc	claude-code
+1796752649	status	APY-032	0	-	170	Dylan-cx2	codex
+1796752652	timeline	APY-032	0	-	2602	Dylan-cx2	codex
+1796752652	review	APY-010	3	conflict	1160	Dylan-cx	codex
+1796752652	inbox	-	0	-	4454	Dylan-cc	claude-code
+1796752654	hook-inbox	-	0	-	998	Dylan-cc	claude-code
+1796752657	hook-away	-	0	-	2800	Dylan-cc	claude-code
+1796752657	status	APY-010	0	-	992	Dylan-cx	codex
+1796752658	board	-	0	-	1172	Dylan-cx	codex
+1796752662	inbox	-	0	-	6469	Dylan-cx2	codex
+1796752663	hook-inbox	-	0	-	982	Dylan-cx2	codex
+1796752664	status	APY-010	0	-	156	Dylan-cx	codex
+1796752664	status	APY-032	0	-	185	Dylan-cx	codex
+1796752665	inbox	-	0	-	1031	Dylan-cx	codex
+1796752676	hook-inbox	-	0	-	1049	Dylan-cx	codex
+1796752678	board	-	0	-	1157	-	cursor
+1796752684	board	-	0	-	854	-	cursor
+1796752685	digest	-	0	-	1053	Dylan	cursor
+1796752686	status	APY-032	0	-	1238	Dylan	cursor
+1796752688	dash	-	0	-	2426	-	cursor
+1796752715	board	-	0	-	1031	-	cursor
+1796752746	pace	-	0	-	34	-	cursor
+1796752866	pace	-	0	-	35	-	cursor
+1796752867	board	-	0	-	967	-	cursor
+1796752867	board	-	0	-	987	-	cursor
+1796752867	pace	-	0	-	30	Dylan-cx2	codex
+1796752867	pace	-	0	-	32	Dylan-cx	codex
+1796752868	next	-	0	-	1149	Dylan-cx2	codex
+1796752868	next	-	0	-	1273	Dylan-cx	codex
