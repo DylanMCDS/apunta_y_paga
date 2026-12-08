@@ -1,12 +1,12 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: cc52af4 Mesa total text-2xl (theme 48px), design-lint PASS, critic SHIP, merged main
+- Done: q vitest src/features/mesa exit 0 (new ws URL test /api/ws/sesion/1); q pytest test_mesa exit 0; q npm build exit 0; critic SHIP 14dff51 · red at aef66ae: FAILED app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once
 - Decision: text-2xl not 4xl
 - Why: reject #459 type scale
 - Failing: none
 - Commands: q uv run pytest -q app/tests/test_mesa.py
-- Next: await re-review
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/16; run .uak/bin/smoke
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -111,3 +111,4 @@
 - 1796706067 | REVIEW | Dylan-cc5 | checkpoint; next: await re-review | Harness: claude-code | Model: claude-default
 - 1796706129 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796720529 | Harness: claude-code | Model: claude-default
 - 1796706309 | REVIEW | Dylan-cx | review; reject; SHA cc52af4d9156cd81cbe38abfe4bffa1866e76eb6; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
+- 1796706821 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: q vitest src/features/mesa exit 0 (new ws URL test /api/ws/sesion/1); q pytest test_mesa exit 0; q npm build exit 0; critic SHIP 14dff51 · red at aef66ae: FAILED app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once; reviewer: - | Harness: claude-code | Model: claude-default
