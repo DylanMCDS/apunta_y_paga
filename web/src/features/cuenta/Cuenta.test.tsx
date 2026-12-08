@@ -26,3 +26,20 @@ test("a second request shows the refusal", async () => {
   fireEvent.click(screen.getByRole("button", { name: "Pedir la cuenta" }));
   expect((await screen.findByRole("alert")).textContent).toContain("ya fue pedida");
 });
+
+test("a late preview for an old tip never overwrites the current one", async () => {
+  let releaseOld: () => void = () => {};
+  const body = (pct: number) => ({ ok: true, json: async () => ({ total: 18400, propina: Math.round((18400 * pct) / 100), partes: { "1": 18400 }, negocio: "El Fogón", lugar: "Mesa 4" }) });
+  const fetchMock = vi.fn((url: string) => {
+    if (url.includes("propina_pct=10")) return new Promise((r) => (releaseOld = () => r(body(10))));
+    return Promise.resolve(body(20));
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  render(<Cuenta sesionId="1" />);
+  await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
+  fireEvent.click(screen.getByRole("button", { name: "20%" }));
+  expect((await screen.findByTestId("previa-total")).textContent).toBe("$220.80");
+  releaseOld();
+  await new Promise((r) => setTimeout(r, 20));
+  expect(screen.getByTestId("previa-total").textContent).toBe("$220.80");
+});

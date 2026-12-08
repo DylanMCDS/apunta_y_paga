@@ -20,12 +20,16 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
   // Live amounts for the chosen split and tip (debounced; silent if it fails).
   useEffect(() => {
     if (cuenta) return;
+    let stale = false;
     const t = setTimeout(() => {
       api<Cuenta>(`/sesiones/${encodeURIComponent(sesionId)}/cuenta?propina_pct=${propina}&modo=${modo}`)
-        .then(setPrevia)
-        .catch(() => setPrevia(null));
+        .then((c) => !stale && setPrevia(c))
+        .catch(() => !stale && setPrevia(null));
     }, 150);
-    return () => clearTimeout(t);
+    return () => {
+      stale = true;
+      clearTimeout(t);
+    };
   }, [sesionId, propina, modo, cuenta]);
 
   async function pedir() {
