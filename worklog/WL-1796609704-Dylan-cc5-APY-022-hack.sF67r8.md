@@ -28,3 +28,4 @@
 - 1796713959 | CLAIMED | Dylan-cc | claim; next: owner should drop 8246399 or merge origin/feat/apy-022 keeping remote docs, then uak done; lessons shown #4,#2 | Harness: codex | Model: gpt-6.2-sol
 - 1796714019 | CLAIMED | Dylan-cc | heartbeat; lease until 1796716719 | Harness: claude-code | Model: claude-default
 - 1796714034 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/15; evidence: q Verify (test -s x5, descripcion 494<=500 words, instrucciones 450<=1000): OK exit=0; branch in sync with origin/feat/apy-022; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796714198 | REVIEW | Dylan-cx2 | review; reject; SHA 3464b1ec407c39cdd4826938631d60ef6a4e2f8c; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
