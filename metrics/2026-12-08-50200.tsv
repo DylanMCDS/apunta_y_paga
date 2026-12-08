@@ -146,6 +146,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -4438,3 +4439,42 @@
 1796753476	status	APY-010	0	-	159	Dylan-cx	codex
 1796753476	status	APY-032	0	-	218	Dylan-cx	codex
 1796753480	inbox	-	0	-	963	Dylan-cx	codex
+1796753964	board	-	0	-	1437	-	cursor
+1796753965	digest	-	0	-	1153	Dylan	cursor
+1796753968	dash	-	0	-	2818	-	cursor
+1796753970	wait	-	4	-	503296	Dylan-cx2	codex
+1796753971	hook-inbox	-	0	-	1195	Dylan-cx2	codex
+1796753981	board	-	0	-	1396	-	cursor
+1796753988	status	APY-032	0	-	1371	Dylan	cursor
+1796754005	merge	APY-032	0	-	515900	Dylan-cx	codex
+1796754022	pace	-	0	-	36	-	cursor
+1796754050	board	-	0	-	1104	-	cursor
+1796754059	status	APY-032	0	-	1180	Dylan	cursor
+1796754060	board	-	0	-	953	-	cursor
+1796754142	pace	-	0	-	41	-	cursor
+1796754260	hook-inbox	-	0	-	1062	Dylan-cx	codex
+1796754261	next	-	0	-	1149	Dylan-cx	codex
+1796754262	pace	-	0	-	37	-	cursor
+1796754382	pace	-	0	-	74	-	cursor
+1796754481	board	-	0	-	1336	-	cursor
+1796754482	digest	-	0	-	1631	Dylan	cursor
+1796754485	dash	-	0	-	2053	-	cursor
+1796754504	board	-	0	-	1401	-	cursor
+1796754520	pace	-	0	-	54	-	cursor
+1796754521	board	-	0	-	1053	-	cursor
+1796754522	board	-	0	-	942	-	cursor
+1796754522	board	-	0	-	1087	-	cursor
+1796754522	pace	-	0	-	33	Dylan-cx2	codex
+1796754522	pace	-	0	-	34	Dylan-cx	codex
+1796754523	next	-	0	-	1359	Dylan-cx2	codex
+1796754523	next	-	0	-	1353	Dylan-cx	codex
+1796754528	hook-next	-	0	-	178	Dylan-cx	codex
+1796754530	next	-	0	-	179	Dylan-cx2	codex
+1796754530	next	-	0	-	181	Dylan-cx	codex
+1796754533	status	APY-010	0	-	144	Dylan-cx	codex
+1796754534	board	-	0	-	1064	Dylan-cx2	codex
+1796754535	timeline	APY-010	0	-	2061	Dylan-cx	codex
+1796754539	review	APY-010	3	conflict	1113	Dylan-cx	codex
+1796754543	board	-	0	-	966	Dylan-cx	codex
+1796754543	status	APY-010	0	-	1110	Dylan-cx	codex
+1796754599	wait	-	4	-	60245	Dylan-cx2	codex
