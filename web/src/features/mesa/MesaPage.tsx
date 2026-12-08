@@ -302,6 +302,14 @@ const ESTADO_COBRO: Record<string, string> = {
   FALLIDO: "No se pudo cobrar. Avisa al mesero para reintentar.",
 };
 
+function textoCobro(cobro: Cobro): string {
+  const abierto = cobro.estado === "CREADO" || cobro.estado === "PENDIENTE";
+  if (abierto && cobro.metodo !== "codi_push") {
+    return "Pídele al mesero tu código QR, enlace de pago o cobro en efectivo: aquí verás cuando quede pagado.";
+  }
+  return ESTADO_COBRO[cobro.estado] ?? `Estado del cobro: ${cobro.estado}.`;
+}
+
 function Pagar({ total, cobro }: { total: number; cobro: Cobro | null }) {
   return (
     <Surface>
@@ -312,7 +320,7 @@ function Pagar({ total, cobro }: { total: number; cobro: Cobro | null }) {
           <p data-testid="cobro" className="tnum text-xl font-semibold">
             {pesos(cobro.monto_cents)}
           </p>
-          <p className="mt-4">{ESTADO_COBRO[cobro.estado] ?? `Estado del cobro: ${cobro.estado}.`}</p>
+          <p className="mt-4">{textoCobro(cobro)}</p>
         </>
       ) : (
         <>
