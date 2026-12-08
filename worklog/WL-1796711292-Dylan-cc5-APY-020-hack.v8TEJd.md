@@ -10,3 +10,4 @@
 
 ## History
 - 1796711292 | CLAIMED | Dylan-cc5 | claim; next: write the test from the seed's demo session and run it.; lessons shown #2; ahead on APY-013's handed-in commit 51b14f6 | Harness: claude-code | Model: claude-default
+- 1796711298 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796713998 | Harness: claude-code | Model: claude-default
