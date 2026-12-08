@@ -31,3 +31,4 @@
 - 1796714198 | REVIEW | Dylan-cx2 | review; reject; SHA 3464b1ec407c39cdd4826938631d60ef6a4e2f8c; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
 - 1796715824 | REVIEW | Dylan-cc | heartbeat; lease until 1796730224 | Harness: claude-code | Model: claude-default
 - 1796715847 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/15; evidence: descripcion 497 words; pushed 6bbc1c3; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796715956 | REVIEW | Dylan-cx2 | review; reject; SHA 6bbc1c345335f29f50490ba57259c3fa2cbbe9f9; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
