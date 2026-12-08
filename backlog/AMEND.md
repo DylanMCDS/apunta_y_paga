@@ -80,3 +80,19 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** none
 - **Verify:** `rg -q '^COPY app/fixtures /src/app/fixtures' Dockerfile && npm --prefix web run build`
 - **Next step:** add the COPY line, run Verify, open the PR, `uak done`. Codex reviews (cross-review).
+## APY-018 · Customer payment moment, CoDi QR/link fallback and ticket
+
+- **Type:** feature
+- **Priority:** P0
+- **Rubric / Spec:** C4 · `IDEA.md` §4 steps 5–6
+- **Suggested agent:** Fernando
+- **Estimate:** 3 h
+- **Depends on:** APY-001, APY-002, APY-003
+- **Uses contract:** APY-015, APY-016, APY-023
+- **Paths:** app/routers/ticket.py, app/services/ticket.py, app/tests/test_ticket.py, web/src/features/pago/
+- **Freeze-Allowed:** no
+- **Acceptance:** Recipe: flow · Hero: "Revisa tu app del banco: cobro de $101.20 de El Fogón", turning into the ticket when paid. The ticket is also sent on WhatsApp through the APY-023 port when it is configured; this task still implements the web ticket page, which remains the fallback., Shows the CoDi QR / payment link fallback when the cobro method is QR/link. When a CoDi push was not received («No me llegó»), shows instructions to ask the waiter to resend the charge and a Reintentar that rechecks the cobro (no QR: a push charge has no QR; re-issuing it as QR is APY-032)., `GET /sesiones/{id}/ticket` returns frozen items, tip, total and CoDi reference only after PAGADO (403 before)., Live update from `sesion:{id}` events; empty, loading, error and sample states.
+- **Tests:** ticket_lists_frozen_items_tip_and_reference, ticket_refused_before_pagado, shows_qr_link_fallback_for_qr_method
+- **Verify:** `uv run pytest -q app/tests/test_ticket.py && npm --prefix web test -- src/features/pago && npm --prefix web run build`
+- **Next step:** write `app/tests/test_ticket.py`, then the page against the APY-002 cobro fixture.
+
