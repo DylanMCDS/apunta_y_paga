@@ -131,3 +131,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796706064 | APY-013 | dual paths like cargos.py | Why: reject #462 browser 404/405
 - 1796706067 | APY-010 | text-2xl not 4xl | Why: reject #459 type scale
 - 1796706782 | APY-008 | Terminar sin esperar. Sin revisiones ni merges elegibles; APY-020 depende de APY-010 y APY-013. | Why: Chromium reprodujo el incumplimiento de cuenta en vivo; kit rechazó una segunda revisión sobre el mismo SHA de APY-013.
+- 1796708522 | APY-008 | Cerrar sin esperar: no hay revisión ni merge elegible ahora. | Why: APY-010 acaba de aprobarse y su dueño tiene la ventana de merge. APY-020 depende de APY-010 y APY-013; APY-022 sigue reservado para David.

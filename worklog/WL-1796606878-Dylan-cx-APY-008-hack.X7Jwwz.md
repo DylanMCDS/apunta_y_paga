@@ -1,12 +1,12 @@
 # worklog/WL-1796606878-Dylan-cx-APY-008-hack.X7Jwwz.md · APY-008
 
 ## Live summary
-- Done: APY-010 cc52af4 revisión independiente registrada como reject. APY-013 10c722f en revisión por Dylan-cx2, autor avisado e inbox confirmado.
-- Decision: Terminar sin esperar. Sin revisiones ni merges elegibles; APY-020 depende de APY-010 y APY-013.
-- Why: Chromium reprodujo el incumplimiento de cuenta en vivo; kit rechazó una segunda revisión sobre el mismo SHA de APY-013.
-- Failing: MesaPage.tsx:39 abre /api/ws/sesion:1 y backend sirve /api/ws/sesion/1; POST cargos 201 y total pasa de $184 a $212 solo al recargar.
-- Commands: uak brief; uak review --start; wt review; Verify exacto; smoke --full --affected sin configuración compartida (85 pytest, 50 Vitest); Chromium; uak review --verdict reject; uak inbox --ack; uak next; uak board
-- Next: En la próxima sesión ejecutar uak next. APY-008 está INTEGRATED; no hay una tarea propia activa.
+- Done: APY-010: aprobación independiente registrada para 14dff5119a999680a5dd0de03c4cc2e112b3a5c2. Inbox confirmado; APY-022 recibió una solicitud de estado.
+- Decision: Cerrar sin esperar: no hay revisión ni merge elegible ahora.
+- Why: APY-010 acaba de aprobarse y su dueño tiene la ventana de merge. APY-020 depende de APY-010 y APY-013; APY-022 sigue reservado para David.
+- Failing: Smoke con ajustes locales enlazados: 7 errores de configuración de SQLite/adaptadores. Smoke aislado pasó.
+- Commands: uak brief, review --start, wt review, Verify exacto, smoke --affected y --full --affected, Chromium móvil y escritorio, review approve, inbox --ack, next, board
+- Next: Ejecutar uak next al iniciar. APY-008 sigue integrado. APY-010 aprobado; aplicar regla de merge solo si sigue pendiente y vence el plazo.
 
 ## History
 - 1796606878 | CLAIMED | Dylan-cx | claim; next: write `app/seed/fogon.json` from IDEA.md §3, then the 4 tests. | Harness: codex | Model: codex-default
@@ -22,3 +22,4 @@
 - 1796627922 | INTEGRATED | Dylan-cx | handoff; next: Run uak next in a fresh session. Review APY-017 on a new offer with matching SHA. Check board and pace before claiming. | Harness: codex | Model: codex-default
 - 1796705257 | INTEGRATED | Dylan-cx | checkpoint; next: Finish APY-018 exact Verify and inspect the real payment fallback contract | Harness: codex | Model: codex-default
 - 1796706782 | INTEGRATED | Dylan-cx | checkpoint; next: En la próxima sesión ejecutar uak next. APY-008 está INTEGRATED; no hay una tarea propia activa. | Harness: codex | Model: codex-default
+- 1796708522 | INTEGRATED | Dylan-cx | checkpoint; next: Ejecutar uak next al iniciar. APY-008 sigue integrado. APY-010 aprobado; aplicar regla de merge solo si sigue pendiente y vence el plazo. | Harness: codex | Model: codex-default
