@@ -1,7 +1,7 @@
 # worklog/WL-1796737314-sebastian-2-APY-032-hack.gYUQg9.md · APY-032
 
 ## Live summary
-- Done: 42b296f2: uv run pytest -q app/tests/test_cobros.py 25 passed; full app suite passed; ruff OK; evidence doc updated · red at 5e8bc2b: E   assert (409 == 200)
+- Done: 0f90bba1: uv run pytest -q app/tests/test_cobros.py 27 passed; full app suite passed; ruff OK · red at cfe013b: E   AssertionError: assert None == 'CODI-QR-PAYLOAD'
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
@@ -20,3 +20,4 @@
 - 1796739712 | REVIEW | Dylan-cx2 | review; reject; SHA 11b453d8a188c14fa3a2fec04706345fbe7c77cd; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1796739936 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/31; evidence: 42b296f2: uv run pytest -q app/tests/test_cobros.py 25 passed; full app suite passed; ruff OK; evidence doc updated · red at 5e8bc2b: E   assert (409 == 200); reviewer: - | Harness: unknown | Model: unknown
 - 1796740494 | REVIEW | Dylan-cx2 | review; reject; SHA 42b296f2e00b82ba4ce4e86192366b007cdc2e62; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
+- 1796750802 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/31; evidence: 0f90bba1: uv run pytest -q app/tests/test_cobros.py 27 passed; full app suite passed; ruff OK · red at cfe013b: E   AssertionError: assert None == 'CODI-QR-PAYLOAD'; reviewer: - | Harness: unknown | Model: unknown
