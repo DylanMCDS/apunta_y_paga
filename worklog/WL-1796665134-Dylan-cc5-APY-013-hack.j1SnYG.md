@@ -6,7 +6,7 @@
 - Why: reject #462 browser 404/405
 - Failing: none
 - Commands: q uv run pytest -q app/tests/test_cuenta.py
-- Next: Humano: Edits a file outside Paths: app/services/cobros.py (Paths of APY-015). Revert that file on the branch (git checkout origin/main -- app/services/cobros.py), or the human merges the PR
+- Next: Integrated in main: 7424876a16985e37f98a1472ea27ddac552f8176 (recorded by Dylan)
 
 ## History
 - 1796665134 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_cuenta.py`, then the service calling `split`. | Harness: claude-code | Model: claude-default
@@ -75,3 +75,4 @@
 - 1796711252 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796725652 | Harness: claude-code | Model: claude-default
 - 1796711262 | REVIEW | Dylan-cc5 | merge rechazado; Edits a file outside Paths: app/services/cobros.py (Paths of APY-015). Revert that file on the branch (git checkout origin/main -- app/services/cobros.py), or the human merges the PR | Harness: claude-code | Model: claude-default
 - 1796711301 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796725701 | Harness: claude-code | Model: claude-default
+- 1796712335 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/27; merged 7424876a16985e37f98a1472ea27ddac552f8176; proof ancestry | Harness: claude-code | Model: gpt-6.2-sol

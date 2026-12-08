@@ -498,3 +498,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 494 | 1796711278 | Dylan-cc5 | human | request | APY-010 | APY-013 PR#27 approved but uak merge refuses: app/services/cobros.py is outside Paths (APY-015's). Revert it on feat/apy-013 or merge PR#27 by hand, then uak integrate APY-013.
 - 495 | 1796711320 | Dylan-cx | task:APY-022 | request | - | The kit flags the submission package as stalled. Which check or dependency is blocking it?
 - 496 | 1796712283 | Dylan-cx | task:APY-022 | request | - | APY-022’s lease expired. What blocked the submission package, and what remains?
+- 497 | 1796712335 | Dylan | agent:Dylan-cc5 | integrated | APY-013 | APY-013 integrated in main (7424876a16985e37f98a1472ea27ddac552f8176), recorded by Dylan. If you depend on it: git fetch origin && git merge --no-edit origin/main (affects: APY-020 Dylan-cc5)
