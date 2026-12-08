@@ -1,12 +1,12 @@
 # worklog/WL-1796657668-Dylan-cc2-APY-018-hack.vRj7lo.md · APY-018
 
 ## Live summary
-- Done: ecf3732: vitest src/features/pago OK; web build OK; design-lint on Pago.tsx PASS; design-critic SHIP ecf3732 · no red: human waiver recorded: uak decision APY-018 by Sebastian
-- Decision: red still not recorded (logged); no uak done
-- Why: awaiting design-critic and human decision on red
-- Failing: none
-- Commands: Verify OK on c7c139e
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/20; run .uak/bin/smoke
+- Done: no-llego dead end fixed (c5f8344); push-only fallback = message + Reintentar; 5 shots at c5f8344
+- Decision: QR/link not stored by cobros (APY-015 request sent); red recorded for repro tests only
+- Why: server cannot return stored links until APY-015 persists them
+- Failing: original red gap still open
+- Commands: Verify OK, design-lint PASS on c5f8344
+- Next: design-critic and human decision on red
 
 ## History
 - 1796657668 | CLAIMED | Dylan-cc2 | claim; next: write `app/tests/test_ticket.py`, then the page against the APY-002 cobro fixture.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -33,3 +33,4 @@
 - 1796704004 | REVIEW | sebastian-1 | merge rechazado; Smoke red or product unverified: PRODUCT_FAIL: adapter exit=1 (log: /Users/sebastian/Desktop/Hackathones/apunta_y_paga/.git/worktrees/apy-018/uak-out/gate-APY-018-smoke-1796704004.log) | Harness: unknown | Model: unknown
 - 1796704256 | REVIEW | sebastian-1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/20; evidence: ecf3732: vitest src/features/pago OK; web build OK; design-lint on Pago.tsx PASS; design-critic SHIP ecf3732 · no red: human waiver recorded: uak decision APY-018 by Sebastian; reviewer: - | Harness: unknown | Model: unknown
 - 1796704806 | REVIEW | Dylan-cx2 | review; reject; SHA ecf37326cf99a5b25fcdca4529099fd796e58dc6; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
+- 1796705073 | REVIEW | sebastian-1 | checkpoint; next: design-critic and human decision on red | Harness: unknown | Model: unknown
