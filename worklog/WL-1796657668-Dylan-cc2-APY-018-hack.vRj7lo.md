@@ -1,7 +1,7 @@
 # worklog/WL-1796657668-Dylan-cc2-APY-018-hack.vRj7lo.md · APY-018
 
 ## Live summary
-- Done: e0a6915: pytest app/tests/test_ticket.py 7 passed; vitest src/features/pago passed; web build OK; design-lint PASS; design-critic SHIP e0a6915 · no red: human waiver recorded: uak decision APY-018 by Sebastian (tests and code landed together in an earlier session; the 6 new tests were seen failing first)
+- Done: e4fc310 (merge of origin/main into e0a6915, no pago code change): pytest app/tests/test_ticket.py OK; vitest src/features/pago OK; web build OK; design-critic SHIP e4fc310 · no red: human waiver recorded: uak decision APY-018 by Sebastian
 - Decision: red still not recorded (logged); no uak done
 - Why: awaiting design-critic and human decision on red
 - Failing: none
@@ -28,3 +28,4 @@
 - 1796675788 | REVIEW | Sebastian | pending decision APY-018-1796675788; option: waive red: tests and code landed together in an earlier session; the 6 new tests were seen failing first; Why: the human approved the same waiver for APY-012 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1796675795 | REVIEW | sebastian-1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/20; evidence: e0a6915: pytest app/tests/test_ticket.py 7 passed; vitest src/features/pago passed; web build OK; design-lint PASS; design-critic SHIP e0a6915 · no red: human waiver recorded: uak decision APY-018 by Sebastian (tests and code landed together in an earlier session; the 6 new tests were seen failing first); reviewer: - | Harness: unknown | Model: unknown
 - 1796702948 | REVIEW | sebastian-1 | heartbeat; lease until 1796717348 | Harness: unknown | Model: unknown
+- 1796703035 | REVIEW | sebastian-1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/20; evidence: e4fc310 (merge of origin/main into e0a6915, no pago code change): pytest app/tests/test_ticket.py OK; vitest src/features/pago OK; web build OK; design-critic SHIP e4fc310 · no red: human waiver recorded: uak decision APY-018 by Sebastian; reviewer: - | Harness: unknown | Model: unknown
