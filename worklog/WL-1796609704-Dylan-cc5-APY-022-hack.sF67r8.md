@@ -42,3 +42,4 @@
 - 1796719655 | REVIEW | Dylan-cc | merge rechazado; Smoke red or product unverified: PRODUCT_FAIL: adapter exit=1 (log: /workspace/apunta_y_paga/.git/worktrees/apy-022/uak-out/gate-APY-022-smoke-1796719655.log) | Harness: claude-code | Model: claude-default
 - 1796722967 | REVIEW | Dylan-cc | heartbeat; lease until 1796737367 | Harness: claude-code | Model: claude-default
 - 1796724872 | REVIEW | Dylan-cc | heartbeat; lease until 1796739272 | Harness: claude-code | Model: claude-default
+- 1796726750 | REVIEW | Dylan-cc | heartbeat; lease until 1796741150 | Harness: claude-code | Model: claude-default
