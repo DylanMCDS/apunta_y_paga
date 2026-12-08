@@ -82,4 +82,13 @@ def reissue_as_qr(
     session: Annotated[Session, Depends(get_session)],
     pey: Annotated[object, Depends(get_pey)],
 ) -> ReissueResponse:
-    raise HTTPException(status_code=501, detail="not yet")  # APY-032 stub
+    """«No me llegó»: the push share becomes a CoDi QR (the push reference is dropped)."""
+    try:
+        result = service.reissue_as_qr(session, sesion_id, participante_id, pey)
+    except service.CobroRefused as e:
+        raise HTTPException(status_code=e.status, detail=e.detail)
+    return ReissueResponse(
+        cobro=Cobro.model_validate(result.cobro.model_dump()),
+        qr_url=result.qr_url,
+        demo_data=isinstance(pey, FakePey),
+    )

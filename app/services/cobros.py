@@ -168,3 +168,75 @@ def _charge_one(pey: PeyPort, key: str, amount: int, phone: str) -> db.CobroT | 
         )
         return cobro
     return None
+
+
+@dataclass
+class Reissued:
+    cobro: db.CobroT
+    qr_url: str | None
+
+
+def reissue_as_qr(
+    session: Session, sesion_id: int, participante_id: int, pey: PeyPort
+) -> Reissued:
+    """«No me llegó»: replace a CoDi push with a CoDi QR for the same share.
+
+    The row keeps its idempotency key and gets the QR reference, so a late payment of the
+    old push matches no cobro and is never recorded twice (pey has no cancel call we know of:
+    see docs/evidence/codi-charge.md). A second call returns the same QR, no new charge.
+    """
+    cobro = session.exec(
+        select(db.CobroT).where(
+            db.CobroT.sesion_id == sesion_id,
+            db.CobroT.participante_id == participante_id,
+        )
+    ).first()
+    if cobro is None:
+        raise CobroRefused(404, "no hay cobro para esta persona")
+    if cobro.estado != "ENVIADO":
+        raise CobroRefused(409, f"el cobro ya está {cobro.estado}")
+    if cobro.metodo == Metodo.codi_qr.value:  # already re-issued: same QR, no pey charge
+        try:
+            qr = pey.get_charge(cobro.pey_referencia).qr_url
+        except Exception:  # noqa: BLE001 - real client cannot look it up yet
+            qr = None
+        return Reissued(cobro, qr)
+    if cobro.metodo != Metodo.codi_push.value:
+        raise CobroRefused(409, "solo un cobro CoDi push se puede reenviar como QR")
+    try:
+        charge = pey.create_charge(
+            ChargeRequest(
+                idempotency_key=f"{cobro.idempotency_key}-qr",
+                amount_cents=cobro.monto,
+                metodo=Metodo.codi_qr,
+            )
+        )
+    except PeyUncertain:
+        raise CobroRefused(504, "pey no respondió; revisa antes de reintentar")
+    except PeyError:
+        raise CobroRefused(502, "pey no pudo crear el QR")
+    session.add(
+        db.MovimientoT(
+            cobro_id=cobro.id, tipo="push_reemplazado_por_qr", monto=cobro.monto, actor="cliente"
+        )
+    )
+    cobro.metodo = Metodo.codi_qr.value
+    cobro.pey_referencia = charge.reference
+    cobro.enviado_en = datetime.now(UTC)
+    session.add(cobro)
+    session.commit()
+    session.refresh(cobro)
+    sesion = session.get(db.SesionT, sesion_id)
+    lugar = session.get(db.LugarT, sesion.lugar_id)
+    ledger.publish_all(
+        [
+            (
+                lugar.negocio_id,
+                sesion_id,
+                "ENVIADO",
+                "cobro.actualizado",
+                {"cobro_id": cobro.id, "participante_id": participante_id, "metodo": cobro.metodo},
+            )
+        ]
+    )
+    return Reissued(cobro, charge.qr_url)
