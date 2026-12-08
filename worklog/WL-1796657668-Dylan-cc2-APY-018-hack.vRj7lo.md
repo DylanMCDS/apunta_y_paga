@@ -35,3 +35,4 @@
 - 1796704806 | REVIEW | Dylan-cx2 | review; reject; SHA ecf37326cf99a5b25fcdca4529099fd796e58dc6; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1796705073 | REVIEW | sebastian-1 | checkpoint; next: design-critic and human decision on red | Harness: unknown | Model: unknown
 - 1796705137 | REVIEW | sebastian-1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/20; evidence: c5f8344: pytest app/tests/test_ticket.py OK; vitest src/features/pago OK; web build OK; design-lint whole repo PASS (18 files); design-critic SHIP c5f8344 · no red: human waiver recorded (uak decision APY-018); the 2 new tests for this fix have a recorded red at 6319599; reviewer: - | Harness: unknown | Model: unknown
+- 1796705803 | REVIEW | Dylan-cx | review; reject; SHA c5f8344d34133420798d2ccbbca23aa92950989a; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
