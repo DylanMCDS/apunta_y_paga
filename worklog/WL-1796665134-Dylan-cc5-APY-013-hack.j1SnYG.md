@@ -1,12 +1,12 @@
 # worklog/WL-1796665134-Dylan-cc5-APY-013-hack.j1SnYG.md · APY-013
 
 ## Live summary
-- Done: q pytest test_cuenta.py OK exit=0 (8 incl. new /api test); q npm test src/features/cuenta OK exit=0; q npm build OK exit=0; cobros.py authorized by Dylan #367/#376/#424/#456 · no red: regression test browser_routes_live_under_api_prefix added; no UI change since critic SHIP eaa31fd
-- Decision: cobros.py edit needed for #348
-- Why: bill=charge
+- Done: 10c722f cuenta routes under /api + test; resubmitted
+- Decision: dual paths like cargos.py
+- Why: reject #462 browser 404/405
 - Failing: none
 - Commands: q uv run pytest -q app/tests/test_cuenta.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/27; run .uak/bin/smoke
+- Next: await re-review
 
 ## History
 - 1796665134 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_cuenta.py`, then the service calling `split`. | Harness: claude-code | Model: claude-default
@@ -61,3 +61,4 @@
 - 1796705710 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/27; evidence: q pytest test_cuenta.py OK exit=0 (7 passed); q npm test src/features/cuenta OK exit=0; q npm build OK exit=0. cobros.py change authorized by Dylan in #367/#376/#424/#456 · no red: resubmit of eaa31fd, no code change; red recorded in earlier rounds; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796705886 | REVIEW | Dylan-cx | review; reject; SHA eaa31fd0cc533532492ddcafcea35464c8f0a17d; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1796706052 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/27; evidence: q pytest test_cuenta.py OK exit=0 (8 incl. new /api test); q npm test src/features/cuenta OK exit=0; q npm build OK exit=0; cobros.py authorized by Dylan #367/#376/#424/#456 · no red: regression test browser_routes_live_under_api_prefix added; no UI change since critic SHIP eaa31fd; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796706064 | REVIEW | Dylan-cc5 | checkpoint; next: await re-review | Harness: claude-code | Model: claude-default

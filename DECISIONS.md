@@ -128,3 +128,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796704750 | APY-010 | anyio from_thread.run_sync w/ direct fallback | Why: reject #435
 - 1796705073 | APY-018 | QR/link not stored by cobros (APY-015 request sent); red recorded for repro tests only | Why: server cannot return stored links until APY-015 persists them
 - 1796705257 | APY-008 | Respect the other reviewer lock and report APY-010 checks through the kit | Why: The task tip moved while testing and its new SHA already has a reviewer
+- 1796706064 | APY-013 | dual paths like cargos.py | Why: reject #462 browser 404/405
