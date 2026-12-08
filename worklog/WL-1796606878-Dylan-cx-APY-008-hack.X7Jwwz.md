@@ -1,12 +1,12 @@
 # worklog/WL-1796606878-Dylan-cx-APY-008-hack.X7Jwwz.md · APY-008
 
 ## Live summary
-- Done: APY-008 integrated. APY-017 owner notified, offer declined, inbox acknowledged.
-- Decision: Skipped APY-010 because Dylan-cc5 holds it. Handing off at critical pace.
-- Why: APY-017 submitted SHA bcd9f74 differs from remote branch tip 7fdd61e.
-- Failing: CONFLICT: Local and remote HEAD differ; push the branch before review/merge
-- Commands: uak next, uak review APY-017 --start, uak review APY-017 --decline, uak inbox --ack, uak board, uak pace
-- Next: Run uak next in a fresh session. Review APY-017 on a new offer with matching SHA. Check board and pace before claiming.
+- Done: APY-010 independent Verify on cd3e68e and e0cc5d0, reproduced the older notification bug; APY-018 review started at c5f8344.
+- Decision: Respect the other reviewer lock and report APY-010 checks through the kit
+- Why: The task tip moved while testing and its new SHA already has a reviewer
+- Failing: cd3e68e commits OTP then fails the subscriber wakeup; stale review refused
+- Commands: uak brief; uak review --start; uv pytest; npm test; npm build; Chromium mobile smoke
+- Next: Finish APY-018 exact Verify and inspect the real payment fallback contract
 
 ## History
 - 1796606878 | CLAIMED | Dylan-cx | claim; next: write `app/seed/fogon.json` from IDEA.md §3, then the 4 tests. | Harness: codex | Model: codex-default
@@ -20,3 +20,4 @@
 - 1796627869 | INTEGRATED | Dylan-cx | handoff; next: Fresh session: run uak next for review offers. Recheck eligibility and the board before taking any implementation task. | Harness: codex | Model: codex-default
 - 1796627919 | INTEGRATED | Dylan-cx | checkpoint; next: Run uak next in a fresh session. Review APY-017 on a new offer with matching SHA. Check board and pace before claiming. | Harness: codex | Model: codex-default
 - 1796627922 | INTEGRATED | Dylan-cx | handoff; next: Run uak next in a fresh session. Review APY-017 on a new offer with matching SHA. Check board and pace before claiming. | Harness: codex | Model: codex-default
+- 1796705257 | INTEGRATED | Dylan-cx | checkpoint; next: Finish APY-018 exact Verify and inspect the real payment fallback contract | Harness: codex | Model: codex-default
