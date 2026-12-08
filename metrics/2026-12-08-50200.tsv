@@ -102,6 +102,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -3188,3 +3189,7 @@
 1796732209	board	-	0	-	1003	-	cursor
 1796732209	pace	-	0	-	44	Dylan-cx2	codex
 1796732215	next	-	0	-	5551	Dylan-cx2	codex
+1796732218	hook-next	-	0	-	134	Dylan-cx2	codex
+1796732226	next	-	0	-	160	Dylan-cx2	codex
+1796732228	hook-inbox	-	0	-	1088	Dylan-cx2	codex
+1796732230	board	-	0	-	1051	Dylan-cx2	codex
