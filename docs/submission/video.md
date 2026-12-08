@@ -1,6 +1,6 @@
 # Demo video
 
-**Status: PENDING (human).** No video exists yet; Dylan records it. A real CoDi charge already works (see `docs/evidence/codi-charge.md`), so recording is unblocked.
+**Status: PENDING (human).** No video exists yet. A real CoDi charge already works in pey production (APY-015 integrated, `docs/evidence/codi-charge.md`); the video waits for the screens of steps 1-4 to ship.
 
 | Item | Value |
 |---|---|

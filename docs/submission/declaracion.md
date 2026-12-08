@@ -1,6 +1,6 @@
 # Declaration of prior and third-party components
 
-**Status: DRAFT.** Licenses marked "to verify" were not checked against package metadata.
+**Status: DRAFT.** Licenses below were read from the installed package metadata on 2026-12-07.
 
 ## Built during the Periodo de Construcción (from 2026-11-14)
 
@@ -16,14 +16,14 @@ All application code in this repository (`app/`, `web/`, `docs/`) was written by
 
 | Component | Use | License |
 |---|---|---|
-| FastAPI, Uvicorn | HTTP API and server | MIT / BSD-3 (to verify) |
-| SQLModel, pydantic-settings | Data and settings | MIT (to verify) |
-| httpx | Calls to the pey and WhatsApp APIs | BSD-3 (to verify) |
-| qrcode, reportlab | Table signs (PDF with QR and ArUco marker) | BSD (to verify) |
-| opencv-contrib-python-headless | ArUco marker generation | Apache-2.0 (to verify) |
-| js-aruco2 | In-browser ArUco detection | to verify |
-| React, Vite, Tailwind CSS, Motion, Phosphor Icons | Web UI | MIT (to verify) |
-| pytest, Playwright, Vitest, ruff, oxlint | Tests and lint | dev only |
+| FastAPI, Uvicorn | HTTP API and server | MIT / BSD-3-Clause |
+| SQLModel, pydantic-settings | Data and settings | MIT |
+| httpx | Calls to the pey and WhatsApp APIs | BSD-3-Clause |
+| qrcode, reportlab | Table signs (PDF with QR and ArUco marker) | BSD |
+| opencv-contrib-python-headless | ArUco marker generation | Apache-2.0 |
+| js-aruco2 | In-browser ArUco detection | MIT |
+| React, Vite, Tailwind CSS, Motion, Phosphor Icons | Web UI | MIT |
+| pytest, Playwright, Vitest, ruff, oxlint | Tests and lint | dev only (MIT; Playwright Apache-2.0) |
 
 External services: pey API (CoDi charges and webhooks) and the Meta WhatsApp Cloud API (number verification and messages; a Fake adapter is used when credentials are absent).
 
@@ -31,7 +31,7 @@ External services: pey API (CoDi charges and webhooks) and the Meta WhatsApp Clo
 
 - The business "Taquería El Fogón", its 6 tables, the menu and prices, and customers Ana and Luis are invented (`demo_data: true`).
 - Number verification: without Meta credentials, a simulated one-time code and a Fake WhatsApp adapter are used. They do not send real messages.
-- The CoDi charge shown in the video is **not** demo data: it is a real Mensaje de Cobro created through the pey API. Evidence: `docs/evidence/codi-charge.md`; **PENDING: Dylan records the video.**
+- The CoDi charge shown in the video is **not** demo data: it is a real Mensaje de Cobro created through the pey API. Recorded on 2026-12-06 (0.10 MXN, `codi_push`), evidence in `docs/evidence/codi-charge.md`.
 
 ## Not claimed
 
