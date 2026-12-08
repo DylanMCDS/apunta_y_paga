@@ -1,7 +1,7 @@
 # worklog/WL-1796665134-Dylan-cc5-APY-013-hack.j1SnYG.md · APY-013
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_cuenta.py -> OK exit=0 (7 passed) · no red: test_por_consumo_big_tip_on_tiny_items_stays_non_negative_and_sums failed on the old rounding before dae1100; red record reset by the reject
+- Done: eaa31fd: design-lint DESIGN_LINT_PASS files=16; npm --prefix web test -- src/features/cuenta exit 0; npm --prefix web run build exit 0; critic SHIP eaa31fd · no red: styling-only font-size change; red was recorded in earlier rounds
 - Decision: cobros.py edit needed for #348
 - Why: bill=charge
 - Failing: none
@@ -50,3 +50,4 @@
 - 1796698087 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796712487 | Harness: claude-code | Model: claude-default
 - 1796698818 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796713218 | Harness: claude-code | Model: claude-default
 - 1796699796 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796714196 | Harness: claude-code | Model: claude-default
+- 1796699870 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/27; evidence: eaa31fd: design-lint DESIGN_LINT_PASS files=16; npm --prefix web test -- src/features/cuenta exit 0; npm --prefix web run build exit 0; critic SHIP eaa31fd · no red: styling-only font-size change; red was recorded in earlier rounds; reviewer: - | Harness: claude-code | Model: claude-default
