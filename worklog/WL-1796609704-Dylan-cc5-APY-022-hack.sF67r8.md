@@ -1,12 +1,12 @@
 # worklog/WL-1796609704-Dylan-cc5-APY-022-hack.sF67r8.md · APY-022
 
 ## Live summary
-- Done: merged main; reconciliation bullet rewritten to what ships; README evidence status
-- Decision: keep claim, human items remain
-- Why: video, miembros roles, demo amount limit, prior-code confirmation are Dylan's
-- Failing: -
-- Commands: APY-022 Verify exit 0
-- Next: Dylan fills miembros/limit/confirmation and video URL; then uak done --pr https://github.com/DylanMCDS/apunta_y_paga/pull/15
+- Done: docs refreshed to main (evidence, reconcile, DEMO_MODE), committed locally
+- Decision: reconcile documented as not wired on prod pey
+- Why: get_charge raises NotImplementedError
+- Failing: git push denied by permission prompt
+- Commands: q Verify ok
+- Next: push feat/apy-022, wait for Dylan's human items, then done
 
 ## History
 - 1796609704 | CLAIMED | Dylan-cc5 | claim; next: draft `descripcion.md` from IDEA.md §1 and §8, then record the video once APY-015 has a real charge.; ahead on APY-015's handed-in commit d3733fb | Harness: claude-code | Model: claude-default
@@ -21,3 +21,4 @@
 - 1796701387 | CLAIMED | David | checkpoint; next: Dylan fills miembros/limit/confirmation and video URL; then uak done --pr https://github.com/DylanMCDS/apunta_y_paga/pull/15 | Harness: unknown | Model: unknown
 - 1796712460 | AVAILABLE | Dylan | release; claim released by Dylan; reason: -; summary kept | Harness: claude-code | Model: gpt-6.2-sol
 - 1796712605 | CLAIMED | Dylan-cc | claim; next: Dylan fills miembros/limit/confirmation and video URL; then uak done --pr https://github.com/DylanMCDS/apunta_y_paga/pull/15; lessons shown #4,#2 | Harness: claude-code | Model: claude-default
+- 1796712650 | CLAIMED | Dylan-cc | checkpoint; next: push feat/apy-022, wait for Dylan's human items, then done | Harness: claude-code | Model: claude-default

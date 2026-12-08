@@ -133,3 +133,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796706782 | APY-008 | Terminar sin esperar. Sin revisiones ni merges elegibles; APY-020 depende de APY-010 y APY-013. | Why: Chromium reprodujo el incumplimiento de cuenta en vivo; kit rechazó una segunda revisión sobre el mismo SHA de APY-013.
 - 1796708522 | APY-008 | Cerrar sin esperar: no hay revisión ni merge elegible ahora. | Why: APY-010 acaba de aprobarse y su dueño tiene la ventana de merge. APY-020 depende de APY-010 y APY-013; APY-022 sigue reservado para David.
 - 1796711401 | APY-020 | file sqlite via DATABASE_URL, real routers, Fake pey and WhatsApp | Why: real DB engine per criteria
+- 1796712650 | APY-022 | reconcile documented as not wired on prod pey | Why: get_charge raises NotImplementedError
