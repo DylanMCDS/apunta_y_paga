@@ -125,3 +125,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1796701870 | APY-010 | text by method for all open states | Why: reject #428
 - 1796704075 | APY-031 | follow-up of APY-027 by sebastian-2: Catalog total uses the type scale (28/48): text-3xl/lg:text-4xl are off-scale and push the app to 8 type sizes, failing the repo design-lint gate | Why: same Paths, no scope change
 - 1796704142 | deadline lease/APY-022/1796704087 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1796704750 | APY-010 | anyio from_thread.run_sync w/ direct fallback | Why: reject #435
