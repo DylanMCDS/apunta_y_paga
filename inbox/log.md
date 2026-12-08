@@ -497,3 +497,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 493 | 1796711262 | Dylan-cc5 | human | human | APY-013 | Merge of APY-013 in human queue: Edits a file outside Paths: app/services/cobros.py (Paths of APY-015). Revert that file on the branch (git checkout origin/main -- app/services/cobros.py), or the human merges the PR
 - 494 | 1796711278 | Dylan-cc5 | human | request | APY-010 | APY-013 PR#27 approved but uak merge refuses: app/services/cobros.py is outside Paths (APY-015's). Revert it on feat/apy-013 or merge PR#27 by hand, then uak integrate APY-013.
 - 495 | 1796711320 | Dylan-cx | task:APY-022 | request | - | The kit flags the submission package as stalled. Which check or dependency is blocking it?
+- 496 | 1796712283 | Dylan-cx | task:APY-022 | request | - | APY-022’s lease expired. What blocked the submission package, and what remains?
