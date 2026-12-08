@@ -14,7 +14,9 @@ type Mesa = {
   participante_id: number | null;
   demo_data: boolean;
   cuenta: Cuenta | null;
+  cobro?: Cobro | null;
 };
+type Cobro = { monto_cents: number; estado: string; metodo: string };
 
 /** Customer table page (locked screen 3, recipe detail): scan, consent, simulated OTP, then the live bill. */
 export function MesaPage({ params }: { params: Record<string, string> }) {
@@ -215,7 +217,7 @@ function Joined({ mesa }: { mesa: Mesa }) {
       {vista === "cuenta" && <Bill cuenta={mesa.cuenta} />}
       {vista === "dividir" && <Dividir total={total} />}
       {vista === "menu" && <Menu sesionId={mesa.sesion_id} />}
-      {vista === "pagar" && <Pagar total={total} />}
+      {vista === "pagar" && <Pagar total={total} cobro={mesa.cobro ?? null} />}
     </div>
   );
 }
@@ -243,9 +245,14 @@ function Dividir({ total }: { total: number }) {
       </div>
       <p className="mt-6 text-text-2">Cada quien paga</p>
       <p data-testid="parte" className="tnum text-xl font-semibold">
-        {pesos(base + (resto > 0 ? 1 : 0))}
+        {pesos(base)}
       </p>
-      <p className="mt-3 text-xs text-text-2">Cálculo de referencia sobre {pesos(total)}; el centavo sobrante lo cubre una sola parte.</p>
+      {resto > 0 && (
+        <p data-testid="resto" className="mt-1 text-sm text-text-2">
+          {resto === 1 ? "Una persona paga" : `${resto} personas pagan`} {pesos(base + 1)} para cubrir los centavos sobrantes.
+        </p>
+      )}
+      <p className="mt-3 text-xs text-text-2">Cálculo de referencia sobre {pesos(total)}.</p>
     </Surface>
   );
 }
@@ -257,7 +264,7 @@ function Menu({ sesionId }: { sesionId: number | null }) {
   const [fallo, setFallo] = useState(false);
   useEffect(() => {
     if (sesionId == null) return;
-    api<{ productos: Producto[] }>(`/api/sesiones/${sesionId}/catalogo`)
+    api<{ productos: Producto[] }>(`/sesiones/${sesionId}/catalogo`)
       .then((c) => setItems(c.productos))
       .catch(() => setFallo(true));
   }, [sesionId]);
@@ -288,13 +295,32 @@ function Menu({ sesionId }: { sesionId: number | null }) {
   );
 }
 
-function Pagar({ total }: { total: number }) {
+const ESTADO_COBRO: Record<string, string> = {
+  CREADO: "Enviado a tu celular: apruébalo en tu app del banco.",
+  PENDIENTE: "Enviado a tu celular: apruébalo en tu app del banco.",
+  PAGADO: "Pagado. ¡Gracias!",
+  FALLIDO: "No se pudo cobrar. Avisa al mesero para reintentar.",
+};
+
+function Pagar({ total, cobro }: { total: number; cobro: Cobro | null }) {
   return (
     <Surface>
       <SectionHeader title="Pagar con CoDi" />
-      <p className="mt-4 text-text-2">Total de tu cuenta</p>
-      <p className="tnum text-xl font-semibold">{pesos(total)}</p>
-      <p className="mt-4">Pide la cuenta al mesero: te llega el cobro por CoDi a tu celular y aquí verás cuando quede pagada.</p>
+      {cobro ? (
+        <>
+          <p className="mt-4 text-text-2">Tu cobro</p>
+          <p data-testid="cobro" className="tnum text-xl font-semibold">
+            {pesos(cobro.monto_cents)}
+          </p>
+          <p className="mt-4">{ESTADO_COBRO[cobro.estado] ?? `Estado del cobro: ${cobro.estado}.`}</p>
+        </>
+      ) : (
+        <>
+          <p className="mt-4 text-text-2">Total de tu cuenta</p>
+          <p className="tnum text-xl font-semibold">{pesos(total)}</p>
+          <p className="mt-4">Pide la cuenta al mesero: te llega el cobro por CoDi a tu celular y aquí verás cuando quede pagada.</p>
+        </>
+      )}
     </Surface>
   );
 }

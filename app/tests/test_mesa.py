@@ -150,3 +150,29 @@ def test_html_visit_to_unknown_token_is_404_and_otp_path_without_api_prefix(clie
     }
     r = http.post("/auth/otp/verificar", json=body)
     assert r.status_code == 200 and r.json()["demo_data"] is True
+
+
+def test_joined_customer_keeps_bill_and_sees_own_cobro_after_cuenta_pedida(client):
+    http, engine = client
+    verify(http)
+    with Session(engine) as session:
+        sesion = session.exec(select(db.SesionT)).one()
+        part = session.exec(select(db.ParticipanteT)).one()
+        sesion.estado = "COBRANDO"
+        session.add(
+            db.CobroT(
+                sesion_id=sesion.id,
+                participante_id=part.id,
+                monto=5000,
+                metodo="codi_push",
+                estado="CREADO",
+                idempotency_key="k1",
+            )
+        )
+        session.commit()
+    body = http.get("/api/l/mesa-cuatro").json()
+    assert body["participante_id"] is not None
+    assert body["estado"] == "COBRANDO"
+    assert body["cuenta"] is not None
+    assert body["cobro"]["monto_cents"] == 5000
+    assert body["cobro"]["estado"] == "CREADO"

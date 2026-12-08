@@ -74,6 +74,10 @@ def table_info(session: Session, letrero: db.LetreroT, cliente_id: int | None = 
     negocio = session.get(db.NegocioT, lugar.negocio_id)
     sesion = open_sesion(session, lugar.id)
     participante = participante_of(session, sesion.id if sesion else None, cliente_id)
+    if sesion is None and cliente_id is not None:
+        # the table moved past ABIERTA (cuenta pedida, cobrando...): keep the customer's own live session
+        sesion, participante = _live_sesion_of(session, lugar.id, cliente_id) or (sesion, None)
+    cobro = _cobro_of(session, sesion.id, participante.id) if sesion and participante else None
     return {
         "negocio": negocio.nombre,
         "lugar": lugar.nombre,
@@ -82,6 +86,36 @@ def table_info(session: Session, letrero: db.LetreroT, cliente_id: int | None = 
         "participante_id": participante.id if participante else None,
         "demo_data": bool((negocio.config_json or {}).get("demo_data")),
         "cuenta": bill(session, sesion.id) if sesion else None,
+        "cobro": cobro,
+    }
+
+
+def _live_sesion_of(session: Session, lugar_id: int, cliente_id: int):
+    return session.exec(
+        select(db.SesionT, db.ParticipanteT)
+        .join(db.ParticipanteT, col(db.ParticipanteT.sesion_id) == col(db.SesionT.id))
+        .where(
+            db.SesionT.lugar_id == lugar_id,
+            db.ParticipanteT.cliente_id == cliente_id,
+            col(db.SesionT.estado).in_(("CUENTA_PEDIDA", "COBRANDO", "PARCIAL", "PAGADA")),
+        )
+        .order_by(col(db.SesionT.id).desc())
+    ).first()
+
+
+def _cobro_of(session: Session, sesion_id: int, participante_id: int) -> dict | None:
+    """The customer's latest charge (pey keeps the QR/link; we only show its state)."""
+    cobro = session.exec(
+        select(db.CobroT)
+        .where(db.CobroT.sesion_id == sesion_id, db.CobroT.participante_id == participante_id)
+        .order_by(col(db.CobroT.id).desc())
+    ).first()
+    if cobro is None:
+        return None
+    return {
+        "monto_cents": cobro.monto + cobro.propina,
+        "estado": cobro.estado,
+        "metodo": cobro.metodo,
     }
 
 

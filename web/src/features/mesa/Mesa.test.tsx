@@ -70,13 +70,14 @@ test("a joined table with no orders yet shows the empty state", async () => {
 test("a joined customer can split the bill, browse the menu and see how to pay", async () => {
   const joined = { ...base, participante_id: 7, cuenta: { lineas: [], subtotal_cents: 10001 } };
   const fetchMock = vi.fn(async (url: string) =>
-    String(url).includes("/catalogo") ? json({ productos: [{ id: 1, nombre: "Agua de jamaica", precio_base: 3500 }] }) : json(joined),
+    String(url) === "/api/sesiones/1/catalogo" ? json({ productos: [{ id: 1, nombre: "Agua de jamaica", precio_base: 3500 }] }) : json(joined),
   );
   vi.stubGlobal("fetch", fetchMock);
   render(<MesaPage params={{ token: "mesa-cuatro" }} />);
 
   fireEvent.click(await screen.findByRole("tab", { name: "Dividir" }));
-  expect(screen.getByTestId("parte")).toHaveTextContent("$50.01");
+  expect(screen.getByTestId("parte")).toHaveTextContent("$50.00");
+  expect(screen.getByTestId("resto")).toHaveTextContent("Una persona paga $50.01");
   fireEvent.click(screen.getByLabelText("Más personas"));
   expect(screen.getByTestId("personas")).toHaveTextContent("3");
 
@@ -85,4 +86,14 @@ test("a joined customer can split the bill, browse the menu and see how to pay",
 
   fireEvent.click(screen.getByRole("tab", { name: "Pagar" }));
   expect(screen.getByText(/te llega el cobro por CoDi/i)).toBeInTheDocument();
+});
+
+test("Pagar shows the customer's own charge once the table is collecting", async () => {
+  const cobro = { monto_cents: 5000, estado: "CREADO", metodo: "codi_push" };
+  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(json({ ...base, estado: "COBRANDO", participante_id: 7, cuenta: { lineas: [], subtotal_cents: 10000 }, cobro })));
+  render(<MesaPage params={{ token: "mesa-cuatro" }} />);
+
+  fireEvent.click(await screen.findByRole("tab", { name: "Pagar" }));
+  expect(screen.getByTestId("cobro")).toHaveTextContent("$50.00");
+  expect(screen.getByText(/apruébalo en tu app del banco/i)).toBeInTheDocument();
 });
