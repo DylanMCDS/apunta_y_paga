@@ -1,12 +1,12 @@
 # worklog/WL-1796737314-sebastian-2-APY-032-hack.gYUQg9.md · APY-032
 
 ## Live summary
-- Done: 2bac8ddc: uv run pytest -q app/tests/test_cobros.py all passed (4 new); docs/evidence/codi-charge.md non-empty; full app suite passed · red at 48bff30: E   assert 501 == 200
+- Done: bdc2273: uv run pytest -q app/tests/test_cobros.py all passed; ruff check app: All checks passed; docs/evidence/codi-charge.md non-empty · red at 48bff30: E   assert 501 == 200
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
 - Commands: `uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md`
-- Next: Humano: Smoke red or product unverified: Found 3 errors. (log: /Users/sebastian/Desktop/Hackathones/apunta_y_paga/.git/worktrees/apy-032/uak-out/gate-APY-032-smoke-1796738204.log)
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/31; run .uak/bin/smoke
 
 ## History
 - 1796737314 | CLAIMED | sebastian-2 | claim; next: Write its tests, see them fail (uak red APY-032), then implement until this passes: `uv run pytest -q app/tests/test_cobros.py && test -s docs/evidence/codi-charge.md`; lessons shown #2 | Harness: unknown | Model: unknown
@@ -14,3 +14,4 @@
 - 1796737573 | REVIEW | Dylan-cc | review; approve; SHA 2bac8ddcec73086f8f835849c0e836b142a6e0cd; reviewer Dylan-cc (checks unknown) | Harness: claude-code | Model: claude-default
 - 1796737607 | REVIEW | sebastian-2 | merge rechazado; Smoke red or product unverified: PRODUCT_FAIL: adapter exit=1 (log: /Users/sebastian/Desktop/Hackathones/apunta_y_paga/.git/worktrees/apy-032/uak-out/gate-APY-032-smoke-1796737607.log) | Harness: unknown | Model: unknown
 - 1796738204 | REVIEW | sebastian-2 | merge rechazado; Smoke red or product unverified: Found 3 errors. (log: /Users/sebastian/Desktop/Hackathones/apunta_y_paga/.git/worktrees/apy-032/uak-out/gate-APY-032-smoke-1796738204.log) | Harness: unknown | Model: unknown
+- 1796738266 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/31; evidence: bdc2273: uv run pytest -q app/tests/test_cobros.py all passed; ruff check app: All checks passed; docs/evidence/codi-charge.md non-empty · red at 48bff30: E   assert 501 == 200; reviewer: - | Harness: unknown | Model: unknown
