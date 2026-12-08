@@ -1,12 +1,12 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: uv run pytest -q app/tests/test_mesa.py exit 0 (6 passed); npm --prefix web test -- src/features/mesa exit 0; npm --prefix web run build exit 0; critic SHIP b60785b · red at ccfe1b9: E   assert 404 == 200
-- Decision: port.py uses mesa.join; --no-ui (backend only)
-- Why: reviewer reject items
-- Failing: none
-- Commands: uv run pytest -q app; npm --prefix web test -- src/features/mesa; npm --prefix web run build
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/16; run .uak/bin/smoke
+- Done: MesaPage tabs Cuenta/Dividir/Menú/Pagar; critic SHIP; done at 9efdf9b
+- Decision: frontend-only; pay tab explains CoDi charge (no customer pay endpoint)
+- Why: reject #379 Acceptance wants split/pay/menu
+- Failing: test_whatsapp cloud-adapter test fails locally on env vars (APY-023, not Verify)
+- Commands: uv run pytest -q app/tests/test_mesa.py; npm --prefix web test -- src/features/mesa; npm --prefix web run build
+- Next: wait for review of 9efdf9b; fix on reject
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -80,3 +80,4 @@
 - 1796687573 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796701973 | Harness: claude-code | Model: claude-default
 - 1796687716 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: npm --prefix web test -- src/features/mesa: OK exit=0; npm --prefix web run build: built OK; uv run pytest -q app/tests/test_mesa.py app/tests/test_whatsapp.py green at 0707268 (backend unchanged) · red at ccfe1b9: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1796688155 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: uv run pytest -q app/tests/test_mesa.py exit 0 (6 passed); npm --prefix web test -- src/features/mesa exit 0; npm --prefix web run build exit 0; critic SHIP b60785b · red at ccfe1b9: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
+- 1796688168 | REVIEW | Dylan-cc5 | checkpoint; next: wait for review of 9efdf9b; fix on reject | Harness: claude-code | Model: claude-default
