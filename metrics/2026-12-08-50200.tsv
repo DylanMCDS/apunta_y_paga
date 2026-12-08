@@ -62,6 +62,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796687674	bb	-	0	-	2826	Dylan-cx	codex
 1796687677	review	APY-010	0	-	2845	Dylan-cx	codex
 1796687699	hook-inbox	-	0	-	1067	Dylan-cx	codex
@@ -1990,3 +1991,37 @@
 1796712570	pace	-	0	-	30	Dylan-cc	claude-code
 1796712571	next	-	0	-	1156	Dylan-cx	codex
 1796712572	next	-	0	-	1626	Dylan-cc	claude-code
+1796712572	hook-next	-	0	-	133	Dylan-cc	claude-code
+1796712574	hook-inbox	-	0	-	1005	Dylan-cc	claude-code
+1796712574	hook-next	-	0	-	135	Dylan-cx	codex
+1796712576	hook-inbox	-	0	-	903	Dylan-cx	codex
+1796712577	next	-	0	-	134	Dylan-cx	codex
+1796712578	next	-	0	-	135	Dylan-cc	claude-code
+1796712579	hook-inbox	-	0	-	921	Dylan-cx	codex
+1796712579	hook-pr-sync	APY-003	0	-	916	Dylan-cc	claude-code
+1796712579	hook-heartbeat	APY-003	0	-	1037	Dylan-cc	claude-code
+1796712579	hook-status	-	0	-	130	Dylan-cc	claude-code
+1796712579	hook-status	-	0	-	121	Dylan-cc	claude-code
+1796712580	hook-inbox	-	0	-	971	Dylan-cc	claude-code
+1796712582	board	-	0	-	1092	Dylan-cc	claude-code
+1796712585	board	-	0	-	1064	Dylan-cc	claude-code
+1796712587	status	APY-010	0	-	159	Dylan-cx	codex
+1796712589	timeline	APY-010	0	-	2119	Dylan-cx	codex
+1796712595	review	APY-010	3	conflict	1069	Dylan-cx	codex
+1796712595	status	APY-022	0	-	1124	Dylan-cc	claude-code
+1796712599	hook-pr-sync	APY-022	0	-	1025	Dylan-cc	claude-code
+1796712599	hook-status	-	0	-	127	Dylan-cc	claude-code
+1796712599	hook-inbox	-	0	-	976	Dylan-cc	claude-code
+1796712600	next	-	0	-	563	Dylan-cc	claude-code
+1796712600	map	-	0	-	65	Dylan-cx	codex
+1796712600	status	APY-010	0	-	129	Dylan-cx	codex
+1796712601	board	-	0	-	1005	Dylan-cx	codex
+1796712602	claim	APY-022	2	error	67	Dylan-cc	claude-code
+1796712608	claim	APY-022	0	-	3488	Dylan-cc	claude-code
+1796712609	status	APY-018	0	-	195	Dylan-cx	codex
+1796712610	inbox	-	0	-	939	Dylan-cx	codex
+1796712611	inbox	-	0	-	1036	Dylan-cc	claude-code
+1796712619	hook-inbox	-	0	-	947	Dylan-cc	claude-code
+1796712621	timeline	APY-018	1	-	2030	Dylan-cx	codex
+1796712621	timeline	APY-010	0	-	2106	Dylan-cx	codex
+1796712623	hook-inbox	-	0	-	1089	Dylan-cx	codex
