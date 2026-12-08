@@ -431,3 +431,36 @@ def test_reissue_refused_when_pey_cannot_confirm_push_state(env):
     fake.get_charge = boom
     assert reissue(1).status_code == 409
     assert len(fake.charges) == 2
+
+
+def test_real_client_get_charge_maps_transaction_status():
+    import httpx
+
+    from app.services.pey.client import PeyClient
+
+    status = {"value": "PENDING"}
+    seen = {}
+
+    def handler(request):
+        seen["path"] = request.url.path
+        return httpx.Response(200, json={"id": "01TX", "status": status["value"], "amount": 101.2})
+
+    client = PeyClient("test-key", transport=httpx.MockTransport(handler))
+    charge = client.get_charge("01TX")
+    assert seen["path"] == "/transaction/01TX"
+    assert charge.reference == "01TX" and charge.amount_cents == 10120
+    assert charge.estado == "ENVIADO"
+    status["value"] = "PAID"
+    assert client.get_charge("01TX").estado == "PAGADO"
+
+
+def test_reissue_allowed_once_push_validity_has_passed(env):
+    engine, fake = env
+    assert cobrar().status_code == 200  # pey still says PENDING: expiry is local (docs/spikes/pey-codi.md)
+    with Session(engine) as s:
+        c = s.exec(select(db.CobroT).where(db.CobroT.participante_id == 1)).one()
+        c.enviado_en = datetime.now(UTC) - timedelta(seconds=400)
+        s.add(c)
+        s.commit()
+    r = reissue(1)
+    assert r.status_code == 200 and r.json()["cobro"]["metodo"] == "codi_qr"
