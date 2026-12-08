@@ -1,12 +1,12 @@
 # worklog/WL-1796625566-Dylan-cc5-APY-010-hack.Th141H.md · APY-010
 
 ## Live summary
-- Done: e0cc5d0 thread-safe publish
+- Done: design-lint DESIGN_LINT_PASS files=18; q pytest test_mesa.py OK exit=0 (8); q npm test src/features/mesa OK exit=0; q npm build OK exit=0; critic SHIP cc52af4 · no red: styling-only change; red recorded in earlier rounds
 - Decision: anyio from_thread.run_sync w/ direct fallback
 - Why: reject #435
 - Failing: test_cobros/test_whatsapp cloud env failures pre-existing
 - Commands: uv run pytest app/tests/test_mesa.py
-- Next: await re-review
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/16; run .uak/bin/smoke
 
 ## History
 - 1796625566 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_mesa.py` against the APY-002 fixtures, then the router.; ahead on APY-003's handed-in commit ccfe1b9 | Harness: claude-code | Model: claude-default
@@ -107,3 +107,4 @@
 - 1796705177 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796719577 | Harness: claude-code | Model: claude-default
 - 1796705629 | REVIEW | Dylan-cx2 | review; reject; SHA e0cc5d06b7d41047beec28da26d0556bbff8e3d1; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
 - 1796705696 | REVIEW | Dylan-cc5 | heartbeat; lease until 1796720096 | Harness: claude-code | Model: claude-default
+- 1796706014 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/16; evidence: design-lint DESIGN_LINT_PASS files=18; q pytest test_mesa.py OK exit=0 (8); q npm test src/features/mesa OK exit=0; q npm build OK exit=0; critic SHIP cc52af4 · no red: styling-only change; red recorded in earlier rounds; reviewer: - | Harness: claude-code | Model: claude-default
