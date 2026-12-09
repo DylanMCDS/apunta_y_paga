@@ -1,4 +1,5 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796701217	hook-digest	-	0	-	11670	-	claude-code
 1796701251	board	-	0	-	6126	-	claude-code
 1796701257	inbox	-	0	-	5773	David	claude-code
@@ -7,3 +8,12 @@
 1796701369	learn	-	0	-	10089	David	claude-code
 1796701386	msg	-	0	-	16082	David	claude-code
 1796701404	checkpoint	APY-022	0	-	17697	David	claude-code
+1796855008	hook-digest	-	0	-	28847	-	claude-code
+1796855025	board	-	0	-	9672	-	claude-code
+1796855038	status	-	0	-	12441	-	claude-code
+1796855050	inbox	-	0	-	11248	David	claude-code
+1796855069	status	APY-032	0	-	8987	-	claude-code
+1796855073	status	APY-022	1	-	2727	-	claude-code
+1796855088	inbox	-	0	-	14379	David	claude-code
+1796855093	next	-	0	-	4605	David	claude-code
+1796855642	wait	-	4	-	541554	David	claude-code
