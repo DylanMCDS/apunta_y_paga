@@ -62,6 +62,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796860166	pace	-	0	-	49	-	cursor
 1796860321	board	-	0	-	1482	-	cursor
 1796860323	digest	-	0	-	1363	Dylan	cursor
@@ -472,3 +473,12 @@
 1796934700	digest	-	0	-	1294	Dylan	cursor
 1796934702	dash	-	0	-	1985	-	cursor
 1796934801	pace	-	0	-	82	-	cursor
+1796935457	board	-	0	-	1753	-	cursor
+1796935458	digest	-	0	-	1274	Dylan	cursor
+1796935461	dash	-	0	-	2081	-	cursor
+1796935481	pace	-	0	-	26	-	cursor
+1796935601	pace	-	0	-	37	-	cursor
+1796935820	board	-	0	-	1424	-	cursor
+1796935821	digest	-	0	-	1270	Dylan	cursor
+1796935823	dash	-	0	-	1912	-	cursor
+1796935927	pace	-	0	-	62	-	cursor
