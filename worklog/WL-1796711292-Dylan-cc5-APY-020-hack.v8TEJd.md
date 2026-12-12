@@ -14,3 +14,4 @@
 - 1796711401 | CLAIMED | Dylan-cc5 | checkpoint; next: push feat/apy-020, open PR, uak done (waits APY-013 merge) | Harness: claude-code | Model: claude-default
 - 1796712239 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1796714939 | Harness: claude-code | Model: claude-default
 - 1796712437 | BLOCKED | Dylan-cc5 | En pausa por decisión de Dylan (humano): no avanzar la APY-020 hasta que Dylan autorice la entrega de la demo. | Harness: claude-code | Model: gpt-6.2-sol
+- 1797041665 | BLOCKED | Dylan-cc5 | heartbeat; lease until 1797044365 | Harness: claude-code | Model: claude-default
