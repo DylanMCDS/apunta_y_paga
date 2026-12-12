@@ -11,6 +11,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797033622	board	-	0	-	1345	-	cursor
 1797033623	digest	-	0	-	1185	Dylan	cursor
 1797033625	dash	-	0	-	1861	-	cursor
@@ -219,3 +220,31 @@
 1797042155	claim	APY-034	0	-	3371	Dylan-cc5	claude-code
 1797042156	inbox	-	0	-	1060	Dylan-cc5	claude-code
 1797042161	hook-inbox	-	0	-	1064	Dylan-cx	codex
+1797042165	bb	-	0	-	2895	Dylan-cx	codex
+1797042166	status	APY-010	0	-	1142	Dylan-cx	codex
+1797042172	status	APY-034	0	-	546	Dylan-cc5	claude-code
+1797042174	red	APY-034	0	-	2663	Dylan-cc5	claude-code
+1797042175	hook-inbox	-	0	-	992	Dylan-cc5	claude-code
+1797042175	hook-pr-sync	APY-034	0	-	1516	Dylan-cc5	claude-code
+1797042176	hook-status	-	0	-	1145	Dylan-cc5	claude-code
+1797042177	hook-heartbeat	APY-034	0	-	2966	Dylan-cc5	claude-code
+1797042177	hook-status	-	0	-	120	Dylan-cc5	claude-code
+1797042182	hook-inbox	-	0	-	987	Dylan-cx	codex
+1797042199	timeline	APY-010	0	-	2146	Dylan-cx	codex
+1797042299	pace	-	0	-	137	-	cursor
+1797042300	board	-	0	-	974	-	cursor
+1797042301	pace	-	0	-	25	Dylan-cx2	codex
+1797042302	next	-	0	-	1289	Dylan-cx2	codex
+1797042303	hook-inbox	-	0	-	1060	Dylan-cc5	claude-code
+1797042305	msg	-	0	-	2935	Dylan-cc5	claude-code
+1797042305	hook-next	-	0	-	1156	Dylan-cx2	codex
+1797042305	next	-	0	-	173	Dylan-cx2	codex
+1797042306	hook-inbox	-	0	-	996	Dylan-cx2	codex
+1797042307	hook-inbox	-	0	-	1054	Dylan-cx2	codex
+1797042310	board	-	0	-	1133	Dylan-cx2	codex
+1797042316	inbox	-	0	-	1049	Dylan-cx2	codex
+1797042339	hook-inbox	-	0	-	1132	Dylan-cc5	claude-code
+1797042354	inbox	-	0	-	3661	Dylan-cc5	claude-code
+1797042360	hook-away	-	0	-	2893	Dylan-cc5	claude-code
+1797042372	wait	-	4	-	60302	Dylan-cx2	codex
+1797042374	hook-inbox	-	0	-	1022	Dylan-cx2	codex
