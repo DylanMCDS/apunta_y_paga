@@ -12,3 +12,4 @@
 - 1797042152 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_config_v2.py`, `uak red APY-034`, then extend `Settings`, `.env.example`, `uv add`, `npm install`.; lessons shown #2 | Harness: claude-code | Model: claude-default
 - 1797042174 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797044874 | Harness: claude-code | Model: claude-default
 - 1797042902 | CLAIMED | Dylan-cc5 | checkpoint; next: git rm --cached apunta.db && git commit --amend --no-edit (unpushed), push feat/apy-034, wt pr, uak done APY-034 | Harness: claude-code | Model: claude-default
+- 1797042907 | CLAIMED | Dylan-cc5 | handoff; next: git rm --cached apunta.db && git commit --amend --no-edit (unpushed), push feat/apy-034, wt pr, uak done APY-034 | Harness: claude-code | Model: claude-default
