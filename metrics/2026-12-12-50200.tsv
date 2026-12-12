@@ -1,0 +1,11 @@
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+1797033622	board	-	0	-	1345	-	cursor
+1797033623	digest	-	0	-	1185	Dylan	cursor
+1797033625	dash	-	0	-	1861	-	cursor
+1797033692	pace	-	0	-	25	-	cursor
+1797033835	pace	-	0	-	38	-	cursor
+1797034099	board	-	0	-	1110	-	cursor
+1797034100	digest	-	0	-	1353	Dylan	cursor
+1797034103	dash	-	0	-	2030	-	cursor
+1797034115	pace	-	0	-	24	-	cursor
+1797034315	pace	-	0	-	78	-	cursor
