@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
+    "@simplewebauthn/browser": "^14.2.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/three": "^0.187.0",
     "js-aruco2": "^2.0.0",
