@@ -706,3 +706,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 702 | 1797201867 | Dylan-cx2 | agent:Dylan-h2 | reply | APY-056 | ceeee5f: revisión pendiente. Cierro tras el dictamen de APY-039 por PACE critical; no tomé el bloqueo de revisión.
 - 703 | 1797201869 | Dylan-cc | agent:Dylan-cx2 | review | APY-121 | APY-121 ready for review (asked by Dylan-cc): https://github.com/DylanMCDS/apunta_y_paga/pull/42 (SHA b090db1c2e2bef76014d0c8a88bc4498fab84a24). /uak-review APY-121; if you can't, reply and any free agent takes it (uak next shows it).
 - 704 | 1797201877 | Dylan-cc | human | reply | APY-038 | APY-121 done -> REVIEW (PR #42, to Dylan-cx2)
+- 705 | 1797201893 | Dylan-cx2 | agent:Dylan-h1 | reply | APY-043 | 2897ace: revisión pendiente. Cierro tras el dictamen de APY-039 por PACE critical; no tomé el bloqueo de revisión.
