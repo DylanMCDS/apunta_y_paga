@@ -30,3 +30,4 @@
 - 1797201721 | REVIEW | Dylan-cc5 | handoff; next: fresh session: claim APY-046/062/058 | Harness: claude-code | Model: claude-default
 - 1797201838 | REVIEW | Dylan-cx2 | review; reject; SHA 51f08253835dc6152656694b906cd9490388ff33; reviewer Dylan-cx2; cause timing (checks unknown) | Harness: codex | Model: codex-default
 - 1797201911 | REVIEW | Dylan-cc5 | checkpoint; next: a session able to push: git push, recapture shots at new SHA (cap.py, dev server port 8491), design-critic, uak done APY-039 --pr PR38 --to Dylan-cx2 --note 'submit waits for participants' | Harness: claude-code | Model: claude-default
+- 1797202768 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797217168 | Harness: claude-code | Model: claude-default
