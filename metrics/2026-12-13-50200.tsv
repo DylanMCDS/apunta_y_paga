@@ -33,6 +33,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797042881	board	-	0	-	998	-	cursor
 1797042883	digest	-	0	-	1137	Dylan	cursor
 1797042884	pace	-	0	-	22	-	cursor
@@ -1768,3 +1769,37 @@
 1797201910	hook-inbox	-	0	-	992	Dylan-cx	codex
 1797201911	inbox	-	0	-	3928	Dylan-h1	claude-code
 1797201914	checkpoint	APY-039	0	-	6515	Dylan-cc5	claude-code
+1797201949	hook-away	-	0	-	8825	Dylan-cc5	claude-code
+1797201953	hook-inbox	-	0	-	997	Dylan-cx	codex
+1797201960	pace	-	0	-	26	-	cursor
+1797201961	board	-	0	-	1104	-	cursor
+1797201961	pace	-	0	-	25	Dylan-cx2	codex
+1797201961	board	-	1	-	1395	-	cursor
+1797201961	next	-	0	-	189	Dylan-cx2	codex
+1797201961	pace	-	0	-	26	Dylan-cx	codex
+1797201961	board	-	1	-	1379	-	cursor
+1797201961	pace	-	0	-	25	Dylan-h1	claude-code
+1797201962	next	-	0	-	198	Dylan-cx	codex
+1797201962	next	-	1	-	689	Dylan-h1	claude-code
+1797201916	status	APY-050	0	-	1720	Dylan-h2	claude-code
+1797201916	red	APY-050	2	-	1756	Dylan-h2	claude-code
+1797201918	bb	-	0	-	3065	Dylan-cc5	claude-code
+1797201918	hook-inbox	-	0	-	1149	Dylan-h2	claude-code
+1797201918	red	APY-050	0	-	1252	Dylan-h2	claude-code
+1797201920	msg	-	0	-	2741	Dylan-cc5	claude-code
+1797201923	hook-heartbeat	APY-043	0	-	19759	Dylan-h1	claude-code
+1797201926	hook-heartbeat	APY-061	0	-	3018	Dylan-h1	claude-code
+1797201929	hook-away	-	0	-	16187	Dylan-h1	claude-code
+1797201932	inbox	-	0	-	12180	Dylan-cc5	claude-code
+1797201935	hook-inbox	-	0	-	1018	Dylan-cc5	claude-code
+1797201935	hook-pr-sync	APY-039	0	-	1734	Dylan-cc5	claude-code
+1797201935	hook-status	-	0	-	194	Dylan-cc5	claude-code
+1797201936	log	APY-053	0	-	19263	Dylan-cx	codex
+1797201937	hook-pr-sync	APY-042	0	-	1571	Dylan-cc5	claude-code
+1797201939	checkpoint	APY-053	0	-	2966	Dylan-cx	codex
+1797201941	hook-inbox	-	0	-	1034	Dylan-cc5	claude-code
+1797201942	hook-inbox	-	0	-	1124	Dylan-h2	claude-code
+1797201942	handoff	APY-053	0	-	3354	Dylan-cx	codex
+1797201945	release	APY-053	0	-	2833	Dylan-cx	codex
+1797201947	hook-inbox	-	0	-	1047	Dylan-cx	codex
+1797201962	hook-inbox	-	0	-	1060	Dylan-h2	claude-code
