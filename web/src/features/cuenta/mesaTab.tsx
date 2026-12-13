@@ -44,8 +44,18 @@ function Referencia({ total }: { total: number }) {
 function Dividir({ sesionId, total_cents }: MesaCtx) {
   return (
     <div className="flex flex-col gap-4">
-      {sesionId != null && <Cuenta sesionId={String(sesionId)} />}
-      <Referencia total={total_cents} />
+      {/* Cuenta draws its own page layout: here it takes the table page's column and the page header already says where we are */}
+      {sesionId != null && (
+        <div className="[&>div]:!max-w-none [&>div]:!p-0 [&>div]:w-full [&>div>div:first-child]:hidden">
+          <Cuenta sesionId={String(sesionId)} />
+        </div>
+      )}
+      <details className="group">
+        <summary className="cursor-pointer text-sm font-semibold text-text-2">Cálculo rápido sin propina</summary>
+        <div className="mt-3">
+          <Referencia total={total_cents} />
+        </div>
+      </details>
     </div>
   );
 }

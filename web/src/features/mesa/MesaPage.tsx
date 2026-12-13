@@ -217,7 +217,7 @@ function Joined({ mesa }: { mesa: Mesa }) {
             type="button"
             aria-selected={actual.id === t.id}
             onClick={() => setVista(t.id)}
-            className={`h-11 rounded-[var(--radius-sm)] text-sm font-semibold ${actual.id === t.id ? "bg-accent text-accent-ink" : "text-text-2"}`}
+            className={`h-11 rounded-[var(--radius-sm)] text-sm font-semibold ${actual.id === t.id ? "border-2 border-text bg-sunken text-text" : "border-2 border-transparent text-text-2"}`}
           >
             {t.label}
           </button>
