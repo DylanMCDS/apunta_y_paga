@@ -168,3 +168,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797201126 | APY-043 | UI unchanged since SHIP 8ee5213 | Why: reject cause was heading logic only
 - 1797201284 | APY-121 | none | Why: config only
 - 1797201301 | APY-047 | argon2-cffi dep | Why: reviewer required bcrypt/argon
+- 1797201339 | APY-039 | logic-only web change, UI visuals unchanged | Why: cx reject #657
