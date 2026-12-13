@@ -16,6 +16,7 @@ from app.services.states import InvalidTransition, transition_cobro
 
 log = logging.getLogger(__name__)
 TZ = ZoneInfo("America/Mexico_City")
+SWEEP_HOUR = 3  # America/Mexico_City: the nightly job runs after the business day closes
 BACKOFF_BASE_SECONDS = 60
 BACKOFF_MAX_SECONDS = 3600
 
@@ -36,7 +37,9 @@ def barrer(session: Session, pey: PeyPort, now: datetime | None = None) -> dict:
     Commits per cobro. A cobro pey cannot answer for is counted, never guessed.
     """
     now = now or datetime.now(UTC)
-    start = _day_start(now)
+    # the night job runs after midnight, so the business day that just closed is yesterday's:
+    # cover yesterday and today (idempotent, a wider window only costs a few get_charge calls)
+    start = _day_start(now) - timedelta(days=1)
     cobros = session.exec(
         select(db.CobroT).where(db.CobroT.pey_referencia.is_not(None))
     ).all()
@@ -148,8 +151,14 @@ def crear_cargo(
         return None
 
 
-def reintentar(pey: PeyPort, now: datetime | None = None) -> dict:
-    """Retry queued charges whose backoff elapsed; keep (with longer backoff) those that fail again."""
+def reintentar(
+    pey: PeyPort, now: datetime | None = None, session: Session | None = None
+) -> dict:
+    """Retry queued charges whose backoff elapsed; keep (with longer backoff) those that fail again.
+
+    With a session, a created charge's reference is stored on the cobro (same idempotency key)
+    so the sweep can reconcile it.
+    """
     now = now or datetime.now(UTC)
     out = {"reintentados": 0, "creados": 0, "pendientes": 0}
     for item in list(COLA.items):
@@ -157,11 +166,19 @@ def reintentar(pey: PeyPort, now: datetime | None = None) -> dict:
             continue
         out["reintentados"] += 1
         try:
-            pey.create_charge(item.req)
+            charge = pey.create_charge(item.req)
         except Exception:  # noqa: BLE001
             item.intentos += 1
             item.proximo = now + _espera(item.intentos)
             continue
+        if session is not None:
+            cobro = session.exec(
+                select(db.CobroT).where(db.CobroT.idempotency_key == item.req.idempotency_key)
+            ).first()
+            if cobro is not None and cobro.pey_referencia is None:
+                cobro.pey_referencia = charge.reference
+                session.add(cobro)
+                session.commit()
         COLA.items.remove(item)
         out["creados"] += 1
     out["pendientes"] = len(COLA.items)

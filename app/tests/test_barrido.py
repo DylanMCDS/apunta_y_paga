@@ -140,3 +140,45 @@ def test_pey_down_publishes_alert(env):
     barrido.crear_cargo(fake, req, 1, 1)
     alerts = [e for t, e in published if t == "negocio:1" and e["tipo"] == "pey_caido"]
     assert len(alerts) == 1
+
+
+def test_retry_stores_reference_on_cobro(env):
+    engine, fake, _ = env
+    fake.down = True
+    with Session(engine) as s:
+        s.add(
+            db.CobroT(
+                id=9,
+                sesion_id=1,
+                participante_id=1,
+                monto=5000,
+                metodo="codi_push",
+                estado="CREADO",
+                idempotency_key="k-new",
+            )
+        )
+        s.commit()
+    req = ChargeRequest(idempotency_key="k-new", amount_cents=5000, metodo="codi_push")
+    now = datetime.now(UTC)
+    barrido.crear_cargo(fake, req, 1, 1, now=now)
+    fake.down = False
+    with Session(engine) as s:
+        out = barrido.reintentar(fake, now=now + timedelta(hours=1), session=s)
+        assert out["creados"] == 1
+        assert s.get(db.CobroT, 9).pey_referencia == fake.charges["k-new"].reference
+
+
+def test_sweep_after_midnight_covers_previous_business_day(env):
+    engine, fake, _ = env
+    # 03:00 CDMX = 09:00 UTC; the cobro was sent at 23:00 CDMX the night before
+    run_at = datetime(2026, 12, 14, 9, 0, tzinfo=UTC)
+    with Session(engine) as s:
+        c = s.get(db.CobroT, 1)
+        c.estado = "PAGADO"  # settled earlier: only the previous-day window still lists it
+        c.enviado_en = datetime(2026, 12, 14, 5, 0, tzinfo=UTC)
+        s.add(c)
+        s.commit()
+    with Session(engine) as s:
+        out = barrido.barrer(s, fake, now=run_at)
+    assert out["revisados"] >= 2  # cobro 1 (settled, previous day) and cobro 2
+    assert any(d["cobro_id"] == 1 for d in out["discrepancias"])  # pey still says ENVIADO
