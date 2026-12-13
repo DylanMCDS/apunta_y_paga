@@ -6,7 +6,7 @@
 - Why: git reset/rm --cached denied by sandbox, cannot unstage; will not push a db file
 - Failing: none in code; full suite has pre-existing 404/503 failures in test_cobros/test_whatsapp
 - Commands: uv run pytest -q app/tests/test_config_v2.py app/tests/test_health.py && npm --prefix web ci && npm --prefix web run build
-- Next: Humano: Shared resource/CI needs a human: uv.lock
+- Next: Integrated in main: fc29a48df3fcc072fd36971acc9fadf1c4be7014 (recorded by Dylan)
 
 ## History
 - 1797042152 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_config_v2.py`, `uak red APY-034`, then extend `Settings`, `.env.example`, `uv add`, `npm install`.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -23,3 +23,4 @@
 - 1797199652 | REVIEW | Dylan-cx2 | review; approve; SHA a13b47b6b7326b809df8ffaca2c1c97fd27dc8ef; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
 - 1797199733 | REVIEW | Dylan-cc5 | merge rechazado; Shared resource/CI needs a human: uv.lock | Harness: claude-code | Model: claude-default
 - 1797199789 | REVIEW | Dylan-cc5 | merge rechazado; Shared resource/CI needs a human: uv.lock | Harness: claude-code | Model: claude-default
+- 1797199840 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/33; merged fc29a48df3fcc072fd36971acc9fadf1c4be7014; proof ancestry | Harness: codex | Model: gpt-6.2-sol
