@@ -145,3 +145,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797198373 | deadline lease/APY-034/1797045607 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797198974 | extend APY-036 | Dylan-cx | +app/routers/cobros.py | Why: Encode the returned CoDi qrString with the existing qrcode dependency and add a renderable QR matrix to the reissue response
 - 1797199080 | APY-035 | v2 enums in app/schemas/v2.py (test_contract pins v1); participante lowercase | Why: existing tests pin both
+- 1797199121 | APY-036 | Add qr_modules and /api alias on the existing response | Why: Keep raw provider payload backward compatible and render locally with no new package
