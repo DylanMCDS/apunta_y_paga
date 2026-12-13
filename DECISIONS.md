@@ -162,3 +162,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797200083 | APY-041 | Keep revocation fail-closed until APY-047 provides staff authentication. A2 keeps both faces and the 20 cm marker on one foldable print. | Why: The public join token cannot authorize staff rotation. Critical pace calls for a fresh session.
 - 1797200120 | APY-039 | invalid nonempty input blocks pedir; blank optional | Why: reject #630 by Dylan-cx
 - 1797200215 | APY-043 | origin/offset/rotacion from config, defaults 0; table radius 1.5 plan units | Why: spec gave no constants
+- 1797200312 | APY-042 | cobros.py wiring deferred to followup | Why: outside Paths, held by APY-039
