@@ -67,7 +67,10 @@ export function headingFromEvent(e: { webkitCompassHeading?: number; alpha?: num
 /** ~200 ms moving average on the circle (so 359° and 1° average to 0°, not 180°). */
 export class HeadingSmoother {
   private buf: { t: number; h: number }[] = [];
-  constructor(private windowMs = 200) {}
+  private windowMs: number;
+  constructor(windowMs = 200) {
+    this.windowMs = windowMs;
+  }
   push(h: number, t: number): number {
     this.buf.push({ t, h });
     this.buf = this.buf.filter((s) => t - s.t <= this.windowMs);
