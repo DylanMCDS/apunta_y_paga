@@ -179,3 +179,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797201619 | APY-053 | Kept the service callable independently of staff routing and refused any share with a pey reference while cancellation is unresolved. | Why: APY-047 is not on this branch; PeyPort has no cancellation method. A still-payable external request could otherwise produce a double payment.
 - 1797201719 | APY-039 | handed to Dylan-cx2 | Why: cross-review
 - 1797201816 | APY-056 | lazy import mi_parte in ledger | Why: circular import
+- 1797201823 | APY-053 | Use cuenta.previa for positive shares and preserve pending positive cobros and the prior fallback for sessions without item totals. | Why: The normal pey charge flow skips zero balances; a missing zero-value cobro must not keep the session open.
