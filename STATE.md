@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797042937
+Updated: 1797198373
 AVAILABLE: (87; last 12) ... APY-109 APY-110 APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 
 CLAIMED: APY-034 
 BLOCKED: -
@@ -10,15 +10,15 @@ INTEGRATED: (31; last 12) ... APY-021 APY-022 APY-023 APY-024 APY-026 APY-027 AP
 CANCELLED: APY-025 
 
 Claims (first 24; status --task ID shows detail):
-APY-034 | CLAIMED | Dylan-cc5 | until 1797045607
+APY-034 | CLAIMED | Dylan-cc5 | until 1797045607 (EXPIRED: release --expired --read-summary TOKEN)
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796737664 | APY-033 | follow-up of APY-013 by sebastian-2: Cuenta hero totals text-4xl -> text-2xl: main breaks design-lint (7 type sizes) and blocks every merge | Why: same Pat
 - 1796738593 | deadline decision/APY-018-1796737201/1796738101 | REVERSIBLE_AND_LOG | Option: narrow: push not received shows instructions + Reintentar (waiter resends); QR/link fa
 - 1796738815 | plan --amend | Sebastian/Sebastian | amended: APY-018 | Why: scope or criteria fixed before review
 - 1796761932 | plan | Dylan/Dylan | tasks added: APY-034 APY-035 APY-036 APY-037 APY-038 APY-039 APY-040 APY-041 APY-042 APY-043 APY-044 APY-045 APY-046 APY-047 APY-048 APY-049 APY
 - 1797042902 | APY-034 | Not pushed: local commit b701b327 wrongly contains apunta.db | Why: git reset/rm --cached denied by sandbox, cannot unstage; will not push a db file
+- 1797198373 | deadline lease/APY-034/1797045607 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
