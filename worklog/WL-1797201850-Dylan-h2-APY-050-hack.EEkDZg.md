@@ -15,3 +15,4 @@
 - 1797201981 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/45; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_sesiones.py -> OK exit=0 (4 passed, red first: assert 404 == 200). Gaps outside Paths: scheduler loop (main.py) and scan hook (mesa.py) call services.sesiones.barrer / cerrar_si_pagada. · red at 257be55: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797202227 | REVIEW | Dylan-h2 | heartbeat; lease until 1797216627 | Harness: claude-code | Model: claude-default
 - 1797204862 | REVIEW | Dylan-h2 | heartbeat; lease until 1797219262 | Harness: claude-code | Model: claude-default
+- 1797206057 | REVIEW | Dylan-h2 | heartbeat; lease until 1797220457 | Harness: claude-code | Model: claude-default
