@@ -174,3 +174,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797201497 | APY-039 | logic-only web change; visuals unchanged | Why: no chromium, playwright install needs approval
 - 1797201501 | plan --amend | Dylan/Dylan | amended: APY-121 | Why: scope or criteria fixed before review
 - 1797201512 | plan --amend | Dylan/Dylan | amended: APY-047 Paths: app/main.py, app/services/staff_auth.py, app/routers/staff_auth.py, app/tests/test_staff_auth.py → app/main.py, app/services/staff_auth.py, app/routers/staff_auth.py, app/tests/test_staff_auth.py, pyproject.toml, uv.lock; | Why: scope or criteria fixed before review
+- 1797201535 | APY-056 | own shares keys = active + already-charged; ledger keeps PARCIAL if an active participant has no cobro | Why: paid payer goes inactivo so shares must not shift
