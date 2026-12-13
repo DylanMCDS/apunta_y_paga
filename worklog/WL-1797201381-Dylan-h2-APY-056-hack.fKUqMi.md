@@ -14,3 +14,4 @@
 - 1797201411 | CLAIMED | Dylan-h2 | Paths extended: +app/services/ledger.py · why: apply_payment must keep session PARCIAL and mark payer inactivo for mi-parte payments | Harness: claude-code | Model: claude-default
 - 1797201535 | CLAIMED | Dylan-h2 | checkpoint; next: push feat/apy-056, open PR, uak done APY-056 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797201613 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/43; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_mi_parte.py -> OK exit=0, 5 passed · red at 257be55: E   assert 501 == 200; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797201633 | REVIEW | Dylan-h2 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/43; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
