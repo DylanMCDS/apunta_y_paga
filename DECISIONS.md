@@ -160,3 +160,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797199869 | APY-039 | modo_division stores uno_paga:ID / monto_libre:ID=CENTS; extended claim to services/cobros.py | Why: charge must equal bill
 - 1797200072 | plan | Dylan/Dylan | tasks added: APY-121 | Why: backlog without PR (Plan-Channel: claims)
 - 1797200083 | APY-041 | Keep revocation fail-closed until APY-047 provides staff authentication. A2 keeps both faces and the 20 cm marker on one foldable print. | Why: The public join token cannot authorize staff rotation. Critical pace calls for a fresh session.
+- 1797200120 | APY-039 | invalid nonempty input blocks pedir; blank optional | Why: reject #630 by Dylan-cx
