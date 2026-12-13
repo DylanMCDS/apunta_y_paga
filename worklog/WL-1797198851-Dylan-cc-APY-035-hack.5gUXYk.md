@@ -10,3 +10,4 @@
 
 ## History
 - 1797198851 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_contract_v2.py`, `uak red APY-035`, then the tables; run the whole suite.; lessons shown #2 | Harness: claude-code | Model: claude-default
+- 1797198920 | CLAIMED | Dylan-cc | heartbeat; lease until 1797201620 | Harness: claude-code | Model: claude-default
