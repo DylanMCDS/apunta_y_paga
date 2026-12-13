@@ -6,7 +6,7 @@
 - Why: The configured worktree loads local application settings; using a clean test directory and empty process environment restored the expected fake adapters.
 - Failing: Full smoke in the configured worktree failed with seven backend failures (missing sesion table and real adapter selection); isolated backend suite passed.
 - Commands: bash .uak/bin/smoke; env -i pytest from a clean cwd; q npm lint/test/build
-- Next: Dylan-cc5 is reviewing PR 36. Continue with APY-041 if the claim is available.
+- Next: Integrated in main: cebbffcf8061b4662a9242525ec45d25fa0c753b
 
 ## History
 - 1797198877 | CLAIMED | Dylan-cx | claim; next: write `Reissue.test.tsx` with a fetch stub, `uak red APY-036`, wire the button.; lessons shown #6,#2 | Harness: codex | Model: codex-default
@@ -20,3 +20,4 @@
 - 1797199441 | REVIEW | Dylan-cx | heartbeat; lease until 1797213841 | Harness: codex | Model: codex-default
 - 1797199520 | REVIEW | Dylan-cx | checkpoint; next: Dylan-cc5 is reviewing PR 36. Continue with APY-041 if the claim is available. | Harness: codex | Model: codex-default
 - 1797199539 | REVIEW | Dylan-cc5 | review; approve; SHA 3c33c6d69b83e130860d8c8d0cd16942a3062065; reviewer Dylan-cc5 (checks unknown) | Harness: claude-code | Model: claude-default
+- 1797199628 | INTEGRATED | Dylan-cx | merge; smoke and Verify PASS (smoke: full); commit cebbffcf8061b4662a9242525ec45d25fa0c753b; reviewer Dylan-cc5 | Harness: codex | Model: codex-default
