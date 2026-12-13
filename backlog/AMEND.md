@@ -183,3 +183,19 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** none
 - **Verify:** `git check-ignore -q apunta.db && git diff --name-only origin/main...HEAD | grep -qx .gitignore`
 - **Next step:** add `*.db` to .gitignore, run the Verify, commit, push, open the PR and hand in with `uak done APY-121 --pr URL --evidence ... --no-ui "only .gitignore"`.
+## APY-047 · Staff authentication and roles: phone + PIN, signed cookie, guard on every business endpoint
+
+- **Type:** feature
+- **Priority:** P1
+- **Rubric / Spec:** C3 · Wave 2 · idea §6.0.6 (staff by phone + PIN + role), §16.1–16.2 (roles, abuse); today `/negocio/*`, `/sesiones/{id}/cobrar` and `/internal/*` have no auth
+- **Suggested agent:** Dylan-cx
+- **Estimate:** 4 h
+- **Depends on:** APY-034, APY-035
+- **Uses contract:** None
+- **Paths:** app/main.py, app/services/staff_auth.py, app/routers/staff_auth.py, app/tests/test_staff_auth.py, pyproject.toml, uv.lock
+- **Reads:** app/services/mesa.py, app/routers/ws.py
+- **Freeze-Allowed:** no
+- **Acceptance:** `POST /auth/personal/login` (telefono + PIN, bcrypt/argon hash, rate limited) sets an httpOnly signed cookie (`SESSION_SECRET`); `POST /auth/personal/logout`. With `STAFF_AUTH=1` a middleware in `app/main.py` refuses (401) staff paths without a valid staff cookie: `/negocio`, `/api/negocio`, `/sesiones/{id}/cargos`, `/sesiones/{id}/cobrar`, `/sesiones/{id}/cobros/`, `/internal/`, `/ws/negocio`, `/menu/`, `/productos/`, `/pedidos`, `/reportes/`, `/cobros/{id}/marcar-pagado`, `/cobros/{id}/devolver`; role checks: only dueño/encargado publish menus, refund and manage staff. Exposes `require_staff(rol)` and `require_participant(sesion_id)` dependencies for later tasks. With `STAFF_AUTH` unset behavior is unchanged (existing tests stay green). Dylan must set `STAFF_AUTH=1` and `SESSION_SECRET` in Render.
+- **Tests:** login_with_valid_pin_sets_cookie, wrong_pin_is_rate_limited, staff_path_without_cookie_is_401_when_enabled, operador_cannot_refund, guard_off_when_flag_unset
+- **Verify:** `uv run pytest -q`
+- **Next step:** write the tests, `uak red APY-047`, then the service and the middleware.
