@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 
-import { bearingTo, pickCandidates, requestHeadingPermission, type MesaPos } from "./compass";
+import { bearingTo, headingFromEvent, pickCandidates, requestHeadingPermission, type MesaPos } from "./compass";
 
 // Observer at (0,0) on the floor plan; plano y grows downward, so "north" (0°) is -y and east (90°) is +x.
 const mesas: MesaPos[] = [
@@ -48,6 +48,14 @@ describe("pickCandidates", () => {
   it("applies offset and plan rotation: heading minus offset minus rotacion_plano", () => {
     const r = pickCandidates(mesas, 130, { ...cfg, offset: 20, rotacionPlano: 20 });
     expect(r.map((c) => c.lugar_id)).toEqual([2]);
+  });
+});
+
+describe("headingFromEvent", () => {
+  it("ignores_relative_alpha_and_uses_absolute_or_ios_heading", () => {
+    expect(headingFromEvent({ alpha: 0, absolute: false })).toBeNull();
+    expect(headingFromEvent({ alpha: 270, absolute: true })).toBeCloseTo(90);
+    expect(headingFromEvent({ webkitCompassHeading: 45, alpha: 0, absolute: false })).toBeCloseTo(45);
   });
 });
 

@@ -60,7 +60,8 @@ export async function requestHeadingPermission(ev: IOSEvent): Promise<"granted" 
 /** Heading from a deviceorientation(absolute) event: iOS webkitCompassHeading, Android alpha (counter-clockwise → clockwise). */
 export function headingFromEvent(e: { webkitCompassHeading?: number; alpha?: number | null; absolute?: boolean }): number | null {
   if (typeof e.webkitCompassHeading === "number") return norm360(e.webkitCompassHeading);
-  if (typeof e.alpha === "number") return norm360(360 - e.alpha);
+  // a relative alpha (absolute !== true) is not a compass heading: ignore it so it cannot contaminate the absolute one
+  if (e.absolute === true && typeof e.alpha === "number") return norm360(360 - e.alpha);
   return null;
 }
 
