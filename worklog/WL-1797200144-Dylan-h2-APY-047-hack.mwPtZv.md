@@ -1,12 +1,12 @@
 # worklog/WL-1797200144-Dylan-h2-APY-047-hack.mwPtZv.md · APY-047
 
 ## Live summary
-- Done: re-handed in argon2id fix to REVIEW; approved APY-121
-- Decision: no new claim: 3 tasks in REVIEW
-- Why: limit 2 waiting+1 claimed
+- Done: approved APY-039 53747cc
+- Decision: await human Paths amend
+- Why: extend refuses REVIEW/lockfile
 - Failing: none
 - Commands: uak wait APY-047 --for approve
-- Next: await review of 047/050/056; fix rejects
+- Next: after amend: uak done APY-047 --note amended --to Dylan-cc
 
 ## History
 - 1797200144 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-047`, then the service and the middleware.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -27,3 +27,4 @@
 - 1797202222 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/40; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_staff_auth.py -> exit 0 (passed) · red at 257be55: E   assert False is True · red at 257be55: E   assert False is True; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797202259 | REVIEW | Dylan-h2 | checkpoint; next: await review of 047/050/056; fix rejects | Harness: claude-code | Model: claude-default
 - 1797203672 | REVIEW | Dylan-h2 | heartbeat; lease until 1797218072 | Harness: claude-code | Model: claude-default
+- 1797203777 | REVIEW | Dylan-h2 | checkpoint; next: after amend: uak done APY-047 --note amended --to Dylan-cc | Harness: claude-code | Model: claude-default

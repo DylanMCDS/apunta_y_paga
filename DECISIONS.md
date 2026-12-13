@@ -186,3 +186,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797201978 | APY-050 | config_json liberar_tras_min=10 descartar_tras_min=30 defaults | Why: no config columns
 - 1797202147 | APY-063 | origin/fingerprint kept in auditoria pedido.creado (no new column); staff auth via X-Personal-Id header; config keys auto_aceptar_bajo, pedidos_max_por_minuto, duplicado_ventana_min | Why: db.py outside Paths
 - 1797202259 | APY-047 | no new claim: 3 tasks in REVIEW | Why: limit 2 waiting+1 claimed
+- 1797203777 | APY-047 | await human Paths amend | Why: extend refuses REVIEW/lockfile
