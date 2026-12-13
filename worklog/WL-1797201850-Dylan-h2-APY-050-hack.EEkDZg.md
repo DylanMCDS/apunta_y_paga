@@ -1,14 +1,15 @@
 # worklog/WL-1797201850-Dylan-h2-APY-050-hack.EEkDZg.md · APY-050
 
 ## Live summary
-- Done: liberar, barrer, cerrar_si_pagada
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_sesiones.py -> OK exit=0 (4 passed, red first: assert 404 == 200). Gaps outside Paths: scheduler loop (main.py) and scan hook (mesa.py) call services.sesiones.barrer / cerrar_si_pagada. · red at 257be55: E   assert 404 == 200
 - Decision: config_json liberar_tras_min=10 descartar_tras_min=30 defaults
 - Why: no config columns
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_sesiones.py
-- Next: uak done
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/45; run .uak/bin/smoke
 
 ## History
 - 1797201850 | CLAIMED | Dylan-h2 | claim; next: write the tests with a frozen clock, `uak red APY-050`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
 - 1797201860 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797204560 | Harness: claude-code | Model: claude-default
 - 1797201978 | CLAIMED | Dylan-h2 | checkpoint; next: uak done | Harness: claude-code | Model: claude-default
+- 1797201981 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/45; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_sesiones.py -> OK exit=0 (4 passed, red first: assert 404 == 200). Gaps outside Paths: scheduler loop (main.py) and scan hook (mesa.py) call services.sesiones.barrer / cerrar_si_pagada. · red at 257be55: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
