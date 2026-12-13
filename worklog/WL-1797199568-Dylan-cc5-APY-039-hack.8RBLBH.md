@@ -1,12 +1,12 @@
 # worklog/WL-1797199568-Dylan-cc5-APY-039-hack.8RBLBH.md · APY-039
 
 ## Live summary
-- Done: reject fix: Monto libre invalid amounts show inline error and block submit (fada1fd8)
+- Done: q pytest test_cuenta_modos+test_cuenta -> OK exit=0 15 passed; q npm --prefix web test -- src/features/cuenta -> OK exit=0; design-lint pass · red at cea7c13: E   assert 422 == 200
 - Decision: invalid nonempty input blocks pedir; blank optional
 - Why: reject #630 by Dylan-cx
 - Failing: none
 - Commands: q npm --prefix web test -- src/features/cuenta; q npm --prefix web run build -> OK
-- Next: design-critic SHIP on fada1fd8 then uak done APY-039 --note
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/38; run .uak/bin/smoke
 
 ## History
 - 1797199568 | CLAIMED | Dylan-cc5 | claim; next: write both test files, `uak red APY-039`, then `split_libre` and the modes.; lessons shown #9,#7,#2 | Harness: claude-code | Model: claude-default
@@ -17,3 +17,4 @@
 - 1797199968 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797214368 | Harness: claude-code | Model: claude-default
 - 1797200062 | REVIEW | Dylan-cx | review; reject; SHA 122332d6b99fecfd980cffa44f75830d31c7e667; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797200120 | REVIEW | Dylan-cc5 | checkpoint; next: design-critic SHIP on fada1fd8 then uak done APY-039 --note | Harness: claude-code | Model: claude-default
+- 1797200240 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/38; evidence: q pytest test_cuenta_modos+test_cuenta -> OK exit=0 15 passed; q npm --prefix web test -- src/features/cuenta -> OK exit=0; design-lint pass · red at cea7c13: E   assert 422 == 200; reviewer: - | Harness: claude-code | Model: claude-default
