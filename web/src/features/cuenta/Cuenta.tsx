@@ -44,6 +44,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
     }
   }
   const hayInvalidos = invalidos.size > 0;
+  const sinParticipantes = modo !== "partes_iguales" && modo !== "por_consumo" && ids.length === 0; // payer list not known yet
   const extra =
     modo === "uno_paga" && pagadorId
       ? `&pagador_id=${pagadorId}`
@@ -72,7 +73,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
   }, [sesionId, propina, modo, extra, cuenta]);
 
   async function pedir() {
-    if (hayInvalidos) return;
+    if (hayInvalidos || sinParticipantes) return;
     setBusy(true);
     setError(null);
     try {
@@ -184,7 +185,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
           ))}
         </div>
         {!cuenta && (
-          <Button className="mt-4 w-full" variant="primary" disabled={busy || hayInvalidos} onClick={pedir}>
+          <Button className="mt-4 w-full" variant="primary" disabled={busy || hayInvalidos || sinParticipantes} onClick={pedir}>
             Pedir la cuenta
           </Button>
         )}

@@ -61,6 +61,17 @@ test("monto libre blocks an invalid amount instead of dropping it", async () => 
   expect(pedir).not.toBeDisabled();
 });
 
+test("monto libre and yo pago todo cannot be confirmed before the participants are known", async () => {
+  vi.stubGlobal("fetch", vi.fn().mockImplementation(() => new Promise(() => {}))); // preview never returns
+  render(<Cuenta sesionId="1" />);
+  for (const modo of ["Monto libre", "Yo pago todo"]) {
+    fireEvent.click(screen.getByRole("button", { name: modo }));
+    expect(screen.getByRole("button", { name: "Pedir la cuenta" })).toBeDisabled();
+  }
+  fireEvent.click(screen.getByRole("button", { name: "Partes iguales" }));
+  expect(screen.getByRole("button", { name: "Pedir la cuenta" })).not.toBeDisabled();
+});
+
 test("yo pago todo clicked before the first preview returns still offers who pays", async () => {
   // like the real API: a uno_paga preview without pagador_id is a 422
   const fetchMock = vi.fn().mockImplementation(async (url: string) => {
