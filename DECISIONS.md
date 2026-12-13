@@ -166,3 +166,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797200325 | APY-047 | stdlib scrypt+HMAC cookie (no bcrypt dep); in-memory rate limit | Why: avoid lockfile edits; Redis is APY-068
 - 1797200428 | APY-043 | targeted-table highlight left to lib/ui (not my Paths) | Why: Paths limited to features/brujula
 - 1797201126 | APY-043 | UI unchanged since SHIP 8ee5213 | Why: reject cause was heading logic only
+- 1797201284 | APY-121 | none | Why: config only
