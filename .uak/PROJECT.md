@@ -9,7 +9,7 @@
 | Event / challenge | Hackatón México 2026 (pey · AI Builders México · SpaceXAI; SEDECO CDMX aliado) · cobros CoDi con la API de pey · https://hackatonmexico.com · rules https://hackatonmexico.com/reglas (v. 4 nov 2026) · portal https://pey.build · product (working name): Apunta y Cobra |
 | Start | 2026-12-06 17:40 America/Mexico_City (team start; the official Periodo de Construcción began 2026-11-14) |
 | Official deadline | Team deadline (set by Dylan): 2026-12-12 12:00 America/Mexico_City. Official: Postulación closes 2026-12-10 23:59 and Entregas close 2026-12-12 23:59 Hora Oficial (CDMX), Portal timestamp only, no late entries (rules §5, §10, §18) · platforms: Portal https://pey.build · repo github.com/DylanMCDS/apunta_y_paga (public) |
-| Freeze | Sat 2026-12-12 06:00 America/Mexico_City (`Freeze-Epoch: 1797076800`, set by `uak clock`) · design lock Sun 18:40 · first claim by Sun 19:40 · plan-B video Wed 14:50 |
+| Freeze | Tue 2026-12-15 20:00 America/Mexico_City (`Freeze-Epoch: 1797386400`, moved by Dylan on 2026-12-13; originally set by `uak clock`) · design lock Sun 18:40 · first claim by Sun 19:40 · plan-B video Wed 14:50 |
 | Clean rehearsal / plan B | Sat 2026-12-12 10:00 America/Mexico_City |
 | Internal submission | Sat 2026-12-12 11:00 America/Mexico_City (the Portal still accepts until 23:59, but the team deadline is 12:00) |
 | Humans | Dylan (GitHub DylanMCDS), Fernando (FerVarg24), David (devmoraless), Sebastian (Seebaastiaan) · submission owner: Dylan (DylanMCDS) (starts at T−8 h) |
@@ -50,7 +50,7 @@ Autonomy: yes
 Auto-Merge: yes
 Review-Mode: claims
 Plan-Channel: claims
-Freeze-Epoch: 1797076800
+Freeze-Epoch: 1797386400
 Lease-Seconds: 2700
 Review-Lease-Seconds: 14400
 Events-Per-Session: 100
