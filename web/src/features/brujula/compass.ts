@@ -32,12 +32,13 @@ export function pickCandidates(mesas: MesaPos[], heading: number, cfg: CompassCo
       const w = (2 * Math.atan(TABLE_RADIUS / dist) * 180) / Math.PI;
       return { ...m, delta, score: delta / Math.max(w, W_MIN) };
     })
-    .sort((a, b) => {
-      // a table that asked for the bill ranks first whenever the phone roughly points at it
-      const pa = a.cuentaPedida && a.score < UMBRAL * 1.5 ? 0 : 1;
-      const pb = b.cuentaPedida && b.score < UMBRAL * 1.5 ? 0 : 1;
-      return pa - pb || a.score - b.score;
-    });
+    .sort((a, b) => a.score - b.score);
+  // a table that asked for the bill ranks first when the phone roughly points at it
+  // (score < 1.5) or when it is already one of the two best candidates
+  const prio = new Map(
+    ranked.map((m, i) => [m, m.cuentaPedida && (m.score < UMBRAL * 1.5 || i < 2) ? 0 : 1]),
+  );
+  ranked.sort((a, b) => prio.get(a)! - prio.get(b)! || a.score - b.score);
   const [first, second] = ranked;
   if (!first) return [];
   if (!second) return [first];

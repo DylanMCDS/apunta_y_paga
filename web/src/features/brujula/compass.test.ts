@@ -70,3 +70,13 @@ describe("requestHeadingPermission", () => {
     expect(await requestHeadingPermission({ requestPermission: vi.fn().mockResolvedValue("denied") })).toBe("denied");
   });
 });
+
+describe("bill-request priority", () => {
+  it("ranks the cuentaPedida table first when it is the second of two candidates", () => {
+    const two: MesaPos[] = [
+      { lugar_id: 1, nombre: "Mesa 1", x: 10, y: 4 },
+      { lugar_id: 2, nombre: "Mesa 2", x: 10, y: 5, cuentaPedida: true },
+    ];
+    expect(pickCandidates(two, 90, cfg).map((c) => c.lugar_id)).toEqual([2, 1]);
+  });
+});
