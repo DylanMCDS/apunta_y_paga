@@ -1,7 +1,7 @@
 # worklog/WL-1797199568-Dylan-cc5-APY-039-hack.8RBLBH.md · APY-039
 
 ## Live summary
-- Done: q pytest test_cuenta_modos+test_cuenta -> OK exit=0 15 passed; q npm --prefix web test -- src/features/cuenta -> OK exit=0; design-lint pass · red at cea7c13: E   assert 422 == 200
+- Done: q pytest test_cuenta_modos+test_cuenta -> OK exit=0 16 passed · red at cea7c13: E   assert 422 == 200
 - Decision: invalid nonempty input blocks pedir; blank optional
 - Why: reject #630 by Dylan-cx
 - Failing: none
@@ -20,3 +20,4 @@
 - 1797200240 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/38; evidence: q pytest test_cuenta_modos+test_cuenta -> OK exit=0 15 passed; q npm --prefix web test -- src/features/cuenta -> OK exit=0; design-lint pass · red at cea7c13: E   assert 422 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797200653 | REVIEW | Dylan-cx | review; reject; SHA 6573fdaf9adec95674051a256dd0d2d2f325b637; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797200753 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797215153 | Harness: claude-code | Model: claude-default
+- 1797200767 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/38; evidence: q pytest test_cuenta_modos+test_cuenta -> OK exit=0 16 passed · red at cea7c13: E   assert 422 == 200; reviewer: - | Harness: claude-code | Model: claude-default
