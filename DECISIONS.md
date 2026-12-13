@@ -153,3 +153,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797199283 | APY-036 | Expose demo_data=true for Fake pey in mi-cobro and enlarge the QR | Why: Resolve the critic findings and make sample payments identifiable throughout
 - 1797199323 | APY-037 | reference calc kept collapsed | Why: existing tests
 - 1797199509 | APY-038 | STAFF_API_TOKEN env read in router, APY-047 may override get_staff | Why: no staff auth on main
+- 1797199520 | APY-036 | Keep Fake pey demo tagging and the larger QR on the handed-in commit. | Why: The configured worktree loads local application settings; using a clean test directory and empty process environment restored the expected fake adapters.
