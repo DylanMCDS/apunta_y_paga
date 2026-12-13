@@ -33,12 +33,17 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
   // Who pays / how much each one types, as the API wants them. Persona 1 (the host) takes the remainder.
   const pagadorId = modo === "uno_paga" ? Number(pagador ?? ids[0]) : null;
   const montos: Record<string, number> = {};
+  const invalidos = new Set<string>(); // typed but not an amount: never silently dropped
   if (modo === "monto_libre") {
     for (const id of ids.slice(1)) {
-      const c = centavos(libres[id] ?? "");
-      if (c) montos[id] = c;
+      const texto = libres[id] ?? "";
+      if (!texto.trim()) continue; // blank stays optional
+      const c = centavos(texto);
+      if (c === null) invalidos.add(id);
+      else if (c) montos[id] = c;
     }
   }
+  const hayInvalidos = invalidos.size > 0;
   const extra =
     modo === "uno_paga" && pagadorId
       ? `&pagador_id=${pagadorId}`
@@ -66,6 +71,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
   }, [sesionId, propina, modo, extra, cuenta]);
 
   async function pedir() {
+    if (hayInvalidos) return;
     setBusy(true);
     setError(null);
     try {
@@ -143,16 +149,24 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
         {modo === "monto_libre" && ids.length > 1 && (
           <div className="mt-3 flex flex-col gap-2">
             {ids.slice(1).map((id, i) => (
-              <label key={id} className="flex items-center justify-between gap-3 text-text-2">
-                Monto de Persona {i + 2}
-                <input
-                  inputMode="decimal"
-                  placeholder="0.00"
-                  className="tnum h-11 w-32 rounded-[var(--radius-md)] border border-line bg-surface px-3 text-right text-text"
-                  value={libres[id] ?? ""}
-                  onChange={(e) => setLibres({ ...libres, [id]: e.target.value })}
-                />
-              </label>
+              <div key={id}>
+                <label className="flex items-center justify-between gap-3 text-text-2">
+                  Monto de Persona {i + 2}
+                  <input
+                    inputMode="decimal"
+                    placeholder="0.00"
+                    aria-invalid={invalidos.has(id)}
+                    className="tnum h-11 w-32 rounded-[var(--radius-md)] border border-line bg-surface px-3 text-right text-text"
+                    value={libres[id] ?? ""}
+                    onChange={(e) => setLibres({ ...libres, [id]: e.target.value })}
+                  />
+                </label>
+                {invalidos.has(id) && (
+                  <p role="alert" className="mt-1 text-right text-sm text-text">
+                    Escribe un monto válido, por ejemplo 50.25.
+                  </p>
+                )}
+              </div>
             ))}
             <p className="text-sm text-text-2">Persona 1 paga lo que falta.</p>
           </div>
@@ -168,7 +182,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
           ))}
         </div>
         {!cuenta && (
-          <Button className="mt-4 w-full" variant="primary" disabled={busy} onClick={pedir}>
+          <Button className="mt-4 w-full" variant="primary" disabled={busy || hayInvalidos} onClick={pedir}>
             Pedir la cuenta
           </Button>
         )}

@@ -44,3 +44,19 @@ test("monto libre sends the typed amounts in cents", async () => {
   // Persona 1 is the first at the table and takes the remainder: no input for them
   expect(screen.queryByLabelText("Monto de Persona 1")).toBeNull();
 });
+
+test("monto libre blocks an invalid amount instead of dropping it", async () => {
+  const fetchMock = stub();
+  render(<Cuenta sesionId="1" />);
+  await waitFor(() => expect(screen.getByText("Persona 2")).toBeInTheDocument());
+  fireEvent.click(screen.getByRole("button", { name: "Monto libre" }));
+  fireEvent.change(await screen.findByLabelText("Monto de Persona 2"), { target: { value: "-50" } });
+  expect(screen.getByRole("alert")).toHaveTextContent("monto válido");
+  const pedir = screen.getByRole("button", { name: "Pedir la cuenta" });
+  expect(pedir).toBeDisabled();
+  fireEvent.click(pedir);
+  expect(fetchMock.mock.calls.some((c) => String(c[0]).endsWith("/pedir-cuenta"))).toBe(false);
+  // blank is optional again
+  fireEvent.change(screen.getByLabelText("Monto de Persona 2"), { target: { value: "" } });
+  expect(pedir).not.toBeDisabled();
+});
