@@ -164,3 +164,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797200215 | APY-043 | origin/offset/rotacion from config, defaults 0; table radius 1.5 plan units | Why: spec gave no constants
 - 1797200312 | APY-042 | cobros.py wiring deferred to followup | Why: outside Paths, held by APY-039
 - 1797200325 | APY-047 | stdlib scrypt+HMAC cookie (no bcrypt dep); in-memory rate limit | Why: avoid lockfile edits; Redis is APY-068
+- 1797200428 | APY-043 | targeted-table highlight left to lib/ui (not my Paths) | Why: Paths limited to features/brujula
