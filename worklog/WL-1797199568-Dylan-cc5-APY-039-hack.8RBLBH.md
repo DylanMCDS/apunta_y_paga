@@ -15,3 +15,4 @@
 - 1797199869 | CLAIMED | Dylan-cc5 | checkpoint; next: wait critic SHIP 122332d then uak done APY-039 --pr PR38; stop dev server wt stop | Harness: claude-code | Model: claude-default
 - 1797199874 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/38; evidence: uv run pytest app/tests/test_cuenta_modos.py app/tests/test_cuenta.py && npm --prefix web test -- src/features/cuenta && npm --prefix web run build && design-lint && ruff -> exit 0; design-critic VERDICT: SHIP 122332d; test_cobros failures identical on main · red at cea7c13: E   assert 422 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797199968 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797214368 | Harness: claude-code | Model: claude-default
+- 1797200062 | REVIEW | Dylan-cx | review; reject; SHA 122332d6b99fecfd980cffa44f75830d31c7e667; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
