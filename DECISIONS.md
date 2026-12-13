@@ -152,3 +152,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797199279 | APY-038 | get_staff dependency returns False until APY-047 overrides it | Why: no staff auth exists yet
 - 1797199283 | APY-036 | Expose demo_data=true for Fake pey in mi-cobro and enlarge the QR | Why: Resolve the critic findings and make sample payments identifiable throughout
 - 1797199323 | APY-037 | reference calc kept collapsed | Why: existing tests
+- 1797199509 | APY-038 | STAFF_API_TOKEN env read in router, APY-047 may override get_staff | Why: no staff auth on main
