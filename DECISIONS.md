@@ -178,3 +178,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797201605 | APY-061 | X-Personal-Id header identifies staff; ahora() patched for frozen clock | Why: no auth layer exists yet
 - 1797201619 | APY-053 | Kept the service callable independently of staff routing and refused any share with a pey reference while cancellation is unresolved. | Why: APY-047 is not on this branch; PeyPort has no cancellation method. A still-payable external request could otherwise produce a double payment.
 - 1797201719 | APY-039 | handed to Dylan-cx2 | Why: cross-review
+- 1797201816 | APY-056 | lazy import mi_parte in ledger | Why: circular import

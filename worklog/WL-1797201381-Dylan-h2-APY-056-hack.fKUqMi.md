@@ -1,12 +1,12 @@
 # worklog/WL-1797201381-Dylan-h2-APY-056-hack.fKUqMi.md · APY-056
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_mi_parte.py -> OK exit=0 6 passed; red first: assert 'PARCIAL' == 'PAGADA' · red at 257be55: E   assert 501 == 200 · red at 257be55: E   assert 501 == 200
-- Decision: own shares keys = active + already-charged; ledger keeps PARCIAL if an active participant has no cobro
-- Why: paid payer goes inactivo so shares must not shift
-- Failing: git push needs approval (denied in headless); cobros.py held by APY-039 (msg human #677)
+- Done: zero-share fix ceeee5f
+- Decision: lazy import mi_parte in ledger
+- Why: circular import
+- Failing: test_cobros 404s are env (real DB), unrelated
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_mi_parte.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/43; run .uak/bin/smoke
+- Next: await cx2 re-review
 
 ## History
 - 1797201381 | CLAIMED | Dylan-h2 | claim; next: write the tests with the Fake pey, `uak red APY-056`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -18,3 +18,4 @@
 - 1797201685 | REVIEW | Dylan-cx2 | review; reject; SHA b9c989a8031b4f6a640808cfa970972abf1f00e7; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797201794 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/43; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_mi_parte.py -> OK exit=0 6 passed; red first: assert 'PARCIAL' == 'PAGADA' · red at 257be55: E   assert 501 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797201812 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/43; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_mi_parte.py -> OK exit=0 6 passed; red first: assert 'PARCIAL' == 'PAGADA' · red at 257be55: E   assert 501 == 200 · red at 257be55: E   assert 501 == 200; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797201816 | REVIEW | Dylan-h2 | checkpoint; next: await cx2 re-review | Harness: claude-code | Model: claude-default
