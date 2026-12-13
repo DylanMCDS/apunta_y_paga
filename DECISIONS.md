@@ -154,3 +154,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797199323 | APY-037 | reference calc kept collapsed | Why: existing tests
 - 1797199509 | APY-038 | STAFF_API_TOKEN env read in router, APY-047 may override get_staff | Why: no staff auth on main
 - 1797199520 | APY-036 | Keep Fake pey demo tagging and the larger QR on the handed-in commit. | Why: The configured worktree loads local application settings; using a clean test directory and empty process environment restored the expected fake adapters.
+- 1797199592 | extend APY-039 | Dylan-cc5 | +app/services/cobros.py | Why: cobros recomputes shares from sesion.modo_division; it must pass the new modes (uno_paga, monto_libre) or the charge differs from the bill

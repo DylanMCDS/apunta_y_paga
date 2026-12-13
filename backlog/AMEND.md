@@ -132,3 +132,21 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `npm --prefix web test -- src/features/pago && npm --prefix web run build`
 - **Next step:** write `Reissue.test.tsx` with a fetch stub, `uak red APY-036`, wire the button.
 
+
+## APY-039 · Split modes "Yo pago todo" and "Monto libre"
+
+- **Type:** feature
+- **Priority:** P1
+- **Rubric / Spec:** C4 · Wave 1 · idea §6.5 (cada quien lo suyo, partes iguales, yo pago todo, monto libre), §17 (shared phone, manual amounts)
+- **Suggested agent:** Dylan-cx2
+- **Estimate:** 3 h
+- **Depends on:** APY-013
+- **Uses contract:** None
+- **Paths:** app/services/cuenta.py, app/routers/cuenta.py, app/services/money.py#new:split_libre, app/tests/test_cuenta_modos.py, web/src/features/cuenta/Cuenta.tsx, web/src/features/cuenta/CuentaModos.test.tsx, app/services/cobros.py
+- **Reads:** app/services/money.py
+- **Freeze-Allowed:** no
+- **Acceptance:** Recipe: flow · Hero: the four split choices with each person's amount. `pedir-cuenta` and the preview accept `modo` = `uno_paga` (`pagador_id` pays total + tip, others 0) and `monto_libre` (`montos` per participant; the remainder goes to the host; refused 422 when the fixed amounts exceed total + tip). Cents always sum to total + tip. The Cuenta screen offers the four modes with inputs for monto libre.
+- **Tests:** uno_paga_charges_total_to_payer, monto_libre_remainder_goes_to_host, monto_libre_over_total_is_refused, cuenta_screen_offers_four_modes
+- **Verify:** `uv run pytest -q app/tests/test_cuenta_modos.py app/tests/test_cuenta.py && npm --prefix web test -- src/features/cuenta && npm --prefix web run build`
+- **Next step:** write both test files, `uak red APY-039`, then `split_libre` and the modes.
+
