@@ -1,8 +1,10 @@
 """APY-038: PATCH /cargos/{id}/asignacion."""
 
+import hmac
+import os
 from typing import Annotated
 
-from fastapi import APIRouter, Cookie, Depends, HTTPException
+from fastapi import APIRouter, Cookie, Depends, Header, HTTPException
 from pydantic import BaseModel
 from sqlmodel import Session
 
@@ -18,9 +20,12 @@ def get_session():
         yield session
 
 
-def get_staff() -> bool:
-    """Staff identity arrives with APY-047 (staff auth), which overrides this dependency."""
-    return False
+def get_staff(authorization: Annotated[str | None, Header()] = None) -> bool:
+    """Interim staff check until APY-047 (staff auth) overrides this dependency: a bearer token
+    equal to the STAFF_API_TOKEN environment variable. Unset or empty means nobody is staff."""
+    expected = os.environ.get("STAFF_API_TOKEN", "")
+    scheme, _, token = (authorization or "").partition(" ")
+    return bool(expected) and scheme.lower() == "bearer" and hmac.compare_digest(token, expected)
 
 
 class AsignacionBody(BaseModel):

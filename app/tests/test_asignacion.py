@@ -121,3 +121,23 @@ def test_cannot_assign_in_other_session(env):
     app.dependency_overrides[asignacion.get_staff] = lambda: True
     assert patch(1, [3]).status_code == 403
     assert asignado(env, 1) == []
+
+
+def test_staff_token_works_through_the_shipped_route(env, monkeypatch):
+    monkeypatch.setenv("STAFF_API_TOKEN", "demo-staff-token")
+    client = TestClient(app)
+    url, body = "/cargos/1/asignacion", {"participante_ids": [2]}
+    assert client.patch(url, json=body).status_code == 403
+    bad = {"Authorization": "Bearer nope"}
+    assert client.patch(url, json=body, headers=bad).status_code == 403
+    good = {"Authorization": "Bearer demo-staff-token"}
+    assert client.patch(url, json=body, headers=good).status_code == 200
+    assert asignado(env, 1) == [2]
+
+
+def test_without_staff_token_configured_nobody_is_staff(env, monkeypatch):
+    monkeypatch.delenv("STAFF_API_TOKEN", raising=False)
+    r = TestClient(app).patch(
+        "/cargos/1/asignacion", json={"participante_ids": [1]}, headers={"Authorization": "Bearer "}
+    )
+    assert r.status_code == 403
