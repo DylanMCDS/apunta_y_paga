@@ -81,7 +81,7 @@ def test_participant_marks_own_cargo(env):
     # no cookie, no way in
     assert patch(1, [1]).status_code == 403
     # staff may set any participant of the session
-    app.dependency_overrides[asignacion.get_staff] = lambda: True
+    app.dependency_overrides[asignacion.get_staff] = lambda: 1
     assert patch(1, [2]).status_code == 200
     assert asignado(env, 1) == [2]
 
@@ -118,26 +118,28 @@ def test_cannot_assign_in_other_session(env):
     # a participant of table 5 cannot touch table 4's cargo
     assert patch(1, [3], cliente_id=3).status_code == 403
     # staff cannot assign a participant from another session either
-    app.dependency_overrides[asignacion.get_staff] = lambda: True
+    app.dependency_overrides[asignacion.get_staff] = lambda: 1
     assert patch(1, [3]).status_code == 403
     assert asignado(env, 1) == []
 
 
-def test_staff_token_works_through_the_shipped_route(env, monkeypatch):
-    monkeypatch.setenv("STAFF_API_TOKEN", "demo-staff-token")
-    client = TestClient(app)
-    url, body = "/cargos/1/asignacion", {"participante_ids": [2]}
-    assert client.patch(url, json=body).status_code == 403
-    bad = {"Authorization": "Bearer nope"}
-    assert client.patch(url, json=body, headers=bad).status_code == 403
-    good = {"Authorization": "Bearer demo-staff-token"}
-    assert client.patch(url, json=body, headers=good).status_code == 200
-    assert asignado(env, 1) == [2]
+def test_staff_of_another_business_cannot_assign(env):
+    with Session(env) as s:
+        s.add(db.NegocioT(id=2, nombre="Otro", giro="cafe"))
+        s.commit()
+    app.dependency_overrides[asignacion.get_staff] = lambda: 2
+    assert patch(1, [1]).status_code == 403
+    assert asignado(env, 1) == []
+    app.dependency_overrides[asignacion.get_staff] = lambda: 1
+    assert patch(1, [1]).status_code == 200
 
 
-def test_without_staff_token_configured_nobody_is_staff(env, monkeypatch):
-    monkeypatch.delenv("STAFF_API_TOKEN", raising=False)
+def test_shipped_route_fails_closed_without_staff_identity(env):
+    # no override: until APY-047 provides staff auth nobody is staff, whatever the headers say
     r = TestClient(app).patch(
-        "/cargos/1/asignacion", json={"participante_ids": [1]}, headers={"Authorization": "Bearer "}
+        "/cargos/1/asignacion",
+        json={"participante_ids": [2]},
+        headers={"Authorization": "Bearer anything", "X-Staff": "1"},
     )
     assert r.status_code == 403
+    assert asignado(env, 1) == []

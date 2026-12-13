@@ -21,12 +21,17 @@ def asignar(
     participante_ids: list[int],
     *,
     cliente_id: int | None,
-    staff: bool,
+    staff_negocio_id: int | None = None,
 ) -> list[int]:
     cargo = session.get(db.CargoT, cargo_id)
     if cargo is None:
         raise AsignacionRefused(404, "Cargo no encontrado")
     sesion = session.get(db.SesionT, cargo.sesion_id)
+    lugar = session.get(db.LugarT, sesion.lugar_id)
+    # Staff counts only for the business that owns this table.
+    if staff_negocio_id is not None and staff_negocio_id != lugar.negocio_id:
+        raise AsignacionRefused(403, "El personal no pertenece a este negocio")
+    staff = staff_negocio_id is not None
     activos = {
         p.id: p
         for p in session.exec(
@@ -52,7 +57,6 @@ def asignar(
     cargo.asignado_a = nuevos
     session.add(cargo)
     session.commit()
-    lugar = session.get(db.LugarT, sesion.lugar_id)
     ledger.publish_all(
         [
             (

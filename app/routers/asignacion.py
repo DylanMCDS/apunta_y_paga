@@ -1,10 +1,8 @@
 """APY-038: PATCH /cargos/{id}/asignacion."""
 
-import hmac
-import os
 from typing import Annotated
 
-from fastapi import APIRouter, Cookie, Depends, Header, HTTPException
+from fastapi import APIRouter, Cookie, Depends, HTTPException
 from pydantic import BaseModel
 from sqlmodel import Session
 
@@ -20,12 +18,12 @@ def get_session():
         yield session
 
 
-def get_staff(authorization: Annotated[str | None, Header()] = None) -> bool:
-    """Interim staff check until APY-047 (staff auth) overrides this dependency: a bearer token
-    equal to the STAFF_API_TOKEN environment variable. Unset or empty means nobody is staff."""
-    expected = os.environ.get("STAFF_API_TOKEN", "")
-    scheme, _, token = (authorization or "").partition(" ")
-    return bool(expected) and scheme.lower() == "bearer" and hmac.compare_digest(token, expected)
+def get_staff() -> int | None:
+    """negocio_id of the authenticated staff member, or None for a customer.
+
+    No staff identity exists until APY-047 (staff auth) lands; it overrides this dependency with
+    the business of the logged-in staff member. Until then nobody is staff (fail closed)."""
+    return None
 
 
 class AsignacionBody(BaseModel):
@@ -43,7 +41,7 @@ async def asignar(
     cargo_id: int,
     body: AsignacionBody,
     session: Annotated[Session, Depends(get_session)],
-    staff: Annotated[bool, Depends(get_staff)],
+    staff_negocio_id: Annotated[int | None, Depends(get_staff)],
     apy_cliente: Annotated[str | None, Cookie()] = None,
 ) -> AsignacionResponse:
     # async so the publish to realtime queues runs on the event loop thread
@@ -53,7 +51,7 @@ async def asignar(
             cargo_id,
             body.participante_ids,
             cliente_id=mesa.read_cookie(apy_cliente),
-            staff=staff,
+            staff_negocio_id=staff_negocio_id,
         )
     except service.AsignacionRefused as e:
         raise HTTPException(status_code=e.status, detail=e.detail)
