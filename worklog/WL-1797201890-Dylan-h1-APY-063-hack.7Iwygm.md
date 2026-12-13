@@ -1,15 +1,16 @@
 # worklog/WL-1797201890-Dylan-h1-APY-063-hack.7Iwygm.md · APY-063
 
 ## Live summary
-- Done: 5 named tests green; service+router for pedidos
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_pedidos.py exit 0: 5 passed (first_chat_order_needs_staff_acceptance, small_follow_up_order_is_auto_accepted, accepted_order_creates_assigned_cargos, duplicate_staff_order_is_flagged, order_rate_limit_applies). Note: test_cobros/test_whatsapp fail from env (empty apunta.db, WhatsApp env vars), untouched by this PR; pending-order recalculation exposed as service.recalcular_pendientes (no price-change hook in my Paths) · red at 257be55: E   assert 404 == 201
 - Decision: origin/fingerprint kept in auditoria pedido.creado (no new column); staff auth via X-Personal-Id header; config keys auto_aceptar_bajo, pedidos_max_por_minuto, duplicado_ventana_min
 - Why: db.py outside Paths
 - Failing: none (test_cobros/test_whatsapp fail from env, unrelated)
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_pedidos.py
-- Next: uak done with PR
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/46; run .uak/bin/smoke
 
 ## History
 - 1797201890 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-063`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
 - 1797201897 | CLAIMED | Dylan-h1 | checkpoint; next: write the 5 named tests first, then uak red APY-063 | Harness: claude-code | Model: claude-default
 - 1797201900 | CLAIMED | Dylan-h1 | heartbeat; lease until 1797204600 | Harness: claude-code | Model: claude-default
 - 1797202147 | CLAIMED | Dylan-h1 | checkpoint; next: uak done with PR | Harness: claude-code | Model: claude-default
+- 1797202156 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/46; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_pedidos.py exit 0: 5 passed (first_chat_order_needs_staff_acceptance, small_follow_up_order_is_auto_accepted, accepted_order_creates_assigned_cargos, duplicate_staff_order_is_flagged, order_rate_limit_applies). Note: test_cobros/test_whatsapp fail from env (empty apunta.db, WhatsApp env vars), untouched by this PR; pending-order recalculation exposed as service.recalcular_pendientes (no price-change hook in my Paths) · red at 257be55: E   assert 404 == 201; reviewer: - | Harness: claude-code | Model: claude-default
