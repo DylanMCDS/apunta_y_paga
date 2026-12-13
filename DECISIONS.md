@@ -156,3 +156,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797199520 | APY-036 | Keep Fake pey demo tagging and the larger QR on the handed-in commit. | Why: The configured worktree loads local application settings; using a clean test directory and empty process environment restored the expected fake adapters.
 - 1797199592 | extend APY-039 | Dylan-cc5 | +app/services/cobros.py | Why: cobros recomputes shares from sesion.modo_division; it must pass the new modes (uno_paga, monto_libre) or the charge differs from the bill
 - 1797199695 | APY-038 | fail closed until APY-047; no env token | Why: no staff identity exists on main
+- 1797199829 | APY-041 | Keep the APY-041 revocation handler fail-closed until APY-047 supplies the staff business. Use A2 to keep both halves and the 20 cm marker in one foldable print. | Why: The join token is printed on every table and does not authorize rotation. There is no staff identity provider in main yet.
