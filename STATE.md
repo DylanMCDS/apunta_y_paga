@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797201893
+Updated: 1797201897
 AVAILABLE: (74; last 12) ... APY-110 APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 
 CLAIMED: APY-050 APY-053 APY-063 
 BLOCKED: -
@@ -19,16 +19,16 @@ APY-050 | CLAIMED | Dylan-h2 | until 1797204560
 APY-053 | CLAIMED | Dylan-cx | until 1797204526
 APY-056 | REVIEW | Dylan-h2 | until 1797216288
 APY-061 | REVIEW | Dylan-h1 | until 1797216148
-APY-063 | CLAIMED | Dylan-h1 | until 1797204590
+APY-063 | CLAIMED | Dylan-h1 | until 1797204597
 APY-121 | REVIEW | Dylan-cc | until 1797216269
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797201605 | APY-061 | X-Personal-Id header identifies staff; ahora() patched for frozen clock | Why: no auth layer exists yet
 - 1797201619 | APY-053 | Kept the service callable independently of staff routing and refused any share with a pey reference while cancellation is unresolved. | Why: APY-047 is not
 - 1797201719 | APY-039 | handed to Dylan-cx2 | Why: cross-review
 - 1797201816 | APY-056 | lazy import mi_parte in ledger | Why: circular import
 - 1797201823 | APY-053 | Use cuenta.previa for positive shares and preserve pending positive cobros and the prior fallback for sessions without item totals. | Why: The normal pey c
+- 1797201897 | APY-063 | fresh session resumes | Why: context long after APY-043 handoff
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
