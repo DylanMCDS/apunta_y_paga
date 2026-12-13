@@ -16,7 +16,7 @@ function openPayment() {
       return Response.json({
         participante_id: 41, estado: "ENVIADO", metodo: "codi_push",
         monto_cents: 10120, propina_cents: 0, negocio: "El Fogón",
-        qr_url: null, link_url: null,
+        qr_url: null, link_url: null, demo_data: true,
       });
     }
     requests.push(`${init?.method ?? "GET"} ${url}`);
@@ -68,4 +68,14 @@ test.each([409, 503])("shows_error_when_reissue_refused (%i)", async (status) =>
   respond(Response.json({ detail: "reissue refused" }, { status }));
   expect(await screen.findByRole("alert")).toHaveTextContent("Avisa al mesero");
   expect(screen.queryByRole("img", { name: "Código QR de CoDi" })).not.toBeInTheDocument();
+});
+
+test("labels_demo_payment_while_waiting_and_after_refusal", async () => {
+  const { respond } = openPayment();
+  await screen.findByText(/cobro de \$101\.20 de El Fogón/);
+  expect(screen.getByText("Datos de demostración")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "No me llegó" }));
+  respond(Response.json({ detail: "reissue refused" }, { status: 409 }));
+  expect(await screen.findByRole("alert")).toBeInTheDocument();
+  expect(screen.getByText("Datos de demostración")).toBeInTheDocument();
 });

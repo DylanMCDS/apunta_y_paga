@@ -29,6 +29,7 @@ type MiCobro = {
   /** Stored by the charge when pey returned them; absent or null for a push-only cobro. */
   qr_url?: string | null;
   link_url?: string | null;
+  demo_data?: boolean;
 };
 
 type ReissueResponse = {
@@ -147,7 +148,7 @@ function CoDiQR({ modules }: { modules: string[] }) {
       viewBox={`0 0 ${modules.length} ${modules.length}`}
       role="img"
       aria-label="Código QR de CoDi"
-      className="aspect-square w-full max-w-72"
+      className="aspect-square w-full max-w-74"
       shapeRendering="crispEdges"
     >
       <rect width="100%" height="100%" fill="white" />
@@ -284,14 +285,14 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
         header={<PageHeader title="Tu pago" />}
         stage={
           <Surface className="flex h-full min-h-[520px] flex-col justify-center">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2">
                 <span aria-hidden className="size-2.5 rounded-full bg-accent motion-safe:animate-pulse" />
                 <Chip tone="accent" size="sm">
                   Esperando confirmación
                 </Chip>
               </span>
-              {demo && <DemoBadge />}
+              {(demo || cobro?.demo_data) && <DemoBadge />}
             </div>
             <h2 className="mt-5 text-xl font-semibold leading-[1.1] tracking-tight sm:text-2xl">{hero}</h2>
             <p className="mt-3 text-text-2" role="status">
