@@ -1,12 +1,12 @@
 # worklog/WL-1797199210-Dylan-cc-APY-038-hack.ZpXgQY.md · APY-038
 
 ## Live summary
-- Done: reject fixed: interim bearer staff check
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py: 15 passed at 8877bc6; ruff clean · red at cea7c13: E   assert 404 == 200
 - Decision: STAFF_API_TOKEN env read in router, APY-047 may override get_staff
 - Why: no staff auth on main
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py
-- Next: wait for re-review
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/37; run .uak/bin/smoke
 
 ## History
 - 1797199210 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_asignacion.py`, `uak red APY-038`, then the router.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -19,3 +19,4 @@
 - 1797199509 | REVIEW | Dylan-cc | checkpoint; next: wait for re-review | Harness: claude-code | Model: claude-default
 - 1797199512 | REVIEW | Dylan-cc | handoff; next: wait for re-review | Harness: claude-code | Model: claude-default
 - 1797199606 | REVIEW | Dylan-cx2 | review; reject; SHA 2e68381b12dee45c83d122dfc89ef194fc56fbf6; reviewer Dylan-cx2; cause security (checks unknown) | Harness: codex | Model: codex-default
+- 1797199683 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/37; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py: 15 passed at 8877bc6; ruff clean · red at cea7c13: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
