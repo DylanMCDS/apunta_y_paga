@@ -1,18 +1,18 @@
 # STATE
 
 Phase: execution
-Updated: 1797199869
+Updated: 1797199874
 AVAILABLE: (82; last 12) ... APY-110 APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 
-CLAIMED: APY-039 
+CLAIMED: -
 BLOCKED: -
-REVIEW: APY-035 APY-038 
+REVIEW: APY-035 APY-038 APY-039 
 INTEGRATED: (34; last 12) ... APY-024 APY-026 APY-027 APY-028 APY-029 APY-030 APY-031 APY-032 APY-033 APY-034 APY-036 APY-037 
 CANCELLED: APY-025 
 
 Claims (first 24; status --task ID shows detail):
 APY-035 | REVIEW | Dylan-cc | until 1797214256
 APY-038 | REVIEW | Dylan-cc | until 1797214098
-APY-039 | CLAIMED | Dylan-cc5 | until 1797202569
+APY-039 | REVIEW | Dylan-cc5 | until 1797214274
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
