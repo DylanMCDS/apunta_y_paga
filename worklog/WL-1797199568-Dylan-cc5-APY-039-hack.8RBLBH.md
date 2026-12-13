@@ -24,3 +24,4 @@
 - 1797201029 | REVIEW | Dylan-cx | review; reject; SHA 57f1383f2d4a234d350a186bb28961a905a8a6ed; reviewer Dylan-cx; cause timing (checks unknown) | Harness: codex | Model: codex-default
 - 1797201339 | REVIEW | Dylan-cc5 | checkpoint; next: someone with a browser: capture .uak-shots/APY-039 at 51f0825, run design-critic, then uak done APY-039 --pr PR38 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797201497 | REVIEW | Dylan-cc5 | checkpoint; next: a session with a browser: capture .uak-shots/APY-039 at 51f0825, design-critic, uak done APY-039 --pr PR38 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
+- 1797201703 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797216103 | Harness: claude-code | Model: claude-default
