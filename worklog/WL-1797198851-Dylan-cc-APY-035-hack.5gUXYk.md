@@ -6,7 +6,7 @@
 - Why: existing tests pin both
 - Failing: 7 pre-existing failures also on main (test_cobros demo x6, test_whatsapp x1)
 - Commands: bash .uak/bin/q uv run pytest -q
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/34; run .uak/bin/smoke
+- Next: Humano: Process interrupted; needs revalidation
 
 ## History
 - 1797198851 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_contract_v2.py`, `uak red APY-035`, then the tables; run the whole suite.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -18,3 +18,4 @@
 - 1797199326 | REVIEW | Dylan-cx2 | review; reject; SHA a0f9e1bcfd0235a55424659fbfe2f78f9e539e28; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797199640 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/34; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_contract_v2.py: 6 passed at 359d1b3 (new test: pre-v2 sqlite gets the columns, rows read model defaults); full suite: same 7 failures as main (test_cobros demo x6, test_whatsapp x1), 0 new; ruff clean · red at cea7c13: E   AssertionError: assert {'alerta', 'a...'pedido', ...} <= {'cargo', 'cl... 'lugar', ...} · red at cea7c13: E   AssertionError: assert {'alerta', 'a...'pedido', ...} <= {'cargo', 'cl... 'lugar', ...} · red at cea7c13: E   AssertionError: assert {'alerta', 'a...'pedido', ...} <= {'cargo', 'cl... 'lugar', ...}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797199710 | REVIEW | Dylan-cx2 | review; approve; SHA 359d1b36f5ce4c5e5a0084bab09b1c11d7d5cd04; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797199818 | REVIEW | Dylan-cc | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
