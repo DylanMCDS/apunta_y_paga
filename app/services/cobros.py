@@ -90,7 +90,7 @@ def charge_session(
         cargos,
         sesion.propina_pct,
         [str(i) for i in todos],
-        por_consumo=sesion.modo_division == "por_consumo",
+        modo=sesion.modo_division,
     )
 
     result = Result()
