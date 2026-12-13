@@ -172,3 +172,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797201406 | APY-053 | Start with service-level tests for the three named criteria, then test the authenticated route once the staff contract is integrated. | Why: APY-047 is still under review and require_staff is absent from this branch. The manual payment tests can exercise seeded rows and the Fake pey independently.
 - 1797201411 | extend APY-056 | Dylan-h2 | +app/services/ledger.py | Why: apply_payment must keep session PARCIAL and mark payer inactivo for mi-parte payments
 - 1797201497 | APY-039 | logic-only web change; visuals unchanged | Why: no chromium, playwright install needs approval
+- 1797201501 | plan --amend | Dylan/Dylan | amended: APY-121 | Why: scope or criteria fixed before review

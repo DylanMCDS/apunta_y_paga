@@ -168,3 +168,18 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `uv run pytest -q app/tests/test_mi_parte.py`
 - **Next step:** write the tests with the Fake pey, `uak red APY-056`, then the service.
 
+## APY-121 · Ignore local SQLite databases: add *.db to .gitignore
+
+- **Type:** chore
+- **Priority:** P2
+- **Rubric / Spec:** follow-up of APY-034 · repo hygiene (the repository is public; a local apunta.db must never be committed)
+- **Suggested agent:** -
+- **Estimate:** 15 min
+- **Depends on:** APY-034
+- **Uses contract:** None
+- **Paths:** .gitignore
+- **Freeze-Allowed:** no
+- **Acceptance:** The tracked root .gitignore ignores SQLite database files: it contains the line `*.db` (and keeps every existing line unchanged). After the change, `git check-ignore -q apunta.db` exits 0 in the main checkout and in a worktree, and `git status --short` no longer lists apunta.db. No database file is added, removed or committed. Only .gitignore changes.
+- **Tests:** none
+- **Verify:** `git check-ignore -q apunta.db && git diff --name-only origin/main...HEAD | grep -qx .gitignore`
+- **Next step:** add `*.db` to .gitignore, run the Verify, commit, push, open the PR and hand in with `uak done APY-121 --pr URL --evidence ... --no-ui "only .gitignore"`.
