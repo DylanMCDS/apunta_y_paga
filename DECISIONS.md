@@ -158,3 +158,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797199695 | APY-038 | fail closed until APY-047; no env token | Why: no staff identity exists on main
 - 1797199829 | APY-041 | Keep the APY-041 revocation handler fail-closed until APY-047 supplies the staff business. Use A2 to keep both halves and the 20 cm marker in one foldable print. | Why: The join token is printed on every table and does not authorize rotation. There is no staff identity provider in main yet.
 - 1797199869 | APY-039 | modo_division stores uno_paga:ID / monto_libre:ID=CENTS; extended claim to services/cobros.py | Why: charge must equal bill
+- 1797200072 | plan | Dylan/Dylan | tasks added: APY-121 | Why: backlog without PR (Plan-Channel: claims)

@@ -1621,3 +1621,18 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Test-First:** no (submission documents)
 - **Verify:** `test "$(wc -w < docs/submission/descripcion.md)" -le 500 && test "$(wc -w < docs/submission/instrucciones.md)" -le 1000 && test -s docs/submission/declaracion.md`
 - **Next step:** read `uak board`, list INTEGRATED features, update the docs.
+## APY-121 · Ignore local SQLite databases: add *.db to .gitignore
+
+- **Type:** chore
+- **Priority:** P2
+- **Rubric / Spec:** follow-up of APY-034 · repo hygiene (the repository is public; a local apunta.db must never be committed)
+- **Suggested agent:** -
+- **Estimate:** 15 min
+- **Depends on:** APY-034
+- **Uses contract:** None
+- **Paths:** .gitignore
+- **Freeze-Allowed:** no
+- **Acceptance:** The tracked root .gitignore ignores SQLite database files: it contains the line `*.db` (and keeps every existing line unchanged). After the change, `git check-ignore -q apunta.db` exits 0 in the main checkout and in a worktree, and `git status --short` no longer lists apunta.db. No database file is added, removed or committed. Only .gitignore changes.
+- **Tests:** none (config-only change; verify with git check-ignore)
+- **Verify:** `git check-ignore -q apunta.db && git diff --name-only origin/main...HEAD | grep -qx .gitignore`
+- **Next step:** add `*.db` to .gitignore, run the Verify, commit, push, open the PR and hand in with `uak done APY-121 --pr URL --evidence ... --no-ui "only .gitignore"`.
