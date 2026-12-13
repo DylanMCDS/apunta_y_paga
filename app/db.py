@@ -1,8 +1,9 @@
 """SQLModel tables for IDEA.md §6. Money is integer cents. `movimiento` is append-only."""
 
+import json
 from datetime import UTC, datetime
 
-from sqlalchemy import event
+from sqlalchemy import event, inspect
 from sqlmodel import JSON, Column, Field, SQLModel, create_engine
 
 from app.config import get_settings
@@ -264,5 +265,45 @@ def get_engine():
     return create_engine(get_settings().database_url)
 
 
+def _sql_default(column) -> str:
+    """DEFAULT clause so rows that predate a column read as the model default, not NULL."""
+    default = column.default
+    if default is None:
+        # list fields use default_factory (no column default): old rows read as an empty list
+        return " DEFAULT '[]'" if isinstance(column.type, JSON) else ""
+    value = default.arg(None) if default.is_callable else default.arg
+    if isinstance(value, bool):
+        return f" DEFAULT {int(value)}"
+    if isinstance(value, int | float):
+        return f" DEFAULT {value}"
+    if isinstance(value, str):
+        return " DEFAULT '" + value.replace("'", "''") + "'"
+    if isinstance(value, list | dict):
+        return " DEFAULT '" + json.dumps(value) + "'"
+    return ""
+
+
+def _add_missing_columns(engine) -> None:
+    """create_all never alters a table: add the v2 columns to databases created before them.
+    Columns are added nullable (SQLite cannot add NOT NULL without a rewrite); idempotent."""
+    insp = inspect(engine)
+    existing = set(insp.get_table_names())
+    with engine.begin() as conn:
+        for table in SQLModel.metadata.sorted_tables:
+            if table.name not in existing:
+                continue
+            have = {c["name"] for c in insp.get_columns(table.name)}
+            for column in table.columns:
+                if column.name in have:
+                    continue
+                ddl = column.type.compile(dialect=engine.dialect)
+                conn.exec_driver_sql(
+                    f'ALTER TABLE "{table.name}" ADD COLUMN "{column.name}" {ddl}'
+                    f"{_sql_default(column)}"
+                )
+
+
 def init_db(engine=None) -> None:
-    SQLModel.metadata.create_all(engine or get_engine())
+    engine = engine or get_engine()
+    SQLModel.metadata.create_all(engine)
+    _add_missing_columns(engine)

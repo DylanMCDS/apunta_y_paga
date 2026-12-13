@@ -166,3 +166,31 @@ def test_v2_fixtures_validate_against_schemas():
         assert data["demo_data"] is True, name
         assert not _has_float(data), f"{name}: money must be integer cents"
         schema.model_validate(data)
+
+
+def test_init_db_adds_v2_columns_to_a_pre_v2_sqlite_file():
+    eng = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+    with eng.begin() as conn:
+        conn.exec_driver_sql(
+            "CREATE TABLE lugar (id INTEGER PRIMARY KEY, negocio_id INTEGER, nombre VARCHAR,"
+            " plano_x INTEGER, plano_y INTEGER)"
+        )
+        conn.exec_driver_sql(
+            "CREATE TABLE producto (id INTEGER PRIMARY KEY, negocio_id INTEGER, nombre VARCHAR,"
+            " tipo VARCHAR, precio_base INTEGER, alias JSON, disponible BOOLEAN)"
+        )
+        conn.exec_driver_sql("INSERT INTO lugar VALUES (1, 1, 'Mesa 4', 1, 1)")
+        conn.exec_driver_sql("INSERT INTO producto VALUES (1, 1, 'Taco', 'plato', 9200, '[]', 1)")
+    db.init_db(eng)
+    db.init_db(eng)  # idempotent
+    insp = inspect(eng)
+    assert NEW_COLUMNS["lugar"] <= {c["name"] for c in insp.get_columns("lugar")}
+    assert NEW_COLUMNS["producto"] <= {c["name"] for c in insp.get_columns("producto")}
+    with Session(eng) as s:
+        lugar = s.get(db.LugarT, 1)
+        assert lugar.nombre == "Mesa 4" and lugar.tipo is None and lugar.activo is True
+        prod = s.get(db.ProductoT, 1)
+        assert prod.activo is True and prod.destacado_casa is False
+        assert prod.etiquetas_confirmadas == []
