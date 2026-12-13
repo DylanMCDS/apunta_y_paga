@@ -10,3 +10,4 @@
 
 ## History
 - 1797199568 | CLAIMED | Dylan-cc5 | claim; next: write both test files, `uak red APY-039`, then `split_libre` and the modes.; lessons shown #9,#7,#2 | Harness: claude-code | Model: claude-default
+- 1797199577 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797202277 | Harness: claude-code | Model: claude-default
