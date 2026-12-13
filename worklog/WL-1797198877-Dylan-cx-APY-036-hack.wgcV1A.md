@@ -10,3 +10,4 @@
 
 ## History
 - 1797198877 | CLAIMED | Dylan-cx | claim; next: write `Reissue.test.tsx` with a fetch stub, `uak red APY-036`, wire the button.; lessons shown #6,#2 | Harness: codex | Model: codex-default
+- 1797198974 | CLAIMED | Dylan-cx | Paths extended: +app/routers/cobros.py · why: Encode the returned CoDi qrString with the existing qrcode dependency and add a renderable QR matrix to the reissue response | Harness: codex | Model: codex-default

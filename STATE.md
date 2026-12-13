@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797198968
+Updated: 1797198974
 AVAILABLE: (84; last 12) ... APY-109 APY-110 APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 
 CLAIMED: APY-035 APY-036 APY-037 
 BLOCKED: -
@@ -17,11 +17,11 @@ APY-037 | CLAIMED | Dylan-cc5 | until 1797201668
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1796738593 | deadline decision/APY-018-1796737201/1796738101 | REVERSIBLE_AND_LOG | Option: narrow: push not received shows instructions + Reintentar (waiter resends); QR/link fa
 - 1796738815 | plan --amend | Sebastian/Sebastian | amended: APY-018 | Why: scope or criteria fixed before review
 - 1796761932 | plan | Dylan/Dylan | tasks added: APY-034 APY-035 APY-036 APY-037 APY-038 APY-039 APY-040 APY-041 APY-042 APY-043 APY-044 APY-045 APY-046 APY-047 APY-048 APY-049 APY
 - 1797042902 | APY-034 | Not pushed: local commit b701b327 wrongly contains apunta.db | Why: git reset/rm --cached denied by sandbox, cannot unstage; will not push a db file
 - 1797198373 | deadline lease/APY-034/1797045607 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1797198974 | extend APY-036 | Dylan-cx | +app/routers/cobros.py | Why: Encode the returned CoDi qrString with the existing qrcode dependency and add a renderable QR matrix to the
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
