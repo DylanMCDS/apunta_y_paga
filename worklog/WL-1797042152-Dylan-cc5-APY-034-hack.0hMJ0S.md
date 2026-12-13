@@ -6,7 +6,7 @@
 - Why: git reset/rm --cached denied by sandbox, cannot unstage; will not push a db file
 - Failing: none in code; full suite has pre-existing 404/503 failures in test_cobros/test_whatsapp
 - Commands: uv run pytest -q app/tests/test_config_v2.py app/tests/test_health.py && npm --prefix web ci && npm --prefix web run build
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/33; run .uak/bin/smoke
+- Next: Humano: Shared resource/CI needs a human: uv.lock
 
 ## History
 - 1797042152 | CLAIMED | Dylan-cc5 | claim; next: write `app/tests/test_config_v2.py`, `uak red APY-034`, then extend `Settings`, `.env.example`, `uv add`, `npm install`.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -21,3 +21,4 @@
 - 1797199349 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/33; evidence: uv run ruff check app -> All checks passed; pytest test_config_v2 + test_health exit 0, 15 passed · red at 5537a7f: FAILED app/tests/test_config_v2.py::test_new_settings_default_to_empty - Attr... · red at 5537a7f: FAILED app/tests/test_config_v2.py::test_new_settings_default_to_empty - Attr...; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797199580 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797213980 | Harness: claude-code | Model: claude-default
 - 1797199652 | REVIEW | Dylan-cx2 | review; approve; SHA a13b47b6b7326b809df8ffaca2c1c97fd27dc8ef; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797199733 | REVIEW | Dylan-cc5 | merge rechazado; Shared resource/CI needs a human: uv.lock | Harness: claude-code | Model: claude-default
