@@ -18,3 +18,4 @@
 - 1797200062 | REVIEW | Dylan-cx | review; reject; SHA 122332d6b99fecfd980cffa44f75830d31c7e667; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797200120 | REVIEW | Dylan-cc5 | checkpoint; next: design-critic SHIP on fada1fd8 then uak done APY-039 --note | Harness: claude-code | Model: claude-default
 - 1797200240 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/38; evidence: q pytest test_cuenta_modos+test_cuenta -> OK exit=0 15 passed; q npm --prefix web test -- src/features/cuenta -> OK exit=0; design-lint pass · red at cea7c13: E   assert 422 == 200; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797200653 | REVIEW | Dylan-cx | review; reject; SHA 6573fdaf9adec95674051a256dd0d2d2f325b637; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
