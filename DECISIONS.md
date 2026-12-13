@@ -144,3 +144,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797042902 | APY-034 | Not pushed: local commit b701b327 wrongly contains apunta.db | Why: git reset/rm --cached denied by sandbox, cannot unstage; will not push a db file
 - 1797198373 | deadline lease/APY-034/1797045607 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797198974 | extend APY-036 | Dylan-cx | +app/routers/cobros.py | Why: Encode the returned CoDi qrString with the existing qrcode dependency and add a renderable QR matrix to the reissue response
+- 1797199080 | APY-035 | v2 enums in app/schemas/v2.py (test_contract pins v1); participante lowercase | Why: existing tests pin both
