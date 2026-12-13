@@ -148,3 +148,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797199121 | APY-036 | Add qr_modules and /api alias on the existing response | Why: Keep raw provider payload backward compatible and render locally with no new package
 - 1797199164 | APY-037 | kept old equal-split calc under real Cuenta flow in Dividir tab | Why: existing Mesa.test asserts parte/personas testids; tests cannot be edited
 - 1797199185 | APY-036 | Use the existing backend encoder and existing UI primitives | Why: No third-party request or new dependency; additive contract communicated in #576
+- 1797199195 | extend APY-036 | Dylan-cx | +app/routers/ticket.py | Why: Label Fake pey values in the payment screen before QR reissue succeeds, including pending and refused states

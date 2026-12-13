@@ -13,3 +13,4 @@
 - 1797198974 | CLAIMED | Dylan-cx | Paths extended: +app/routers/cobros.py · why: Encode the returned CoDi qrString with the existing qrcode dependency and add a renderable QR matrix to the reissue response | Harness: codex | Model: codex-default
 - 1797199121 | CLAIMED | Dylan-cx | checkpoint; next: Finish isolated backend and Chromium checks, then commit and request visual review | Harness: codex | Model: codex-default
 - 1797199185 | CLAIMED | Dylan-cx | checkpoint; next: After genuine design verdict, open PR via GitHub connector if possible and run uak done | Harness: codex | Model: codex-default
+- 1797199195 | CLAIMED | Dylan-cx | Paths extended: +app/routers/ticket.py · why: Label Fake pey values in the payment screen before QR reissue succeeds, including pending and refused states | Harness: codex | Model: codex-default

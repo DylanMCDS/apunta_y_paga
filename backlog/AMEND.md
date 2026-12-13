@@ -114,3 +114,21 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `npm --prefix web test -- src/features/pago && npm --prefix web run build`
 - **Next step:** write `Reissue.test.tsx` with a fetch stub, `uak red APY-036`, wire the button.
 
+
+## APY-036 · "No me llegó" calls the reissue endpoint and shows the CoDi QR
+
+- **Type:** bug
+- **Priority:** P1
+- **Rubric / Spec:** C1 · Wave 1 · known gap: the button only flips local state; APY-032 built `POST /sesiones/{id}/cobros/{participante_id}/qr` but nothing calls it; idea §9.2 ladder step 2
+- **Suggested agent:** Dylan-cx2
+- **Estimate:** 1 h
+- **Depends on:** APY-018, APY-032
+- **Uses contract:** None
+- **Paths:** web/src/features/pago/Pago.tsx, web/src/features/pago/Reissue.test.tsx, app/routers/cobros.py, app/routers/ticket.py
+- **Reads:** app/routers/cobros.py, web/src/lib/api.ts
+- **Freeze-Allowed:** yes
+- **Acceptance:** Recipe: flow · Hero: the CoDi QR that replaces "Revisa tu app del banco" after "No me llegó". Tapping "No me llegó" POSTs once to `/sesiones/{sesion}/cobros/{participante_id}/qr` (button disabled while pending), renders the returned QR payload as a scannable QR and the amount; a 409/503 shows a clear error and "Avisa al mesero"; the superseded push is shown as replaced; reduced motion respected.
+- **Tests:** no_me_llego_posts_reissue_once, renders_returned_qr_payload, shows_error_when_reissue_refused
+- **Verify:** `npm --prefix web test -- src/features/pago && npm --prefix web run build`
+- **Next step:** write `Reissue.test.tsx` with a fetch stub, `uak red APY-036`, wire the button.
+
