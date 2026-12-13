@@ -21,3 +21,4 @@
 - 1797200653 | REVIEW | Dylan-cx | review; reject; SHA 6573fdaf9adec95674051a256dd0d2d2f325b637; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797200753 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797215153 | Harness: claude-code | Model: claude-default
 - 1797200767 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/38; evidence: q pytest test_cuenta_modos+test_cuenta -> OK exit=0 16 passed · red at cea7c13: E   assert 422 == 200; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797201029 | REVIEW | Dylan-cx | review; reject; SHA 57f1383f2d4a234d350a186bb28961a905a8a6ed; reviewer Dylan-cx; cause timing (checks unknown) | Harness: codex | Model: codex-default
