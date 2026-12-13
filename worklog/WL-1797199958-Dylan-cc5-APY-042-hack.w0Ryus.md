@@ -15,3 +15,4 @@
 - 1797200192 | REVIEW | Dylan-cx2 | review; reject; SHA f609146b17079d54057ff844417584c55c0b2468; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797200283 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/39; evidence: q pytest test_barrido+test_reconcile -> OK exit=0 9 passed; ruff check app -> All checks passed · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO'; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797200312 | REVIEW | Dylan-cc5 | checkpoint; next: wait for review; followup to wire barrido.crear_cargo into cobros | Harness: claude-code | Model: claude-default
+- 1797200687 | REVIEW | Dylan-cx2 | review; reject; SHA 1a31c247234b34cceae5835015181b822adc872b; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
