@@ -124,6 +124,11 @@ class Cobro(Schema):
     pey_referencia: str | None = None
     idempotency_key: str
     enviado_en: datetime | None = None  # APY-017: when pey was asked; reconciliation age
+    # APY-035 (v2, all optional): expiry, paid time, the cobro this one re-issues, who created it
+    expira_en: datetime | None = None
+    pagado_en: datetime | None = None
+    reemplaza_a_cobro_id: int | None = None
+    creado_por_personal_id: int | None = None
 
 
 class EventoPey(Schema):

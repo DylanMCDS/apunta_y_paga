@@ -1,0 +1,9 @@
+{
+  "demo_data": true,
+  "id": 1,
+  "negocio_id": 1,
+  "sesion_id": 1,
+  "tipo": "llamar_mesero",
+  "creada_en": "2026-12-12T20:20:00Z",
+  "atendida_en": null
+}
