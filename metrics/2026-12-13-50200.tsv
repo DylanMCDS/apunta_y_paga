@@ -24,6 +24,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797042881	board	-	0	-	998	-	cursor
 1797042883	digest	-	0	-	1137	Dylan	cursor
 1797042884	pace	-	0	-	22	-	cursor
@@ -1311,3 +1312,29 @@
 1797201370	hook-inbox	-	0	-	1062	Dylan-cc	claude-code
 1797201370	bb	-	0	-	3322	Dylan-cx	codex
 1797201367	next	-	0	-	1412	Dylan-h2	claude-code
+1797201370	board	-	0	-	1227	Dylan-h2	claude-code
+1797201372	hook-away	-	130	-	19992	Dylan-h1	claude-code
+1797201373	done	APY-121	2	error	69	Dylan-cc	claude-code
+1797201373	bb	-	0	-	2875	Dylan-cx	codex
+1797201373	map	-	0	-	97	Dylan-cx	codex
+1797201373	review	APY-043	0	-	1234	Dylan-h2	claude-code
+1797201375	bb	-	0	-	6902	Dylan-cx2	codex
+1797201377	status	APY-047	0	-	1714	Dylan-cx2	codex
+1797201377	status	APY-056	0	-	1083	Dylan-h2	claude-code
+1797201377	done	APY-121	3	tests-missing	2931	Dylan-cc	claude-code
+1797201379	hook-inbox	-	0	-	1181	Dylan-cx	codex
+1797201379	status	APY-121	0	-	1352	Dylan-cc	claude-code
+1797201381	map	-	0	-	89	Dylan-cx	codex
+1797201381	hook-away	-	0	-	15104	Dylan-cc5	claude-code
+1797201381	map	-	0	-	92	Dylan-cx	codex
+1797201381	map	-	0	-	93	Dylan-cx	codex
+1797201381	map	-	0	-	31	Dylan-cx	codex
+1797201381	map	-	0	-	31	Dylan-cx	codex
+1797201381	map	-	0	-	29	Dylan-cx	codex
+1797201381	map	-	0	-	28	Dylan-cx	codex
+1797201385	claim	APY-056	0	-	7472	Dylan-h2	claude-code
+1797201385	done	APY-121	3	tests-missing	3046	Dylan-cc	claude-code
+1797201386	inbox	-	0	-	983	Dylan-h2	claude-code
+1797201386	status	APY-047	0	-	1610	Dylan-cx2	codex
+1797201387	status	APY-047	0	-	707	Dylan-cx2	codex
+1797201388	status	APY-056	0	-	642	Dylan-h2	claude-code
