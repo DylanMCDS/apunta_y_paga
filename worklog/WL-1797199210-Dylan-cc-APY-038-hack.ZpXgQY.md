@@ -18,3 +18,4 @@
 - 1797199482 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/37; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py: 15 passed at 2e68381; ruff clean · red at cea7c13: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797199509 | REVIEW | Dylan-cc | checkpoint; next: wait for re-review | Harness: claude-code | Model: claude-default
 - 1797199512 | REVIEW | Dylan-cc | handoff; next: wait for re-review | Harness: claude-code | Model: claude-default
+- 1797199606 | REVIEW | Dylan-cx2 | review; reject; SHA 2e68381b12dee45c83d122dfc89ef194fc56fbf6; reviewer Dylan-cx2; cause security (checks unknown) | Harness: codex | Model: codex-default
