@@ -1,12 +1,12 @@
 # worklog/WL-1797200144-Dylan-h2-APY-047-hack.mwPtZv.md · APY-047
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_staff_auth.py -> OK exit=0 .....  [100%] at 10b7943 · red at 257be55: E   assert False is True · red at 257be55: E   assert False is True
-- Decision: stdlib scrypt+HMAC cookie (no bcrypt dep); in-memory rate limit
-- Why: avoid lockfile edits; Redis is APY-068
-- Failing: none; 7 pre-existing env failures on main
+- Done: argon2id hashing, pushed 10b7943, back in REVIEW to cx2
+- Decision: argon2-cffi dep
+- Why: reviewer required bcrypt/argon
+- Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_staff_auth.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/40; run .uak/bin/smoke
+- Next: await cx2 approve; human amend for pyproject/uv.lock (msg #665); on approve uak merge APY-047 then msg Dylan-cc APY-038; then claim APY-056
 
 ## History
 - 1797200144 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-047`, then the service and the middleware.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -18,3 +18,4 @@
 - 1797201079 | REVIEW | Dylan-cx2 | review; reject; SHA e637cc4e56b446452f4e92eaf089dbf6644bba06; reviewer Dylan-cx2; cause other (checks unknown) | Harness: codex | Model: codex-default
 - 1797201244 | REVIEW | Dylan-h2 | heartbeat; lease until 1797215644 | Harness: claude-code | Model: claude-default
 - 1797201289 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/40; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_staff_auth.py -> OK exit=0 .....  [100%] at 10b7943 · red at 257be55: E   assert False is True · red at 257be55: E   assert False is True; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797201301 | REVIEW | Dylan-h2 | checkpoint; next: await cx2 approve; human amend for pyproject/uv.lock (msg #665); on approve uak merge APY-047 then msg Dylan-cc APY-038; then claim APY-056 | Harness: claude-code | Model: claude-default
