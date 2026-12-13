@@ -150,3 +150,21 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `uv run pytest -q app/tests/test_cuenta_modos.py app/tests/test_cuenta.py && npm --prefix web test -- src/features/cuenta && npm --prefix web run build`
 - **Next step:** write both test files, `uak red APY-039`, then `split_libre` and the modes.
 
+
+## APY-056 · "Pagar mi parte" self-pay and paying someone else's share
+
+- **Type:** feature
+- **Priority:** P1
+- **Rubric / Spec:** C1 · Wave 2 · idea §2.2.4 hybrid model, §9.2 (prepay/partial), §15 `POST /cobros/mi-parte`, §17 (leaves early → INACTIVO; "yo pago lo de Luis"); `IDEA.md` §4 P1
+- **Suggested agent:** Dylan-cx
+- **Estimate:** 3 h
+- **Depends on:** APY-035
+- **Uses contract:** APY-054
+- **Paths:** app/routers/mi_parte.py, app/services/mi_parte.py, app/tests/test_mi_parte.py, app/services/ledger.py
+- **Reads:** app/services/cobros.py, app/services/cuenta.py, app/services/pey/port.py
+- **Freeze-Allowed:** no
+- **Acceptance:** `POST /cobros/mi-parte` (participant cookie) creates their cobro for their current share (by the session's split; equal share if the bill was not requested yet) as CoDi push to their own verified number, with QR/link fallback; `{por_participante_id}` lets one participant pay another's share. When paid, the participant becomes INACTIVO and the session goes PARCIAL until the rest pay. Same anti-abuse rule and idempotency as APY-015.
+- **Tests:** mi_parte_charges_own_share, paying_for_other_participant_covers_their_share, paid_participant_becomes_inactivo, session_is_parcial_until_all_paid
+- **Verify:** `uv run pytest -q app/tests/test_mi_parte.py`
+- **Next step:** write the tests with the Fake pey, `uak red APY-056`, then the service.
+

@@ -170,3 +170,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797201301 | APY-047 | argon2-cffi dep | Why: reviewer required bcrypt/argon
 - 1797201339 | APY-039 | logic-only web change, UI visuals unchanged | Why: cx reject #657
 - 1797201406 | APY-053 | Start with service-level tests for the three named criteria, then test the authenticated route once the staff contract is integrated. | Why: APY-047 is still under review and require_staff is absent from this branch. The manual payment tests can exercise seeded rows and the Fake pey independently.
+- 1797201411 | extend APY-056 | Dylan-h2 | +app/services/ledger.py | Why: apply_payment must keep session PARCIAL and mark payer inactivo for mi-parte payments
