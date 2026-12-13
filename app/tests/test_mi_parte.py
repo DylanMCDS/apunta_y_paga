@@ -132,3 +132,28 @@ def test_session_is_parcial_until_all_paid(env):
         settle(engine, r.json()["cobro"]["id"])
         with Session(engine) as s:
             assert s.get(db.SesionT, 1).estado == ("PARCIAL" if who == 2 else "PAGADA")
+
+
+def test_zero_share_participant_does_not_keep_paid_bill_parcial(env):
+    engine, fake = env
+    with Session(engine) as s:
+        sesion = s.get(db.SesionT, 1)
+        sesion.modo_division = "por_consumo"
+        s.add(sesion)
+        cargo = s.exec(select(db.CargoT)).first()
+        cargo.asignado_a = [1]
+        s.add(cargo)
+        for pid in (2, 3):
+            p = s.get(db.ParticipanteT, pid)
+            p.estado = "inactivo"
+            s.add(p)
+        s.commit()
+    with Session(engine) as s:
+        s.add(db.ParticipanteT(id=4, sesion_id=1, cliente_id=2))
+        p2 = s.get(db.ParticipanteT, 2)
+        p2.estado = "activo"
+        s.add(p2)
+        s.commit()
+    settle(engine, pay_for(1).json()["cobro"]["id"])
+    with Session(engine) as s:
+        assert s.get(db.SesionT, 1).estado == "PAGADA"

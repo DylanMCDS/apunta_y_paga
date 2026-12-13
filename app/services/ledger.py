@@ -63,14 +63,22 @@ def apply_payment(
         session.add(payer)
     # Someone who has not been charged yet (pays their own share later) keeps the session PARCIAL.
     charged = {c.participante_id for c in cobros}
-    if all_paid and session.exec(
-        select(db.ParticipanteT.id).where(
-            db.ParticipanteT.sesion_id == sesion.id,
-            db.ParticipanteT.estado == "activo",
-            db.ParticipanteT.id.not_in(charged),
-        )
-    ).first():
-        all_paid = False
+    if all_paid:
+        from app.services import mi_parte  # local: mi_parte imports this module
+        from app.services.cuenta import shares
+
+        cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion.id)))
+        keys = [str(i) for i in mi_parte.split_keys(session, sesion.id)]
+        owed = shares(cargos, sesion.propina_pct, keys, por_consumo=sesion.modo_division == "por_consumo")
+        pending = session.exec(
+            select(db.ParticipanteT.id).where(
+                db.ParticipanteT.sesion_id == sesion.id,
+                db.ParticipanteT.estado == "activo",
+                db.ParticipanteT.id.not_in(charged),
+            )
+        ).all()
+        if any(owed.get(str(pid), 0) > 0 for pid in pending):  # zero-share people never block
+            all_paid = False
     target = "PAGADA" if all_paid else "PARCIAL"
     events = [
         (
