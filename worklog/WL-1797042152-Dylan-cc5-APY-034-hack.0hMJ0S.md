@@ -22,3 +22,4 @@
 - 1797199580 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797213980 | Harness: claude-code | Model: claude-default
 - 1797199652 | REVIEW | Dylan-cx2 | review; approve; SHA a13b47b6b7326b809df8ffaca2c1c97fd27dc8ef; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
 - 1797199733 | REVIEW | Dylan-cc5 | merge rechazado; Shared resource/CI needs a human: uv.lock | Harness: claude-code | Model: claude-default
+- 1797199789 | REVIEW | Dylan-cc5 | merge rechazado; Shared resource/CI needs a human: uv.lock | Harness: claude-code | Model: claude-default
