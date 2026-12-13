@@ -1,6 +1,6 @@
 """Staff login (phone + PIN), signed cookie and role rules (idea §6.0.6, §16.1-16.2).
 
-Stdlib only: scrypt for the PIN hash, HMAC-SHA256 for the cookie. The cookie carries
+argon2id for the PIN hash, HMAC-SHA256 for the cookie. The cookie carries
 personal_id, negocio_id, rol and an expiry; a deactivated employee keeps access until it expires.
 """
 
@@ -13,6 +13,9 @@ import secrets
 import time
 from dataclasses import dataclass
 
+from argon2 import PasswordHasher
+from argon2.exceptions import InvalidHashError, VerifyMismatchError
+
 from app.config import get_settings
 
 COOKIE = "apy_staff"
@@ -22,10 +25,8 @@ LOCKOUT_SECONDS = 300
 ROLES = ("dueño", "encargado", "operador")
 MANAGERS = ("dueño", "encargado")
 
-_SCRYPT = {"n": 2**14, "r": 8, "p": 1}
-_DUMMY_HASH = (
-    ""  # filled lazily: verify against it when the phone is unknown (same cost)
-)
+_HASHER = PasswordHasher()
+_DUMMY_HASH = ""  # lazy: verified when the phone is unknown (same cost)
 
 
 @dataclass(frozen=True)
@@ -36,19 +37,19 @@ class Principal:
 
 
 def hash_pin(pin: str) -> str:
-    salt = secrets.token_bytes(16)
-    digest = hashlib.scrypt(pin.encode(), salt=salt, **_SCRYPT)
-    return f"scrypt${salt.hex()}${digest.hex()}"
+    return _HASHER.hash(pin)
 
 
 def verify_pin(pin: str, stored: str | None) -> bool:
     global _DUMMY_HASH
     if not _DUMMY_HASH:
         _DUMMY_HASH = hash_pin(secrets.token_hex(8))
-    candidate = stored if stored and stored.startswith("scrypt$") else _DUMMY_HASH
-    _, salt, digest = candidate.split("$")
-    got = hashlib.scrypt(pin.encode(), salt=bytes.fromhex(salt), **_SCRYPT)
-    return hmac.compare_digest(got.hex(), digest) and candidate is stored
+    candidate = stored if stored and stored.startswith("$argon2") else _DUMMY_HASH
+    try:
+        _HASHER.verify(candidate, pin)
+    except (VerifyMismatchError, InvalidHashError):
+        return False
+    return candidate is stored
 
 
 def normalize_phone(raw: str) -> str:
