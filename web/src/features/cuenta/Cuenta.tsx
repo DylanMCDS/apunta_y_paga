@@ -109,7 +109,7 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
               {Object.entries(previa.partes).map(([id, monto], i) => (
                 <li key={id} className="flex items-center justify-between border-t border-line pt-2">
                   <span>Persona {i + 1}</span>
-                  <span className="tnum font-semibold">{pesos(monto)}</span>
+                  <span className="tnum font-semibold">{hayInvalidos ? "—" : pesos(monto)}</span>
                 </li>
               ))}
             </ul>
@@ -156,14 +156,15 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
                     inputMode="decimal"
                     placeholder="0.00"
                     aria-invalid={invalidos.has(id)}
-                    className="tnum h-11 w-32 rounded-[var(--radius-md)] border border-line bg-surface px-3 text-right text-text"
+                    aria-describedby={invalidos.has(id) ? `err-${id}` : undefined}
+                    className={`tnum h-11 w-32 rounded-[var(--radius-md)] border bg-surface px-3 text-right text-text ${invalidos.has(id) ? "border-2 border-[var(--bad)]" : "border-line"}`}
                     value={libres[id] ?? ""}
                     onChange={(e) => setLibres({ ...libres, [id]: e.target.value })}
                   />
                 </label>
                 {invalidos.has(id) && (
-                  <p role="alert" className="mt-1 text-right text-sm text-text">
-                    Escribe un monto válido, por ejemplo 50.25.
+                  <p id={`err-${id}`} role="alert" className="mt-1 text-right text-sm font-semibold text-[var(--bad)]">
+                    Error: escribe un monto válido, por ejemplo 50.25.
                   </p>
                 )}
               </div>
