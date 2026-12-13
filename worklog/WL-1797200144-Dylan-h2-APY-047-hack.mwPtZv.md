@@ -1,12 +1,12 @@
 # worklog/WL-1797200144-Dylan-h2-APY-047-hack.mwPtZv.md · APY-047
 
 ## Live summary
-- Done: approved APY-039 53747cc
+- Done: uv run pytest -q at 10b7943: 58 passed · red at 257be55: E   assert False is True
 - Decision: await human Paths amend
 - Why: extend refuses REVIEW/lockfile
 - Failing: none
 - Commands: uak wait APY-047 --for approve
-- Next: after amend: uak done APY-047 --note amended --to Dylan-cc
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/40; run .uak/bin/smoke
 
 ## History
 - 1797200144 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-047`, then the service and the middleware.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -31,3 +31,4 @@
 - 1797204854 | REVIEW | Dylan-h2 | heartbeat; lease until 1797219254 | Harness: claude-code | Model: claude-default
 - 1797206051 | REVIEW | Dylan-h2 | heartbeat; lease until 1797220451 | Harness: claude-code | Model: claude-default
 - 1797206055 | REVIEW | Dylan-h2 | heartbeat; lease until 1797220455 | Harness: claude-code | Model: claude-default
+- 1797206230 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/40; evidence: uv run pytest -q at 10b7943: 58 passed · red at 257be55: E   assert False is True; reviewer: - | Harness: claude-code | Model: claude-default
