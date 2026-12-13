@@ -14,3 +14,4 @@
 - 1797200317 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/40; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_staff_auth.py -> OK exit=0 .....  (5 passed); full suite: only the 7 failures that also fail on main (test_cobros demo/503 x6, test_whatsapp cloud adapter, env-dependent); ruff check app: All checks passed · red at 257be55: E   assert False is True; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797200325 | REVIEW | Dylan-h2 | checkpoint; next: await review; fix rejects | Harness: claude-code | Model: claude-default
 - 1797200329 | REVIEW | Dylan-h2 | handoff; next: await review; fix rejects | Harness: claude-code | Model: claude-default
+- 1797200483 | REVIEW | Dylan-h2 | handoff; next: await review; fix rejects | Harness: claude-code | Model: claude-default
