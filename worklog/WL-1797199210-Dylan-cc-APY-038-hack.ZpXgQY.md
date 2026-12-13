@@ -10,3 +10,4 @@
 
 ## History
 - 1797199210 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_asignacion.py`, `uak red APY-038`, then the router.; lessons shown #2 | Harness: claude-code | Model: claude-default
+- 1797199216 | CLAIMED | Dylan-cc | heartbeat; lease until 1797201916 | Harness: claude-code | Model: claude-default
