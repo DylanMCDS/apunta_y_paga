@@ -187,3 +187,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797202147 | APY-063 | origin/fingerprint kept in auditoria pedido.creado (no new column); staff auth via X-Personal-Id header; config keys auto_aceptar_bajo, pedidos_max_por_minuto, duplicado_ventana_min | Why: db.py outside Paths
 - 1797202259 | APY-047 | no new claim: 3 tasks in REVIEW | Why: limit 2 waiting+1 claimed
 - 1797203777 | APY-047 | await human Paths amend | Why: extend refuses REVIEW/lockfile
+- 1797206349 | APY-048 | extend join() with nickname, add privacidad router/service (DELETE /clientes/yo, purge on close) | Why: Paths limit edits to mesa.py#join and mesa.py#verify_otp
