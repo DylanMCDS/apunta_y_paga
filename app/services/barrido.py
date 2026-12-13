@@ -177,6 +177,9 @@ def reintentar(
             ).first()
             if cobro is not None and cobro.pey_referencia is None:
                 cobro.pey_referencia = charge.reference
+                if cobro.estado == "CREADO":  # now live at pey: the sweep/webhook can settle it
+                    cobro.estado = transition_cobro("CREADO", "ENVIADO")
+                    cobro.enviado_en = now
                 session.add(cobro)
                 session.commit()
         COLA.items.remove(item)

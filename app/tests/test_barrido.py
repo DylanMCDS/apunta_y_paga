@@ -166,6 +166,11 @@ def test_retry_stores_reference_on_cobro(env):
         out = barrido.reintentar(fake, now=now + timedelta(hours=1), session=s)
         assert out["creados"] == 1
         assert s.get(db.CobroT, 9).pey_referencia == fake.charges["k-new"].reference
+        assert s.get(db.CobroT, 9).estado == "ENVIADO"
+        # and the sweep can now settle it
+        fake.charges["k-new"].estado = CobroEstado.PAGADO
+        assert barrido.barrer(s, fake)["corregidos"] == 1
+        assert s.get(db.CobroT, 9).estado == "PAGADO"
 
 
 def test_sweep_after_midnight_covers_previous_business_day(env):
