@@ -27,7 +27,7 @@ def test_new_settings_default_to_empty(monkeypatch):
 
 def test_repr_never_prints_new_secrets(monkeypatch):
     _clean(monkeypatch)
-    values = dict((n, "VALUE-" + n) for n in SECRETS)
+    values = {n: "VALUE-" + n for n in SECRETS}
     s = Settings(_env_file=None, **values)
     for text in (repr(s), str(s)):
         for n in SECRETS:
