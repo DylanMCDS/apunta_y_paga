@@ -6,7 +6,7 @@
 - Why: circular import
 - Failing: test_cobros 404s are env (real DB), unrelated
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_mi_parte.py
-- Next: Humano: Process interrupted; needs revalidation
+- Next: Integrated in main: 4f7e6e1c805ee8a4e1a85bb76a0b80179be9c9ad (recorded by Dylan)
 
 ## History
 - 1797201381 | CLAIMED | Dylan-h2 | claim; next: write the tests with the Fake pey, `uak red APY-056`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -24,3 +24,4 @@
 - 1797203725 | REVIEW | Dylan-cc5 | review; approve; SHA ceeee5f491f6576d4beeda52dbdde350791d9d84; reviewer Dylan-cc5 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797204864 | REVIEW | Dylan-h2 | heartbeat; lease until 1797219264 | Harness: claude-code | Model: claude-default
 - 1797204870 | REVIEW | Dylan-h2 | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
+- 1797204926 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/43; merged 4f7e6e1c805ee8a4e1a85bb76a0b80179be9c9ad; proof ancestry | Harness: codex | Model: gpt-6.2-sol
