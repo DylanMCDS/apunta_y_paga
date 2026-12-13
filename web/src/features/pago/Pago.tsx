@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ReactElement } from "react";
 
+import { api } from "../../lib/api";
 import { useRealtime } from "../../lib/realtime";
 import { Button, Chip, DemoBadge, PageHeader, PageLayout, SectionHeader, Surface, pesos } from "../../lib/ui";
 
@@ -28,7 +29,16 @@ type MiCobro = {
   /** Stored by the charge when pey returned them; absent or null for a push-only cobro. */
   qr_url?: string | null;
   link_url?: string | null;
+  demo_data?: boolean;
 };
+
+type ReissueResponse = {
+  cobro: { monto: number };
+  qr_modules: string[] | null;
+  demo_data: boolean;
+};
+
+type Reissue = { kind: "idle" | "pending" | "error" } | { kind: "ready"; response: ReissueResponse };
 
 type Props = {
   sesionId: string;
@@ -129,6 +139,24 @@ function SampleQR() {
   );
 }
 
+function CoDiQR({ modules }: { modules: string[] }) {
+  const darkModules = modules.flatMap((row, y) =>
+    Array.from(row.matchAll(/1/g), ({ index: x }) => `M${x} ${y}h1v1h-1z`),
+  );
+  return (
+    <svg
+      viewBox={`0 0 ${modules.length} ${modules.length}`}
+      role="img"
+      aria-label="Código QR de CoDi"
+      className="aspect-square w-full max-w-74"
+      shapeRendering="crispEdges"
+    >
+      <rect width="100%" height="100%" fill="white" />
+      <path d={darkModules.join("")} fill="black" />
+    </svg>
+  );
+}
+
 function CopyLinkButton({ url }: { url: string }) {
   const [copied, setCopied] = useState(false);
   return (
@@ -147,6 +175,7 @@ function CopyLinkButton({ url }: { url: string }) {
 export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, linkUrl, qrDemo, demo }: Props) {
   const [load, setLoad] = useState<Load>(demo ? { kind: "ticket", ticket: SAMPLE } : { kind: "loading" });
   const [notReceived, setNotReceived] = useState(false);
+  const [reissue, setReissue] = useState<Reissue>({ kind: "idle" });
   const [cobro, setCobro] = useState<MiCobro | null>(null);
   const { last } = useRealtime<{ estado?: string }>(demo ? null : `sesion:${sesionId}`);
 
@@ -184,6 +213,22 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
     if (last && !demo) void fetchTicket();
   }, [last, demo, fetchTicket]);
 
+  async function requestReissue() {
+    if (!participanteId) {
+      setNotReceived(true);
+      return;
+    }
+    if (reissue.kind === "pending" || reissue.kind === "ready") return;
+
+    setReissue({ kind: "pending" });
+    try {
+      const response = await api<ReissueResponse>(`/sesiones/${sesionId}/cobros/${participanteId}/qr`, { method: "POST" });
+      setReissue(response.qr_modules?.length ? { kind: "ready", response } : { kind: "error" });
+    } catch {
+      setReissue({ kind: "error" });
+    }
+  }
+
   if (load.kind === "loading") {
     return (
       <PageLayout recipe="detail" header={<PageHeader title="Tu pago" />}>
@@ -207,6 +252,22 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
     );
   }
 
+  if (load.kind === "waiting" && reissue.kind === "ready") {
+    const { cobro: replacement, qr_modules: modules, demo_data: reissueDemo } = reissue.response;
+
+    return (
+      <PageLayout recipe="flow" header={<PageHeader title="Tu pago" subtitle={cobro?.negocio ?? negocio} />}>
+        <Surface className="flex flex-col items-center gap-3 text-center">
+          <h2 className="text-xl font-semibold">Escanea para pagar con CoDi</h2>
+          <p className="tnum text-2xl font-semibold">{pesos(replacement.monto)}</p>
+          {modules && <CoDiQR modules={modules} />}
+          {reissueDemo ? <DemoBadge /> : <p className="text-text-2">Abre la app de tu banco para escanear el código.</p>}
+          <p role="status" className="text-sm text-text-2">Notificación reemplazada</p>
+        </Surface>
+      </PageLayout>
+    );
+  }
+
   if (load.kind === "waiting") {
     const amount = cobro?.monto_cents ?? monto;
     const shop = cobro?.negocio ?? negocio;
@@ -224,14 +285,14 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
         header={<PageHeader title="Tu pago" />}
         stage={
           <Surface className="flex h-full min-h-[520px] flex-col justify-center">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2">
                 <span aria-hidden className="size-2.5 rounded-full bg-accent motion-safe:animate-pulse" />
                 <Chip tone="accent" size="sm">
                   Esperando confirmación
                 </Chip>
               </span>
-              {demo && <DemoBadge />}
+              {(demo || cobro?.demo_data) && <DemoBadge />}
             </div>
             <h2 className="mt-5 text-xl font-semibold leading-[1.1] tracking-tight sm:text-2xl">{hero}</h2>
             <p className="mt-3 text-text-2" role="status">
@@ -297,7 +358,19 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
             )}
             {!showFallback && (
               <div className="mt-4">
-                <Button onClick={() => setNotReceived(true)}>No me llegó</Button>
+                {reissue.kind === "error" ? (
+                  <div className="flex flex-col items-start gap-3">
+                    <p role="alert" className="text-bad">
+                      No pudimos generar el código CoDi. Avisa al mesero.
+                      {" "}Pídele al mesero que te reenvíe el cobro.
+                    </p>
+                    <Button onClick={() => void requestReissue()}>Reintentar</Button>
+                  </div>
+                ) : (
+                  <Button onClick={() => void requestReissue()} disabled={reissue.kind === "pending"}>
+                    {reissue.kind === "pending" ? "Generando código…" : "No me llegó"}
+                  </Button>
+                )}
               </div>
             )}
           </Surface>

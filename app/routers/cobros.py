@@ -1,6 +1,7 @@
 from functools import lru_cache
 from typing import Annotated
 
+import qrcode
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlmodel import Session
@@ -72,9 +73,11 @@ def cobrar(
 class ReissueResponse(BaseModel):
     cobro: Cobro
     qr_url: str | None = None
+    qr_modules: list[str] | None = None
     demo_data: bool = False
 
 
+@router.post("/api/sesiones/{sesion_id}/cobros/{participante_id}/qr", include_in_schema=False)
 @router.post("/sesiones/{sesion_id}/cobros/{participante_id}/qr")
 def reissue_as_qr(
     sesion_id: int,
@@ -87,8 +90,14 @@ def reissue_as_qr(
         result = service.reissue_as_qr(session, sesion_id, participante_id, pey)
     except service.CobroRefused as e:
         raise HTTPException(status_code=e.status, detail=e.detail)
+    modules = None
+    if result.qr_url:
+        qr = qrcode.QRCode(border=4)
+        qr.add_data(result.qr_url)
+        modules = ["".join("1" if cell else "0" for cell in row) for row in qr.get_matrix()]
     return ReissueResponse(
         cobro=Cobro.model_validate(result.cobro.model_dump()),
         qr_url=result.qr_url,
+        qr_modules=modules,
         demo_data=isinstance(pey, FakePey),
     )
