@@ -78,6 +78,10 @@ def modo_texto(modo: str, pagador_id: int | None, montos: dict[str, int] | None)
 
 
 def _partes(cargos: list, propina_pct: int, keys: list[str], texto: str) -> dict[str, int]:
+    nombre, _, montos = parse_modo(texto)
+    if nombre == "monto_libre" and (fuera := sorted(set(montos) - set(keys))):
+        # request time only: a typed amount for someone not at the table must not shift to the host
+        raise CuentaRefused(422, f"participante no activo en la mesa: {', '.join(fuera)}")
     try:
         return shares(cargos, propina_pct, keys, modo=texto)
     except ValueError as e:

@@ -68,6 +68,13 @@ def test_monto_libre_remainder_goes_to_host(env):
     assert sum(r.json()["partes"].values()) == 20240
 
 
+def test_monto_libre_refuses_ids_outside_the_table(env):
+    r = pedir({"propina_pct": 10, "modo": "monto_libre", "montos": {"2": 5000, "99": 30000}})
+    assert r.status_code == 422
+    c = TestClient(app)
+    assert c.get("/sesiones/1/cuenta?propina_pct=10&modo=monto_libre&montos=2:5000,99:30000").status_code == 422
+
+
 def test_monto_libre_over_total_is_refused(env):
     r = pedir({"propina_pct": 10, "modo": "monto_libre", "montos": {"2": 15000, "3": 6000}})
     assert r.status_code == 422
