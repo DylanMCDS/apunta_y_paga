@@ -6,7 +6,7 @@ from typing import Literal
 from sqlmodel import Session, select, update
 
 from app import db
-from app.services import auditoria, ledger
+from app.services import auditoria, cuenta, ledger
 from app.services.states import transition_sesion
 
 
@@ -75,16 +75,35 @@ def mark_paid(
     pagados = select(db.CobroT.participante_id).where(
         db.CobroT.sesion_id == sesion.id, db.CobroT.estado == "PAGADO"
     )
-    pendiente = session.exec(
-        select(db.ParticipanteT.id)
-        .where(
-            db.ParticipanteT.sesion_id == sesion.id,
-            db.ParticipanteT.estado == "activo",
-            db.ParticipanteT.id.not_in(pagados),
+    pendientes = set(
+        session.exec(
+            select(db.ParticipanteT.id).where(
+                db.ParticipanteT.sesion_id == sesion.id,
+                db.ParticipanteT.estado == "activo",
+                db.ParticipanteT.id.not_in(pagados),
+            )
         )
-        .limit(1)
-    ).first()
-    if pendiente is None:
+    )
+    if pendientes:
+        cuenta_actual = cuenta.previa(
+            session, sesion.id, sesion.propina_pct, sesion.modo_division
+        )
+        # Older sessions may have cobros without the item rows used to split the bill.
+        if cuenta_actual["total"]:
+            cobrables = set(
+                session.exec(
+                    select(db.CobroT.participante_id).where(
+                        db.CobroT.sesion_id == sesion.id,
+                        db.CobroT.participante_id.in_(pendientes),
+                        db.CobroT.estado.in_(("CREADO", "ENVIADO")),
+                        db.CobroT.monto + db.CobroT.propina > 0,
+                    )
+                )
+            )
+            pendientes = cobrables | {
+                pid for pid in pendientes if cuenta_actual["partes"][str(pid)] > 0
+            }
+    if not pendientes:
         sesion.estado = transition_sesion(sesion.estado, "PAGADA")
         sesion.pagada_en = now
     elif sesion.estado == "COBRANDO":

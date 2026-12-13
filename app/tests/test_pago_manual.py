@@ -107,3 +107,21 @@ def test_session_paid_when_last_share_is_cash(session):
     sesion = session.get(db.SesionT, 1)
     assert sesion.estado == "PAGADA"
     assert sesion.pagada_en is not None
+
+
+def test_zero_balance_participant_does_not_keep_session_open(session):
+    sesion = session.get(db.SesionT, 1)
+    sesion.modo_division = "por_consumo"
+    session.add(
+        db.CargoT(
+            sesion_id=1,
+            producto_id=1,
+            cantidad=1,
+            precio_unitario_congelado=1500,
+            asignado_a=[1],
+        )
+    )
+    pay(session, add_share(session, 1))
+
+    assert session.get(db.SesionT, 1).estado == "PAGADA"
+    assert session.get(db.CobroT, 2) is None
