@@ -60,3 +60,19 @@ test("monto libre blocks an invalid amount instead of dropping it", async () => 
   fireEvent.change(screen.getByLabelText("Monto de Persona 2"), { target: { value: "" } });
   expect(pedir).not.toBeDisabled();
 });
+
+test("yo pago todo clicked before the first preview returns still offers who pays", async () => {
+  // like the real API: a uno_paga preview without pagador_id is a 422
+  const fetchMock = vi.fn().mockImplementation(async (url: string) => {
+    if (String(url).includes("modo=uno_paga") && !String(url).includes("pagador_id")) return { ok: false, status: 422, json: async () => ({}) };
+    return { ok: true, json: async () => body };
+  });
+  vi.stubGlobal("fetch", fetchMock);
+  render(<Cuenta sesionId="1" />);
+  fireEvent.click(screen.getByRole("button", { name: "Yo pago todo" }));
+  fireEvent.change(await screen.findByLabelText("Quién paga"), { target: { value: "2" } });
+  fireEvent.click(screen.getByRole("button", { name: "Pedir la cuenta" }));
+  await waitFor(() => expect(fetchMock.mock.calls.some((c) => String(c[0]).endsWith("/pedir-cuenta"))).toBe(true));
+  const post = fetchMock.mock.calls.find((c) => String(c[0]).endsWith("/pedir-cuenta"))!;
+  expect(JSON.parse(post[1].body)).toEqual({ propina_pct: 10, modo: "uno_paga", pagador_id: 2 });
+});

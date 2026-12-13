@@ -51,12 +51,13 @@ export function Cuenta({ sesionId }: { sesionId: string }) {
         ? `&montos=${Object.entries(montos).map(([k, v]) => `${k}:${v}`).join(",")}`
         : "";
 
+  // Before the participants are known "Yo pago todo" cannot name a payer: preview the equal split to learn them.
   // Live amounts for the chosen split and tip (debounced; silent if it fails).
   useEffect(() => {
     if (cuenta) return;
     let stale = false;
     const t = setTimeout(() => {
-      api<Cuenta>(`/sesiones/${encodeURIComponent(sesionId)}/cuenta?propina_pct=${propina}&modo=${modo}${extra}`)
+      api<Cuenta>(`/sesiones/${encodeURIComponent(sesionId)}/cuenta?propina_pct=${propina}&modo=${modo === "uno_paga" && !pagadorId ? "partes_iguales" : modo}${extra}`)
         .then((c) => {
           if (stale) return;
           setPrevia(c);
