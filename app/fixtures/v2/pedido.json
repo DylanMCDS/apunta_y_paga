@@ -1,0 +1,13 @@
+{
+  "demo_data": true,
+  "id": 1,
+  "sesion_id": 1,
+  "participante_id": 1,
+  "estado": "PENDIENTE",
+  "items": [
+    {"producto_id": 1, "variante_id": null, "cantidad": 2, "modificadores": [], "nota": "sin cebolla"},
+    {"producto_id": 2, "variante_id": null, "cantidad": 1, "modificadores": [], "nota": null}
+  ],
+  "total_cents": 18400,
+  "creado_en": "2026-12-12T20:15:00Z"
+}

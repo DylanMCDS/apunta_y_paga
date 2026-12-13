@@ -19,6 +19,10 @@ import {
   type MesaEnMapa,
   type Parte,
 } from "../../lib/ui";
+import { mapaPanels, tableActions } from "../../lib/ui/slots";
+
+const LINK_BTN =
+  "inline-flex h-9 items-center justify-center rounded-full border border-line bg-surface px-4 text-sm font-semibold text-text hover:bg-sunken focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 // Owner live map (APY-011). Recipe: map + panel. The server owns the state; every realtime event refetches it.
 
@@ -126,6 +130,28 @@ export function Mapa() {
             <Stat size="sm" label="Por cobrar" value={pesos(porCobrar)} />
             <Stat size="sm" label="Cobrado" value={pesos(cobrado)} tone="ok" />
           </div>
+          {mapaPanels.map((p) => (
+            <p.Component
+              key={p.id}
+              mesa={mesa && mesa.sesion_id !== null ? { sesionId: mesa.sesion_id, lugarId: mesa.lugar_id, markerId: mesa.marker_id, nombre: mesa.nombre } : null}
+            />
+          ))}
+          {mesa && mesa.sesion_id !== null && (
+            <div className="flex flex-wrap gap-2" aria-label="Acciones de la mesa">
+              {[
+                ...tableActions.map((a) => ({
+                  id: a.id,
+                  label: a.label,
+                  href: a.href({ sesionId: mesa.sesion_id as number, lugarId: mesa.lugar_id, markerId: mesa.marker_id, nombre: mesa.nombre }),
+                })),
+                { id: "cobrar", label: "Cobrar", href: "/cobrar" },
+              ].map((a) => (
+                <a key={a.id} href={a.href} className={LINK_BTN}>
+                  {a.label}
+                </a>
+              ))}
+            </div>
+          )}
           {mesa && mesa.sesion_id !== null ? (
             <ChargeCard
               mesa={mesa.nombre}
