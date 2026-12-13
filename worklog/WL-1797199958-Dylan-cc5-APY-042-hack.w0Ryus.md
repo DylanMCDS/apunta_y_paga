@@ -1,7 +1,7 @@
 # worklog/WL-1797199958-Dylan-cc5-APY-042-hack.w0Ryus.md · APY-042
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_barrido.py app/tests/test_reconcile.py app/tests/test_startup.py -> OK exit=0 11 passed; ruff check app -> All checks passed · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO'
+- Done: q pytest test_barrido+test_reconcile -> OK exit=0 9 passed; ruff check app -> All checks passed · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO'
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
@@ -13,3 +13,4 @@
 - 1797199965 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797202665 | Harness: claude-code | Model: claude-default
 - 1797200078 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/39; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_barrido.py app/tests/test_reconcile.py app/tests/test_startup.py -> OK exit=0 11 passed; ruff check app -> All checks passed · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO'; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797200192 | REVIEW | Dylan-cx2 | review; reject; SHA f609146b17079d54057ff844417584c55c0b2468; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
+- 1797200283 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/39; evidence: q pytest test_barrido+test_reconcile -> OK exit=0 9 passed; ruff check app -> All checks passed · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO'; reviewer: - | Harness: claude-code | Model: claude-default
