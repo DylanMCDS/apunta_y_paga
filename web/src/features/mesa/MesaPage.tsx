@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api } from "../../lib/api";
 import { useRealtime } from "../../lib/realtime";
 import { Button, Chip, DemoBadge, PageLayout, SectionHeader, Surface, pesos } from "../../lib/ui";
+import { mesaActions, mesaTabs, type MesaCtx, type MesaTab } from "../../lib/ui/slots";
 
 type Linea = { producto_id: number; nombre: string; cantidad: number; precio_unitario_cents: number; subtotal_cents: number };
 type Cuenta = { lineas: Linea[]; subtotal_cents: number };
@@ -186,74 +187,47 @@ function Bill({ cuenta }: { cuenta: Cuenta | null }) {
   );
 }
 
-type Vista = "cuenta" | "dividir" | "menu" | "pagar";
-const VISTAS: { id: Vista; label: string }[] = [
-  { id: "cuenta", label: "Cuenta" },
-  { id: "dividir", label: "Dividir" },
-  { id: "menu", label: "Menú" },
-  { id: "pagar", label: "Pagar" },
-];
-
-/** After joining: the live bill plus the split, menu and pay entries the table page promises. */
+/** After joining: the live bill, the menu, and every tab features add as mesaTab.tsx files (lib/ui/slots.ts). */
 function Joined({ mesa }: { mesa: Mesa }) {
-  const [vista, setVista] = useState<Vista>("cuenta");
-  const total = mesa.cuenta?.subtotal_cents ?? 0;
+  const ctx: MesaCtx = {
+    sesionId: mesa.sesion_id,
+    participanteId: mesa.participante_id,
+    total_cents: mesa.cuenta?.subtotal_cents ?? 0,
+    cobro: mesa.cobro ?? null,
+  };
+  const built: (MesaTab & { order: number })[] = [
+    { id: "cuenta", label: "Cuenta", order: 10, Component: () => null }, // drawn below from the snapshot
+    { id: "menu", label: "Menú", order: 30, Component: () => null },
+  ];
+  const tabs = [...built, ...mesaTabs].sort((a, b) => (a.order ?? 100) - (b.order ?? 100));
+  const [vista, setVista] = useState("cuenta");
+  const actual = tabs.find((t) => t.id === vista) ?? tabs[0];
   return (
     <div className="flex flex-col gap-4">
-      <div role="tablist" aria-label="Tu mesa" className="grid grid-cols-4 gap-1 rounded-[var(--radius-md)] border border-line bg-surface p-1">
-        {VISTAS.map((v) => (
+      <div
+        role="tablist"
+        aria-label="Tu mesa"
+        style={{ gridTemplateColumns: `repeat(${tabs.length}, 1fr)` }}
+        className="grid gap-1 rounded-[var(--radius-md)] border border-line bg-surface p-1"
+      >
+        {tabs.map((t) => (
           <button
-            key={v.id}
+            key={t.id}
             role="tab"
             type="button"
-            aria-selected={vista === v.id}
-            onClick={() => setVista(v.id)}
-            className={`h-11 rounded-[var(--radius-sm)] text-sm font-semibold ${vista === v.id ? "bg-accent text-accent-ink" : "text-text-2"}`}
+            aria-selected={actual.id === t.id}
+            onClick={() => setVista(t.id)}
+            className={`h-11 rounded-[var(--radius-sm)] text-sm font-semibold ${actual.id === t.id ? "bg-accent text-accent-ink" : "text-text-2"}`}
           >
-            {v.label}
+            {t.label}
           </button>
         ))}
       </div>
-      {vista === "cuenta" && <Bill cuenta={mesa.cuenta} />}
-      {vista === "dividir" && <Dividir total={total} />}
-      {vista === "menu" && <Menu sesionId={mesa.sesion_id} />}
-      {vista === "pagar" && <Pagar total={total} cobro={mesa.cobro ?? null} />}
+      {actual.id === "cuenta" ? <Bill cuenta={mesa.cuenta} /> : actual.id === "menu" ? <Menu sesionId={mesa.sesion_id} /> : <actual.Component {...ctx} />}
+      {mesaActions.map((a) => (
+        <a.Component key={a.id} {...ctx} />
+      ))}
     </div>
-  );
-}
-
-function Dividir({ total }: { total: number }) {
-  const [personas, setPersonas] = useState(2);
-  const base = Math.floor(total / personas);
-  const resto = total - base * personas;
-  return (
-    <Surface>
-      <SectionHeader title="Dividir en partes iguales" />
-      <div className="mt-4 flex items-center justify-between gap-3">
-        <span className="text-text-2">Personas</span>
-        <div className="flex items-center gap-3">
-          <Button variant="secondary" aria-label="Menos personas" disabled={personas <= 2} onClick={() => setPersonas(personas - 1)}>
-            −
-          </Button>
-          <span data-testid="personas" className="tnum w-8 text-center text-lg font-semibold">
-            {personas}
-          </span>
-          <Button variant="secondary" aria-label="Más personas" disabled={personas >= 12} onClick={() => setPersonas(personas + 1)}>
-            +
-          </Button>
-        </div>
-      </div>
-      <p className="mt-6 text-text-2">Cada quien paga</p>
-      <p data-testid="parte" className="tnum text-xl font-semibold">
-        {pesos(base)}
-      </p>
-      {resto > 0 && (
-        <p data-testid="resto" className="mt-1 text-sm text-text-2">
-          {resto === 1 ? "Una persona paga" : `${resto} personas pagan`} {pesos(base + 1)} para cubrir los centavos sobrantes.
-        </p>
-      )}
-      <p className="mt-3 text-xs text-text-2">Cálculo de referencia sobre {pesos(total)}.</p>
-    </Surface>
   );
 }
 
@@ -295,44 +269,3 @@ function Menu({ sesionId }: { sesionId: number | null }) {
   );
 }
 
-const ESTADO_COBRO: Record<string, string> = {
-  PAGADO: "Pagado. ¡Gracias!",
-  FALLIDO: "No se pudo cobrar. Avisa al mesero para reintentar.",
-  RECHAZADO: "El banco rechazó el pago. Avisa al mesero para reintentar.",
-  ERROR: "No se pudo cobrar. Avisa al mesero para reintentar.",
-  EXPIRADO: "El cobro expiró. Avisa al mesero para generar otro.",
-  CANCELADO: "El cobro se canceló. Avisa al mesero si aún quieres pagar.",
-};
-
-const COBRO_ABIERTO = ["CREADO", "ENVIADO", "PENDIENTE"];
-
-function textoCobro(cobro: Cobro): string {
-  if (COBRO_ABIERTO.includes(cobro.estado)) {
-    if (cobro.metodo === "codi_push") return "Enviado a tu celular: apruébalo en tu app del banco.";
-    return "Pídele al mesero tu código QR, enlace de pago o cobro en efectivo: aquí verás cuando quede pagado.";
-  }
-  return ESTADO_COBRO[cobro.estado] ?? `Estado del cobro: ${cobro.estado}.`;
-}
-
-function Pagar({ total, cobro }: { total: number; cobro: Cobro | null }) {
-  return (
-    <Surface>
-      <SectionHeader title="Pagar con CoDi" />
-      {cobro ? (
-        <>
-          <p className="mt-4 text-text-2">Tu cobro</p>
-          <p data-testid="cobro" className="tnum text-xl font-semibold">
-            {pesos(cobro.monto_cents)}
-          </p>
-          <p className="mt-4">{textoCobro(cobro)}</p>
-        </>
-      ) : (
-        <>
-          <p className="mt-4 text-text-2">Total de tu cuenta</p>
-          <p className="tnum text-xl font-semibold">{pesos(total)}</p>
-          <p className="mt-4">Pide la cuenta al mesero: te llega el cobro por CoDi a tu celular y aquí verás cuando quede pagada.</p>
-        </>
-      )}
-    </Surface>
-  );
-}
