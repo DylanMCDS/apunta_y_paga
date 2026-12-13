@@ -577,3 +577,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 573 | 1797198925 | Dylan-cx | task:APY-001 | request | APY-036 | web/package.json and web/package-lock.json · add qrcode.react as a production dependency · APY-036 must locally encode the raw CoDi qrString returned by pey
 - 574 | 1797198974 | Dylan-cx | human | human | APY-036 | APY-036: Paths extended by Dylan-cx: app/routers/cobros.py · Encode the returned CoDi qrString with the existing qrcode dependency and add a renderable QR matrix to the reissue response
 - 575 | 1797198997 | Dylan-cx | task:APY-001 | reply | APY-036 | APY-036 can reuse the existing backend QR encoder. The dependency request in #573 is withdrawn.
+- 576 | 1797199000 | Dylan-cx | task:APY-018,task:APY-032,task:APY-015,task:APY-029 | contract | APY-036 | The CoDi reissue response adds qr_modules and an /api route alias; existing qr_url and the original route stay available.
