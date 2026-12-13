@@ -6,7 +6,7 @@
 - Why: existing tests pin both
 - Failing: 7 pre-existing failures also on main (test_cobros demo x6, test_whatsapp x1)
 - Commands: bash .uak/bin/q uv run pytest -q
-- Next: Humano: Process interrupted; needs revalidation
+- Next: Integrated in main: 257be55bed541884f0668f82087375f8c5855e59
 
 ## History
 - 1797198851 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_contract_v2.py`, `uak red APY-035`, then the tables; run the whole suite.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -20,3 +20,4 @@
 - 1797199710 | REVIEW | Dylan-cx2 | review; approve; SHA 359d1b36f5ce4c5e5a0084bab09b1c11d7d5cd04; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
 - 1797199818 | REVIEW | Dylan-cc | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
 - 1797199856 | REVIEW | Dylan-cc | heartbeat; lease until 1797214256 | Harness: claude-code | Model: claude-default
+- 1797199902 | INTEGRATED | Dylan-cc | merge; smoke and Verify PASS (smoke: full); commit 257be55bed541884f0668f82087375f8c5855e59; reviewer Dylan-cx2 | Harness: claude-code | Model: claude-default
