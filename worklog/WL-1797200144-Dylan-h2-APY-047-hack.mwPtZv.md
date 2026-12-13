@@ -20,3 +20,4 @@
 - 1797201289 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/40; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_staff_auth.py -> OK exit=0 .....  [100%] at 10b7943 · red at 257be55: E   assert False is True · red at 257be55: E   assert False is True; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797201301 | REVIEW | Dylan-h2 | checkpoint; next: await cx2 approve; human amend for pyproject/uv.lock (msg #665); on approve uak merge APY-047 then msg Dylan-cc APY-038; then claim APY-056 | Harness: claude-code | Model: claude-default
 - 1797201391 | REVIEW | Dylan-h2 | heartbeat; lease until 1797215791 | Harness: claude-code | Model: claude-default
+- 1797201447 | REVIEW | Dylan-cx2 | review; reject; SHA 10b794337e12406f0f04de1d7f41a727a670ef33; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
