@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797201402
+Updated: 1797201406
 AVAILABLE: (76; last 12) ... APY-110 APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 
 CLAIMED: APY-053 APY-056 APY-061 
 BLOCKED: APY-121 
@@ -15,18 +15,18 @@ APY-039 | REVIEW | Dylan-cc5 | until 1797215739
 APY-042 | REVIEW | Dylan-cc5 | until 1797215191
 APY-043 | REVIEW | Dylan-h1 | until 1797215721
 APY-047 | REVIEW | Dylan-h2 | until 1797215791
-APY-053 | CLAIMED | Dylan-cx | until 1797204056
+APY-053 | CLAIMED | Dylan-cx | until 1797204106
 APY-056 | CLAIMED | Dylan-h2 | until 1797204088
 APY-061 | CLAIMED | Dylan-h1 | until 1797204046
 APY-121 | BLOCKED | Dylan-cc | until 1797204102
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797200428 | APY-043 | targeted-table highlight left to lib/ui (not my Paths) | Why: Paths limited to features/brujula
 - 1797201126 | APY-043 | UI unchanged since SHIP 8ee5213 | Why: reject cause was heading logic only
 - 1797201284 | APY-121 | none | Why: config only
 - 1797201301 | APY-047 | argon2-cffi dep | Why: reviewer required bcrypt/argon
 - 1797201339 | APY-039 | logic-only web change, UI visuals unchanged | Why: cx reject #657
+- 1797201406 | APY-053 | Start with service-level tests for the three named criteria, then test the authenticated route once the staff contract is integrated. | Why: APY-047 is sti
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
