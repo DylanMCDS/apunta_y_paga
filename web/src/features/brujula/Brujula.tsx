@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { api } from "../../lib/api";
-import { Chip, PageHeader, PageLayout, SectionHeader, Surface, VenueMap, type MesaEnMapa } from "../../lib/ui";
+import { Button, Chip, DemoBadge, ESTADO_LABEL, ESTADO_VAR, Legend, PageHeader, PageLayout, SectionHeader, Surface, VenueMap, type EstadoMesa, type MesaEnMapa } from "../../lib/ui";
 import type { MesaApi } from "../mapa/Mapa";
 import { HeadingSmoother, headingFromEvent, pickCandidates, requestHeadingPermission, type MesaPos } from "./compass";
 
@@ -10,8 +10,7 @@ import { HeadingSmoother, headingFromEvent, pickCandidates, requestHeadingPermis
 type MapaApi = { negocio_id: number; mesas: MesaApi[] };
 type OrientationEvent = { webkitCompassHeading?: number; alpha?: number | null; absolute?: boolean };
 
-const BTN =
-  "inline-flex h-10 items-center justify-center rounded-full bg-accent px-5 text-sm font-semibold text-on-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const LEGEND = (Object.keys(ESTADO_LABEL) as EstadoMesa[]).map((e) => ({ label: ESTADO_LABEL[e], colorVar: ESTADO_VAR[e] }));
 
 export function Brujula() {
   const [mesas, setMesas] = useState<MesaApi[]>([]);
@@ -71,7 +70,7 @@ export function Brujula() {
   return (
     <PageLayout
       recipe="map"
-      header={<PageHeader title="Brújula" subtitle="Apunta el teléfono a una mesa" />}
+      header={<PageHeader title="Brújula" subtitle="Apunta el teléfono a una mesa" actions={<DemoBadge />} />}
       stage={
         <div className="rounded-[var(--radius-lg)] border border-line bg-sunken p-2 md:p-4">
           {error ? (
@@ -81,6 +80,9 @@ export function Brujula() {
           ) : (
             <VenueMap mesas={enMapa} seleccion={candidatos[0]?.lugar_id ?? null} />
           )}
+          <div className="px-2 pt-2">
+            <Legend items={LEGEND} size="sm" />
+          </div>
         </div>
       }
       panel={
@@ -94,9 +96,9 @@ export function Brujula() {
             <SectionHeader title="Sensor" size="sm" aside={heading !== null && <Chip size="sm">{Math.round(heading)}°</Chip>} />
             {estado === "denegada" && <p className="mt-2 text-sm text-text-2">Permiso de movimiento denegado. Actívalo en los ajustes del navegador.</p>}
             {estado !== "activa" && (
-              <button type="button" className={`${BTN} mt-3`} onClick={activar} disabled={!seguro}>
+              <Button variant="primary" className="mt-3" onClick={activar} disabled={!seguro}>
                 Activar brújula
-              </button>
+              </Button>
             )}
             <label className="mt-3 flex items-center gap-2 text-sm text-text-2">
               Ajuste (°)
