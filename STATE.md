@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797202097
+Updated: 1797202147
 AVAILABLE: (75; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 APY-053 
 CLAIMED: APY-063 
 BLOCKED: -
@@ -18,16 +18,16 @@ APY-047 | REVIEW | Dylan-h2 | until 1797216285
 APY-050 | REVIEW | Dylan-h2 | until 1797216381
 APY-056 | REVIEW | Dylan-h2 | until 1797216288
 APY-061 | REVIEW | Dylan-h1 | until 1797216323
-APY-063 | CLAIMED | Dylan-h1 | until 1797204600
+APY-063 | CLAIMED | Dylan-h1 | until 1797204847
 APY-121 | REVIEW | Dylan-cc | until 1797216269
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797201823 | APY-053 | Use cuenta.previa for positive shares and preserve pending positive cobros and the prior fallback for sessions without item totals. | Why: The normal pey c
 - 1797201897 | APY-063 | fresh session resumes | Why: context long after APY-043 handoff
 - 1797201911 | APY-039 | logic-only fix; no push possible | Why: git push is denied (requires approval) in this headless session
 - 1797201936 | APY-053 | Retain refusal when a provider charge may still be payable. Wait for the staff, cancellation and shared creation contracts. | Why: Existing auth is uninteg
 - 1797201978 | APY-050 | config_json liberar_tras_min=10 descartar_tras_min=30 defaults | Why: no config columns
+- 1797202147 | APY-063 | origin/fingerprint kept in auditoria pedido.creado (no new column); staff auth via X-Personal-Id header; config keys auto_aceptar_bajo, pedidos_max_por_min
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
