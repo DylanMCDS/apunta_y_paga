@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797201907
+Updated: 1797201911
 AVAILABLE: (74; last 12) ... APY-110 APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 
 CLAIMED: APY-050 APY-053 APY-063 
 BLOCKED: -
@@ -11,7 +11,7 @@ CANCELLED: APY-025
 
 Claims (first 24; status --task ID shows detail):
 APY-038 | REVIEW | Dylan-cc | until 1797215678
-APY-039 | REVIEW | Dylan-cc5 | until 1797216121
+APY-039 | REVIEW | Dylan-cc5 | until 1797216311
 APY-042 | REVIEW | Dylan-cc5 | until 1797216106
 APY-043 | REVIEW | Dylan-h1 | until 1797216255
 APY-047 | REVIEW | Dylan-h2 | until 1797216285
@@ -24,11 +24,11 @@ APY-121 | REVIEW | Dylan-cc | until 1797216269
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797201619 | APY-053 | Kept the service callable independently of staff routing and refused any share with a pey reference while cancellation is unresolved. | Why: APY-047 is not
 - 1797201719 | APY-039 | handed to Dylan-cx2 | Why: cross-review
 - 1797201816 | APY-056 | lazy import mi_parte in ledger | Why: circular import
 - 1797201823 | APY-053 | Use cuenta.previa for positive shares and preserve pending positive cobros and the prior fallback for sessions without item totals. | Why: The normal pey c
 - 1797201897 | APY-063 | fresh session resumes | Why: context long after APY-043 handoff
+- 1797201911 | APY-039 | logic-only fix; no push possible | Why: git push is denied (requires approval) in this headless session
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
