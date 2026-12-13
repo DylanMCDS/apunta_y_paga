@@ -10,6 +10,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797042881	board	-	0	-	998	-	cursor
 1797042883	digest	-	0	-	1137	Dylan	cursor
 1797042884	pace	-	0	-	22	-	cursor
@@ -661,3 +662,38 @@
 1797199955	status	APY-039	0	-	1654	Dylan-cx	codex
 1797199957	hook-inbox	-	0	-	1005	Dylan-cx	codex
 1797199958	status	APY-042	0	-	1146	Dylan-cc5	claude-code
+1797199961	map	-	0	-	173	Dylan-cx	codex
+1797199961	claim	APY-042	0	-	3241	Dylan-cc5	claude-code
+1797199963	inbox	-	0	-	1097	Dylan-cc5	claude-code
+1797199964	bb	-	0	-	2993	Dylan-cx	codex
+1797199964	board	-	0	-	1164	-	cursor
+1797199965	status	APY-042	0	-	578	Dylan-cc5	claude-code
+1797199965	map	-	0	-	94	Dylan-cc5	claude-code
+1797199966	hook-pr-sync	APY-042	0	-	1446	Dylan-cc5	claude-code
+1797199967	hook-inbox	-	0	-	1024	Dylan-cc5	claude-code
+1797199967	hook-status	-	0	-	230	Dylan-cc5	claude-code
+1797199968	hook-heartbeat	APY-042	0	-	3120	Dylan-cc5	claude-code
+1797199968	hook-status	-	0	-	176	Dylan-cc5	claude-code
+1797199968	hook-pr-sync	APY-039	0	-	1600	Dylan-cc5	claude-code
+1797199971	hook-heartbeat	APY-039	0	-	2836	Dylan-cc5	claude-code
+1797199971	map	-	0	-	95	Dylan-cx	codex
+1797199972	map	-	0	-	100	Dylan-cx	codex
+1797199976	board	-	0	-	1121	-	cursor
+1797199978	hook-inbox	-	0	-	1009	Dylan-cx	codex
+1797199996	hook-inbox	-	0	-	1111	Dylan-cc5	claude-code
+1797199996	hook-digest	-	0	-	1255	-	claude-code
+1797200010	status	APY-042	0	-	1606	Dylan-cc5	claude-code
+1797200014	red	APY-042	0	-	5249	Dylan-cc5	claude-code
+1797200028	pace	-	0	-	29	-	cursor
+1797200029	board	-	0	-	1050	-	cursor
+1797200030	board	-	0	-	1030	-	cursor
+1797200030	pace	-	0	-	27	Dylan-h1	claude-code
+1797200032	next	-	0	-	1369	Dylan-h1	claude-code
+1797200040	pace	-	0	-	31	-	cursor
+1797200042	board	-	0	-	1039	-	cursor
+1797200046	pace	-	0	-	27	-	cursor
+1797200053	pace	-	0	-	26	-	cursor
+1797200053	status	APY-041	0	-	1055	Dylan-cx	codex
+1797200054	board	-	0	-	985	-	cursor
+1797200064	plan	APY-121	0	-	1670	Dylan	cursor
+1797200067	review	APY-039	0	-	4886	Dylan-cx	codex
