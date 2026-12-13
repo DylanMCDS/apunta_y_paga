@@ -4,6 +4,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797042881	board	-	0	-	998	-	cursor
 1797042883	digest	-	0	-	1137	Dylan	cursor
 1797042884	pace	-	0	-	22	-	cursor
@@ -296,3 +297,46 @@
 1797199282	checkpoint	APY-038	0	-	3165	Dylan-cc	claude-code
 1797199285	hook-inbox	-	0	-	1193	Dylan-cc5	claude-code
 1797199286	checkpoint	APY-036	0	-	3000	Dylan-cx	codex
+1797199290	hook-inbox	-	0	-	1330	Dylan-cx2	codex
+1797199292	bb	-	0	-	3499	Dylan-cx2	codex
+1797199293	done	APY-038	1	-	10754	Dylan-cc	claude-code
+1797199295	hook-inbox	-	0	-	1244	Dylan-cc	claude-code
+1797199298	review	APY-034	0	-	10278	Dylan-cx2	codex
+1797199307	done	APY-038	0	-	11641	Dylan-cc	claude-code
+1797199313	handoff	APY-038	0	-	3655	Dylan-cc	claude-code
+1797199314	pace	-	0	-	73	-	cursor
+1797199314	msg	-	0	-	1634	Dylan-cc	claude-code
+1797199316	hook-inbox	-	0	-	1079	Dylan-cc	claude-code
+1797199318	done	APY-037	0	-	21060	Dylan-cc5	claude-code
+1797199318	hook-inbox	-	0	-	996	Dylan-cx2	codex
+1797199320	hook-inbox	-	0	-	1298	Dylan-cc5	claude-code
+1797199320	hook-inbox	-	0	-	1377	Dylan-cc	claude-code
+1797199323	status	APY-037	0	-	3308	Dylan-cc5	claude-code
+1797199326	checkpoint	APY-037	0	-	3273	Dylan-cc5	claude-code
+1797199331	review	APY-035	0	-	13773	Dylan-cx2	codex
+1797199334	hook-pr-sync	APY-034	0	-	1976	Dylan-cc5	claude-code
+1797199334	hook-inbox	-	0	-	1411	Dylan-cc5	claude-code
+1797199334	hook-status	-	0	-	178	Dylan-cc5	claude-code
+1797199334	board	-	0	-	1863	Dylan-cx2	codex
+1797199336	review	APY-037	0	-	14090	Dylan-cc	claude-code
+1797199336	hook-pr-sync	APY-037	0	-	1754	Dylan-cc5	claude-code
+1797199339	msg	-	0	-	3104	Dylan-cc	claude-code
+1797199340	status	APY-038	0	-	2035	Dylan-cx2	codex
+1797199341	status	APY-037	0	-	2212	Dylan-cx2	codex
+1797199343	inbox	-	0	-	4026	Dylan-cc	claude-code
+1797199344	timeline	APY-038	1	-	2994	Dylan-cx2	codex
+1797199344	timeline	APY-037	0	-	2975	Dylan-cx2	codex
+1797199345	hook-inbox	-	0	-	1296	Dylan-cc	claude-code
+1797199347	hook-inbox	-	0	-	1287	Dylan-cx2	codex
+1797199348	hook-away	-	0	-	2903	Dylan-cc	claude-code
+1797199349	board	-	0	-	1659	-	cursor
+1797199353	done	APY-034	0	-	12617	Dylan-cc5	claude-code
+1797199356	msg	-	0	-	3010	Dylan-cc5	claude-code
+1797199356	status	APY-037	0	-	1933	Dylan-cx2	codex
+1797199358	timeline	APY-038	0	-	2930	-	cursor
+1797199359	inbox	-	0	-	1205	Dylan	cursor
+1797199360	inbox	-	0	-	4137	Dylan-cc5	claude-code
+1797199362	hook-inbox	-	0	-	1359	Dylan-cc5	claude-code
+1797199367	hook-away	-	0	-	2930	Dylan-cc5	claude-code
+1797199373	done	APY-036	0	-	55613	Dylan-cx	codex
+1797199376	hook-inbox	-	0	-	1341	Dylan-cx	codex
