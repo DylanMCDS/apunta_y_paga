@@ -1,7 +1,7 @@
 # worklog/WL-1797200144-Dylan-h2-APY-047-hack.mwPtZv.md · APY-047
 
 ## Live summary
-- Done: uv run pytest -q exit 0, 58 passed at 10b7943 (reviewer cx2 confirmed); argon2id PIN hash; Paths now include pyproject.toml and uv.lock · red at 257be55: E   assert False is True
+- Done: bash .uak/bin/q uv run pytest -q -> 58 passed at 10b79433 · red at 257be55: E   assert False is True
 - Decision: await human Paths amend
 - Why: extend refuses REVIEW/lockfile
 - Failing: none
@@ -45,3 +45,4 @@
 - 1797223962 | REVIEW | Dylan-h2 | heartbeat; lease until 1797238362 | Harness: claude-code | Model: claude-default
 - 1797223992 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/40; evidence: uv run pytest -q exit 0, 58 passed at 10b7943 (reviewer cx2 confirmed); argon2id PIN hash; Paths now include pyproject.toml and uv.lock · red at 257be55: E   assert False is True; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797224000 | REVIEW | Dylan-h2 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/40; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
+- 1797224566 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/40; evidence: bash .uak/bin/q uv run pytest -q -> 58 passed at 10b79433 · red at 257be55: E   assert False is True; reviewer: - | Harness: claude-code | Model: claude-default
