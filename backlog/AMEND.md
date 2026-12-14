@@ -217,3 +217,21 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `uv run pytest -q app/tests/test_privacidad.py app/tests/test_mesa.py && npm --prefix web test -- src/features/mesa && npm --prefix web run build`
 - **Next step:** write the tests, `uak red APY-048`, then the backend, then the join form.
 
+
+## APY-046 · WhatsApp bot core: absolute links, reply to "hola" and unknown texts, command dispatcher, templates and buttons
+
+- **Type:** bug
+- **Priority:** P1
+- **Rubric / Spec:** C4 · Wave 2 · known gaps: WhatsApp only joins by code; the reply link `/l/{token}` is relative; a plain "hola" gets no reply; `IDEA.md` §4 step 1, §7 (virtual waiter is WhatsApp, not in-app: conflict with idea §8.3)
+- **Suggested agent:** Dylan-cc
+- **Estimate:** 3 h
+- **Depends on:** APY-023, APY-034
+- **Uses contract:** None
+- **Paths:** app/services/whatsapp/port.py, app/services/whatsapp/cloud.py, app/services/whatsapp/fake.py, app/services/whatsapp/commands/, app/tests/test_whatsapp_bot.py, app/tests/test_whatsapp.py#set_env
+- **Reads:** app/routers/whatsapp.py, app/services/mesa.py, app/config.py
+- **Freeze-Allowed:** no
+- **Acceptance:** Every link sent outside the app is absolute: `PUBLIC_BASE_URL` + `/l/{qr_token}` (fails closed with a log line, never a relative link, when the setting is empty). A text with no table code from an unknown sender gets a help reply ("Escanea el QR de tu mesa…"); from a sender already in an open session it gets the menu of commands with the table name. `app/services/whatsapp/commands/` auto-discovers modules exporting `COMMAND` (words, priority, handler) so later tasks add files only. The port gains `send_template(to, name, params)` and `send_buttons(to, text, buttons)`; the Fake records them. Dylan must set `PUBLIC_BASE_URL=https://apunta-y-paga.onrender.com` in Render.
+- **Tests:** join_reply_link_is_absolute_public_url, hola_from_unknown_sender_gets_help, hola_from_linked_sender_lists_commands, commands_are_discovered_from_package, fake_records_templates_and_buttons
+- **Verify:** `uv run pytest -q app/tests/test_whatsapp_bot.py app/tests/test_whatsapp.py`
+- **Next step:** write the tests with the Fake, `uak red APY-046`, then the dispatcher.
+
