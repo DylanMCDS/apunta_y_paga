@@ -1,12 +1,12 @@
 # worklog/WL-1797199958-Dylan-cc5-APY-042-hack.w0Ryus.md · APY-042
 
 ## Live summary
-- Done: merged origin/main (4aafdf88), test_barrido green 6 passed, pushed
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_barrido.py -> OK exit=0 6 passed on 4aafdf88 · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO'
 - Decision: cobros wiring stays a followup
 - Why: outside Paths
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_barrido.py
-- Next: await review; APY-062 fix #880 needs a session with cwd apy-062
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/39; run .uak/bin/smoke
 
 ## History
 - 1797199958 | CLAIMED | Dylan-cc5 | claim; next: write the tests with the Fake pey, `uak red APY-042`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -35,3 +35,4 @@
 - 1797227137 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797241537 | Harness: claude-code | Model: claude-default
 - 1797227157 | REVIEW | Dylan-cc5 | checkpoint; next: await review; APY-062 fix #880 needs a session with cwd apy-062 | Harness: claude-code | Model: claude-default
 - 1797227160 | REVIEW | Dylan-cc5 | handoff; next: await review; APY-062 fix #880 needs a session with cwd apy-062 | Harness: claude-code | Model: claude-default
+- 1797227189 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/39; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_barrido.py -> OK exit=0 6 passed on 4aafdf88 · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO'; reviewer: -; reads changed: app/services/ledger.py by APY-056 (Dylan-h2) | Harness: claude-code | Model: claude-default
