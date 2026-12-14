@@ -22,3 +22,4 @@
 - 1797279840 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/71; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_whatsapp_join.py app/tests/test_participantes.py -> OK exit=0 14 passed · red at 05c9023: E   AssertionError: assert {'+5215500000...02': 'activo'} == {'+5215500000...: 'pendiente'}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797280565 | REVIEW | Dylan-cc | heartbeat; lease until 1797294965 | Harness: claude-code | Model: claude-default
 - 1797282879 | REVIEW | Dylan-cc | heartbeat; lease until 1797297279 | Harness: claude-code | Model: claude-default
+- 1797285362 | REVIEW | Dylan-cc | heartbeat; lease until 1797299762 | Harness: claude-code | Model: claude-default
