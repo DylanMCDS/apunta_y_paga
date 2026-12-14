@@ -119,3 +119,15 @@ def test_dispute_condonar_writes_ajuste(env):
         acciones = [a.accion for a in s.exec(select(db.AuditoriaT))]
         assert "sesion.disputa" in acciones and "sesion.resolver.condonar" in acciones
     assert client.post("/sesiones/1/resolver", json={"resolucion": "perdida"}).status_code == 409
+
+
+def test_resolver_refused_while_a_payment_is_in_flight(env):
+    client = TestClient(app)
+    assert client.post("/sesiones/1/disputa", json={"motivo": "se fue"}).status_code == 200
+    with Session(env) as s:
+        s.add(db.CobroT(sesion_id=1, participante_id=1, monto=18400, metodo="codi", estado="ENVIADO", idempotency_key="k1"))
+        s.commit()
+    assert client.post("/sesiones/1/resolver", json={"resolucion": "condonar"}).status_code == 409
+    with Session(env) as s:
+        assert list(s.exec(select(db.MovimientoT))) == []
+        assert s.get(db.SesionT, 1).estado == "EN_DISPUTA"

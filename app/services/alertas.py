@@ -7,6 +7,7 @@ a restart forgets them, so signals (b) and (c) only count what was seen since th
 import uuid
 from datetime import UTC, datetime, timedelta
 
+from sqlalchemy import update
 from sqlmodel import Session, select
 
 from app import db
@@ -213,6 +214,20 @@ def resolver(session: Session, negocio_id: int, sesion_id: int, resolucion: str,
     if sesion.estado != "EN_DISPUTA":
         raise AlertaRefused(409, "la sesión no está en disputa")
     detalle: dict = {"sesion_id": sesion_id}
+    if resolucion != "cobrar":
+        in_flight = session.exec(
+            select(db.CobroT.id).where(db.CobroT.sesion_id == sesion_id, db.CobroT.estado.in_(("CREADO", "ENVIADO")))
+        ).first()
+        if in_flight is not None:  # a payment could still settle after the adjustment and overpay
+            raise AlertaRefused(409, "hay un cobro en curso; espera a que termine")
+        # Atomic claim: of two concurrent resolutions only the one that flips the state writes the ajuste.
+        claimed = session.connection().execute(
+            update(db.SesionT).where(db.SesionT.id == sesion_id, db.SesionT.estado == "EN_DISPUTA").values(estado="PAGADA")
+        )
+        if claimed.rowcount != 1:
+            session.rollback()
+            raise AlertaRefused(409, "la sesión ya fue resuelta")
+        session.refresh(sesion)
     if resolucion == "cobrar":
         row = session.exec(
             select(db.AuditoriaT)
