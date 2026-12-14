@@ -1,12 +1,12 @@
 # worklog/WL-1797202782-Dylan-cc-APY-054-hack.69QIch.md · APY-054
 
 ## Live summary
-- Done: reject #802 in-Paths: 360s provider expiry, shared REISSUING claim, HTTPS return URL
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_escalera.py -> OK exit=0, 10 passed on 6b3b348d · red at 257be55: E   AssertionError: assert 500 == 409
 - Decision: ingestion/ledger/db/auth deferred per human #831
 - Why: Paths locked in REVIEW
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_escalera.py
-- Next: uak done APY-054 --note with #831
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/48; run .uak/bin/smoke
 
 ## History
 - 1797202782 | CLAIMED | Dylan-cc | claim; next: check the link endpoint in `docs/spikes/pey-codi.md` / docs.pey.mx, write the tests, `uak red APY-054`.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -22,3 +22,4 @@
 - 1797219959 | REVIEW | Dylan-cx | review; reject; SHA 2e3daa92ed4412927cc3f0cca93518bf60144255; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797220560 | REVIEW | Dylan-cc | heartbeat; lease until 1797234960 | Harness: claude-code | Model: claude-default
 - 1797221379 | REVIEW | Dylan-cc | checkpoint; next: uak done APY-054 --note with #831 | Harness: claude-code | Model: claude-default
+- 1797221386 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/48; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_escalera.py -> OK exit=0, 10 passed on 6b3b348d · red at 257be55: E   AssertionError: assert 500 == 409; reviewer: -; reads changed: app/services/cobros.py by APY-039 (Dylan-cc5); app/services/ledger.py by APY-056 (Dylan-h2) | Harness: claude-code | Model: claude-default
