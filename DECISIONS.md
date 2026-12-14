@@ -223,3 +223,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797224820 | APY-042 | cobros.py wiring is a followup after 058/042 integrate | Why: outside Paths, REVIEW tasks cannot extend
 - 1797227157 | APY-042 | cobros wiring stays a followup | Why: outside Paths
 - 1797227314 | APY-054 | claim-aware apply_payment, conditional retire of push, pago_tardio_push marker for replay | Why: advisor plan
+- 1797229487 | APY-062 | OpenAI whisper as the only STT provider | Why: unsupported providers return None -> AINotConfigured
