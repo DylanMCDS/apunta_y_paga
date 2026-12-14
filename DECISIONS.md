@@ -251,3 +251,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797251715 | APY-041 | Use APY-047 manager guard and principal business ID on sign routes. | Why: PDFs contain Wi-Fi credentials and active replacement tokens.
 - 1797253486 | allow | Dylan | test change: APY-041 | Why: APY-047 staff auth returns 401 instead of the temporary 503; PDF fixtures need staff login (msg #1080)
 - 1797253573 | APY-045 | pey statements marked unverified, web read denied; recommend keep model A | Why: no invented facts
+- 1797253644 | APY-041 | Use APY-047 owner and manager roles for both sign operations. | Why: Printed signs contain active tokens and optional Wi-Fi credentials.

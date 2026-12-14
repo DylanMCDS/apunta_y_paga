@@ -1,12 +1,12 @@
 # worklog/WL-1797199530-Dylan-cx-APY-041-hack.DfLlS6.md · APY-041
 
 ## Live summary
-- Done: Reclaimed existing worktree and merged origin/main. Added staff-login and scoped-PDF regression cases. Red recorded at bdf6b23.
-- Decision: Use APY-047 manager guard and principal business ID on sign routes.
-- Why: PDFs contain Wi-Fi credentials and active replacement tokens.
-- Failing: Auth regression expected 401, current stub returned 503. Asked human in msg #1080 for test-change approval.
-- Commands: git merge --no-edit origin/main, uak red APY-041
-- Next: Wire both routes and scoped query; verify new cases and hand off if allow --tests has not landed.
+- Done: Wired both routes to staff auth and scoped PDF reads; updated authorized fixtures.
+- Decision: Use APY-047 owner and manager roles for both sign operations.
+- Why: Printed signs contain active tokens and optional Wi-Fi credentials.
+- Failing: Prior recorded red: anonymous revoke returned 503. Verify running.
+- Commands: git diff --check passed; APY-041 impact notice found no live consumers.
+- Next: Review Verify output, run affected smoke, then commit, push and hand in to Claude.
 
 ## History
 - 1797199530 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-041`, then extend the PDF.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -20,3 +20,4 @@
 - 1797251659 | CLAIMED | Dylan-cx | Paths extended: +app/tests/test_letreros.py · why: Use an authenticated fixture for existing print tests when the PDF is scoped to staff and their business | Harness: codex | Model: codex-default
 - 1797251715 | CLAIMED | Dylan-cx | checkpoint; next: Wire both routes and scoped query; verify new cases and hand off if allow --tests has not landed. | Harness: codex | Model: codex-default
 - 1797253559 | CLAIMED | Dylan-cx | heartbeat; lease until 1797256259 | Harness: codex | Model: codex-default
+- 1797253644 | CLAIMED | Dylan-cx | checkpoint; next: Review Verify output, run affected smoke, then commit, push and hand in to Claude. | Harness: codex | Model: codex-default
