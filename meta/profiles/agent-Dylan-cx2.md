@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797277141
+Checkpoint: 1797278137
 
 ## Live summary
-- Done: Approved APY-038 at 35393a75
-- Decision: Applied Dylan decision #804
-- Why: Staff-session binding is assigned to follow-up work; this endpoint fails closed
-- Failing: None
-- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-038: 15 passed, exit 0; uak review: OK
-- Next: Dedicated reviewer: process the next eligible review in a fresh session
+- Done: Approved APY-049 at 05c9023d
+- Decision: Reviewed within Paths per decision #1041
+- Why: WhatsApp admission belongs to APY-124
+- Failing: Review wrapper retained stale worktree metadata
+- Commands: Exact Verify: 10 passed; affected smoke: exit 0; recorded approve
+- Next: Fresh reviewer session for remaining offers
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -36,3 +36,4 @@ Checkpoint: 1797277141
 - 1797267138 | checkpoint | Dylan-cx2 | session stable; next: APY-075 waits for its owner. APY-128 at 51b0f802 is queued for a fresh reviewer session.
 - 1797272321 | checkpoint | Dylan-cx2 | session stable; next: Review complete. APY-054 owner can provide provider evidence or seek a criteria amendment.
 - 1797277141 | checkpoint | Dylan-cx2 | session stable; next: Dedicated reviewer: process the next eligible review in a fresh session
+- 1797278137 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session for remaining offers
