@@ -7,6 +7,7 @@ export type Table = MesaEnMapa & {
   sesion_id: number | null;
   total_cents: number;
   participantes: {
+    participante_id?: number; // the sample map has none: it never charges
     nombre: string;
     monto_cents: number;
     pagado: boolean;

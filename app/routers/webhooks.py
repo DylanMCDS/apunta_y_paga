@@ -6,9 +6,8 @@ from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session
 
 from app import db
-from app.config import get_settings
 from app.services import ledger
-from app.services.pey import webhook
+from app.services.pey import llaves, webhook
 
 router = APIRouter()
 
@@ -27,8 +26,12 @@ async def pey_webhook(
     )  # raw bytes: the signature covers them, not the parsed JSON
     h = request.headers
     msg_id = h.get("webhook-id", "")
+    try:
+        secret = llaves.webhook_secret(session, negocio_id)
+    except llaves.LlavesError:
+        raise HTTPException(status_code=503, detail="llaves no legibles")
     if not webhook.verify(
-        get_settings().pey_webhook_secret,
+        secret,
         msg_id,
         h.get("webhook-timestamp", ""),
         h.get("webhook-signature", ""),
