@@ -6,7 +6,7 @@
 - Why: live charge path outside the correction scope; strong tier unavailable at critical pace
 - Failing: reject #1239: correction-first interleaving on SQLite ignores FOR UPDATE; PeyUncertain returns session to CUENTA_PEDIDA
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_correcciones.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/63; run .uak/bin/smoke
+- Next: Integrated in main: 6c04b9500eaf190f2978fccebb86d8fb3103ed2f (recorded by Dylan)
 
 ## History
 - 1797257772 | CLAIMED | Dylan-cc5 | claim; next: write the tests, `uak red APY-055`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -44,3 +44,4 @@
 - 1797280204 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797294604 | Harness: claude-code | Model: claude-default
 - 1797283623 | REVIEW | Dylan-cx2 | review; approve; SHA 360ab860d7562004179253efa72e3cb4325078b8; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
 - 1797283779 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797298179 | Harness: claude-code | Model: claude-default
+- 1797283838 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/63; merged 6c04b9500eaf190f2978fccebb86d8fb3103ed2f; proof ancestry | Harness: codex | Model: gpt-6.2-sol
