@@ -8,12 +8,13 @@ from sqlmodel import Session, select, update
 from app import db
 from app.schemas import CobroEstado, Metodo
 from app.services import ledger
+from app.services.cobros import PUSH_VALIDITY_S, REISSUING
 from app.services.pey.client import PeyError, PeyUncertain
 from app.services.pey.port import ChargeRequest
 from app.services.pey.webhook import Payment
 from app.services.states import transition_cobro
 
-EXPIRA_SEG = 120  # 90-180 s: how long a push may stay unanswered before the link takes over
+EXPIRA_SEG = PUSH_VALIDITY_S  # pey keeps a push payable until its own expiry: never replace it earlier
 
 # Hosted link URLs by pey reference: the cobro table has no column for it (db.py is not ours).
 _links: dict[str, str] = {}
@@ -66,6 +67,8 @@ def escalate(
         raise EscaleraRefused(404, "no hay cobro para esta persona")
     if any(c.estado == "PAGADO" for c in cobros):
         raise EscaleraRefused(409, "el cobro ya se pagó")
+    if any((c.pey_referencia or "").startswith(REISSUING) for c in cobros):
+        raise EscaleraRefused(409, "el cobro se está reemitiendo; espera un momento")
     live = [c for c in cobros if c.estado in ("CREADO", "ENVIADO")]
     for c in live:
         if c.metodo == Metodo.link.value:
@@ -88,11 +91,17 @@ def escalate(
             raise EscaleraRefused(409, "el push sigue vigente; espera a que venza")
         nuevo = "EXPIRADO"
 
-    # Claim the push before pey is called: only one concurrent request creates the link.
+    # Claim the push before pey is called, with the same marker as the QR reissue: only one
+    # request (link or QR) creates a replacement instrument for this share.
+    push_ref = push.pey_referencia
     claimed = session.exec(
         update(db.CobroT)
-        .where(db.CobroT.id == push.id, db.CobroT.estado == "ENVIADO")
-        .values(estado=transition_cobro("ENVIADO", nuevo))
+        .where(
+            db.CobroT.id == push.id,
+            db.CobroT.estado == "ENVIADO",
+            db.CobroT.pey_referencia == push_ref,
+        )
+        .values(pey_referencia=f"{REISSUING}{push_ref}")
     )
     session.commit()
     if claimed.rowcount != 1:
@@ -108,10 +117,15 @@ def escalate(
     except PeyUncertain:
         raise EscaleraRefused(504, "pey no respondió; pídele al mesero que revise el cobro")
     except PeyError:
-        session.exec(update(db.CobroT).where(db.CobroT.id == push.id).values(estado="ENVIADO"))
+        session.exec(
+            update(db.CobroT).where(db.CobroT.id == push.id).values(pey_referencia=push_ref)
+        )
         session.commit()
         raise EscaleraRefused(502, "pey no pudo crear el link")
     session.refresh(push)
+    push.estado = transition_cobro("ENVIADO", nuevo)
+    push.pey_referencia = push_ref  # a late payment on the old push still finds its row
+    session.add(push)
     cobro = db.CobroT(
         sesion_id=sesion_id,
         participante_id=participante_id,

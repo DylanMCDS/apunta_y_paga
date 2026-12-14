@@ -180,3 +180,49 @@ def test_link_charge_posts_payment_link_create():
     assert b'"amount":101.2' in seen["body"].replace(b" ", b"")
     assert b'"clientReferenceId":"k-link"' in seen["body"].replace(b" ", b"")
     assert charge.reference == "01LINK" and charge.link_url == "https://pay.pey.mx/01LINK"
+
+
+def test_push_before_provider_expiry_is_kept(env):
+    engine, pey = env
+    send_pushes(engine, pey, age_s=130)  # pey keeps the push payable up to PUSH_VALIDITY_S
+    with Session(engine) as s, pytest.raises(escalera.EscaleraRefused) as e:
+        escalera.escalate(s, 1, 1, pey, FakeWhatsApp())
+    assert e.value.status == 409 and len(cobros_of(engine, 1)) == 1
+
+
+def test_reissue_claim_blocks_link_escalation(env):
+    from app.services.cobros import REISSUING
+
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    with Session(engine) as s:
+        c = cobros_of(engine, 1)[0]
+        s.get(db.CobroT, c.id).pey_referencia = REISSUING + c.pey_referencia
+        s.commit()
+    with Session(engine) as s, pytest.raises(escalera.EscaleraRefused) as e:
+        escalera.escalate(s, 1, 1, pey, FakeWhatsApp())
+    assert e.value.status == 409
+    assert [c.metodo for c in cobros_of(engine, 1)] == ["codi_push"]
+
+
+def test_link_needs_https_public_base_url(monkeypatch):
+    from app.services.pey.client import PeyError
+    from app.services.pey.port import ChargeRequest
+
+    req = ChargeRequest(idempotency_key="k", amount_cents=100, metodo="link")
+    monkeypatch.setenv("PUBLIC_BASE_URL", "http://localhost:8000")
+    get_settings.cache_clear()
+    client = PeyClient("k", transport=httpx.MockTransport(lambda r: httpx.Response(500)))
+    with pytest.raises(PeyError):
+        client.create_charge(req)
+    monkeypatch.setenv("PUBLIC_BASE_URL", "https://app.example.test")
+    get_settings.cache_clear()
+    seen = {}
+
+    def handler(request):
+        seen["body"] = request.read()
+        return httpx.Response(200, json={"id": "L1", "url": "https://pay.pey.mx/L1"})
+
+    PeyClient("k", transport=httpx.MockTransport(handler)).create_charge(req)
+    assert b"https://app.example.test/pago" in seen["body"]
+    get_settings.cache_clear()
