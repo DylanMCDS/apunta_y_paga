@@ -28,3 +28,4 @@
 - 1797263371 | CLAIMED | Dylan-h1 | checkpoint; next: design-critic needed on 4cab8ee (Cobrar.tsx changed after SHIP c727e60), then uak done --note; reviewer must review 4cab8ee | Harness: claude-code | Model: claude-default
 - 1797263407 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/57; evidence: q pytest test_personal.py OK exit=0 7 passed; q npm run build OK exit=0; q npm test acceso+cobrar OK exit=0; design-lint PASS; critic VERDICT: SHIP 4cab8ee · red at 5369e6b: E   assert 404 == 201; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797263420 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/57; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
+- 1797264136 | REVIEW | Dylan-h1 | heartbeat; lease until 1797278536 | Harness: claude-code | Model: claude-default
