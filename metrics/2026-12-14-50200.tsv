@@ -60,6 +60,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797205943	pace	-	0	-	40	-	cursor
 1797205944	board	-	0	-	1049	-	cursor
 1797205945	digest	-	0	-	1328	-	cursor
@@ -3070,3 +3071,32 @@
 1797237105	hook-inbox	-	0	-	1064	Dylan-cc5	claude-code
 1797237108	hook-inbox	-	0	-	1123	Dylan-h2	claude-code
 1797237111	hook-away	-	0	-	3079	Dylan-h2	claude-code
+1797238899	board	-	0	-	1210	-	cursor
+1797238899	pace	-	0	-	38	-	cursor
+1797238900	digest	-	0	-	1443	-	cursor
+1797238932	status	APY-065	0	-	4575	-	cursor
+1797238934	timeline	APY-065	0	-	2142	-	cursor
+1797238935	status	APY-054	0	-	852	-	cursor
+1797238937	timeline	APY-054	0	-	1993	-	cursor
+1797238938	inbox	-	2	no-identity	72	-	cursor
+1797238939	recall	APY-054	0	-	1071	-	cursor
+1797238955	status	APY-065	0	-	1943	-	cursor
+1797238957	timeline	APY-065	0	-	1982	-	cursor
+1797238958	inbox	-	2	no-identity	72	-	cursor
+1797238959	recall	APY-065	0	-	1038	-	cursor
+1797238966	hook-inbox	-	0	-	977	Dylan-cc5	claude-code
+1797238966	hook-pr-sync	APY-062	0	-	1661	Dylan-cc5	claude-code
+1797238967	hook-status	-	0	-	299	Dylan-cc5	claude-code
+1797238968	hook-heartbeat	APY-062	0	-	3022	Dylan-cc5	claude-code
+1797238968	hook-status	-	0	-	294	Dylan-cc5	claude-code
+1797238968	pace	-	0	-	30	-	cursor
+1797238969	board	-	0	-	1143	-	cursor
+1797238971	inbox	-	0	-	1165	Dylan-cc	cursor
+1797238972	inbox	-	0	-	1074	Dylan-cx	cursor
+1797238973	board	-	0	-	1038	-	cursor
+1797238973	pace	-	0	-	28	Dylan-cx	codex
+1797238973	inbox	-	0	-	1114	Dylan-h2	cursor
+1797238974	board	-	0	-	1028	-	cursor
+1797238974	pace	-	0	-	28	Dylan-h2	claude-code
+1797238975	next	-	0	-	2383	Dylan-cx	codex
+1797238976	next	-	0	-	1419	Dylan-h2	claude-code
