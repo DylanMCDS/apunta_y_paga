@@ -17,3 +17,4 @@
 - 1797266138 | REVIEW | Dylan-h2 | heartbeat; lease until 1797280538 | Harness: claude-code | Model: claude-default
 - 1797266154 | REVIEW | Dylan-h2 | checkpoint; next: reviewer (Codex) reviews PR 67 at 53c444d | Harness: claude-code | Model: claude-default
 - 1797266159 | REVIEW | Dylan-h2 | handoff; next: reviewer (Codex) reviews PR 67 at 53c444d | Harness: claude-code | Model: claude-default
+- 1797266752 | REVIEW | Dylan-cx2 | review; reject; SHA 53c444dca5547c461b03f65de680997d6df145ce; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
