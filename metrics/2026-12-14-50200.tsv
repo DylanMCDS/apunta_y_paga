@@ -1,32 +1,32 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	205
-#sum	pace	ok	245
-#sum	board	ok	333
-#sum	digest	ok	26
-#sum	dash	ok	11
-#sum	next	ok	178
-#sum	hook-next	ok	118
-#sum	hook-inbox	ok	664
-#sum	hook-pr-sync	ok	260
-#sum	hook-status	ok	197
-#sum	hook-heartbeat	ok	182
+#sum		fail	206
+#sum	pace	ok	253
+#sum	board	ok	344
+#sum	digest	ok	27
+#sum	dash	ok	12
+#sum	next	ok	184
+#sum	hook-next	ok	123
+#sum	hook-inbox	ok	678
+#sum	hook-pr-sync	ok	267
+#sum	hook-status	ok	203
+#sum	hook-heartbeat	ok	184
 #sum	status	fail	8
-#sum	status	ok	382
-#sum	review	ok	137
+#sum	status	ok	387
+#sum	review	ok	138
 #sum	claim	ok	11
-#sum	inbox	ok	334
-#sum	msg	ok	127
-#sum	hook-away	ok	84
-#sum	timeline	ok	76
-#sum	recall	ok	16
+#sum	inbox	ok	343
+#sum	msg	ok	129
+#sum	hook-away	ok	85
+#sum	timeline	ok	78
+#sum	recall	ok	17
 #sum	done	ok	49
 #sum	wait	fail	2
-#sum	checkpoint	ok	59
+#sum	checkpoint	ok	60
 #sum	red	ok	12
 #sum	done	fail	9
 #sum	extend	ok	1
-#sum	handoff	ok	42
-#sum	next	fail	34
+#sum	handoff	ok	43
+#sum	next	fail	37
 #sum	review	fail	17
 #sum	tokens	ok	11
 #sum	graph	ok	1
@@ -34,9 +34,9 @@
 #sum	extend	fail	15
 #sum	claim	fail	8
 #sum	bb	ok	32
-#sum	map	ok	63
+#sum	map	ok	65
 #sum	handoff	fail	14
-#sum	merge	ok	10
+#sum	merge	ok	11
 #sum	msgs	fail	1
 #sum	board	fail	2
 #sum	followup	ok	1
@@ -55,101 +55,9 @@
 #sum	land	fail	1
 #sum	hook-away	fail	2
 #sum	hook-inbox	fail	2
-#sum	inbox	fail	8
-#sum	plan	ok	1
+#sum	inbox	fail	9
+#sum	plan	ok	2
 #sum	dash	fail	1
-1797247691	status	APY-075	0	-	2129	Dylan-cx	codex
-1797247693	hook-inbox	-	0	-	1045	Dylan-cx	codex
-1797247707	map	-	0	-	333	Dylan-cx	codex
-1797247740	map	-	0	-	125	Dylan-cx	codex
-1797247741	hook-inbox	-	0	-	1356	Dylan-cx	codex
-1797247746	inbox	-	0	-	1624	Dylan-cx	codex
-1797247752	status	APY-053	0	-	1542	Dylan-cx	codex
-1797247772	timeline	APY-075	0	-	2966	Dylan-cx	codex
-1797247781	pace	-	0	-	36	-	cursor
-1797247782	board	-	0	-	1510	-	cursor
-1797247784	inbox	-	0	-	1301	Dylan-cc	cursor
-1797247785	inbox	-	0	-	1274	Dylan-h2	cursor
-1797247789	merge	APY-062	0	-	101619	Dylan-cc5	claude-code
-1797247792	hook-inbox	-	0	-	1301	Dylan-cc5	claude-code
-1797247792	inbox	-	0	-	1333	Dylan-cc5	claude-code
-1797247797	review	APY-075	0	-	5060	Dylan-cx	codex
-1797247801	hook-away	-	0	-	7002	Dylan-cc5	claude-code
-1797247805	checkpoint	-	0	-	3261	Dylan-cx	codex
-1797247806	hook-inbox	-	0	-	1080	Dylan-cx	codex
-1797247810	handoff	APY-053	0	-	3125	Dylan-cx	codex
-1797247816	hook-inbox	-	0	-	1121	Dylan-cx	codex
-1797248710	board	-	0	-	1416	-	cursor
-1797248710	pace	-	0	-	39	-	cursor
-1797248711	digest	-	0	-	1463	Dylan	cursor
-1797248721	status	APY-049	0	-	2000	-	cursor
-1797248723	timeline	APY-049	0	-	2028	-	cursor
-1797248725	inbox	-	2	no-identity	76	-	cursor
-1797248726	recall	APY-049	0	-	1075	-	cursor
-1797248745	plan	-	0	-	3816	Dylan	cursor
-1797248748	msg	-	0	-	3204	Dylan	cursor
-1797248751	msg	-	0	-	3096	Dylan	cursor
-1797248760	dash	-	0	-	2764	-	cursor
-1797248764	pace	-	0	-	38	-	cursor
-1797248766	board	-	0	-	1022	-	cursor
-1797248767	inbox	-	0	-	1114	Dylan-cc	cursor
-1797248768	board	-	0	-	1059	-	cursor
-1797248768	pace	-	0	-	34	Dylan-cc	claude-code
-1797248768	inbox	-	0	-	1057	Dylan-cc5	cursor
-1797248769	board	-	0	-	1078	-	cursor
-1797248769	pace	-	0	-	34	Dylan-cc5	claude-code
-1797248769	inbox	-	0	-	1134	Dylan-cx	cursor
-1797248769	next	-	0	-	1445	Dylan-cc	claude-code
-1797248770	next	-	1	-	346	Dylan-cc5	claude-code
-1797248770	hook-next	-	0	-	320	Dylan-cc	claude-code
-1797248770	hook-next	-	0	-	322	Dylan-cc5	claude-code
-1797248770	board	-	0	-	1055	-	cursor
-1797248771	pace	-	0	-	30	Dylan-cx	codex
-1797248771	inbox	-	0	-	1122	Dylan-h1	cursor
-1797248771	next	-	0	-	225	Dylan-cx	codex
-1797248772	hook-inbox	-	0	-	1103	Dylan-cc	claude-code
-1797248772	board	-	0	-	1043	-	cursor
-1797248772	pace	-	0	-	36	Dylan-h1	claude-code
-1797248772	inbox	-	0	-	1131	Dylan-h2	cursor
-1797248772	hook-inbox	-	0	-	1152	Dylan-cc5	claude-code
-1797248772	next	-	1	-	349	Dylan-h1	claude-code
-1797248772	next	-	0	-	369	Dylan-cc5	claude-code
-1797248773	hook-next	-	0	-	426	Dylan-h1	claude-code
-1797248773	hook-next	-	0	-	243	Dylan-cx	codex
-1797248773	board	-	0	-	1157	-	cursor
-1797248773	pace	-	0	-	35	Dylan-h2	claude-code
-1797248774	next	-	1	-	334	Dylan-h2	claude-code
-1797248774	hook-pr-sync	APY-084	0	-	1548	Dylan-cc5	claude-code
-1797248774	hook-status	-	0	-	317	Dylan-cc5	claude-code
-1797248774	hook-next	-	0	-	337	Dylan-h2	claude-code
-1797248774	hook-inbox	-	0	-	1034	Dylan-h1	claude-code
-1797248774	hook-inbox	-	0	-	959	Dylan-cx	codex
-1797248775	status	APY-062	0	-	224	Dylan-cc5	claude-code
-1797248775	next	-	0	-	326	Dylan-h1	claude-code
-1797248775	next	-	0	-	262	Dylan-cx	codex
-1797248775	next	-	0	-	379	Dylan-cc	claude-code
-1797248776	hook-inbox	-	0	-	1138	Dylan-h2	claude-code
-1797248776	hook-pr-sync	APY-053	0	-	1144	Dylan-cx	codex
-1797248777	hook-heartbeat	APY-053	0	-	1238	Dylan-cx	codex
-1797248777	hook-inbox	-	0	-	1090	Dylan-h1	claude-code
-1797248777	hook-inbox	-	0	-	1066	Dylan-cx	codex
-1797248777	hook-status	-	0	-	399	Dylan-cx	codex
-1797248777	hook-inbox	-	0	-	1030	Dylan-cc	claude-code
-1797248777	board	-	0	-	1154	-	cursor
-1797248777	hook-status	-	0	-	375	Dylan-cx	codex
-1797248777	hook-pr-sync	APY-049	0	-	1798	Dylan-h1	claude-code
-1797248777	hook-pr-sync	APY-038	0	-	1766	Dylan-cc	claude-code
-1797248777	hook-status	-	0	-	274	Dylan-h1	claude-code
-1797248778	hook-status	-	0	-	284	Dylan-cc	claude-code
-1797248778	status	APY-050	0	-	762	Dylan-h2	claude-code
-1797248778	board	-	0	-	1210	Dylan-h1	claude-code
-1797248778	hook-heartbeat	APY-049	0	-	3130	Dylan-h1	claude-code
-1797248779	board	-	0	-	1214	Dylan-cc	claude-code
-1797248779	hook-status	-	0	-	403	Dylan-h1	claude-code
-1797248779	hook-pr-sync	APY-075	0	-	1779	Dylan-h1	claude-code
-1797248779	hook-pr-sync	APY-050	0	-	1493	Dylan-h2	claude-code
-1797248779	hook-inbox	-	0	-	1038	Dylan-h2	claude-code
-1797248779	hook-pr-sync	APY-052	0	-	1637	Dylan-cc	claude-code
 1797248779	hook-status	-	0	-	278	Dylan-h2	claude-code
 1797248781	hook-pr-sync	APY-054	0	-	1464	Dylan-cc	claude-code
 1797248781	status	APY-049	0	-	891	Dylan-h2	claude-code
@@ -5058,3 +4966,95 @@
 1797283215	pace	-	0	-	37	Dylan-cx2	codex
 1797283215	inbox	-	0	-	1258	Dylan-h1	cursor
 1797283216	next	-	0	-	1665	Dylan-cc5	claude-code
+1797283216	hook-next	-	0	-	457	Dylan-cc5	claude-code
+1797283216	board	-	0	-	1091	-	cursor
+1797283217	pace	-	0	-	33	Dylan-h1	claude-code
+1797283217	next	-	0	-	1588	Dylan-cx2	codex
+1797283217	inbox	-	0	-	1297	Dylan-h2	cursor
+1797283217	next	-	1	-	451	Dylan-h1	claude-code
+1797283218	hook-next	-	0	-	397	Dylan-h1	claude-code
+1797283218	board	-	0	-	1128	-	cursor
+1797283218	pace	-	0	-	31	Dylan-h2	claude-code
+1797283218	hook-inbox	-	0	-	1231	Dylan-cc5	claude-code
+1797283218	next	-	1	-	375	Dylan-h2	claude-code
+1797283219	hook-next	-	0	-	293	Dylan-cx2	codex
+1797283219	hook-next	-	0	-	377	Dylan-h2	claude-code
+1797283220	hook-inbox	-	0	-	1994	Dylan-h1	claude-code
+1797283221	next	-	0	-	372	Dylan-h2	claude-code
+1797283221	hook-inbox	-	0	-	1134	Dylan-cx2	codex
+1797283221	status	APY-084	0	-	774	Dylan-cc5	claude-code
+1797283221	hook-inbox	-	0	-	1401	Dylan-h2	claude-code
+1797283221	next	-	0	-	285	Dylan-cx2	codex
+1797283223	hook-inbox	-	0	-	1147	Dylan-cc5	claude-code
+1797283223	hook-pr-sync	APY-084	0	-	1675	Dylan-cc5	claude-code
+1797283223	board	-	0	-	1185	Dylan-h1	claude-code
+1797283223	hook-status	-	0	-	326	Dylan-cc5	claude-code
+1797283223	hook-pr-sync	APY-064	0	-	2739	Dylan-h2	claude-code
+1797283224	hook-heartbeat	APY-064	0	-	2975	Dylan-h2	claude-code
+1797283224	hook-status	-	0	-	320	Dylan-h2	claude-code
+1797283224	hook-status	-	0	-	309	Dylan-h2	claude-code
+1797283224	hook-inbox	-	0	-	1130	Dylan-h1	claude-code
+1797283225	hook-pr-sync	APY-076	0	-	1696	Dylan-h1	claude-code
+1797283225	hook-pr-sync	APY-055	0	-	1734	Dylan-cc5	claude-code
+1797283225	hook-status	-	0	-	327	Dylan-h1	claude-code
+1797283225	status	APY-078	0	-	806	Dylan-h2	claude-code
+1797283226	hook-pr-sync	APY-057	0	-	1694	Dylan-h2	claude-code
+1797283226	status	APY-055	0	-	807	Dylan-cx2	codex
+1797283226	board	-	0	-	1229	Dylan-cx2	codex
+1797283227	hook-inbox	-	0	-	1207	Dylan-cc5	claude-code
+1797283227	hook-heartbeat	APY-057	0	-	3100	Dylan-h2	claude-code
+1797283228	timeline	APY-055	0	-	2258	Dylan-cx2	codex
+1797283229	hook-inbox	-	0	-	1156	Dylan-h1	claude-code
+1797283232	hook-away	-	0	-	2974	Dylan-h1	claude-code
+1797283236	hook-away	-	0	-	9309	Dylan-cc5	claude-code
+1797283555	pace	-	0	-	201	-	cursor
+1797283557	board	-	0	-	1815	-	cursor
+1797283557	hook-inbox	-	0	-	1331	Dylan-h2	claude-code
+1797283557	hook-pr-sync	APY-064	0	-	2245	Dylan-h2	claude-code
+1797283559	inbox	-	0	-	1330	Dylan-cc	cursor
+1797283559	hook-status	-	0	-	1841	Dylan-h2	claude-code
+1797283559	status	APY-078	0	-	2127	Dylan-h2	claude-code
+1797283560	inbox	-	0	-	1410	Dylan-cc5	cursor
+1797283560	hook-inbox	-	0	-	1364	Dylan-cx2	codex
+1797283561	hook-pr-sync	APY-057	0	-	1790	Dylan-h2	claude-code
+1797283562	inbox	-	0	-	1106	Dylan-h1	cursor
+1797283562	review	APY-055	0	-	331047	Dylan-cx2	codex
+1797283565	status	APY-055	0	-	2613	Dylan-cx2	codex
+1797283567	status	APY-055	0	-	848	Dylan-cx2	codex
+1797283569	review	APY-078	0	-	343270	Dylan-h2	claude-code
+1797283581	review	APY-078	0	-	3516	Dylan-h2	claude-code
+1797283582	hook-inbox	-	0	-	1190	Dylan-cx2	codex
+1797283583	hook-inbox	-	0	-	1169	Dylan-h2	claude-code
+1797283584	review	APY-078	0	-	1531	Dylan-h2	claude-code
+1797283586	status	APY-129	0	-	5550	Dylan-cx2	codex
+1797283590	hook-inbox	-	0	-	1443	Dylan-h2	claude-code
+1797283593	inbox	-	0	-	1343	Dylan-cx2	codex
+1797283594	review	APY-083	0	-	3447	Dylan-h2	claude-code
+1797283597	msg	-	0	-	2971	Dylan-h2	claude-code
+1797283599	status	APY-055	0	-	2212	Dylan-cx2	codex
+1797283605	inbox	-	0	-	7656	Dylan-h2	claude-code
+1797283607	hook-inbox	-	0	-	1379	Dylan-h2	claude-code
+1797283608	hook-inbox	-	0	-	1425	Dylan-cx2	codex
+1797283608	hook-inbox	-	0	-	1490	Dylan-cx2	codex
+1797283608	hook-inbox	-	0	-	1575	Dylan-cx2	codex
+1797283612	hook-away	-	0	-	3031	Dylan-h2	claude-code
+1797283617	timeline	APY-055	0	-	3228	Dylan-cx2	codex
+1797283629	review	APY-055	0	-	6457	Dylan-cx2	codex
+1797283631	hook-inbox	-	0	-	1423	Dylan-cx2	codex
+1797283638	checkpoint	-	0	-	3276	Dylan-cx2	codex
+1797283641	handoff	APY-055	3	not-owner	1424	Dylan-cx2	codex
+1797283646	hook-inbox	-	0	-	1361	Dylan-cx2	codex
+1797283655	msg	-	0	-	3296	Dylan-cx2	codex
+1797283657	hook-inbox	-	0	-	1392	Dylan-cx2	codex
+1797283661	inbox	-	0	-	4526	Dylan-cx2	codex
+1797283682	pace	-	0	-	34	-	cursor
+1797283684	board	-	0	-	1801	-	cursor
+1797283685	inbox	-	0	-	1477	Dylan-cc	cursor
+1797283687	inbox	-	0	-	1386	Dylan-cc5	cursor
+1797283688	board	-	0	-	1353	-	cursor
+1797283688	inbox	-	0	-	1353	Dylan-cx	cursor
+1797283688	pace	-	0	-	38	Dylan-cc5	claude-code
+1797283690	board	-	0	-	1321	-	cursor
+1797283690	pace	-	0	-	35	Dylan-cx	codex
+1797283690	inbox	-	0	-	1488	Dylan-h1	cursor
+1797283690	next	-	0	-	1952	Dylan-cc5	claude-code
