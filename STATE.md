@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797220670
+Updated: 1797220678
 AVAILABLE: (69; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 APY-053 
 CLAIMED: APY-122 
 BLOCKED: -
@@ -20,18 +20,18 @@ APY-048 | REVIEW | Dylan-h2 | until 1797233599
 APY-050 | REVIEW | Dylan-h2 | until 1797234107
 APY-054 | REVIEW | Dylan-cc | until 1797234960
 APY-058 | REVIEW | Dylan-cc5 | until 1797234953
-APY-061 | REVIEW | Dylan-h1 | until 1797235070
+APY-061 | REVIEW | Dylan-h1 | until 1797235078
 APY-062 | REVIEW | Dylan-cc5 | until 1797234956
 APY-063 | REVIEW | Dylan-h1 | until 1797232237
 APY-122 | CLAIMED | Dylan-cc5 | until 1797223330
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797219707 | APY-050 | await human Paths amend (main.py, mesa.py) | Why: extend refuses REVIEW
 - 1797219875 | APY-053 | Review the handed-in SHA using Fake providers only. | Why: APY-054 was the registered review selected by uak next.
 - 1797219977 | APY-053 | Reject payment ladder despite green clean Verify. | Why: Replacement can leave the push payable, and production payment callers bypass ladder accounting. T
 - 1797220575 | APY-038 | no staff wiring; follow-up after 038+047 | Why: Dylan #804
 - 1797220630 | APY-122 | stage/commit denied from APY-042 cwd | Why: headless denies git -C and cd&&git
+- 1797220678 | APY-061 | X-Personal-Id identifies staff | Why: no auth layer yet
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

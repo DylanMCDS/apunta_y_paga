@@ -1,12 +1,12 @@
 # worklog/WL-1797201346-Dylan-h1-APY-061-hack.moK0WN.md · APY-061
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_productos.py app/tests/test_cargos.py -> OK exit=0, 20 passed (cebdd829) · red at 257be55: E   AssertionError: {"detail":"Not Found"}
-- Decision: staff_id dependency is the identity seam, no auth wiring (human #784)
-- Why: reject #764 minus auth
-- Failing: git -C apy-061 add and EnterWorktree denied in headless mode
-- Commands: git add app/routers/productos.py app/services/productos.py app/tests/test_productos.py; commit; git push origin feat/apy-061; uak done APY-061 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/44 --to Dylan-cx2 --note 'auth binding split to follow-ups after APY-047 (human #784); seam=staff_id dependency'
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/44; run .uak/bin/smoke
+- Done: pushed cebdd829, PR 44, uak done to Dylan-cx2
+- Decision: X-Personal-Id identifies staff
+- Why: no auth layer yet
+- Failing: none
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_productos.py app/tests/test_cargos.py
+- Next: await review; fix rejects
 
 ## History
 - 1797201346 | CLAIMED | Dylan-h1 | claim; next: write the tests with a frozen clock, `uak red APY-061`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -22,3 +22,4 @@
 - 1797219322 | REVIEW | Dylan-h1 | checkpoint; next: run those commands from a session whose cwd is apy-061 | Harness: claude-code | Model: claude-default
 - 1797220654 | REVIEW | Dylan-h1 | heartbeat; lease until 1797235054 | Harness: claude-code | Model: claude-default
 - 1797220670 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/44; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_productos.py app/tests/test_cargos.py -> OK exit=0, 20 passed (cebdd829) · red at 257be55: E   AssertionError: {"detail":"Not Found"}; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797220678 | REVIEW | Dylan-h1 | checkpoint; next: await review; fix rejects | Harness: claude-code | Model: claude-default
