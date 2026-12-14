@@ -4,15 +4,18 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlmodel import Session
 
 from app.db import NegocioT
+from app.routers.staff_auth import require_staff
 from app.routers.webhooks import get_session
 from app.services import letreros
+from app.services.staff_auth import MANAGERS, Principal
 
 router = APIRouter(tags=["negocio"])
 
 
-def get_sign_business_id() -> int:
-    # APY-047 will supply the authenticated business for staff-only operations.
-    raise HTTPException(status_code=503, detail="Autenticación del personal no disponible")
+def get_sign_business_id(
+    staff: Annotated[Principal, Depends(require_staff(*MANAGERS))],
+) -> int:
+    return staff.negocio_id
 
 
 @router.post("/negocio/letreros/{qr_token}/revocar")
@@ -42,12 +45,13 @@ def get_wa_me_link() -> letreros.WhatsAppLink | None:
 def download_signs(
     request: Request,
     session: Annotated[Session, Depends(get_session)],
+    business_id: Annotated[int, Depends(get_sign_business_id)],
     wa_me_link: Annotated[letreros.WhatsAppLink | None, Depends(get_wa_me_link)],
 ) -> Response:
-    signs = letreros.active_signs(session)
-    if not signs:
+    business = session.get(NegocioT, business_id)
+    signs = letreros.active_signs(session, business_id)
+    if business is None or not signs:
         raise HTTPException(status_code=404, detail="No hay letreros activos")
-    business = session.get(NegocioT, signs[0][0].negocio_id)
 
     return Response(
         letreros.render_pdf(signs, str(request.base_url), wa_me_link, business=business),

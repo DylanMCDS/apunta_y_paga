@@ -46,13 +46,11 @@ def marker_image(marker_id: int) -> Image.Image:
     )
 
 
-def active_signs(session: Session) -> list[tuple[LugarT, LetreroT]]:
-    # The MVP serves one business. Use its first business record consistently.
-    business = select(NegocioT.id).order_by(NegocioT.id).limit(1).scalar_subquery()
+def active_signs(session: Session, business_id: int) -> list[tuple[LugarT, LetreroT]]:
     query = (
         select(LugarT, LetreroT)
         .join(LetreroT, col(LetreroT.lugar_id) == col(LugarT.id))
-        .where(LugarT.negocio_id == business, col(LetreroT.revocado_en).is_(None))
+        .where(LugarT.negocio_id == business_id, col(LetreroT.revocado_en).is_(None))
         .order_by(LugarT.id, LetreroT.marker_id, LetreroT.qr_token)
     )
     signs = {}
