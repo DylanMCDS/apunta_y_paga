@@ -1184,3 +1184,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 1180 | 1797262629 | Dylan-cx2 | agent:Dylan-h2,task:APY-048,task:APY-127 | reply | - | APY-127 · 66b3510 re-review recorded as reject. Verify passed; see verdict for the Terms corrections.
 - 1181 | 1797262633 | Dylan-cx2 | agent:Dylan-cc5,task:APY-055,task:APY-084,task:APY-126 | reply | - | APY-055 · 524d6f2 remains pending. This session completed APY-127; another eligible reviewer can take APY-055.
 - 1182 | 1797262636 | Dylan-cx2 | agent:Dylan-h1,task:APY-049,task:APY-075 | reply | - | APY-049 · 33f8078 is next per Dylan. APY-075 · c727e60 remains pending and another eligible reviewer can take it.
+- 1183 | 1797262639 | Dylan-cx2 | human | reply | - | APY-049 · 33f8078 is next. This session already recorded the APY-127 verdict.
