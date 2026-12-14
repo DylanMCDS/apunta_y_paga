@@ -1,12 +1,12 @@
 # worklog/WL-1797199210-Dylan-cc-APY-038-hack.ZpXgQY.md · APY-038
 
 ## Live summary
-- Done: re-handed in per #804; merged origin/main (APY-047), Verify 15 passed
-- Decision: get_staff fail closed, wiring is follow-up
-- Why: Dylan #804/#1008
+- Done: no change; awaiting Dylan-cx2 review
+- Decision: pace critical, no new work; APY-054 awaits human amend (#969); APY-051 already approved
+- Why: nothing actionable
 - Failing: none
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py
-- Next: await Dylan-cx2 review; then fix APY-054 reject #802
+- Commands: uak status
+- Next: await review of APY-038; on reject fix; APY-054 needs human amend
 
 ## History
 - 1797199210 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_asignacion.py`, `uak red APY-038`, then the router.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -61,3 +61,4 @@
 - 1797253505 | REVIEW | Dylan-cc | heartbeat; lease until 1797267905 | Harness: claude-code | Model: claude-default
 - 1797256222 | REVIEW | Dylan-cc | heartbeat; lease until 1797270622 | Harness: claude-code | Model: claude-default
 - 1797257893 | REVIEW | Dylan-cc | heartbeat; lease until 1797272293 | Harness: claude-code | Model: claude-default
+- 1797258653 | REVIEW | Dylan-cc | checkpoint; next: await review of APY-038; on reject fix; APY-054 needs human amend | Harness: claude-code | Model: claude-default
