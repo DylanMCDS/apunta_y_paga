@@ -295,3 +295,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797272158 | plan --amend | Dylan/Dylan | amended: APY-057 Paths: web/src/features/asignacion/ → web/src/features/asignacion/, app/routers/cargos_lectura.py; | Why: scope or criteria fixed before review
 - 1797272364 | APY-057 | no new test file (outside Paths); verified endpoint by inline script | Why: Paths exclude app/tests
 - 1797272745 | APY-057 | done blocked until APY-038 integrated | Why: uak done CONFLICT: stands on APY-038 cc77bf7, must take in 5069c19
+- 1797272817 | APY-044 | Use netstandard2.1 logic for Unity reuse and net8.0 xUnit. JSON uses anchor_id and lugar_id from the idea and assumes Bearer staff authentication. | Why: Keep anchor logic independently testable from the Unity Editor and finish only the current criterion at critical pace.
