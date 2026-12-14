@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797279739
+Checkpoint: 1797280147
 
 ## Live summary
-- Done: Revisión de APY-124 registrada en 36ae241
-- Decision: Reject: wording-false en app/services/whatsapp/port.py:111
-- Why: Los estados rechazado y removido reciben confirmación de ingreso
-- Failing: Verify: 17 pasaron, 1 falló en app/tests/test_whatsapp.py:200 (CloudWhatsApp en vez de FakeWhatsApp)
-- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-124
-- Next: Queda con el autor para corregir los mensajes de WhatsApp y agregar regresiones de ambos estados.
+- Done: Reviewed APY-084 ce90313b and recorded reject
+- Decision: PDFium lock finding resolved; retain existing bitmap allocation finding
+- Why: File byte and page count limits do not bound rendered bitmap size
+- Failing: app/services/escaneo/service.py:192 still renders without a pixel budget
+- Commands: rv.sh APY-084: 13 passed, VERIFY_EXIT=0; smoke --affected origin/main: exit 0, app not run
+- Next: Fresh reviewer session uses uak next for next assigned review
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -38,3 +38,4 @@ Checkpoint: 1797279739
 - 1797277141 | checkpoint | Dylan-cx2 | session stable; next: Dedicated reviewer: process the next eligible review in a fresh session
 - 1797278137 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session for remaining offers
 - 1797279739 | checkpoint | Dylan-cx2 | session stable; next: Queda con el autor para corregir los mensajes de WhatsApp y agregar regresiones de ambos estados.
+- 1797280147 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session uses uak next for next assigned review
