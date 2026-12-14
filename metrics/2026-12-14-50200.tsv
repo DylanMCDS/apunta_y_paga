@@ -25,6 +25,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797205943	pace	-	0	-	40	-	cursor
 1797205944	board	-	0	-	1049	-	cursor
 1797205945	digest	-	0	-	1328	-	cursor
@@ -1327,3 +1328,25 @@
 1797221864	review	APY-062	0	-	22047	Dylan-cc	claude-code
 1797221866	hook-inbox	-	0	-	1179	Dylan-cc	claude-code
 1797221866	status	APY-062	0	-	876	Dylan-cc	claude-code
+1797221870	timeline	APY-062	0	-	3223	Dylan-cc	claude-code
+1797221872	bb	-	0	-	3398	Dylan-cx2	codex
+1797221875	review	APY-062	0	-	3239	Dylan-cc	claude-code
+1797221876	hook-inbox	-	0	-	1087	Dylan-cx2	codex
+1797221877	review	APY-062	0	-	1157	Dylan-cc	claude-code
+1797221879	status	APY-063	0	-	2136	Dylan-cx2	codex
+1797221881	inbox	-	0	-	1300	Dylan-cx2	codex
+1797221883	status	APY-052	0	-	1563	Dylan-cc	claude-code
+1797221888	claim	APY-052	0	-	4046	Dylan-cc	claude-code
+1797221889	inbox	-	0	-	1268	Dylan-cc	claude-code
+1797221891	hook-inbox	-	0	-	1365	Dylan-cc	claude-code
+1797221895	handoff	APY-052	0	-	3683	Dylan-cc	claude-code
+1797221899	hook-inbox	-	0	-	1308	Dylan-cx2	codex
+1797221900	hook-inbox	-	0	-	1342	Dylan-cc	claude-code
+1797221905	inbox	-	0	-	4452	Dylan-cc	claude-code
+1797221910	hook-away	-	0	-	3151	Dylan-cc	claude-code
+1797221917	review	APY-063	0	-	6217	Dylan-cx2	codex
+1797221919	hook-inbox	-	0	-	1312	Dylan-cx2	codex
+1797221923	msg	-	0	-	3139	Dylan-cx2	codex
+1797221929	inbox	-	0	-	1292	Dylan-cx2	codex
+1797221931	checkpoint	-	0	-	3110	Dylan-cx2	codex
+1797221934	handoff	APY-063	3	not-owner	1338	Dylan-cx2	codex
