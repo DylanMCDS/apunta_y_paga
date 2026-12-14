@@ -6,6 +6,8 @@ import hmac
 import json
 import time
 
+import pytest
+
 from fastapi.testclient import TestClient
 from sqlmodel import Session, select
 
@@ -106,7 +108,7 @@ def test_link_url_survives_restart(env):  # noqa: F811
     with Session(engine) as s:
         assert s.get(db.CobroT, new.id).link_url == f"https://fake.invalid/pay/{new.pey_referencia}"
     escalera.forget_links()  # a restart drops every in-memory cache
-    r = TestClient(app).get(f"/cobros/{new.id}/link")
+    r = TestClient(app).get(f"/cobros/{new.id}/link", cookies={mesa.COOKIE: mesa.sign_cookie(1)})
     assert r.status_code == 200 and r.json()["link_url"] == f"https://fake.invalid/pay/{new.pey_referencia}"
 
 
@@ -131,7 +133,10 @@ def test_get_link_requires_authorization(env, monkeypatch):  # noqa: F811
 
 def test_timer_ignores_local_age_without_provider_confirmation(env):  # noqa: F811
     engine, pey = env
-    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 60)  # old, but pey still says ENVIADO
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 60)
+    pey.forced = CobroEstado.ENVIADO  # old, but pey still says ENVIADO
+    with Session(engine) as s, pytest.raises(escalera.EscaleraRefused):  # manual path needs it too
+        escalera.escalate(s, 1, 1, pey, FakeWhatsApp())
     with Session(engine) as s:
         assert escalera.escalate_due(s, pey, FakeWhatsApp()) == []
     assert [c.metodo for c in cobros_of(engine, 1)] == ["codi_push"]
@@ -203,6 +208,56 @@ def test_orphan_link_payment_is_recorded_as_sobrepago(env):  # noqa: F811
     with Session(engine) as s:
         movs = s.exec(select(db.MovimientoT).where(db.MovimientoT.tipo == "sobrepago")).all()
     assert len(movs) == 1
+
+
+def test_sweep_settles_orphan_link_without_webhook(env):  # noqa: F811
+    import pytest
+
+    from app.services.pey.webhook import Payment
+
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    push = cobros_of(engine, 1)[0]
+
+    class PaidMidway(StatusPey):
+        def create_charge(self, req):
+            with Session(engine) as other:
+                assert escalera.apply_payment(other, 1, Payment(push.pey_referencia, push.monto))
+                other.commit()
+            return super().create_charge(req)
+
+    pey2 = PaidMidway()
+    pey2.charges, pey2.forced = pey.charges, pey.forced
+    with Session(engine) as s, pytest.raises(escalera.EscaleraRefused):
+        escalera.escalate(s, 1, 1, pey2, FakeWhatsApp())
+    with Session(engine) as s:
+        mark = next(m for m in s.exec(select(db.MovimientoT)) if m.tipo.startswith("link_huerfano:"))
+    ref = mark.tipo.split(":", 1)[1]
+    key = next(k for k, c in pey2.charges.items() if c.reference == ref)
+    pey2.charges[key] = pey2.charges[key].model_copy(update={"estado": CobroEstado.PAGADO})
+    for _ in range(3):  # sweep only, no webhook delivery
+        with Session(engine) as s:
+            barrido.barrer(s, pey2)
+    with Session(engine) as s:
+        movs = s.exec(select(db.MovimientoT).where(db.MovimientoT.tipo == "sobrepago")).all()
+    assert len(movs) == 1
+
+
+def test_link_authz_holds_with_staff_auth_off(env, monkeypatch):  # noqa: F811
+    from app.routers import escalera as router
+
+    monkeypatch.delenv("STAFF_AUTH", raising=False)
+    monkeypatch.setenv("SESSION_SECRET", "test-session-secret")
+    monkeypatch.setattr(router, "get_whatsapp", lambda: FakeWhatsApp())
+    get_settings.cache_clear()
+    engine, pey = env
+    _, new = _escalated(engine, pey)
+    c = TestClient(app)
+    url = f"/cobros/{new.id}/link"
+    assert c.get(url).status_code in (401, 403, 404)  # anonymous
+    assert c.get(url, cookies={mesa.COOKIE: mesa.sign_cookie(2)}).status_code in (403, 404)
+    assert c.get(url, cookies={mesa.COOKIE: mesa.sign_cookie(1)}).status_code == 200
+    assert c.post("/sesiones/1/cobros/1/link").status_code in (401, 403)
 
 
 def test_sweep_records_real_link_payment_after_late_push_settlement(env):  # noqa: F811

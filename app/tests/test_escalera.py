@@ -13,7 +13,7 @@ from app.config import get_settings
 from app.main import app
 from app.routers import cobros
 from app.schemas import CobroEstado
-from app.services import escalera
+from app.services import escalera, mesa
 from app.services.pey.client import PeyClient
 from app.services.pey.fake import FakePey
 from app.services.pey.webhook import Payment
@@ -61,6 +61,8 @@ def env():
 
 
 def send_pushes(engine, pey, age_s=0):
+    if age_s > escalera.EXPIRA_SEG:
+        pey.forced = CobroEstado.EXPIRADO  # pey confirms the aged push is dead
     with Session(engine) as s:
         from app.services import cobros as service
 
@@ -90,7 +92,7 @@ def test_expired_push_escalates_to_link(env):
     assert new.reemplaza_a_cobro_id == old.id and new.monto == old.monto
     assert out.link_url == f"https://fake.invalid/pay/{new.pey_referencia}"
     assert wa.sent and wa.sent[0][0] == "+5215500000001" and out.link_url in wa.sent[0][1]
-    r = TestClient(app).get(f"/cobros/{new.id}/link")
+    r = TestClient(app).get(f"/cobros/{new.id}/link", cookies={mesa.COOKIE: mesa.sign_cookie(1)})
     assert r.status_code == 200 and r.json()["link_url"] == out.link_url
 
 

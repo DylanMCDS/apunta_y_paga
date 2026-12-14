@@ -153,7 +153,7 @@ def escalate(
     if estado == CobroEstado.PAGADO:
         raise EscaleraRefused(409, "el cobro push ya se pagó")
     terminal = (CobroEstado.RECHAZADO, CobroEstado.ERROR, CobroEstado.EXPIRADO, CobroEstado.CANCELADO)
-    if confirmed_only and estado not in terminal:
+    if estado not in terminal:  # never on age alone: a customer can still pay a push pey reports live
         raise EscaleraRefused(409, "pey no confirma que el push haya terminado")
     if estado == CobroEstado.CANCELADO:
         nuevo = "CANCELADO"

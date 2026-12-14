@@ -66,13 +66,12 @@ def escalate_to_link(
     apy_staff: Annotated[str | None, Cookie()] = None,
 ) -> LinkResponse:
     """The push expired or was refused: the same share becomes a hosted link."""
-    if get_settings().staff_auth:
-        sesion = session.get(db.SesionT, sesion_id)
-        participante = session.get(db.ParticipanteT, participante_id)
-        if sesion is None or participante is None or participante.sesion_id != sesion_id:
-            raise HTTPException(status_code=404, detail="no hay cobro para esta persona")
-        if not _may_see_share(session, sesion, participante, apy_cliente, apy_staff):
-            raise HTTPException(status_code=403, detail="este cobro no es tuyo")
+    sesion = session.get(db.SesionT, sesion_id)
+    participante = session.get(db.ParticipanteT, participante_id)
+    if sesion is None or participante is None or participante.sesion_id != sesion_id:
+        raise HTTPException(status_code=404, detail="no hay cobro para esta persona")
+    if not _may_see_share(session, sesion, participante, apy_cliente, apy_staff):
+        raise HTTPException(status_code=403, detail="este cobro no es tuyo")
     try:
         out = service.escalate(session, sesion_id, participante_id, pey, get_whatsapp())
     except service.EscaleraRefused as e:
@@ -123,8 +122,7 @@ def get_link(
     cobro = session.get(db.CobroT, cobro_id)
     if cobro is None or cobro.metodo != "link":
         raise HTTPException(status_code=404, detail="no hay link para este cobro")
-    # Enforced whenever staff auth is on (production); the open demo/dev mode keeps the old behaviour.
-    if get_settings().staff_auth and not _may_see_link(session, cobro, apy_cliente, apy_staff):
+    if not _may_see_link(session, cobro, apy_cliente, apy_staff):
         raise HTTPException(status_code=403, detail="este link no es tuyo")
     url = service.link_url(cobro)
     if url is None or cobro.estado != "ENVIADO":
