@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: stable
-Checkpoint: 1797288645
+Checkpoint: 1797290254
 
 ## Live summary
-- Done: Approved APY-057 at 11dd5a2 after reviewing the earlier rejection and verifying the handed-in commit
-- Decision: Approve the second hand-in
-- Why: Allocation and delayed PATCH findings resolved; exact Verify passed
-- Failing: Affected smoke reported PRODUCT_UNVERIFIED
-- Commands: npm --prefix web test -- src/features/asignacion; npm --prefix web run build; bash .uak/bin/design-lint; bash .uak/bin/smoke --affected
-- Next: Review batch complete; supervisor selects next unit
+- Done: Approved APY-084 at accf0c2 and removed review checkout
+- Decision: Approve the scan-wide PDF raster budget fix
+- Why: The remaining page and pixel budgets are checked before rendering the PDF that exceeds them
+- Failing: None
+- Commands: uv run pytest -q app/tests/test_escaneo.py: 16 passed. bash .uak/bin/smoke --affected: exit 0, SECRET_SCAN_PASS.
+- Next: Review batch complete. Owner can proceed with merge.
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -45,3 +45,4 @@ Checkpoint: 1797288645
 - 1797286499 | checkpoint | Dylan-cx | session stable; next: End this review session; a new session can take the next eligible unit
 - 1797287826 | checkpoint | Dylan-cx | session stable; next: Review batch complete; owner can merge
 - 1797288645 | checkpoint | Dylan-cx | session stable; next: Review batch complete; supervisor selects next unit
+- 1797290254 | checkpoint | Dylan-cx | session stable; next: Review batch complete. Owner can proceed with merge.
