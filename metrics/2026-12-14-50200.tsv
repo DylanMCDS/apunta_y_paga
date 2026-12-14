@@ -19,6 +19,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797205943	pace	-	0	-	40	-	cursor
 1797205944	board	-	0	-	1049	-	cursor
 1797205945	digest	-	0	-	1328	-	cursor
@@ -910,3 +911,36 @@
 1797219798	pace	-	0	-	31	Dylan-cx	codex
 1797219798	next	-	0	-	1327	Dylan-cc5	claude-code
 1797219798	next	-	0	-	228	Dylan-cx	codex
+1797219799	hook-next	-	0	-	282	Dylan-cc5	claude-code
+1797219800	hook-next	-	0	-	206	Dylan-cx	codex
+1797219800	hook-inbox	-	0	-	1039	Dylan-cc5	claude-code
+1797219802	hook-inbox	-	0	-	1035	Dylan-cx	codex
+1797219802	next	-	0	-	215	Dylan-cx	codex
+1797219803	hook-pr-sync	APY-053	0	-	1069	Dylan-cx	codex
+1797219804	hook-status	-	0	-	276	Dylan-cx	codex
+1797219804	hook-inbox	-	0	-	995	Dylan-cx	codex
+1797219807	claim	APY-046	3	already-claimed	1204	Dylan-cc5	claude-code
+1797219809	status	APY-054	0	-	1802	Dylan-cx	codex
+1797219810	status	APY-062	0	-	611	Dylan-cc5	claude-code
+1797219811	timeline	APY-054	0	-	1918	Dylan-cx	codex
+1797219812	hook-inbox	-	0	-	1034	Dylan-cc5	claude-code
+1797219812	hook-pr-sync	APY-042	0	-	1599	Dylan-cc5	claude-code
+1797219812	status	APY-058	0	-	1088	Dylan-cc5	claude-code
+1797219812	hook-status	-	0	-	265	Dylan-cc5	claude-code
+1797219814	hook-pr-sync	APY-058	0	-	1662	Dylan-cc5	claude-code
+1797219815	hook-pr-sync	APY-062	0	-	1596	Dylan-cc5	claude-code
+1797219821	inbox	-	0	-	3773	Dylan-cc5	claude-code
+1797219825	review	APY-054	0	-	8539	Dylan-cx	codex
+1797219827	hook-inbox	-	0	-	1055	Dylan-cx	codex
+1797219829	status	APY-054	0	-	1805	Dylan-cx	codex
+1797219829	hook-away	-	0	-	6018	Dylan-cc5	claude-code
+1797219848	map	-	0	-	156	Dylan-cx	codex
+1797219848	map	-	0	-	160	Dylan-cx	codex
+1797219848	map	-	0	-	163	Dylan-cx	codex
+1797219850	hook-inbox	-	0	-	1126	Dylan-cx	codex
+1797219852	map	-	0	-	88	Dylan-cx	codex
+1797219852	map	-	0	-	89	Dylan-cx	codex
+1797219884	checkpoint	APY-053	0	-	9303	Dylan-cx	codex
+1797219891	hook-inbox	-	0	-	1109	Dylan-cx	codex
+1797219891	hook-inbox	-	0	-	1161	Dylan-cx	codex
+1797219907	review	APY-054	3	head-moved	2579	Dylan-cx	codex
