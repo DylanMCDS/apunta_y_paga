@@ -1,12 +1,12 @@
 # worklog/WL-1797262680-Dylan-cx-APY-059-hack.VHJqwx.md · APY-059
 
 ## Live summary
-- Done: Pushed 5c73d5f8. POST /negocios and /api/negocios create the business and owner atomically via crear_negocio. Previous criteria for owner preferences and giro templates remain green.
+- Done: 5c73d5f8. bash .uak/bin/q uv run pytest -q app/tests/test_negocios.py: exit 0, 13 passed. bash .uak/bin/smoke --affected: exit 0, secret scan passed for 822 tracked files. Smoke reported product behavior unverified by this package-only check. APY-128 release coordination is in #1210. · red at c15ac4e: E   assert 501 == 201
 - Decision: Under #1201, return only the new negocio_id at 201 without issuing a session, use 409 for an occupied active phone and 422 for invalid registration. Notified APY-128 in #1210 to coordinate enabling public registration with tenant isolation.
 - Why: Use the existing staff login identity and keep self-service registration separate from authenticated business access.
 - Failing: None in task Verify. Affected smoke and review hand-in remain pending. Current pace critical.
 - Commands: uak red APY-059 RED_OK at c15ac4e, expected 201 got stub 501. bash .uak/bin/q uv run pytest -q app/tests/test_negocios.py exit 0, 13 passed. Ruff and git diff --check exit 0. Staged secret scan passed and git push origin feat/apy-059 succeeded.
-- Next: Finish affected smoke on 5c73d5f8, open PR, and route uak done to Dylan-cc or Dylan-cc5. Follow pace and risky-diff checkpoint rules. Keep release coordination with APY-128 (#1210).
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/68; run .uak/bin/smoke
 
 ## History
 - 1797262680 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-059`, then the templates.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -23,3 +23,4 @@
 - 1797265223 | CLAIMED | Dylan-cx | checkpoint; next: Finish affected smoke on 5c73d5f8, open PR, and route uak done to Dylan-cc or Dylan-cc5. Follow pace and risky-diff checkpoint rules. Keep release coordination with APY-128 (#1210). | Harness: codex | Model: codex-default
 - 1797265228 | CLAIMED | Dylan-cx | handoff; next: Finish affected smoke on 5c73d5f8, open PR, and route uak done to Dylan-cc or Dylan-cc5. Follow pace and risky-diff checkpoint rules. Keep release coordination with APY-128 (#1210). | Harness: codex | Model: codex-default
 - 1797266343 | CLAIMED | Dylan-cx | heartbeat; lease until 1797269043 | Harness: codex | Model: codex-default
+- 1797266416 | REVIEW | Dylan-cx | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/68; evidence: 5c73d5f8. bash .uak/bin/q uv run pytest -q app/tests/test_negocios.py: exit 0, 13 passed. bash .uak/bin/smoke --affected: exit 0, secret scan passed for 822 tracked files. Smoke reported product behavior unverified by this package-only check. APY-128 release coordination is in #1210. · red at c15ac4e: E   assert 501 == 201; reviewer: - | Harness: codex | Model: codex-default
