@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797278137
+Checkpoint: 1797279739
 
 ## Live summary
-- Done: Approved APY-049 at 05c9023d
-- Decision: Reviewed within Paths per decision #1041
-- Why: WhatsApp admission belongs to APY-124
-- Failing: Review wrapper retained stale worktree metadata
-- Commands: Exact Verify: 10 passed; affected smoke: exit 0; recorded approve
-- Next: Fresh reviewer session for remaining offers
+- Done: Revisión de APY-124 registrada en 36ae241
+- Decision: Reject: wording-false en app/services/whatsapp/port.py:111
+- Why: Los estados rechazado y removido reciben confirmación de ingreso
+- Failing: Verify: 17 pasaron, 1 falló en app/tests/test_whatsapp.py:200 (CloudWhatsApp en vez de FakeWhatsApp)
+- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-124
+- Next: Queda con el autor para corregir los mensajes de WhatsApp y agregar regresiones de ambos estados.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -37,3 +37,4 @@ Checkpoint: 1797278137
 - 1797272321 | checkpoint | Dylan-cx2 | session stable; next: Review complete. APY-054 owner can provide provider evidence or seek a criteria amendment.
 - 1797277141 | checkpoint | Dylan-cx2 | session stable; next: Dedicated reviewer: process the next eligible review in a fresh session
 - 1797278137 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session for remaining offers
+- 1797279739 | checkpoint | Dylan-cx2 | session stable; next: Queda con el autor para corregir los mensajes de WhatsApp y agregar regresiones de ambos estados.
