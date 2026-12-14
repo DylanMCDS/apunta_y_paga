@@ -147,7 +147,7 @@ function Mesa({ sesionId, participanteId }: MesaCtx) {
                   <p className="truncate font-medium">{l.cantidad} × {l.nombre}</p>
                   <p className="tnum text-sm text-text-2">
                     {pesos(l.subtotal_cents)}
-                    {l.asignado_a.length === 0 && " · Sin asignar"}
+                    {l.asignado_a.length === 0 && " · Sin asignar: se reparte entre todos"}
                   </p>
                 </div>
                 <button
