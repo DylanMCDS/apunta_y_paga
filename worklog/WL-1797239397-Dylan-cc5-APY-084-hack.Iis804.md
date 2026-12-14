@@ -1,12 +1,12 @@
 # worklog/WL-1797239397-Dylan-cc5-APY-084-hack.Iis804.md · APY-084
 
 ## Live summary
-- Done: PDF page size/pixel limit before render, f229897
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escaneo.py -> OK exit=0, 16 passed (accf0c2) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log)
 - Decision: limit side 6000px, 16M px at scale 2
 - Why: reject 5 security finding service.py:192
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_escaneo.py
-- Next: await cx2 review; then APY-125 merge f229897
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/58; run .uak/bin/smoke
 
 ## History
 - 1797239397 | CLAIMED | Dylan-cc5 | claim; next: record one Fake response from the El Fogón menu, write the tests, `uak red APY-084`.; lessons shown #2; ahead on APY-062's handed-in commit eabcbda | Harness: claude-code | Model: claude-default
@@ -62,3 +62,4 @@
 - 1797285617 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797300017 | Harness: claude-code | Model: claude-default
 - 1797286555 | REVIEW | Dylan-cx2 | review; reject; SHA f229897ccfcbe6ab992dd511fc656f1a438a328b; reviewer Dylan-cx2; cause security (checks unknown) | Harness: codex | Model: codex-default
 - 1797287524 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797301924 | Harness: claude-code | Model: claude-default
+- 1797287567 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/58; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escaneo.py -> OK exit=0, 16 passed (accf0c2) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-default
