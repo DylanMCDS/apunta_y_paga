@@ -351,3 +351,8 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `uv run pytest -q app/tests/test_escalera.py app/tests/test_cobros.py`
 - **Next step:** check the link endpoint in `docs/spikes/pey-codi.md` / docs.pey.mx, write the tests, `uak red APY-054`.
 
+## APY-057 · "Esto es mío" on the customer page
+- **Priority:** P1
+- **Paths:** web/src/features/asignacion/, app/routers/cargos_lectura.py
+- **Depends on:** APY-037, APY-038
+- **Verify:** `npm --prefix web test -- src/features/asignacion && npm --prefix web run build && bash .uak/bin/design-lint`

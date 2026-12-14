@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797272142
+Updated: 1797272158
 AVAILABLE: (60; last 12) ... APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-124 APY-125 APY-129 APY-020 APY-083 APY-126 
 CLAIMED: APY-044 APY-057 
 BLOCKED: -
@@ -20,11 +20,11 @@ APY-084 | REVIEW | Dylan-cc5 | until 1797281467
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797269427 | APY-038 | no staff identity wiring in APY-038 | Why: human #1225
 - 1797269800 | APY-038 | no staff identity wiring in APY-038 | Why: human #1225
 - 1797270865 | plan --amend | Dylan/Dylan | amended: APY-054 Paths: app/services/escalera.py, app/routers/escalera.py, app/services/pey/client.py#PeyClient, app/tests/test_escalera
 - 1797272002 | APY-057 | wait for Paths amend adding app/routers/cargos_lectura.py | Why: uak extend refuses new files
 - 1797272104 | APY-044 | Hand off before beginning implementation because pace is critical | Why: No acceptance criterion was in progress when the claim was created
+- 1797272158 | plan --amend | Dylan/Dylan | amended: APY-057 Paths: web/src/features/asignacion/ → web/src/features/asignacion/, app/routers/cargos_lectura.py; | Why: scope or cr
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
