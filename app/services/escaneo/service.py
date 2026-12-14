@@ -165,15 +165,41 @@ def _decode(archivos: list[dict]) -> list[tuple[str, bytes, str]]:
 _PDF_STREAM = re.compile(rb"stream\r?\n(.*?)\r?\nendstream", re.S)
 
 
+def _pdf_pages(data: bytes) -> list[bytes]:
+    """Rasterize every page (text, vector or scanned) to JPEG; capped at MAX_FILES pages."""
+    import pypdfium2 as pdfium
+
+    try:
+        pdf = pdfium.PdfDocument(data)
+        try:
+            if len(pdf) == 0:
+                raise ValueError("empty")
+            if len(pdf) > MAX_FILES:
+                raise EscaneoRefused(422, f"Máximo {MAX_FILES} páginas por escaneo")
+            out = []
+            for page in pdf:
+                buf = io.BytesIO()
+                page.render(scale=2).to_pil().convert("RGB").save(buf, "JPEG", quality=90)
+                out.append(buf.getvalue())
+            return out
+        finally:
+            pdf.close()
+    except EscaneoRefused:
+        raise
+    except Exception:
+        # Not a well-formed page tree: fall back to the JPEG streams embedded in the file.
+        pages = [m for m in _PDF_STREAM.findall(data) if m.startswith(b"\xff\xd8\xff")]
+        if not pages:
+            raise EscaneoRefused(422, "No pude leer este PDF; revisa que no esté dañado o protegido") from None
+        return pages[:MAX_FILES]
+
+
 def _to_jpeg_pages(tipo: str, data: bytes) -> list[bytes]:
-    """The vision port takes JPEG: PNG/WEBP are re-encoded, a PDF yields its embedded page images."""
+    """The vision port takes JPEG: PNG/WEBP are re-encoded, a PDF is rendered page by page."""
     if tipo == "image/jpeg":
         return [data]
     if tipo == "application/pdf":
-        pages = [m for m in _PDF_STREAM.findall(data) if m.startswith(b"\xff\xd8\xff")]
-        if not pages:
-            raise EscaneoRefused(422, "No pude leer imágenes de este PDF; sube fotos JPG, PNG o WEBP del menú")
-        return pages
+        return _pdf_pages(data)
     try:
         from PIL import Image
 

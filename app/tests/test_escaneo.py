@@ -253,3 +253,34 @@ def test_pdf_with_page_image_reaches_revision(api):
     r = _post(client, "menu.pdf", "application/pdf", pdf)
     assert r.status_code == 201 and r.json()["estado"] == "EN_REVISION", r.text
     assert _post(client, "x.pdf", "application/pdf", b"%PDF-1.4\nno images").status_code == 422
+
+
+def _text_pdf(pages=1):
+    objs = []
+    kids = " ".join(f"{3 + 2 * i} 0 R" for i in range(pages))
+    objs.append(b"<< /Type /Catalog /Pages 2 0 R >>")
+    objs.append(f"<< /Type /Pages /Kids [{kids}] /Count {pages} >>".encode())
+    for i in range(pages):
+        content = b"BT /F1 24 Tf 50 700 Td (Tacos al pastor 45) Tj ET"
+        objs.append(
+            f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents {4 + 2 * i} 0 R "
+            f"/Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >> >>".encode()
+        )
+        objs.append(b"<< /Length %d >>\nstream\n" % len(content) + content + b"\nendstream")
+    out, offs = b"%PDF-1.4\n", []
+    for n, o in enumerate(objs, 1):
+        offs.append(len(out))
+        out += b"%d 0 obj\n" % n + o + b"\nendobj\n"
+    xref = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % (len(objs) + 1)
+    out += b"".join(b"%010d 00000 n \n" % o for o in offs)
+    return out + b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF" % (len(objs) + 1, xref)
+
+
+def test_text_vector_pdf_is_rasterized_to_jpeg_pages(api):
+    from app.services.escaneo import service
+
+    pages = service._to_jpeg_pages("application/pdf", _text_pdf(2))
+    assert len(pages) == 2 and all(p.startswith(b"\xff\xd8\xff") for p in pages)
+    r = _post(api[0], "menu.pdf", "application/pdf", _text_pdf())
+    assert r.status_code == 201 and r.json()["estado"] == "EN_REVISION", r.text
