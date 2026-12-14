@@ -7,8 +7,8 @@ from sqlmodel import Session
 
 from app import db
 from app.schemas import WsEvent
-from app.services import pedidos as service
 from app.services import mesa, realtime
+from app.services import pedidos as service
 from app.services.pedidos import PedidoRefused
 
 router = APIRouter()
