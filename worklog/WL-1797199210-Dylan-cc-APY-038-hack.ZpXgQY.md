@@ -1,12 +1,12 @@
 # worklog/WL-1797199210-Dylan-cc-APY-038-hack.ZpXgQY.md · APY-038
 
 ## Live summary
-- Done: reply to reject #1247 sent (decision #804, human #1225)
+- Done: Merged origin/main into feat/apy-038 as 35393a75 (no task-code change). Verify: uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py passed. · red at cea7c13: E   assert 404 == 200 · red at cea7c13: E   assert 404 == 200
 - Decision: no staff identity wiring in APY-038
 - Why: human #1225
 - Failing: none
 - Commands: uak status --task APY-038
-- Next: await re-review by Dylan-cx2; APY-054 has 0 uncommitted files (already REVIEW, awaiting human amend #969)
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/37; run .uak/bin/smoke
 
 ## History
 - 1797199210 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_asignacion.py`, `uak red APY-038`, then the router.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -74,3 +74,4 @@
 - 1797269427 | REVIEW | Dylan-cc | checkpoint; next: await review; APY-054 fix uncommitted in apy-054 worktree, needs commit/push/done | Harness: claude-code | Model: claude-default
 - 1797269800 | REVIEW | Dylan-cc | checkpoint; next: await re-review by Dylan-cx2; APY-054 has 0 uncommitted files (already REVIEW, awaiting human amend #969) | Harness: claude-code | Model: claude-default
 - 1797270958 | REVIEW | Dylan-cc | heartbeat; lease until 1797285358 | Harness: claude-code | Model: claude-default
+- 1797273206 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/37; evidence: Merged origin/main into feat/apy-038 as 35393a75 (no task-code change). Verify: uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py passed. · red at cea7c13: E   assert 404 == 200 · red at cea7c13: E   assert 404 == 200; reviewer: -; reads changed: app/db.py by APY-035 (Dylan-cc); app/services/cuenta.py by APY-039 (Dylan-cc5); app/services/mesa.py by APY-048 (Dylan-h2) | Harness: claude-code | Model: claude-default
