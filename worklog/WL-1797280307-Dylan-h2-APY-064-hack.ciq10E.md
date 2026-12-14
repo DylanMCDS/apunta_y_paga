@@ -22,3 +22,4 @@
 - 1797282283 | REVIEW | Dylan-cx2 | review; reject; SHA 1ec6e0f2a60f9a15674adb6c585e74790604c0d6; reviewer Dylan-cx2; cause timing (checks unknown) | Harness: codex | Model: codex-default
 - 1797282941 | REVIEW | Dylan-h2 | checkpoint; next: semana excludes future hour; cold ranking uses build_menu order+visibility; transactional upsert for snapshot; then uak done APY-064 --note | Harness: claude-code | Model: claude-default
 - 1797282944 | REVIEW | Dylan-h2 | handoff; next: semana excludes future hour; cold ranking uses build_menu order+visibility; transactional upsert for snapshot; then uak done APY-064 --note | Harness: claude-code | Model: claude-default
+- 1797283221 | REVIEW | Dylan-h2 | heartbeat; lease until 1797297621 | Harness: claude-code | Model: claude-default
