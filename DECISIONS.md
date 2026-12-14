@@ -272,3 +272,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797261190 | APY-126 | import-order only | Why: acceptance
 - 1797262574 | plan --amend | Dylan/Dylan | amended: APY-075 Paths: web/src/features/acceso/, app/routers/personal.py, app/services/personal.py, app/tests/test_personal.py → web/src/features/acceso/, app/routers/personal.py, app/services/personal.py, app/tests/test_personal.py, app/routers/cobros.py, web/src/features/cobrar/Cobrar.tsx; | Why: scope or criteria fixed before review
 - 1797262775 | APY-059 | Mostrador has no fixed place. Hotel defaults to Camastro and exposes Habitación as an alternative. Budget scope is group, individual or turn. | Why: Aligned with product spec section 11. Critical pace limits this session to the template criterion.
+- 1797263254 | APY-126 | release as already fixed upstream | Why: ruff I001 gone on main; 0 commits ahead
