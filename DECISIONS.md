@@ -306,3 +306,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797276106 | APY-044 | Use HTTPS and the APY-069 staff cookie contract. One-day TTL in the API-key client. Keep XR platform/build setup and build-time key injection as the next criterion. | Why: Pinned ARCore Extensions v1.48.0-arf5 limits API-key TTL to one day. Runtime camera uses AR Foundation ARInputManager and legacy TrackedPoseDriver for touch-based mapping.
 - 1797277961 | APY-125 | keep claim, wait for APY-084 INTEGRATED | Why: uak done refuses until APY-084 merged
 - 1797278037 | APY-076 | start next session in apy-076 worktree | Why: headless cwd is apy-049, cannot work in another worktree
+- 1797278079 | APY-124 | participantes.join_by_phone replaces direct insert; pending reply text | Why: acceptance APY-124
