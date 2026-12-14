@@ -286,3 +286,20 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** none
 - **Verify:** `test -s docs/spikes/pey-model-b.md`
 - **Next step:** read the review on PR #60, claim, edit the doc, open the PR and hand in to Dylan-cx2.
+## APY-075 · Staff login screen, staff management and PIN confirmation for large charges
+
+- **Type:** feature
+- **Priority:** P1
+- **Rubric / Spec:** C3 · Wave 3 · idea §6.0.6 (invite by phone, PIN, role), §6.6 ("para montos grandes puede pedir PIN")
+- **Suggested agent:** Dylan-cx2
+- **Estimate:** 3 h
+- **Depends on:** APY-047
+- **Uses contract:** None
+- **Paths:** web/src/features/acceso/, app/routers/personal.py, app/services/personal.py, app/tests/test_personal.py, app/routers/cobros.py, web/src/features/cobrar/Cobrar.tsx
+- **Reads:** app/services/staff_auth.py, web/src/lib/ui/slots.ts
+- **Freeze-Allowed:** no
+- **Acceptance:** Recipe: flow · Hero: the PIN pad with the business name. `/entrar` logs staff in and redirects to `/negocio`; a 401 anywhere in the owner app sends to `/entrar`. `POST/PATCH/DELETE /negocio/personal` (dueño) invites by phone with role and initial PIN; `/negocio/personal` lists staff. A charge over `pin_sobre_monto` asks the PIN again (`POST /auth/personal/confirmar`).
+- **Tests:** login_redirects_to_mapa, unauthorized_response_redirects_to_entrar, owner_invites_waiter_with_role, large_charge_requires_pin
+- **Verify:** `uv run pytest -q app/tests/test_personal.py && npm --prefix web test -- src/features/acceso && npm --prefix web run build && bash .uak/bin/design-lint`
+- **Next step:** write the tests, `uak red APY-075`, then the screen.
+
