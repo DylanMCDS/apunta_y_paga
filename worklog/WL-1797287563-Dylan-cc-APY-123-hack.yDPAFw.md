@@ -1,12 +1,12 @@
 # worklog/WL-1797287563-Dylan-cc-APY-123-hack.yDPAFw.md · APY-123
 
 ## Live summary
-- Done: reject #1453 fixed 10999a8, handed in
-- Decision: authz always on; manual escalate needs terminal pey; sweep orphan links
-- Why: human #1455 + reject findings
-- Failing: test_cobros 6 preexisting; test_escalera.py outside Paths (human-authorized #1455)
+- Done: reject #1473: timer refuses ERROR/RECHAZADO; barrer pey_for per business for orphan links (2484a09)
+- Decision: service side in Paths; router wiring, test_escalera hunk, test_cobros Verify escalated to human #1478
+- Why: reject asked scoped decisions outside Paths
+- Failing: test_cobros 6 preexisting
 - Commands: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py
-- Next: await cx2 re-review; merge gate sends test_escalera.py to human (#1455)
+- Next: await human amend (router barrido.py pey_for), then uak done APY-123 --note
 
 ## History
 - 1797287563 | CLAIMED | Dylan-cc | claim; next: after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.; lessons shown #14,#13,#2 | Harness: claude-code | Model: claude-default
@@ -24,3 +24,4 @@
 - 1797290056 | REVIEW | Dylan-cc | checkpoint; next: await cx2 re-review; merge gate sends test_escalera.py to human (#1455) | Harness: claude-code | Model: claude-default
 - 1797290630 | REVIEW | Dylan-cx | review; reject; SHA 10999a82c0ebb4df37965b90ddd3daaeacc542db; reviewer Dylan-cx; cause other (checks unknown) | Harness: codex | Model: codex-default
 - 1797291152 | REVIEW | Dylan-cc | heartbeat; lease until 1797305552 | Harness: claude-code | Model: claude-default
+- 1797291221 | REVIEW | Dylan-cc | checkpoint; next: await human amend (router barrido.py pey_for), then uak done APY-123 --note | Harness: claude-code | Model: claude-default

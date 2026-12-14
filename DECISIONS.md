@@ -338,3 +338,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797288470 | plan | Dylan/Dylan | tasks added: APY-132 | Why: backlog without PR (Plan-Channel: claims)
 - 1797288709 | APY-123 | escalate_due confirmed_only; orphan kept as movimiento found by apply_payment | Why: keep APY-054 integrated tests green
 - 1797290056 | APY-123 | authz always on; manual escalate needs terminal pey; sweep orphan links | Why: human #1455 + reject findings
+- 1797291221 | APY-123 | service side in Paths; router wiring, test_escalera hunk, test_cobros Verify escalated to human #1478 | Why: reject asked scoped decisions outside Paths
