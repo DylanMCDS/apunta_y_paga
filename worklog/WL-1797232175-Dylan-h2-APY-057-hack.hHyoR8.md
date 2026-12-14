@@ -1,12 +1,12 @@
 # worklog/WL-1797232175-Dylan-h2-APY-057-hack.hHyoR8.md · APY-057
 
 ## Live summary
-- Done: none this session
-- Decision: merge origin/main denied twice in headless; APY-038 still REVIEW (4 rejects), cargos GET absent
-- Why: done depends on APY-038 integrated + GET cargos
-- Failing: git merge origin/main: requires approval (denied x2)
+- Done: UI built, tests green, pushed
+- Decision: release: blocked on APY-038 integrated + cargos GET
+- Why: done needs both; merge origin/main denied in headless
+- Failing: git merge origin/main denied x2
 - Commands: bash .uak/bin/q npm --prefix web test -- src/features/asignacion
-- Next: merge origin/main; screenshots 1280/390; design-lint; design-critic once; uak done after APY-038 integrated
+- Next: merge origin/main; screenshots 1280/390; design-lint; design-critic once; uak done
 
 ## History
 - 1797232175 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-057`, then the tab.; lessons shown #2; ahead on APY-038's handed-in commit cc77bf7 | Harness: claude-code | Model: claude-default
@@ -17,3 +17,4 @@
 - 1797234693 | CLAIMED | Dylan-h2 | handoff; next: merge origin/main; screenshots 1280/390 into .uak-shots/APY-057 (stub fetch in playwright), design-lint, design-critic once, uak done after APY-038 integrated and the cargos GET exists | Harness: claude-code | Model: claude-default
 - 1797235085 | CLAIMED | Dylan-h2 | checkpoint; next: merge origin/main; screenshots 1280/390; design-lint; design-critic once; uak done after APY-038 integrated | Harness: claude-code | Model: claude-default
 - 1797235093 | CLAIMED | Dylan-h2 | handoff; next: merge origin/main; screenshots 1280/390; design-lint; design-critic once; uak done after APY-038 integrated | Harness: claude-code | Model: claude-default
+- 1797236716 | CLAIMED | Dylan-h2 | checkpoint; next: merge origin/main; screenshots 1280/390; design-lint; design-critic once; uak done | Harness: claude-code | Model: claude-default
