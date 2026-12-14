@@ -81,24 +81,6 @@ def charge_session(
     if not activos:
         raise CobroRefused(422, "no hay participantes verificados")
 
-    # Shares come from the whole active table so a retry or a subset keeps the same amounts.
-    todos = sorted(
-        i
-        for i in session.exec(
-            select(db.ParticipanteT.id).where(
-                db.ParticipanteT.sesion_id == sesion_id,
-                db.ParticipanteT.estado == "activo",
-            )
-        )
-    )
-    cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id)))
-    shares = split_shares(
-        cargos,
-        sesion.propina_pct,
-        [str(i) for i in todos],
-        modo=sesion.modo_division,
-    )
-
     # One staff member charges a table at a time (idea §6.6): two requests reading `existing`
     # together would each create a cobro for the same person.
     key_lock = locks.sesion_key(sesion_id)
@@ -106,6 +88,35 @@ def charge_session(
     if token is None:
         raise CobroRefused(409, f"{locks.cobros.holder(key_lock) or holder} ya está cobrando esta mesa")
     try:
+        # Freeze the account before reading it: a correction (APY-055) locks this row and refuses
+        # COBRANDO, so shares can no longer go stale between the snapshot and the charges.
+        sesion = session.exec(
+            select(db.SesionT).where(db.SesionT.id == sesion_id).with_for_update()
+        ).one()
+        session.refresh(sesion)
+        flipped = sesion.estado == "CUENTA_PEDIDA"
+        if flipped:
+            sesion.estado = transition_sesion(sesion.estado, "COBRANDO")
+            session.add(sesion)
+            session.commit()
+        # Shares come from the whole active table so a retry or a subset keeps the same amounts.
+        todos = sorted(
+            i
+            for i in session.exec(
+                select(db.ParticipanteT.id).where(
+                    db.ParticipanteT.sesion_id == sesion_id,
+                    db.ParticipanteT.estado == "activo",
+                )
+            )
+        )
+        cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id, db.CargoT.cancelado_en == None)))  # noqa: E711
+        shares = split_shares(
+            cargos,
+            sesion.propina_pct,
+            [str(i) for i in todos],
+            modo=sesion.modo_division,
+        )
+
         result = Result()
         existing = {
             c.idempotency_key: c
@@ -127,10 +138,11 @@ def charge_session(
             session.add(cobro)
             result.cobros.append(cobro)
 
-        if any(c.id is None for c in result.cobros) and sesion.estado == "CUENTA_PEDIDA":
-            sesion.estado = transition_sesion(sesion.estado, "COBRANDO")
-            session.add(sesion)
-        elif not result.cobros:
+        if not result.cobros:
+            if flipped:  # nothing was charged: the account is open to corrections again
+                sesion.estado = "CUENTA_PEDIDA"
+                session.add(sesion)
+                session.commit()
             return result
         session.commit()
         for c in result.cobros:

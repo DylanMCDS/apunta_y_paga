@@ -107,7 +107,7 @@ def previa(
             )
         )
     )
-    cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id)))
+    cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id, db.CargoT.cancelado_en == None)))  # noqa: E711
     total = sum(c.cantidad * c.precio_unitario_congelado for c in cargos)
     keys = [str(i) for i in ids]
     partes = _partes(cargos, propina_pct, keys, modo_texto(modo, pagador_id, montos)) if keys else {}
@@ -138,7 +138,7 @@ def pedir_cuenta(
     )
     if not ids:
         raise CuentaRefused(422, "no hay participantes en la mesa")
-    cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id)))
+    cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id, db.CargoT.cancelado_en == None)))  # noqa: E711
     total = sum(c.cantidad * c.precio_unitario_congelado for c in cargos)
     keys = [str(i) for i in ids]
     texto = modo_texto(modo, pagador_id, montos)
