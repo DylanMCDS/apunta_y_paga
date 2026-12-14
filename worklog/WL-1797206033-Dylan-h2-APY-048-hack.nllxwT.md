@@ -6,7 +6,7 @@
 - Why: git -C denied in headless, could not commit
 - Failing: none; q pytest test_privacidad ok, web mesa tests ok
 - Commands: git add app/services/privacidad.py app/tests/test_privacidad.py web/src/features/mesa/MesaPage.tsx; commit; push; uak done APY-048 --note (follow-ups: cerrar_sesion wiring, table-mate nicknames in table_info, wa.me number)
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/47; run .uak/bin/smoke
+- Next: Humano: Smoke red or product unverified: Found 8 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-050/uak-out/gate-APY-048-smoke-1797229901.log)
 
 ## History
 - 1797206033 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-048`, then the backend, then the join form.; lessons shown #8,#3,#2 | Harness: claude-code | Model: claude-default
@@ -34,3 +34,4 @@
 - 1797227607 | REVIEW | Dylan-h2 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/47; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797229466 | REVIEW | Dylan-h2 | heartbeat; lease until 1797243866 | Harness: claude-code | Model: claude-default
 - 1797229711 | REVIEW | Dylan-cx | review; approve; SHA 26131354b152c50a2e358e73b18bdbd504560a65; reviewer Dylan-cx (checks unknown) | Harness: codex | Model: codex-default
+- 1797229901 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: Found 8 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-050/uak-out/gate-APY-048-smoke-1797229901.log) | Harness: claude-code | Model: claude-default
