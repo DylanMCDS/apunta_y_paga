@@ -6,7 +6,7 @@
 - Why: The kit test gate recognizes a Tests directory. The file move preserves every assertion and the exact Verify entry point.
 - Failing: Unity Editor compilation, real-device hosting and live APY-069 registration remain unverified. Affected smoke reports PRODUCT_UNVERIFIED.
 - Commands: Exact Verify: 15 passed, 0 failed, 0 skipped, exit 0; affected smoke 5671de9c: SECRET_SCAN_PASS, PRODUCT_UNVERIFIED, exit 0; diff checks and push: exit 0; uak done: OK APY-044 REVIEW.
-- Next: Humano: Process interrupted; needs revalidation
+- Next: Integrated in main: 1cd8aed2ac707c27bf45c663afc9011f40a7bc2d (recorded by Dylan)
 
 ## History
 - 1797272085 | CLAIMED | Dylan-cx | claim; next: create the Unity project skeleton and the `Logic` library, write the xUnit tests, `uak red APY-044`.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -38,3 +38,4 @@
 - 1797280578 | REVIEW | Dylan-h1 | review; approve; SHA b9742c9bedc92f66490a74f2e04091199ecef46a; reviewer Dylan-h1 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797281098 | REVIEW | Dylan-cx | merge rechazado; Process interrupted; needs revalidation | Harness: codex | Model: codex-default
 - 1797281511 | REVIEW | Dylan-cx | heartbeat; lease until 1797295911 | Harness: codex | Model: codex-default
+- 1797281527 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/72; merged 1cd8aed2ac707c27bf45c663afc9011f40a7bc2d; proof ancestry | Harness: codex | Model: gpt-6.2-sol
