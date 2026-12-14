@@ -1,14 +1,14 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	119
-#sum	pace	ok	10
-#sum	board	ok	12
+#sum		fail	120
+#sum	pace	ok	12
+#sum	board	ok	13
 #sum	digest	ok	2
 #sum	dash	ok	1
-#sum	next	ok	6
-#sum	hook-next	ok	4
-#sum	hook-inbox	ok	12
-#sum	hook-pr-sync	ok	13
-#sum	hook-status	ok	7
+#sum	next	ok	9
+#sum	hook-next	ok	6
+#sum	hook-inbox	ok	14
+#sum	hook-pr-sync	ok	14
+#sum	hook-status	ok	8
 #sum	hook-heartbeat	ok	7
 #sum	status	fail	2
 #sum	status	ok	4
@@ -22,18 +22,6 @@
 #sum	done	ok	2
 #sum	wait	fail	1
 #sum	checkpoint	ok	1
-1797207176	pace	-	0	-	31	Dylan-h1	claude-code
-1797207176	board	-	0	-	1026	-	cursor
-1797207176	pace	-	0	-	26	Dylan-h2	claude-code
-1797207179	next	-	0	-	2847	Dylan-h1	claude-code
-1797207180	hook-next	-	0	-	289	Dylan-h1	claude-code
-1797207181	hook-inbox	-	0	-	1015	Dylan-h1	claude-code
-1797207181	next	-	0	-	4994	Dylan-h2	claude-code
-1797207182	hook-next	-	0	-	258	Dylan-h2	claude-code
-1797207182	next	-	0	-	284	Dylan-h1	claude-code
-1797207183	hook-inbox	-	0	-	911	Dylan-h2	claude-code
-1797207184	hook-pr-sync	APY-043	0	-	1599	Dylan-h1	claude-code
-1797207184	hook-status	-	0	-	208	Dylan-h1	claude-code
 1797207184	status	APY-048	0	-	638	Dylan-h2	claude-code
 1797207185	status	APY-050	1	-	806	Dylan-h1	claude-code
 1797207186	hook-pr-sync	APY-061	0	-	1604	Dylan-h1	claude-code
@@ -5022,3 +5010,15 @@
 1797258761	board	-	0	-	1332	-	cursor
 1797258761	pace	-	0	-	30	Dylan-cx2	codex
 1797258763	next	-	0	-	1795	Dylan-cx2	codex
+1797258765	hook-next	-	0	-	210	Dylan-cx2	codex
+1797258766	hook-inbox	-	0	-	1070	Dylan-cx2	codex
+1797258771	next	-	0	-	230	Dylan-cx2	codex
+1797258775	status	APY-084	0	-	903	Dylan-cx2	codex
+1797258776	hook-inbox	-	0	-	1113	Dylan-cx2	codex
+1797258778	timeline	APY-084	0	-	2637	Dylan-cx2	codex
+1797258789	review	APY-084	0	-	5449	Dylan-cx2	codex
+1797258795	hook-inbox	-	0	-	1332	Dylan-cx2	codex
+1797258798	status	APY-084	0	-	845	Dylan-cx2	codex
+1797258801	status	APY-084	0	-	3070	Dylan-cx2	codex
+1797258804	inbox	-	0	-	1120	Dylan-cx2	codex
+1797258812	board	-	0	-	1222	Dylan-cx2	codex
