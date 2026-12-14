@@ -6,7 +6,7 @@
 - Why: outside Paths
 - Failing: test_cobros 6 failures not from this diff (env PEY_API_KEY)
 - Commands: q uv run pytest -q app/tests/test_pey_llaves.py: 6 passed
-- Next: await review
+- Next: Integrated in main: 9a1153e8be3cb0dbe7e08cc9072340ce757db7ef (recorded by Dylan)
 
 ## History
 - 1797219230 | CLAIMED | Dylan-cc5 | claim; next: write the tests, `uak red APY-058`, then `llaves.py`.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -31,3 +31,4 @@
 - 1797232161 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797246561 | Harness: claude-code | Model: claude-default
 - 1797232387 | REVIEW | Dylan-cx2 | review; approve; SHA cffbe807aeaf9ab2bd2b7ba079dff0a7ae63ab7a; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
 - 1797234554 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797248954 | Harness: claude-code | Model: claude-default
+- 1797234614 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/52; merged 9a1153e8be3cb0dbe7e08cc9072340ce757db7ef; proof ancestry | Harness: codex | Model: gpt-6.2-sol
