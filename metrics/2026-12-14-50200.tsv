@@ -1,20 +1,20 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	232
-#sum	pace	ok	313
-#sum	board	ok	424
+#sum		fail	233
+#sum	pace	ok	317
+#sum	board	ok	429
 #sum	digest	ok	30
 #sum	dash	ok	13
-#sum	next	ok	226
-#sum	hook-next	ok	152
-#sum	hook-inbox	ok	838
-#sum	hook-pr-sync	ok	315
+#sum	next	ok	227
+#sum	hook-next	ok	153
+#sum	hook-inbox	ok	839
+#sum	hook-pr-sync	ok	316
 #sum	hook-status	ok	252
 #sum	hook-heartbeat	ok	218
 #sum	status	fail	9
 #sum	status	ok	456
 #sum	review	ok	166
 #sum	claim	ok	14
-#sum	inbox	ok	434
+#sum	inbox	ok	436
 #sum	msg	ok	162
 #sum	hook-away	ok	106
 #sum	timeline	ok	97
@@ -33,9 +33,9 @@
 #sum	release	ok	3
 #sum	extend	fail	18
 #sum	claim	fail	11
-#sum	bb	ok	44
+#sum	bb	ok	45
 #sum	map	ok	80
-#sum	handoff	fail	19
+#sum	handoff	fail	20
 #sum	merge	ok	15
 #sum	msgs	fail	1
 #sum	board	fail	3
@@ -61,23 +61,6 @@
 #sum	decisions	fail	1
 #sum	allow	fail	2
 #sum	allow	ok	1
-1797256938	board	-	0	-	1045	-	cursor
-1797256939	pace	-	0	-	29	Dylan-cc	claude-code
-1797256939	inbox	-	0	-	1121	Dylan-cc5	cursor
-1797256933	handoff	APY-084	3	not-owner	1150	Dylan-cx2	codex
-1797256935	pace	-	0	-	31	-	cursor
-1797256936	bb	-	0	-	2900	Dylan-cx	codex
-1797256936	board	-	0	-	1160	-	cursor
-1797257754	pace	-	0	-	47	-	cursor
-1797257755	inbox	-	0	-	1367	Dylan-h1	cursor
-1797257755	board	-	0	-	1925	-	cursor
-1797257755	pace	-	0	-	32	Dylan-cc5	claude-code
-1797257757	next	-	0	-	1576	Dylan-cc5	claude-code
-1797257757	hook-next	-	0	-	374	Dylan-cc5	claude-code
-1797257759	hook-inbox	-	0	-	1121	Dylan-cc5	claude-code
-1797257760	board	-	0	-	1216	Dylan-cc5	claude-code
-1797257761	board	-	0	-	2030	-	cursor
-1797257762	hook-pr-sync	APY-084	0	-	1714	Dylan-cc5	claude-code
 1797257762	digest	-	0	-	1590	-	cursor
 1797257763	hook-status	-	0	-	476	Dylan-cc5	claude-code
 1797257764	hook-heartbeat	APY-084	0	-	3514	Dylan-cc5	claude-code
@@ -5061,3 +5044,20 @@
 1797289097	inbox	-	0	-	1064	Dylan-h1	cursor
 1797289097	next	-	0	-	1525	Dylan-cc	claude-code
 1797289097	next	-	0	-	249	Dylan-cx	codex
+1797289097	hook-next	-	0	-	321	Dylan-cc	claude-code
+1797289099	hook-inbox	-	0	-	1129	Dylan-cc	claude-code
+1797289099	hook-next	-	0	-	266	Dylan-cx	codex
+1797289100	hook-inbox	-	0	-	1095	Dylan-cx	codex
+1797289101	next	-	0	-	253	Dylan-cx	codex
+1797289102	next	-	0	-	355	Dylan-cc	claude-code
+1797289102	hook-inbox	-	0	-	1096	Dylan-cx	codex
+1797289103	status	APY-084	0	-	738	Dylan-cx	codex
+1797289103	hook-inbox	-	0	-	1103	Dylan-cc	claude-code
+1797289104	hook-pr-sync	APY-123	0	-	1752	Dylan-cc	claude-code
+1797289104	hook-status	-	0	-	288	Dylan-cc	claude-code
+1797289104	status	APY-084	0	-	716	Dylan-cc	claude-code
+1797289105	timeline	APY-084	0	-	2224	Dylan-cx	codex
+1797289107	review	APY-084	0	-	1267	Dylan-cc	claude-code
+1797289112	review	APY-084	0	-	4346	Dylan-cx	codex
+1797289115	status	APY-084	0	-	1825	Dylan-cx	codex
+1797289116	msg	-	0	-	3114	Dylan-cc	claude-code
