@@ -1,12 +1,12 @@
 # worklog/WL-1797246685-Dylan-h1-APY-075-hack.uPSe8A.md · APY-075
 
 ## Live summary
-- Done: q pytest test_personal.py OK exit=0 (6 passed); q npm test src/features/acceso OK exit=0; q npm run build OK exit=0; design-lint --changed DESIGN_LINT_PASS files=4; critic VERDICT: SHIP c727e60 · red at 5369e6b: E   assert 404 == 201
-- Decision: PIN gate exposed via /auth/personal/pin-requerido + signed apy_pin_ok cookie; cobros router wiring is outside Paths
-- Why: cobros.py not in Paths
-- Failing: none
+- Done: PIN gate wired in cobros.py (403 over threshold, cookie confirm) + Cobrar.tsx prompt retry; pytest test_personal 7 passed; build ok
+- Decision: server gate only when staff cookie present; window.prompt for PIN
+- Why: Dylan amended Paths to include cobros.py and Cobrar.tsx
+- Failing: none new; test_cobros has 6 failures identical on main checkout
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_personal.py; npm --prefix web run build
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/57; run .uak/bin/smoke
+- Next: design-critic needed on 4cab8ee (Cobrar.tsx changed after SHIP c727e60), then uak done --note; reviewer must review 4cab8ee
 
 ## History
 - 1797246685 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-075`, then the screen.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -25,3 +25,4 @@
 - 1797262197 | REVIEW | Dylan-h1 | heartbeat; lease until 1797276597 | Harness: claude-code | Model: claude-default
 - 1797262216 | REVIEW | Dylan-cx | review; reject; SHA c727e601f3ed8b12dd74e17f1d7b78d482652e6b; reviewer Dylan-cx; cause security (checks unknown) | Harness: codex | Model: codex-default
 - 1797263236 | CLAIMED | Dylan-h1 | heartbeat; lease until 1797265936 | Harness: claude-code | Model: claude-default
+- 1797263371 | CLAIMED | Dylan-h1 | checkpoint; next: design-critic needed on 4cab8ee (Cobrar.tsx changed after SHIP c727e60), then uak done --note; reviewer must review 4cab8ee | Harness: claude-code | Model: claude-default
