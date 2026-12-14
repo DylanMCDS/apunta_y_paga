@@ -88,6 +88,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797205943	pace	-	0	-	40	-	cursor
 1797205944	board	-	0	-	1049	-	cursor
 1797205945	digest	-	0	-	1328	-	cursor
@@ -4078,3 +4079,34 @@
 1797249017	board	-	0	-	1032	-	cursor
 1797249018	pace	-	0	-	32	Dylan-cx2	codex
 1797249019	next	-	0	-	1367	Dylan-cx2	codex
+1797249021	hook-next	-	0	-	208	Dylan-cx2	codex
+1797249023	hook-inbox	-	0	-	2101	Dylan-cx2	codex
+1797249026	next	-	0	-	225	Dylan-cx2	codex
+1797249028	hook-inbox	-	0	-	1062	Dylan-cx2	codex
+1797249030	status	APY-084	0	-	631	Dylan-cx2	codex
+1797249032	timeline	APY-084	0	-	2056	Dylan-cx2	codex
+1797249040	review	APY-084	0	-	4213	Dylan-cx2	codex
+1797249048	hook-inbox	-	0	-	1054	Dylan-cx2	codex
+1797249048	hook-inbox	-	0	-	1004	Dylan-cx2	codex
+1797249048	status	APY-084	0	-	1781	Dylan-cx2	codex
+1797249050	status	APY-084	0	-	645	Dylan-cx2	codex
+1797249055	msg	-	2	no-identity	71	-	cursor
+1797249055	msg	-	2	no-identity	71	-	cursor
+1797249059	map	-	0	-	128	Dylan-cx2	codex
+1797249059	map	-	0	-	23	Dylan-cx2	codex
+1797249059	map	-	0	-	30	Dylan-cx2	codex
+1797249062	msg	-	0	-	3045	Dylan	cursor
+1797249064	board	-	0	-	1128	Dylan-cx2	codex
+1797249065	msg	-	0	-	3005	Dylan	cursor
+1797249068	hook-inbox	-	0	-	1095	Dylan-cx2	codex
+1797249069	board	-	0	-	1024	-	cursor
+1797249069	pace	-	0	-	30	-	cursor
+1797249070	status	APY-103	0	-	188	Dylan-cx2	codex
+1797249070	status	APY-049	0	-	755	Dylan-cx2	codex
+1797249072	timeline	APY-103	0	-	2040	Dylan-cx2	codex
+1797249072	timeline	APY-049	0	-	2016	Dylan-cx2	codex
+1797249113	review	APY-084	0	-	4792	Dylan-cx2	codex
+1797249115	hook-inbox	-	0	-	1066	Dylan-cx2	codex
+1797249119	inbox	-	0	-	3822	Dylan-cx2	codex
+1797249128	checkpoint	-	0	-	2848	Dylan-cx2	codex
+1797249131	handoff	APY-084	3	not-owner	1150	Dylan-cx2	codex
