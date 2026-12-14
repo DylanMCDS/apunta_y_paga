@@ -309,3 +309,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797278079 | APY-124 | participantes.join_by_phone replaces direct insert; pending reply text | Why: acceptance APY-124
 - 1797278231 | APY-044 | Use editor build wrapper and key-free platform settings. | Why: The pinned SDK reads singleton fields and generates a preloaded iOS asset and Android manifest; key injection must be scoped to BuildPlayer.
 - 1797278457 | APY-044 | Use two Unity editor menu commands and API-key authorization for the one-day build. Document Android keyless and iOS short-lived token authorization for 2–365 days. | Why: SDK v1.48.0-arf5 limits API-key anchors to one day and writes Android manifest and preloaded iOS data during the build.
+- 1797279301 | APY-125 | keep claim until APY-084 INTEGRATED | Why: uak done refuses while APY-084 is REVIEW
