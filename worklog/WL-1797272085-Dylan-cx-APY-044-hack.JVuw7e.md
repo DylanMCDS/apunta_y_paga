@@ -1,12 +1,12 @@
 # worklog/WL-1797272085-Dylan-cx-APY-044-hack.JVuw7e.md · APY-044
 
 ## Live summary
-- Done: b9742c9b. bash .uak/bin/q bash -c 'dotnet test mobile/ar/Logic.Tests/Logic.Tests.csproj && test -s mobile/ar/ProjectSettings/ProjectVersion.txt' exited 0, 15 passed, 0 failed, 0 skipped. bash .uak/bin/smoke --affected 5671de9c exited 0 with SECRET_SCAN_PASS and PRODUCT_UNVERIFIED. Working-tree, staged and branch diff checks exited 0. Dylan amended APY-044 per #1345 to one-day API-key hosting. Unity Editor compilation, real-device hosting and live APY-069 registration remain unverified. · red at 56e8c05: Expected: 1 · red at 56e8c05: Expected: 1
-- Decision: Human approval #1345 limits APY-044 to one-day API-key hosting and moves 2–365 days to APY-130.
-- Why: The amended acceptance names the API-key TTL regression test. The one-day policy was already implemented.
-- Failing: Unity Editor compilation, real-device cloud hosting, and live APY-069 registration remain unverified.
-- Commands: Exact Verify exit 0 with 15 passed; bash .uak/bin/smoke --affected 5671de9c exit 0, SECRET_SCAN_PASS and PRODUCT_UNVERIFIED; both diff checks exit 0; git push origin feat/apy-044 exit 0.
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/72; run .uak/bin/smoke
+- Done: PR #72 ready at b9742c9b; uak done succeeded and routed APY-044 to Dylan-cc5 in REVIEW.
+- Decision: Dylan approved one-day API-key hosting in #1345; APY-130 owns 2–365 days. Moved HostedAnchorTests.cs into the xUnit project Tests directory so UAK recognizes its three required test names.
+- Why: The kit test gate recognizes a Tests directory. The file move preserves every assertion and the exact Verify entry point.
+- Failing: Unity Editor compilation, real-device hosting and live APY-069 registration remain unverified. Affected smoke reports PRODUCT_UNVERIFIED.
+- Commands: Exact Verify: 15 passed, 0 failed, 0 skipped, exit 0; affected smoke 5671de9c: SECRET_SCAN_PASS, PRODUCT_UNVERIFIED, exit 0; diff checks and push: exit 0; uak done: OK APY-044 REVIEW.
+- Next: End the session. Handle a future review result through the kit on a fresh session.
 
 ## History
 - 1797272085 | CLAIMED | Dylan-cx | claim; next: create the Unity project skeleton and the `Logic` library, write the xUnit tests, `uak red APY-044`.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -33,3 +33,4 @@
 - 1797280361 | CLAIMED | Dylan-cx | checkpoint; next: Update PR #72 and submit APY-044 to Dylan-cc5 for review. | Harness: codex | Model: codex-default
 - 1797280456 | REVIEW | Dylan-cx | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/72; evidence: b9742c9b. bash .uak/bin/q bash -c 'dotnet test mobile/ar/Logic.Tests/Logic.Tests.csproj && test -s mobile/ar/ProjectSettings/ProjectVersion.txt' exited 0, 15 passed, 0 failed, 0 skipped. bash .uak/bin/smoke --affected 5671de9c exited 0 with SECRET_SCAN_PASS and PRODUCT_UNVERIFIED. Working-tree, staged and branch diff checks exited 0. Dylan amended APY-044 per #1345 to one-day API-key hosting. Unity Editor compilation, real-device hosting and live APY-069 registration remain unverified. · red at 56e8c05: Expected: 1 · red at 56e8c05: Expected: 1; reviewer: - | Harness: codex | Model: codex-default
 - 1797280460 | REVIEW | Dylan-cx | heartbeat; lease until 1797294860 | Harness: codex | Model: codex-default
+- 1797280471 | REVIEW | Dylan-cx | checkpoint; next: End the session. Handle a future review result through the kit on a fresh session. | Harness: codex | Model: codex-default

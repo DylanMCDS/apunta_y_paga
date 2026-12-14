@@ -316,3 +316,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797280259 | plan | Dylan/Dylan | tasks added: APY-130 | Why: backlog without PR (Plan-Channel: claims)
 - 1797280361 | APY-044 | Human approval #1345 limits APY-044 to one-day API-key hosting and moves 2–365 days to APY-130. | Why: The amended acceptance names the API-key TTL regression test. The one-day policy was already implemented.
 - 1797280437 | APY-064 | tables defined in service module (db.py not in Paths); uniform prior; Mexico City tz | Why: Paths limit
+- 1797280471 | APY-044 | Dylan approved one-day API-key hosting in #1345; APY-130 owns 2–365 days. Moved HostedAnchorTests.cs into the xUnit project Tests directory so UAK recognizes its three required test names. | Why: The kit test gate recognizes a Tests directory. The file move preserves every assertion and the exact Verify entry point.
