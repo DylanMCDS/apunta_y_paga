@@ -97,6 +97,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797205943	pace	-	0	-	40	-	cursor
 1797205944	board	-	0	-	1049	-	cursor
 1797205945	digest	-	0	-	1328	-	cursor
@@ -4413,3 +4414,33 @@
 1797251265	status	APY-050	0	-	1976	Dylan-cx2	codex
 1797251265	timeline	APY-052	0	-	2085	Dylan-cx2	codex
 1797251272	review	APY-052	0	-	4451	Dylan-cx2	codex
+1797251283	bb	-	0	-	2932	Dylan-cx2	codex
+1797251284	hook-inbox	-	0	-	1059	Dylan-cx2	codex
+1797251290	decisions	-	2	unknown-command	38	Dylan-cx2	codex
+1797251298	status	APY-050	0	-	1770	Dylan-cx2	codex
+1797251300	status	APY-050	0	-	1942	Dylan-cx2	codex
+1797251301	status	APY-050	0	-	825	Dylan-cx2	codex
+1797251301	status	APY-052	0	-	843	Dylan-cx2	codex
+1797251303	status	APY-052	0	-	1826	Dylan-cx2	codex
+1797251304	status	APY-052	0	-	729	Dylan-cx2	codex
+1797251343	review	APY-050	0	-	5652	Dylan-cx2	codex
+1797251349	pace	-	0	-	31	-	cursor
+1797251350	board	-	0	-	1122	-	cursor
+1797251352	inbox	-	0	-	1112	Dylan-h1	cursor
+1797251352	review	APY-052	0	-	5172	Dylan-cx2	codex
+1797251354	hook-inbox	-	0	-	1118	Dylan-cx2	codex
+1797251359	msg	-	0	-	2889	Dylan-cx2	codex
+1797251365	msg	-	0	-	3298	Dylan-cx2	codex
+1797251370	msg	-	0	-	2892	Dylan-cx2	codex
+1797251376	inbox	-	0	-	3872	Dylan-cx2	codex
+1797251377	hook-inbox	-	0	-	1038	Dylan-cx2	codex
+1797251387	checkpoint	-	0	-	2916	Dylan-cx2	codex
+1797251394	hook-inbox	-	0	-	1080	Dylan-cx2	codex
+1797251576	pace	-	0	-	199	-	cursor
+1797251577	board	-	0	-	1424	-	cursor
+1797251579	inbox	-	0	-	1134	Dylan-cx	cursor
+1797251580	board	-	0	-	1084	-	cursor
+1797251580	pace	-	0	-	40	Dylan-cx	codex
+1797251580	inbox	-	0	-	1191	Dylan-h1	cursor
+1797251582	next	-	0	-	1467	Dylan-cx	codex
+1797251582	inbox	-	0	-	1225	Dylan-h2	cursor
