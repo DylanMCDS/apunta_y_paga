@@ -220,3 +220,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797222568 | APY-063 | catalog price-save wiring needs split: no catalog update endpoint in app/ | Why: outside Paths, nothing to hook
 - 1797224004 | APY-058 | cobros.py wiring still needs Paths amend | Why: git -C commit denied headless
 - 1797224578 | APY-047 | wait for review | Why: argon2id fix pushed
+- 1797224820 | APY-042 | cobros.py wiring is a followup after 058/042 integrate | Why: outside Paths, REVIEW tasks cannot extend

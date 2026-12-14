@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797224809
+Updated: 1797224820
 AVAILABLE: (68; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 APY-053 
 CLAIMED: -
 BLOCKED: -
@@ -12,7 +12,7 @@ CANCELLED: APY-025
 Claims (first 24; status --task ID shows detail):
 APY-038 | REVIEW | Dylan-cc | until 1797239071
 APY-040 | REVIEW | fer-1 | until 1797232976
-APY-042 | REVIEW | Dylan-cc5 | until 1797239209
+APY-042 | REVIEW | Dylan-cc5 | until 1797239220
 APY-043 | REVIEW | Dylan-h1 | until 1797235749
 APY-046 | REVIEW | fer-2 | until 1797233143
 APY-047 | REVIEW | Dylan-h2 | until 1797239003
@@ -27,11 +27,11 @@ APY-063 | REVIEW | Dylan-h1 | until 1797236984
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797221379 | APY-054 | ingestion/ledger/db/auth deferred per human #831 | Why: Paths locked in REVIEW
 - 1797221603 | APY-053 | Reject APY-058 on security and acceptance criteria. | Why: Credential configuration requires tenant-bound owner authorization and redacted validation error
 - 1797222568 | APY-063 | catalog price-save wiring needs split: no catalog update endpoint in app/ | Why: outside Paths, nothing to hook
 - 1797224004 | APY-058 | cobros.py wiring still needs Paths amend | Why: git -C commit denied headless
 - 1797224578 | APY-047 | wait for review | Why: argon2id fix pushed
+- 1797224820 | APY-042 | cobros.py wiring is a followup after 058/042 integrate | Why: outside Paths, REVIEW tasks cannot extend
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

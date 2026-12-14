@@ -1,12 +1,12 @@
 # worklog/WL-1797199958-Dylan-cc5-APY-042-hack.w0Ryus.md · APY-042
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_barrido.py -> as in earlier hand-in at 28949bd (no change since) · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO'
-- Decision: cobros.py wiring needs Paths amend; asked human (#757)
-- Why: REVIEW tasks cannot extend; outside Paths held by APY-039
-- Failing: 3 rejects same finding cobros.py:148,255
-- Commands: uak extend refused (REVIEW)
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/39; run .uak/bin/smoke
+- Done: merged APY-122; handed in APY-058 (9d2f0a2b) and APY-042 (cobros wiring deferred to followup per human)
+- Decision: cobros.py wiring is a followup after 058/042 integrate
+- Why: outside Paths, REVIEW tasks cannot extend
+- Failing: APY-062 rejected (#880): STT adapter, cumulative token cap, demo recordings in factory; fix needs a session with cwd apy-062 (headless denies git -C/cd)
+- Commands: uak done APY-058, uak done APY-042, uak merge APY-122
+- Next: fix APY-062 from a cwd of apy-062 per #880; merge origin/main into apy-042 and rerun test_barrido (ledger.py changed upstream)
 
 ## History
 - 1797199958 | CLAIMED | Dylan-cc5 | claim; next: write the tests with the Fake pey, `uak red APY-042`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -31,3 +31,4 @@
 - 1797223009 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797237409 | Harness: claude-code | Model: claude-default
 - 1797223959 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797238359 | Harness: claude-code | Model: claude-default
 - 1797224809 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/39; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_barrido.py -> as in earlier hand-in at 28949bd (no change since) · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO'; reviewer: -; reads changed: app/services/ledger.py by APY-056 (Dylan-h2) | Harness: claude-code | Model: claude-default
+- 1797224820 | REVIEW | Dylan-cc5 | checkpoint; next: fix APY-062 from a cwd of apy-062 per #880; merge origin/main into apy-042 and rerun test_barrido (ledger.py changed upstream) | Harness: claude-code | Model: claude-default
