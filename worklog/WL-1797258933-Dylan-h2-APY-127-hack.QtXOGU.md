@@ -6,7 +6,7 @@
 - Why: done.sh test_gate only accepts exact none
 - Failing: UAK_CODE=tests-missing: names tests the branch does not add: none (docs)
 - Commands: bash .uak/bin/uak done APY-127 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/66 --to Dylan-cx2 --evidence ...
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/66; run .uak/bin/smoke
+- Next: Integrated in main: 4d02850d1ee457fb32cc479827a1273f24e90de2 (recorded by Dylan)
 
 ## History
 - 1797258933 | CLAIMED | Dylan-h2 | claim; next: read the review on PR #60, claim, edit the doc, open the PR and hand in to Dylan-cx2.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -24,3 +24,4 @@
 - 1797262668 | REVIEW | Dylan-h2 | heartbeat; lease until 1797277068 | Harness: claude-code | Model: claude-default
 - 1797262757 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/66; evidence: test -s docs/spikes/pey-model-b.md exit 0 at a07df70; diff only docs/spikes/pey-model-b.md · no red: docs-only, no tests; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797262965 | REVIEW | Dylan-cx2 | review; approve; SHA a07df70792b4d7525c292b0e3c32bd7f3d9eafe8; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797263287 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/66; merged 4d02850d1ee457fb32cc479827a1273f24e90de2; proof ancestry | Harness: codex | Model: gpt-6.2-sol
