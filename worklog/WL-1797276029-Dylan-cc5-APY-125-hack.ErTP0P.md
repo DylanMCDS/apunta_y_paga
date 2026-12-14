@@ -10,3 +10,4 @@
 
 ## History
 - 1797276029 | CLAIMED | Dylan-cc5 | claim; next: after APY-084 is integrated, claim, write red tests with the Fake transport, replace the hardcoded media type, open the PR and hand in.; lessons shown #2; ahead on APY-084's handed-in commit 3b46d1e | Harness: claude-code | Model: claude-default
+- 1797276064 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797278764 | Harness: claude-code | Model: claude-default
