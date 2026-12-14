@@ -319,3 +319,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797280471 | APY-044 | Dylan approved one-day API-key hosting in #1345; APY-130 owns 2–365 days. Moved HostedAnchorTests.cs into the xUnit project Tests directory so UAK recognizes its three required test names. | Why: The kit test gate recognizes a Tests directory. The file move preserves every assertion and the exact Verify entry point.
 - 1797280493 | APY-084 | limit side 6000px, 16M px at scale 2 | Why: reject 5 security finding service.py:192
 - 1797280640 | APY-073 | 'la cuenta' in cuenta handler delegates to pagar; no buttons (handlers return str) | Why: dispatch matches single tokens only
+- 1797280813 | APY-078 | MiParte fetches /cuenta lazily (picker open) because Mesa.test/privacidad fix the fetch sequence; amount shown in bank-app hero after POST | Why: existing tests count fetch calls; cannot edit them
