@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797264461
+Updated: 1797264477
 AVAILABLE: (62; last 12) ... APY-116 APY-117 APY-118 APY-119 APY-123 APY-124 APY-125 APY-128 APY-020 APY-057 APY-083 APY-126 
 CLAIMED: APY-059 
 BLOCKED: -
@@ -23,11 +23,11 @@ APY-084 | REVIEW | Dylan-cc5 | until 1797277679
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797263254 | APY-126 | release as already fixed upstream | Why: ruff I001 gone on main; 0 commits ahead
 - 1797263371 | APY-075 | server gate only when staff cookie present; window.prompt for PIN | Why: Dylan amended Paths to include cobros.py and Cobrar.tsx
 - 1797263442 | APY-059 | Build and verify atomic business/owner persistence before exposing registration. | Why: New staff sessions reach the existing map route, which selects the 
 - 1797263527 | APY-059 | Use the existing staff phone normalization, a four-to-six digit PIN, and SQLite writer serialization for the duplicate check. Leave registration HTTP wirin
 - 1797264457 | plan | Dylan/Dylan | tasks added: APY-128 | Why: backlog without PR (Plan-Channel: claims)
+- 1797264477 | plan --amend | Dylan/Dylan | amended: APY-126 | Why: scope or criteria fixed before review
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

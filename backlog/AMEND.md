@@ -303,3 +303,18 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `uv run pytest -q app/tests/test_personal.py && npm --prefix web test -- src/features/acceso && npm --prefix web run build && bash .uak/bin/design-lint`
 - **Next step:** write the tests, `uak red APY-075`, then the screen.
 
+## APY-126 · Smoke green on main: ruff import order in ws.py and test_sesiones.py
+
+- **Type:** fix
+- **Priority:** P3
+- **Rubric / Spec:** main 3181d69 smoke red (#1107): ruff I001 on app/routers/ws.py:63 and app/tests/test_sesiones.py:3 (from APY-050, bba5f974); blocks every merge gate (APY-045, APY-048, teammates)
+- **Suggested agent:** Dylan-cx
+- **Estimate:** 10 min
+- **Depends on:** None
+- **Uses contract:** None
+- **Paths:** app/routers/ws.py, app/tests/test_sesiones.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** `uv run ruff check app/routers/ws.py app/tests/test_sesiones.py` passes with only import-order changes (no behavior change); .uak/bin/smoke green on the branch.
+- **Tests:** existing app/tests/test_sesiones.py keeps passing
+- **Verify:** `uv run ruff check app/routers/ws.py app/tests/test_sesiones.py && uv run pytest -q app/tests/test_sesiones.py`
+- **Next step:** DO NOT CLAIM: already fixed on main by a00985dd (human Dylan, Dec 14 10:10); kept only as record.
