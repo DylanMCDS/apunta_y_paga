@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: stable
-Checkpoint: 1797286037
+Checkpoint: 1797286499
 
 ## Live summary
-- Done: Reviewed APY-076 at 0eab781 and recorded one reject with all findings.
-- Decision: Require authoritative participant state, identity, name and timestamp in the normal UI flow.
-- Why: Live-only state misses earlier joins and gives incorrect host controls and staff timing.
-- Failing: Acceptance findings recorded in the review. Affected smoke reports PRODUCT_UNVERIFIED.
-- Commands: Exact Verify passed: 3 tests, build, DESIGN_LINT_PASS. smoke --affected exited 0.
-- Next: End this review session. Re-review only a new SHA when routed by the kit.
+- Done: Reviewed APY-078 at 0c56386 and recorded one reject with four blocking findings; removed review checkout
+- Decision: Reject the reviewed SHA
+- Why: Live API contracts and charge state handling fail customer and staff acceptance
+- Failing: Customer API route missing; charge events unscoped; picker and amount use incorrect data; staff map omits charge ID
+- Commands: uak review APY-078 --start; wt review APY-078; focused npm tests (3 passed), npm build (0), design-lint (0); uak review --verdict reject; wt review APY-078 --rm
+- Next: End this review session; a new session can take the next eligible unit
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -42,3 +42,4 @@ Checkpoint: 1797286037
 - 1797283155 | checkpoint | Dylan-cx | session stable; next: Nueva sesión para el próximo encargo del kit; fer-1 avisado sobre APY-077
 - 1797284367 | checkpoint | Dylan-cx | session stable; next: Review a new SHA once the owner addresses the findings
 - 1797286037 | checkpoint | Dylan-cx | session stable; next: End this review session. Re-review only a new SHA when routed by the kit.
+- 1797286499 | checkpoint | Dylan-cx | session stable; next: End this review session; a new session can take the next eligible unit
