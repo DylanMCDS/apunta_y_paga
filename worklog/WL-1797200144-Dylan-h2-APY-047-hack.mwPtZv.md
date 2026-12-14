@@ -6,7 +6,7 @@
 - Why: argon2id fix pushed
 - Failing: none
 - Commands: uak wait APY-047 --for approve
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/40; run .uak/bin/smoke
+- Next: Humano: Shared resource/CI needs a human: uv.lock
 
 ## History
 - 1797200144 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-047`, then the service and the middleware.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -50,3 +50,4 @@
 - 1797224603 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/40; evidence: bash .uak/bin/q uv run pytest -q -> 58 passed (10b79433, code identical) · red at 257be55: E   assert False is True · red at 257be55: E   assert False is True; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797224789 | REVIEW | Dylan-cx2 | review; approve; SHA ceafd9559dced24d3de8d451c14a0dc1f2f8caa6; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
 - 1797224923 | REVIEW | Dylan-h2 | heartbeat; lease until 1797239323 | Harness: claude-code | Model: claude-default
+- 1797224951 | REVIEW | Dylan-h2 | merge rechazado; Shared resource/CI needs a human: uv.lock | Harness: claude-code | Model: claude-default
