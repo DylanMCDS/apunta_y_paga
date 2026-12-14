@@ -1,12 +1,12 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	133
-#sum	pace	ok	55
-#sum	board	ok	75
+#sum		fail	134
+#sum	pace	ok	57
+#sum	board	ok	78
 #sum	digest	ok	11
 #sum	dash	ok	4
-#sum	next	ok	24
+#sum	next	ok	25
 #sum	hook-next	ok	14
-#sum	hook-inbox	ok	57
+#sum	hook-inbox	ok	59
 #sum	hook-pr-sync	ok	38
 #sum	hook-status	ok	24
 #sum	hook-heartbeat	ok	25
@@ -14,14 +14,14 @@
 #sum	status	ok	44
 #sum	review	ok	14
 #sum	claim	ok	2
-#sum	inbox	ok	35
+#sum	inbox	ok	38
 #sum	msg	ok	7
 #sum	hook-away	ok	10
 #sum	timeline	ok	9
 #sum	recall	ok	1
 #sum	done	ok	5
 #sum	wait	fail	2
-#sum	checkpoint	ok	5
+#sum	checkpoint	ok	6
 #sum	red	ok	1
 #sum	done	fail	1
 #sum	extend	ok	1
@@ -35,19 +35,7 @@
 #sum	claim	fail	1
 #sum	bb	ok	3
 #sum	map	ok	3
-1797217797	inbox	-	0	-	3793	Dylan-cx2	codex
-1797217798	hook-inbox	-	0	-	1009	Dylan-cx2	codex
-1797217806	checkpoint	-	0	-	2798	Dylan-cx2	codex
-1797217809	handoff	APY-063	3	not-owner	1115	Dylan-cx2	codex
-1797217816	hook-inbox	-	0	-	1061	Dylan-cx2	codex
-1797217821	pace	-	0	-	33	-	cursor
-1797217822	board	-	0	-	1094	-	cursor
-1797217823	inbox	-	0	-	1025	Dylan-h1	cursor
-1797217824	board	-	0	-	996	-	cursor
-1797217825	board	-	0	-	970	-	cursor
-1797217825	pace	-	0	-	31	Dylan-h1	claude-code
-1797217825	inbox	-	0	-	1018	Dylan-h2	cursor
-1797217827	next	-	0	-	1387	Dylan-h1	claude-code
+#sum	handoff	fail	1
 1797217827	hook-next	-	0	-	291	Dylan-h1	claude-code
 1797217829	hook-inbox	-	0	-	1033	Dylan-h1	claude-code
 1797217830	next	-	0	-	303	Dylan-h1	claude-code
@@ -5035,3 +5023,16 @@
 1797261274	pace	-	0	-	34	Dylan-cx	codex
 1797261276	next	-	0	-	1439	Dylan-cx	codex
 1797261277	done	APY-075	0	-	7485	Dylan-h1	claude-code
+1797261279	hook-inbox	-	0	-	1238	Dylan-h1	claude-code
+1797261279	hook-next	-	0	-	1825	Dylan-cx	codex
+1797261282	hook-inbox	-	0	-	1777	Dylan-cx	codex
+1797261736	pace	-	0	-	557	-	cursor
+1797261740	board	-	0	-	3561	-	cursor
+1797261740	hook-inbox	-	0	-	2878	Dylan-h1	claude-code
+1797261740	hook-pr-sync	APY-075	0	-	3795	Dylan-h1	claude-code
+1797261741	inbox	-	0	-	462755	Dylan-h1	claude-code
+1797261741	inbox	-	0	-	1311	Dylan-cc	cursor
+1797261747	handoff	APY-075	0	-	9751	Dylan-h1	claude-code
+1797261751	hook-status	-	0	-	10627	Dylan-h1	claude-code
+1797261830	next	-	0	-	90502	Dylan-cx	codex
+1797261858	hook-pr-sync	APY-049	0	-	107409	Dylan-h1	claude-code
