@@ -42,6 +42,20 @@ def link_url(cobro: db.CobroT) -> str | None:
     return _links.get(cobro.pey_referencia or "")
 
 
+_LATE = "pago_tardio_push"  # marker: a replaced push was paid and settled its link cobro
+
+
+def _has(session: Session, cobro_id: int, tipo: str) -> bool:
+    return (
+        session.exec(
+            select(db.MovimientoT.id).where(
+                db.MovimientoT.cobro_id == cobro_id, db.MovimientoT.tipo == tipo
+            )
+        ).first()
+        is not None
+    )
+
+
 def _aware(d: datetime) -> datetime:
     return d if d.tzinfo else d.replace(tzinfo=UTC)
 
@@ -122,10 +136,21 @@ def escalate(
         )
         session.commit()
         raise EscaleraRefused(502, "pey no pudo crear el link")
+    # Retire the push only if our claim still stands: a payment that arrived while the link was
+    # being created released it, and then the push is paid and no replacement may exist.
+    retired = session.exec(
+        update(db.CobroT)
+        .where(
+            db.CobroT.id == push.id,
+            db.CobroT.estado == "ENVIADO",
+            db.CobroT.pey_referencia == f"{REISSUING}{push_ref}",
+        )
+        .values(estado=transition_cobro("ENVIADO", nuevo), pey_referencia=push_ref)
+    )  # push_ref again: a late payment on the old push still finds its row
+    if retired.rowcount != 1:
+        session.rollback()
+        raise EscaleraRefused(409, "el cobro push se pagó mientras se generaba el link")
     session.refresh(push)
-    push.estado = transition_cobro("ENVIADO", nuevo)
-    push.pey_referencia = push_ref  # a late payment on the old push still finds its row
-    session.add(push)
     cobro = db.CobroT(
         sesion_id=sesion_id,
         participante_id=participante_id,
@@ -178,8 +203,9 @@ def apply_payment(session: Session, negocio_id: int, payment: Payment) -> list[t
 
     A late payment on a replaced push settles the live link cobro; a payment on a share that is
     already PAGADO is kept as a `sobrepago` movimiento with an alert event, never dropped."""
+    ref = payment.referencia
     cobro = session.exec(
-        select(db.CobroT).where(db.CobroT.pey_referencia == payment.referencia)
+        select(db.CobroT).where(db.CobroT.pey_referencia.in_([ref, f"{REISSUING}{ref}"]))
     ).first()
     if cobro is None:
         return None
@@ -189,6 +215,16 @@ def apply_payment(session: Session, negocio_id: int, payment: Payment) -> list[t
         return None
     if payment.amount_cents not in (cobro.monto, cobro.monto + cobro.propina):
         return None
+    if cobro.pey_referencia != ref:  # paid while a replacement was being created
+        if cobro.estado != "ENVIADO":
+            return None
+        session.exec(
+            update(db.CobroT)
+            .where(db.CobroT.id == cobro.id, db.CobroT.pey_referencia == f"{REISSUING}{ref}")
+            .values(pey_referencia=ref)
+        )  # the push wins: escalate() sees its claim gone and drops the replacement
+        session.flush()
+        session.refresh(cobro)
     if cobro.estado == "ENVIADO":
         return ledger.apply_payment(session, negocio_id, payment)
     siblings = session.exec(
@@ -197,13 +233,27 @@ def apply_payment(session: Session, negocio_id: int, payment: Payment) -> list[t
             db.CobroT.participante_id == cobro.participante_id,
         )
     ).all()
-    if cobro.estado in _DEAD:
+    if cobro.estado == "PAGADO":
+        # The same instrument delivered again is a replay; only a link whose share an older
+        # push already settled can really be paid a second time.
+        if cobro.reemplaza_a_cobro_id is None or not _has(session, cobro.reemplaza_a_cobro_id, _LATE):
+            return None
+    elif cobro.estado in _DEAD:
+        if _has(session, cobro.id, _LATE):  # replay of a late payment already applied
+            return None
         live = next((c for c in siblings if c.estado == "ENVIADO"), None)
         if live is not None:  # paid the old instrument: it settles the share
-            return ledger.apply_payment(
+            events = ledger.apply_payment(
                 session, negocio_id, Payment(live.pey_referencia, payment.amount_cents)
             )
+            if events:
+                session.add(
+                    db.MovimientoT(cobro_id=cobro.id, tipo=_LATE, monto=payment.amount_cents, actor="pey")
+                )
+            return events
     if not any(c.estado == "PAGADO" for c in siblings):
+        return None
+    if _has(session, cobro.id, "sobrepago"):  # the same extra payment delivered again
         return None
     session.add(
         db.MovimientoT(cobro_id=cobro.id, tipo="sobrepago", monto=payment.amount_cents, actor="pey")

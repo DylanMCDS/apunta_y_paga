@@ -226,3 +226,61 @@ def test_link_needs_https_public_base_url(monkeypatch):
     PeyClient("k", transport=httpx.MockTransport(handler)).create_charge(req)
     assert b"https://app.example.test/pago" in seen["body"]
     get_settings.cache_clear()
+
+
+def test_payment_during_link_creation_keeps_push_and_drops_link(env):
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    push = cobros_of(engine, 1)[0]
+
+    class PaidMidway(StatusPey):
+        def create_charge(self, req):
+            with Session(engine) as other:  # the customer pays the push while the link is created
+                assert escalera.apply_payment(other, 1, Payment(push.pey_referencia, push.monto))
+                other.commit()
+            return super().create_charge(req)
+
+    pey2 = PaidMidway()
+    pey2.charges, pey2.forced = pey.charges, pey.forced
+    with Session(engine) as s, pytest.raises(escalera.EscaleraRefused) as e:
+        escalera.escalate(s, 1, 1, pey2, FakeWhatsApp())
+    assert e.value.status == 409
+    rows = cobros_of(engine, 1)
+    assert [c.estado for c in rows] == ["PAGADO"] and rows[0].pey_referencia == push.pey_referencia
+
+
+def test_replayed_payment_is_not_overpayment(env):
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    with Session(engine) as s:
+        escalera.escalate(s, 1, 1, pey, FakeWhatsApp())
+    old, new = cobros_of(engine, 1)
+    for ref, amount in ((old.pey_referencia, old.monto), (new.pey_referencia, new.monto)):
+        pay = Payment(ref, amount)
+        with Session(engine) as s:
+            assert escalera.apply_payment(s, 1, pay) or ref == new.pey_referencia
+            s.commit()
+    with Session(engine) as s:  # the real second payment (the link) is the only overpayment
+        assert s.exec(select(db.MovimientoT).where(db.MovimientoT.tipo == "sobrepago")).all()
+    for pay in (Payment(old.pey_referencia, old.monto), Payment(new.pey_referencia, new.monto)):
+        for _ in range(2):  # webhook delivered again: nothing new is recorded
+            with Session(engine) as s:
+                escalera.apply_payment(s, 1, pay)
+                s.commit()
+    with Session(engine) as s:
+        tipos = sorted(m.tipo for m in s.exec(select(db.MovimientoT)))
+    assert tipos.count("sobrepago") == 1 and tipos.count("cobro_pagado") == 1
+
+
+def test_replay_of_single_payment_records_nothing(env):
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    with Session(engine) as s:
+        escalera.escalate(s, 1, 1, pey, FakeWhatsApp())
+    _, new = cobros_of(engine, 1)
+    for _ in range(3):
+        with Session(engine) as s:
+            escalera.apply_payment(s, 1, Payment(new.pey_referencia, new.monto))
+            s.commit()
+    with Session(engine) as s:
+        assert [m.tipo for m in s.exec(select(db.MovimientoT))] == ["push_reemplazado_por_link", "cobro_pagado"]
