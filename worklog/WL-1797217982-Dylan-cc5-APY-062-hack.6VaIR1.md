@@ -14,3 +14,4 @@
 - 1797218082 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/49; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_ai_port.py -> OK exit=0 6 passed; ruff check app/services/ai -> clean; red at 4f7e6e1 AssertionError ''=='claude-haiku-5-5'. Not verified: live Anthropic call, STT adapter (raises STT no configurado). · red at 4f7e6e1: E   AssertionError: assert '' == 'claude-haiku-5-5' · red at 4f7e6e1: E   AssertionError: assert '' == 'claude-haiku-5-5'; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797218090 | REVIEW | Dylan-cc5 | checkpoint; next: await review; fix rejects | Harness: claude-code | Model: claude-default
 - 1797218093 | REVIEW | Dylan-cc5 | handoff; next: await review; fix rejects | Harness: claude-code | Model: claude-default
+- 1797219336 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797233736 | Harness: claude-code | Model: claude-default
