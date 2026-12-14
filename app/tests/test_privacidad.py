@@ -5,7 +5,9 @@ from sqlmodel import Session, select
 from app import db
 from app.services import privacidad
 from app.services.mesa import OTP_DEMO_CODE
-from app.tests.test_mesa import PHONE, client, verify  # noqa: F401  (client is a pytest fixture)
+from app.tests.test_mesa import PHONE
+
+pytest_plugins = ["app.tests.test_mesa"]  # registers the `client` fixture without redefining it
 
 
 def body(nickname=None):
