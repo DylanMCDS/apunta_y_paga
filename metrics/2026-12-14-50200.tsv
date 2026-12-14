@@ -1,17 +1,17 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	162
+#sum		fail	163
 #sum	pace	ok	125
 #sum	board	ok	178
 #sum	digest	ok	17
 #sum	dash	ok	7
 #sum	next	ok	84
 #sum	hook-next	ok	54
-#sum	hook-inbox	ok	280
-#sum	hook-pr-sync	ok	127
-#sum	hook-status	ok	81
-#sum	hook-heartbeat	ok	78
+#sum	hook-inbox	ok	282
+#sum	hook-pr-sync	ok	128
+#sum	hook-status	ok	85
+#sum	hook-heartbeat	ok	80
 #sum	status	fail	5
-#sum	status	ok	168
+#sum	status	ok	169
 #sum	review	ok	67
 #sum	claim	ok	6
 #sum	inbox	ok	167
@@ -48,16 +48,6 @@
 #sum	hook-heartbeat	fail	1
 #sum	hook-pr-sync	fail	1
 #sum	red	fail	2
-1797224920	hook-heartbeat	APY-053	0	-	1323	Dylan-cx	codex
-1797224920	hook-inbox	-	0	-	1016	Dylan-cx	codex
-1797224920	hook-status	-	0	-	367	Dylan-cx	codex
-1797224920	hook-status	-	0	-	341	Dylan-cx	codex
-1797224921	hook-inbox	-	0	-	1031	Dylan-h2	claude-code
-1797224921	hook-pr-sync	APY-048	0	-	1639	Dylan-h2	claude-code
-1797224921	hook-status	-	0	-	328	Dylan-h2	claude-code
-1797224922	status	APY-048	0	-	931	Dylan-h2	claude-code
-1797224922	hook-heartbeat	APY-048	0	-	2971	Dylan-h2	claude-code
-1797224923	hook-status	-	0	-	349	Dylan-h2	claude-code
 1797224923	hook-pr-sync	APY-047	0	-	1551	Dylan-h2	claude-code
 1797224924	hook-pr-sync	APY-050	0	-	1537	Dylan-h2	claude-code
 1797224926	hook-heartbeat	APY-047	0	-	2921	Dylan-h2	claude-code
@@ -5048,3 +5038,13 @@
 1797268711	board	-	0	-	1113	-	cursor
 1797268711	pace	-	0	-	35	Dylan-cx	codex
 1797268713	next	-	0	-	1446	Dylan-cx	codex
+1797268717	hook-next	-	0	-	253	Dylan-cx	codex
+1797268723	next	-	0	-	258	Dylan-cx	codex
+1797268725	hook-inbox	-	0	-	1082	Dylan-cx	codex
+1797268728	inbox	-	0	-	1100	Dylan-cx	codex
+1797268728	board	-	0	-	1194	Dylan-cx	codex
+1797268793	hook-inbox	-	0	-	1234	Dylan-cx	codex
+1797268803	merge	APY-046	0	-	70502	Dylan-cx	codex
+1797268813	checkpoint	-	0	-	2959	Dylan-cx	codex
+1797268815	hook-inbox	-	0	-	1128	Dylan-cx	codex
+1797268816	handoff	APY-046	3	conflict	1188	Dylan-cx	codex
