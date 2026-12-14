@@ -1,12 +1,12 @@
 # worklog/WL-1797201356-Dylan-cx-APY-053-hack.bSqtWT.md · APY-053
 
 ## Live summary
-- Done: Approved APY-048 PR #47 at 26131354 and removed the detached review worktree. APY-053 has no new work.
-- Decision: Approved within published APY-048 Paths; production wiring follows human decision #806.
-- Why: ARCO preserves in-flight reconciliation references and purges terminal unpaid charges alongside paid tickets.
-- Failing: Vite large-chunk warning; affected smoke reports PRODUCT_UNVERIFIED and SECRET_SCAN_PASS with exit 0.
-- Commands: APY-048 Verify: 15 backend tests, 19 frontend tests, web build exit 0; bash .uak/bin/smoke --affected exit 0.
-- Next: Start with uak next in the next session. APY-053 remains AVAILABLE.
+- Done: Recorded APY-054 reject at e0430e41; removed review checkout. No code changes to APY-053.
+- Decision: Human decision #921 defers timeout/cancellation/non-enrollment; clarified in task reply #959.
+- Why: Production settlement bypasses the ladder, a concurrent push settlement can orphan the provider link, and the GET lacks durable retrieval and authorization.
+- Failing: No verification failures; first verdict refused stale f9825d0 and was rerun on e0430e41.
+- Commands: APY-054 Verify on e0430e41: 41 passed; bash .uak/bin/smoke --affected: exit 0.
+- Next: Start a fresh session with uak next. APY-053 remains AVAILABLE.
 
 ## History
 - 1797201356 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-053`, then the service via the ledger.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -30,3 +30,4 @@
 - 1797227276 | AVAILABLE | Dylan-cx | handoff; next: Start the next session with uak next. New inbox #834 offers APY-054 re-review at 6b3b348. No APY-053 implementation was started. | Harness: codex | Model: codex-default
 - 1797229745 | AVAILABLE | Dylan-cx | checkpoint; next: Start with uak next in the next session. APY-053 remains AVAILABLE. | Harness: codex | Model: codex-default
 - 1797229749 | AVAILABLE | Dylan-cx | handoff; next: Start with uak next in the next session. APY-053 remains AVAILABLE. | Harness: codex | Model: codex-default
+- 1797234738 | AVAILABLE | Dylan-cx | checkpoint; next: Start a fresh session with uak next. APY-053 remains AVAILABLE. | Harness: codex | Model: codex-default
