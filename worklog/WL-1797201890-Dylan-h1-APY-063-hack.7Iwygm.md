@@ -6,7 +6,7 @@
 - Why: approval was on d6de761
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_pedidos.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/46; run .uak/bin/smoke
+- Next: Integrated in main: a06d9b6d268094d8b0106fc451bc442e36ff93a2 (recorded by Dylan)
 
 ## History
 - 1797201890 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-063`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -36,3 +36,4 @@
 - 1797234683 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/46; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_pedidos.py -> 12 passed (earlier session, 1427267) · red at 257be55: E   assert 404 == 201 · red at 257be55: E   assert 404 == 201; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797234700 | REVIEW | Dylan-h1 | heartbeat; lease until 1797249100 | Harness: claude-code | Model: claude-default
 - 1797234942 | REVIEW | Dylan-cx2 | review; approve; SHA 142726746d347dc3be6f10e95f4a2a5c05c4aca8; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797236638 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/46; merged a06d9b6d268094d8b0106fc451bc442e36ff93a2; proof ancestry | Harness: codex | Model: gpt-6.2-sol
