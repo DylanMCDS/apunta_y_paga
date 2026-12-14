@@ -1,12 +1,12 @@
 # worklog/WL-1797201850-Dylan-h2-APY-050-hack.EEkDZg.md · APY-050
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_sesiones.py -> OK exit=0, 5 passed at 575930a1 · red at 257be55: E   assert 404 == 200
-- Decision: await human Paths amend (main.py, mesa.py)
-- Why: extend refuses REVIEW
+- Done: idle discard counts pedido/alerta/join; 5 passed; handed in 575930a1
+- Decision: wiring deferred per #806
+- Why: outside Paths
 - Failing: none
-- Commands: uak wait APY-050 --for message
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/45; run .uak/bin/smoke
+- Commands: q pytest test_sesiones
+- Next: await review; APY-048: recapture shots at 362abb8, design-critic, uak done APY-048 --to Dylan-cx
 
 ## History
 - 1797201850 | CLAIMED | Dylan-h2 | claim; next: write the tests with a frozen clock, `uak red APY-050`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -40,3 +40,4 @@
 - 1797248796 | REVIEW | Dylan-h2 | heartbeat; lease until 1797263196 | Harness: claude-code | Model: claude-default
 - 1797251116 | REVIEW | Dylan-h2 | heartbeat; lease until 1797265516 | Harness: claude-code | Model: claude-default
 - 1797251173 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/45; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_sesiones.py -> OK exit=0, 5 passed at 575930a1 · red at 257be55: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797251182 | REVIEW | Dylan-h2 | checkpoint; next: await review; APY-048: recapture shots at 362abb8, design-critic, uak done APY-048 --to Dylan-cx | Harness: claude-code | Model: claude-default

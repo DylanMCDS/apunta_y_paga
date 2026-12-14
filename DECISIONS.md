@@ -246,3 +246,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797248741 | plan | Dylan/Dylan | tasks added: APY-124 | Why: backlog without PR (Plan-Channel: claims)
 - 1797249221 | APY-049 | APY-075 fixes (401 routes, DB revalidation) edited uncommitted in apy-075 worktree; pytest 6 passed | Why: headless cannot cd/git -C/npm into other worktree
 - 1797251078 | plan | Dylan/Dylan | tasks added: APY-125 | Why: backlog without PR (Plan-Channel: claims)
+- 1797251182 | APY-050 | wiring deferred per #806 | Why: outside Paths

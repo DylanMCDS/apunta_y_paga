@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797251173
+Updated: 1797251182
 AVAILABLE: (67; last 12) ... APY-116 APY-117 APY-118 APY-119 APY-123 APY-124 APY-125 APY-020 APY-041 APY-053 APY-057 APY-083 
 CLAIMED: -
 BLOCKED: -
@@ -14,7 +14,7 @@ APY-038 | REVIEW | Dylan-cc | until 1797265401
 APY-046 | REVIEW | fer-2 | until 1797233143
 APY-048 | REVIEW | Dylan-h2 | until 1797265519
 APY-049 | REVIEW | Dylan-h1 | until 1797265388
-APY-050 | REVIEW | Dylan-h2 | until 1797265573
+APY-050 | REVIEW | Dylan-h2 | until 1797265582
 APY-052 | REVIEW | Dylan-cc | until 1797265451
 APY-054 | REVIEW | Dylan-cc | until 1797265412
 APY-075 | REVIEW | Dylan-h1 | until 1797265397
@@ -22,11 +22,11 @@ APY-084 | REVIEW | Dylan-cc5 | until 1797265419
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797246741 | APY-049 | port.py finding needs Paths amend | Why: port.py outside Paths, held by APY-046
 - 1797247572 | APY-075 | PIN gate exposed via /auth/personal/pin-requerido + signed apy_pin_ok cookie; cobros router wiring is outside Paths | Why: cobros.py not in Paths
 - 1797248741 | plan | Dylan/Dylan | tasks added: APY-124 | Why: backlog without PR (Plan-Channel: claims)
 - 1797249221 | APY-049 | APY-075 fixes (401 routes, DB revalidation) edited uncommitted in apy-075 worktree; pytest 6 passed | Why: headless cannot cd/git -C/npm into other worktre
 - 1797251078 | plan | Dylan/Dylan | tasks added: APY-125 | Why: backlog without PR (Plan-Channel: claims)
+- 1797251182 | APY-050 | wiring deferred per #806 | Why: outside Paths
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
