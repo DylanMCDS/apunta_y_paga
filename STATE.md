@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797218102
+Updated: 1797218406
 AVAILABLE: (70; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 APY-053 
 CLAIMED: APY-040 APY-046 
 BLOCKED: -
@@ -25,11 +25,11 @@ APY-063 | REVIEW | Dylan-h1 | until 1797232237
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797212922 | deadline lease/APY-046/1797212367 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797217611 | APY-042 | cobros.py wiring needs Paths amend; asked human (#757) | Why: REVIEW tasks cannot extend; outside Paths held by APY-039
 - 1797217674 | APY-054 | handed in; cobros demo tests fail from local PEY_API_KEY env, not this diff | Why: empty key ignored by env_ignore_empty
 - 1797217975 | APY-038 | none | Why: upstream db/cuenta changes
 - 1797218090 | APY-062 | httpx Messages API, no SDK dep; STT adapter not implemented | Why: no new dependency outside Paths
+- 1797218406 | allow | FerVarg24 | freeze exception: APY-046 | Why: ....
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

@@ -200,3 +200,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797217674 | APY-054 | handed in; cobros demo tests fail from local PEY_API_KEY env, not this diff | Why: empty key ignored by env_ignore_empty
 - 1797217975 | APY-038 | none | Why: upstream db/cuenta changes
 - 1797218090 | APY-062 | httpx Messages API, no SDK dep; STT adapter not implemented | Why: no new dependency outside Paths
+- 1797218406 | allow | FerVarg24 | freeze exception: APY-046 | Why: ....
