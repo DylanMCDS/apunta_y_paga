@@ -141,6 +141,7 @@ def _decode(archivos: list[dict]) -> list[tuple[str, bytes, str]]:
     if len(archivos) > MAX_FILES:
         raise EscaneoRefused(422, f"Máximo {MAX_FILES} archivos por escaneo")
     out = []
+    budget = _RasterBudget()
     for a in archivos:
         ext = ALLOWED_TYPES.get(a.get("tipo", ""))
         if ext is None:
@@ -156,7 +157,8 @@ def _decode(archivos: list[dict]) -> list[tuple[str, bytes, str]]:
         tipo = a["tipo"]
         if not _SIGNATURES[tipo](data):
             raise EscaneoRefused(422, "El archivo no es una foto o PDF válido")
-        for page in _to_jpeg_pages(tipo, data):
+        budget.pages = MAX_FILES - len(out)
+        for page in _to_jpeg_pages(tipo, data, budget):
             out.append((a.get("nombre", "menu"), page, ".jpg"))
     if len(out) > MAX_FILES:
         raise EscaneoRefused(422, f"Máximo {MAX_FILES} páginas por escaneo")
@@ -167,19 +169,31 @@ _PDFIUM_LOCK = threading.Lock()
 _PDF_SCALE = 2
 _MAX_PAGE_SIDE = 6000  # rendered pixels per side
 _MAX_PAGE_PIXELS = 16_000_000  # rendered pixels per page (letter at 2x is ~1.9M)
+MAX_TOTAL_PIXELS = 40_000_000  # rendered pixels across the whole scan (letter at 2x is ~1.9M)
+
+
+class _RasterBudget:
+    """Scan-wide allowance of rasterized pages/pixels, shared by every PDF of one upload."""
+
+    def __init__(self) -> None:
+        self.pages = MAX_FILES
+        self.pixels = MAX_TOTAL_PIXELS
+
+
 _PDF_STREAM = re.compile(rb"stream\r?\n(.*?)\r?\nendstream", re.S)
 
 
-def _pdf_pages(data: bytes) -> list[bytes]:
+def _pdf_pages(data: bytes, budget: _RasterBudget | None = None) -> list[bytes]:
     """Rasterize every page (text, vector or scanned) to JPEG; capped at MAX_FILES pages.
 
     PDFium is not thread-safe and the sync route runs in a thread pool: the whole document, page and
     bitmap lifecycle is serialized by one process-wide lock."""
     with _PDFIUM_LOCK:
-        return _pdf_pages_locked(data)
+        return _pdf_pages_locked(data) if budget is None else _pdf_pages_locked(data, budget)
 
 
-def _pdf_pages_locked(data: bytes) -> list[bytes]:
+def _pdf_pages_locked(data: bytes, budget: _RasterBudget | None = None) -> list[bytes]:
+    budget = budget or _RasterBudget()
     import pypdfium2 as pdfium
 
     try:
@@ -187,15 +201,23 @@ def _pdf_pages_locked(data: bytes) -> list[bytes]:
         try:
             if len(pdf) == 0:
                 raise ValueError("empty")
-            if len(pdf) > MAX_FILES:
+            if len(pdf) > budget.pages:
                 raise EscaneoRefused(422, f"Máximo {MAX_FILES} páginas por escaneo")
-            out = []
+            # Every page is measured (cheap) before any is rendered: refuse the whole scan, never part of it.
+            total = 0
             for page in pdf:
                 w, h = page.get_size()
                 if not (0 < w * _PDF_SCALE <= _MAX_PAGE_SIDE and 0 < h * _PDF_SCALE <= _MAX_PAGE_SIDE) or (
                     w * h * _PDF_SCALE**2 > _MAX_PAGE_PIXELS
                 ):
                     raise EscaneoRefused(422, "Una página del PDF es demasiado grande; exporta el menú en tamaño carta o A4")
+                total += w * h * _PDF_SCALE**2
+            if total > budget.pixels:
+                raise EscaneoRefused(422, "El PDF es demasiado grande en total; sube menos páginas o un tamaño menor")
+            budget.pages -= len(pdf)
+            budget.pixels -= total
+            out = []
+            for page in pdf:
                 buf = io.BytesIO()
                 page.render(scale=_PDF_SCALE).to_pil().convert("RGB").save(buf, "JPEG", quality=90)
                 out.append(buf.getvalue())
@@ -212,12 +234,12 @@ def _pdf_pages_locked(data: bytes) -> list[bytes]:
         return pages[:MAX_FILES]
 
 
-def _to_jpeg_pages(tipo: str, data: bytes) -> list[bytes]:
+def _to_jpeg_pages(tipo: str, data: bytes, budget: _RasterBudget | None = None) -> list[bytes]:
     """The vision port takes JPEG: PNG/WEBP are re-encoded, a PDF is rendered page by page."""
     if tipo == "image/jpeg":
         return [data]
     if tipo == "application/pdf":
-        return _pdf_pages(data)
+        return _pdf_pages(data, budget)
     try:
         from PIL import Image
 
