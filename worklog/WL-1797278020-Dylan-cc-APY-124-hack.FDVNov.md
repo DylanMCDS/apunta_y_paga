@@ -16,3 +16,4 @@
 - 1797279330 | CLAIMED | Dylan-cc | heartbeat; lease until 1797282030 | Harness: claude-code | Model: claude-default
 - 1797279341 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/71; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_whatsapp_join.py app/tests/test_participantes.py -> OK exit=0, 12 passed, on 36ae24110 (main merged after APY-049 INTEGRATED) · red at 05c9023: E   AssertionError: assert {'+5215500000...02': 'activo'} == {'+5215500000...: 'pendiente'}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797279348 | REVIEW | Dylan-cc | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/71; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
+- 1797279718 | REVIEW | Dylan-cx2 | review; reject; SHA 36ae241105020f89b67542b6b8973a2350a822d6; reviewer Dylan-cx2; cause wording-false (checks unknown) | Harness: codex | Model: codex-default
