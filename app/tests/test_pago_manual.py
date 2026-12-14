@@ -1,11 +1,16 @@
 from typing import Literal
 
 import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.pool import StaticPool
 from sqlmodel import Session, SQLModel, create_engine, select
 
 from app import db
+from app.main import app
+from app.routers import pago_manual as pago_router
 from app.services import realtime
 from app.services.pago_manual import mark_paid
+from app.services.staff_auth import Principal
 
 
 @pytest.fixture
@@ -125,3 +130,93 @@ def test_zero_balance_participant_does_not_keep_session_open(session):
 
     assert session.get(db.SesionT, 1).estado == "PAGADA"
     assert session.get(db.CobroT, 2) is None
+
+
+def test_pending_pey_cobro_is_cancelled_and_cash_cobro_created(session):
+    session.add(
+        db.CobroT(
+            id=1,
+            sesion_id=1,
+            participante_id=1,
+            monto=1500,
+            propina=150,
+            metodo="codi_push",
+            estado="ENVIADO",
+            pey_referencia="pey-pending-1",
+            idempotency_key="share-1",
+        )
+    )
+    session.commit()
+
+    cobro = pay(session, 1, "terminal")
+
+    old = session.get(db.CobroT, 1)
+    assert old.estado == "CANCELADO"
+    assert cobro.id != 1
+    assert (cobro.estado, cobro.metodo, cobro.reemplaza_a_cobro_id) == (
+        "PAGADO",
+        "terminal",
+        1,
+    )
+    assert (cobro.monto, cobro.propina, cobro.pey_referencia) == (1500, 150, None)
+    move = session.exec(select(db.MovimientoT)).one()
+    assert (move.cobro_id, move.monto) == (cobro.id, 1650)
+    audit = session.exec(select(db.AuditoriaT)).one()
+    assert audit.detalle["pey_cancelado"] == 1
+
+
+# --- HTTP: POST /cobros/{id}/marcar-pagado (staff only) ---
+
+@pytest.fixture
+def http():
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+    SQLModel.metadata.create_all(engine)
+    with Session(engine) as s:
+        s.add(db.NegocioT(id=1, nombre="Taquería", giro="taquería"))
+        s.add(db.LugarT(id=1, negocio_id=1, nombre="Mesa", plano_x=0, plano_y=0))
+        s.add(db.PersonalT(id=1, negocio_id=1, nombre="Operadora"))
+        s.add(db.SesionT(id=1, lugar_id=1, estado="COBRANDO"))
+        s.add(db.ClienteT(id=1, telefono_e164="demo-1"))
+        s.add(db.ParticipanteT(id=1, sesion_id=1, cliente_id=1))
+        s.commit()
+        add_share(s, 1)
+
+    def override():
+        with Session(engine) as s:
+            yield s
+
+    app.dependency_overrides[pago_router.get_session] = override
+    app.dependency_overrides[pago_router.current_staff] = lambda: Principal(
+        personal_id=1, negocio_id=1, rol="mesero"
+    )
+    yield engine
+    app.dependency_overrides.clear()
+    engine.dispose()
+
+
+def test_marcar_pagado_endpoint_marks_cash_and_refuses_twice(http):
+    client = TestClient(app)
+    first = client.post("/cobros/1/marcar-pagado", json={"metodo": "efectivo"})
+    again = client.post("/api/cobros/1/marcar-pagado", json={"metodo": "efectivo"})
+
+    assert first.status_code == 200, first.text
+    assert (first.json()["estado"], first.json()["metodo"]) == ("PAGADO", "efectivo")
+    assert again.status_code == 409
+
+
+def test_marcar_pagado_refuses_non_staff_and_other_business(http):
+    app.dependency_overrides[pago_router.current_staff] = lambda: None
+    anon = TestClient(app).post("/cobros/1/marcar-pagado", json={"metodo": "efectivo"})
+    app.dependency_overrides[pago_router.current_staff] = lambda: Principal(
+        personal_id=9, negocio_id=2, rol="dueño"
+    )
+    other = TestClient(app).post("/cobros/1/marcar-pagado", json={"metodo": "efectivo"})
+    bad = TestClient(app).post("/cobros/1/marcar-pagado", json={"metodo": "bitcoin"})
+
+    assert anon.status_code == 403
+    assert other.status_code == 404
+    assert bad.status_code == 422
+    with Session(http) as s:
+        assert s.get(db.CobroT, 1).estado == "CREADO"

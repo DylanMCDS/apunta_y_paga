@@ -7,7 +7,7 @@ from sqlmodel import Session, select, update
 
 from app import db
 from app.services import auditoria, cuenta, ledger
-from app.services.states import transition_sesion
+from app.services.states import transition_cobro, transition_sesion
 
 
 class PagoManualRefused(ValueError):
@@ -41,22 +41,48 @@ def mark_paid(
         raise PagoManualRefused(409, "la sesión no está cobrando")
 
     now = datetime.now(UTC)
-    claimed = session.exec(
-        update(db.CobroT)
-        .where(
-            db.CobroT.id == cobro_id,
-            db.CobroT.estado == "CREADO",
-            db.CobroT.pey_referencia.is_(None),
+    pey_cancelado = None
+    if cobro.estado == "ENVIADO":
+        # A pending pey request is cancelled; a late pey webhook finds it CANCELADO and is ignored.
+        cancelled = session.exec(
+            update(db.CobroT)
+            .where(db.CobroT.id == cobro_id, db.CobroT.estado == "ENVIADO")
+            .values(estado=transition_cobro("ENVIADO", "CANCELADO"))
         )
-        .values(
-            estado="PAGADO",
+        if cancelled.rowcount != 1:
+            raise PagoManualRefused(409, "el cobro cambió")
+        pey_cancelado = cobro_id
+        cobro = db.CobroT(
+            sesion_id=cobro.sesion_id,
+            participante_id=cobro.participante_id,
+            monto=cobro.monto,
+            propina=cobro.propina,
             metodo=metodo,
+            estado="PAGADO",
+            idempotency_key=f"manual-{cobro_id}",
             pagado_en=now,
+            reemplaza_a_cobro_id=cobro_id,
             creado_por_personal_id=personal_id,
         )
-    )
-    if claimed.rowcount != 1:
-        raise PagoManualRefused(409, "el cobro cambió o tiene una solicitud de pey")
+        session.add(cobro)
+        session.flush()
+    else:
+        claimed = session.exec(
+            update(db.CobroT)
+            .where(
+                db.CobroT.id == cobro_id,
+                db.CobroT.estado == "CREADO",
+                db.CobroT.pey_referencia.is_(None),
+            )
+            .values(
+                estado="PAGADO",
+                metodo=metodo,
+                pagado_en=now,
+                creado_por_personal_id=personal_id,
+            )
+        )
+        if claimed.rowcount != 1:
+            raise PagoManualRefused(409, "el cobro no se puede marcar pagado")
 
     actor = f"personal:{personal_id}"
     monto = cobro.monto + cobro.propina
@@ -65,8 +91,10 @@ def mark_paid(
         "participante_id": cobro.participante_id,
         "metodo": metodo,
     }
+    if pey_cancelado is not None:
+        detalle["pey_cancelado"] = pey_cancelado
     session.add(
-        db.MovimientoT(cobro_id=cobro_id, tipo="cobro_pagado", monto=monto, actor=actor)
+        db.MovimientoT(cobro_id=cobro.id, tipo="cobro_pagado", monto=monto, actor=actor)
     )
     auditoria.registrar(
         session, negocio_id, actor, "cobro_pagado", {**detalle, "monto": monto}
