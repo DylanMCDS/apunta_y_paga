@@ -22,6 +22,17 @@ class PeyUncertain(PeyError):
     """Timeout: pey may have created the charge. Never retry or fall back automatically."""
 
 
+# Terminal non-paid statuses (names unverified against pey; unknown ones still raise).
+_DECLINED = {
+    "REJECTED": CobroEstado.RECHAZADO,
+    "DECLINED": CobroEstado.RECHAZADO,
+    "NOT_ENROLLED": CobroEstado.RECHAZADO,
+    "FAILED": CobroEstado.ERROR,
+    "ERROR": CobroEstado.ERROR,
+    "EXPIRED": CobroEstado.EXPIRADO,
+}
+
+
 def _amount(cents: int) -> float:
     return float(Decimal(cents) / 100)
 
@@ -127,14 +138,20 @@ class PeyClient:
         except ValueError as e:
             raise PeyError("respuesta de pey inválida") from e
         status = str(data.get("status", "")).upper()
-        if status not in ("PENDING", "PAID"):
+        if status in _DECLINED:
+            estado = _DECLINED[status]  # surfaced, not raised: the ladder falls back at once
+        elif status == "PAID":
+            estado = CobroEstado.PAGADO
+        elif status == "PENDING":
+            estado = CobroEstado.ENVIADO
+        else:
             raise PeyError(f"estado de pey desconocido: {status or 'vacío'}")
         return Charge(
             reference=str(data.get("id") or reference),
             idempotency_key="",
             amount_cents=int((Decimal(str(data.get("amount", 0))) * 100).to_integral_value()),
             metodo="codi_push",
-            estado=CobroEstado.PAGADO if status == "PAID" else CobroEstado.ENVIADO,
+            estado=estado,
         )
 
     def verify_signature(self, body: bytes, signature: str) -> bool:

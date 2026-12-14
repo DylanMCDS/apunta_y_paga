@@ -182,6 +182,26 @@ def test_link_charge_posts_payment_link_create():
     assert charge.reference == "01LINK" and charge.link_url == "https://pay.pey.mx/01LINK"
 
 
+@pytest.mark.parametrize(
+    "status,expected",
+    [
+        ("REJECTED", CobroEstado.RECHAZADO),
+        ("DECLINED", CobroEstado.RECHAZADO),
+        ("NOT_ENROLLED", CobroEstado.RECHAZADO),
+        ("FAILED", CobroEstado.ERROR),
+        ("EXPIRED", CobroEstado.EXPIRADO),
+    ],
+)
+def test_adapter_surfaces_declined_push_status(status, expected):
+    """#985: a declined / not-enrolled push is reported, not raised, so the fallback is reachable."""
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"id": "T1", "amount": 10.0, "status": status})
+
+    client = PeyClient("k", transport=httpx.MockTransport(handler))
+    assert client.get_charge("T1").estado == expected
+
+
 def test_push_before_provider_expiry_is_kept(env):
     engine, pey = env
     send_pushes(engine, pey, age_s=130)  # pey keeps the push payable up to PUSH_VALIDITY_S
