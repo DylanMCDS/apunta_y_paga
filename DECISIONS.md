@@ -212,3 +212,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797219875 | APY-053 | Review the handed-in SHA using Fake providers only. | Why: APY-054 was the registered review selected by uak next.
 - 1797219977 | APY-053 | Reject payment ladder despite green clean Verify. | Why: Replacement can leave the push payable, and production payment callers bypass ladder accounting. Timer, recovery, and hosted return behavior also need fixes.
 - 1797220575 | APY-038 | no staff wiring; follow-up after 038+047 | Why: Dylan #804
+- 1797220630 | APY-122 | stage/commit denied from APY-042 cwd | Why: headless denies git -C and cd&&git
