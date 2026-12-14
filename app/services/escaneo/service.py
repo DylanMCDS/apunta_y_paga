@@ -1,0 +1,262 @@
+"""Menu scan: files -> vision model (schema-validated) -> checks -> suggestions -> EN_REVISION.
+
+The LLM reads, code decides: prices are checked numerically, duplicates by normalized name,
+and allergens are never suggested (only the owner declares them)."""
+
+import base64
+import binascii
+import shutil
+import tempfile
+import unicodedata
+from datetime import datetime, timezone
+from pathlib import Path
+
+from pydantic import BaseModel, ConfigDict, Field
+from sqlalchemy import JSON, Column
+from sqlmodel import Field as SField
+from sqlmodel import Session, SQLModel
+
+from app.services.ai.port import AIError
+
+STORAGE = Path(tempfile.gettempdir()) / "apy_escaneos"
+MAX_FILES = 10
+MAX_BYTES = 8 * 1024 * 1024
+ALLOWED_TYPES = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "application/pdf": ".pdf"}
+MIN_PRICE_CENTS = 500  # $5
+MAX_PRICE_CENTS = 500_000  # $5,000
+
+PROMPT = (
+    "Lee esta foto o página de un menú de restaurante en México y devuelve sus secciones, "
+    "productos (nombre, descripción, precio en centavos, variantes, modificadores, horario), "
+    "combos y dudas. Si un precio no se lee, deja precio_cents vacío y copia el texto en "
+    "precio_texto. No inventes datos ni alérgenos."
+)
+
+
+# --- vision schema (idea §8.1) -------------------------------------------------------------
+class VVariante(BaseModel):
+    nombre: str
+    precio_cents: int | None = None
+
+
+class VModificador(BaseModel):
+    nombre: str
+    precio_extra_cents: int = 0
+
+
+class VProducto(BaseModel):
+    nombre: str
+    descripcion: str | None = None
+    precio_cents: int | None = None
+    precio_texto: str | None = None
+    variantes: list[VVariante] = Field(default_factory=list)
+    modificadores: list[VModificador] = Field(default_factory=list)
+    horario_desde: str | None = None
+    horario_hasta: str | None = None
+    pagina: int | None = None
+    region: str | None = None
+
+
+class VSeccion(BaseModel):
+    nombre: str
+    productos: list[VProducto] = Field(default_factory=list)
+
+
+class VCombo(BaseModel):
+    nombre: str
+    precio_cents: int | None = None
+    incluye: list[str] = Field(default_factory=list)
+
+
+class VDuda(BaseModel):
+    motivo: str
+    producto: str | None = None
+    pagina: int | None = None
+    region: str | None = None
+
+
+class VisionMenu(BaseModel):
+    """Extra keys the model may add (e.g. alergenos) are dropped here on purpose."""
+
+    model_config = ConfigDict(extra="ignore")
+    secciones: list[VSeccion] = Field(default_factory=list)
+    combos: list[VCombo] = Field(default_factory=list)
+    dudas: list[VDuda] = Field(default_factory=list)
+
+
+# --- table ---------------------------------------------------------------------------------
+class EscaneoT(SQLModel, table=True):
+    __tablename__ = "menu_escaneo"
+    id: int | None = SField(default=None, primary_key=True)
+    negocio_id: int = SField(index=True)
+    personal_id: int | None = None
+    estado: str = "PROCESANDO"  # PROCESANDO | EN_REVISION | FALLIDO
+    borrador: dict = SField(default_factory=dict, sa_column=Column(JSON))
+    dudas: list = SField(default_factory=list, sa_column=Column(JSON))
+    error: str | None = None
+    creado_en: datetime = SField(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class EscaneoRefused(Exception):
+    def __init__(self, status: int, detail: str):
+        super().__init__(detail)
+        self.status = status
+        self.detail = detail
+
+
+# --- files ---------------------------------------------------------------------------------
+def _decode(archivos: list[dict]) -> list[tuple[str, bytes, str]]:
+    if not archivos:
+        raise EscaneoRefused(422, "Sube al menos una foto o un PDF del menú")
+    if len(archivos) > MAX_FILES:
+        raise EscaneoRefused(422, f"Máximo {MAX_FILES} archivos por escaneo")
+    out = []
+    for a in archivos:
+        ext = ALLOWED_TYPES.get(a.get("tipo", ""))
+        if ext is None:
+            raise EscaneoRefused(422, "Solo se aceptan fotos (JPG, PNG, WEBP) o PDF")
+        try:
+            data = base64.b64decode(a.get("contenido_b64", ""), validate=True)
+        except (binascii.Error, ValueError):
+            raise EscaneoRefused(422, "Archivo ilegible: no es base64 válido") from None
+        if not data:
+            raise EscaneoRefused(422, "Archivo vacío")
+        if len(data) > MAX_BYTES:
+            raise EscaneoRefused(413, f"Cada archivo debe pesar menos de {MAX_BYTES // (1024 * 1024)} MB")
+        out.append((a.get("nombre", "menu"), data, ext))
+    return out
+
+
+def _dir(escaneo_id: int) -> Path:
+    return STORAGE / str(escaneo_id)
+
+
+def _store(escaneo_id: int, files: list[tuple[str, bytes, str]]) -> None:
+    d = _dir(escaneo_id)
+    d.mkdir(parents=True, exist_ok=True)
+    for i, (_, data, ext) in enumerate(files, 1):
+        (d / f"{i:02d}{ext}").write_bytes(data)
+
+
+def descartar_archivos(escaneo_id: int) -> None:
+    """Delete the temporary files; called when the scan is published or discarded."""
+    shutil.rmtree(_dir(escaneo_id), ignore_errors=True)
+
+
+# --- checks and suggestions ----------------------------------------------------------------
+def _norm(text: str) -> str:
+    plain = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return " ".join(plain.lower().split())
+
+
+_BEBIDAS = ("agua", "refresco", "cerveza", "jugo", "cafe", "te ", "limonada", "licuado", "michelada", "mezcal", "tequila", "vino", "horchata", "jamaica")
+_POSTRES = ("postre", "pastel", "flan", "helado", "churro", "pay ", "brownie")
+
+
+def _tipo(nombre: str, seccion: str) -> str:
+    text = _norm(f"{nombre} {seccion}") + " "
+    if any(k in text for k in _BEBIDAS):
+        return "bebida"
+    if any(k in text for k in _POSTRES):
+        return "postre"
+    return "platillo"
+
+
+def _etiquetas(p: VProducto) -> list[str]:
+    text = _norm(f"{p.nombre} {p.descripcion or ''}")
+    tags = []
+    if any(k in text for k in ("picante", "enchilad", "chile", "habanero")):
+        tags.append("picante")
+    if any(k in text for k in ("vegetarian", "vegano", "veggie")):
+        tags.append("vegetariano")
+    return tags
+
+
+def _por_confirmar(valor) -> dict:
+    return {"valor": valor, "estado": "por_confirmar"}
+
+
+def _sugerencias(p: VProducto, seccion: str) -> dict:
+    base = _norm(p.nombre)
+    alias = [base] if base != p.nombre else []
+    return {
+        "tipo": _por_confirmar(_tipo(p.nombre, seccion)),
+        "alias": _por_confirmar(alias),
+        "etiquetas": _por_confirmar(_etiquetas(p)),
+    }  # never "alergenos": only the owner declares them
+
+
+def _duda(motivo: str, producto: str | None = None, pagina=None, region=None) -> dict:
+    return {"motivo": motivo, "producto": producto, "pagina": pagina, "region": region}
+
+
+def _checks(menu: VisionMenu) -> list[dict]:
+    dudas = [d.model_dump() for d in menu.dudas]
+    seen: dict[str, str] = {}
+    for s in menu.secciones:
+        if not s.productos:
+            dudas.append(_duda(f"Sección vacía: «{s.nombre}»"))
+        for p in s.productos:
+            where = {"producto": p.nombre, "pagina": p.pagina, "region": p.region}
+            key = _norm(p.nombre)
+            if key in seen:
+                dudas.append(_duda(f"Nombre duplicado: «{p.nombre}» (también en «{seen[key]}»)", **where))
+            else:
+                seen[key] = s.nombre
+            if p.precio_cents is None:
+                if not p.variantes or all(v.precio_cents is None for v in p.variantes):
+                    texto = f" (se leyó «{p.precio_texto}»)" if p.precio_texto else ""
+                    dudas.append(_duda(f"Falta el precio o no se lee{texto}", **where))
+            elif not MIN_PRICE_CENTS <= p.precio_cents <= MAX_PRICE_CENTS:
+                dudas.append(_duda(f"Precio fuera de rango: {p.precio_cents / 100:.2f} MXN", **where))
+            if p.variantes and p.precio_cents is None:
+                dudas.append(_duda("Variante sin precio base: confirma el precio base del producto", **where))
+            for v in p.variantes:
+                if v.precio_cents is not None and not MIN_PRICE_CENTS <= v.precio_cents <= MAX_PRICE_CENTS:
+                    dudas.append(_duda(f"Precio de variante «{v.nombre}» fuera de rango", **where))
+    return dudas
+
+
+def _borrador(menu: VisionMenu) -> dict:
+    out = menu.model_dump(exclude={"dudas"})
+    for s, raw in zip(menu.secciones, out["secciones"]):
+        for p, rp in zip(s.productos, raw["productos"]):
+            rp["sugerencias"] = _sugerencias(p, s.nombre)
+    return out
+
+
+def _merge(menus: list[VisionMenu]) -> VisionMenu:
+    merged = VisionMenu()
+    for m in menus:
+        merged.secciones += m.secciones
+        merged.combos += m.combos
+        merged.dudas += m.dudas
+    return merged
+
+
+# --- entry point ---------------------------------------------------------------------------
+def crear_escaneo(session: Session, ai, principal, archivos: list[dict]) -> EscaneoT:
+    files = _decode(archivos)
+    escaneo = EscaneoT(negocio_id=principal.negocio_id, personal_id=principal.personal_id)
+    session.add(escaneo)
+    session.commit()
+    session.refresh(escaneo)
+    _store(escaneo.id, files)
+    try:
+        menus = [
+            ai.structured(PROMPT, VisionMenu, session_id=f"escaneo-{escaneo.id}", image=data).value
+            for _, data, _ in files
+        ]
+    except AIError as e:
+        escaneo.estado, escaneo.error = "FALLIDO", str(e)
+        session.add(escaneo)
+        session.commit()
+        raise EscaneoRefused(502, "No pudimos leer el menú; intenta con otra foto") from e
+    menu = _merge(menus)
+    escaneo.dudas = _checks(menu)
+    escaneo.borrador = _borrador(menu)
+    escaneo.estado = "EN_REVISION"
+    session.add(escaneo)
+    session.commit()
+    session.refresh(escaneo)
+    return escaneo
