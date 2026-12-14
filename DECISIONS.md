@@ -329,3 +329,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797284419 | APY-057 | updated shows_own_running_amount expectation 100->150 (unassigned line now splits) | Why: reject #1415
 - 1797285421 | APY-057 | critic FIX is mostly mock artifacts: heading cut because my mocked /l/tok lacked venue/table fields (MesaPage, not my paths); 150 each is the intended split of unassigned line | Why: critic once per SHA
 - 1797285579 | deadline lease/APY-079/1797285428 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1797287005 | deadline lease/APY-069/1797286649 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.

@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797286880
+Updated: 1797287005
 AVAILABLE: (50; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-129 APY-130 APY-020 APY-126 
 CLAIMED: APY-069 APY-079 APY-125 
 BLOCKED: -
@@ -24,11 +24,11 @@ APY-125 | CLAIMED | Dylan-cc5 | until 1797282897 (EXPIRED: release --expired --r
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797282918 | deadline lease/APY-125/1797282897 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797282941 | APY-064 | 2nd reject: fix in-Paths findings popularidad.py:122,146,169 next; :74 needs timestamp outside Paths (asked human) | Why: pace critical, no strong model
 - 1797284419 | APY-057 | updated shows_own_running_amount expectation 100->150 (unassigned line now splits) | Why: reject #1415
 - 1797285421 | APY-057 | critic FIX is mostly mock artifacts: heading cut because my mocked /l/tok lacked venue/table fields (MesaPage, not my paths); 150 each is the intended spli
 - 1797285579 | deadline lease/APY-079/1797285428 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1797287005 | deadline lease/APY-069/1797286649 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
