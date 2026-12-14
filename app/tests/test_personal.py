@@ -160,3 +160,41 @@ def test_confirmation_token_is_short_lived_and_signed(client):
     assert personal.read_confirmation(token, now=1010.0) == 7
     assert personal.read_confirmation(token, now=1000.0 + personal.CONFIRM_TTL + 1) is None
     assert personal.read_confirmation(token + "x", now=1010.0) is None
+
+
+def test_charge_over_threshold_needs_pin_confirmation(client):
+    from datetime import UTC, datetime
+
+    from app.routers import cobros as cobros_router
+    from app.services.pey.fake import FakePey
+
+    with Session(client.engine) as s:
+        s.add(db.LugarT(id=1, negocio_id=1, nombre="M1", plano_x=0, plano_y=0))
+        s.add(db.ClienteT(id=1, telefono_e164="+525500000099", verificado_en=datetime.now(UTC)))
+        s.add(db.ProductoT(id=1, negocio_id=1, nombre="Cena", tipo="plato", precio_base=250000))
+        s.flush()
+        abierta = datetime.now(UTC)
+        s.add(db.SesionT(id=1, lugar_id=1, estado="CUENTA_PEDIDA", abierta_en=abierta))
+        s.flush()
+        s.add(db.ParticipanteT(id=1, sesion_id=1, cliente_id=1))
+        s.add(
+            db.CargoT(
+                sesion_id=1,
+                producto_id=1,
+                cantidad=1,
+                precio_unitario_congelado=250000,
+                asignado_a=["1"],
+            )
+        )
+        s.commit()
+    overrides = app.dependency_overrides
+    overrides[cobros_router.get_session] = overrides[get_session]
+    overrides[cobros_router.get_pey] = lambda: FakePey()
+    try:
+        login(client, telefono=OPERADOR)
+        assert client.post("/sesiones/1/cobrar").status_code == 403
+        assert client.post("/auth/personal/confirmar", json={"pin": PIN}).status_code == 200
+        assert client.post("/sesiones/1/cobrar").status_code != 403
+    finally:
+        overrides.pop(cobros_router.get_session, None)
+        overrides.pop(cobros_router.get_pey, None)

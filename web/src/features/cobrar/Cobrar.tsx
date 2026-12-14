@@ -70,9 +70,20 @@ export function Cobrar() {
     if (!one) setSingles((current) => ({ ...current, [sessionId]: undefined }));
     mark("pending");
     try {
-      const result = await api<{ fallidos: number[] }>(`/sesiones/${sessionId}/cobrar`, one
+      const init = one
         ? { method: "POST", body: JSON.stringify({ participante_ids: [one.id] }) }
-        : { method: "POST" });
+        : { method: "POST" };
+      let result: { fallidos: number[] };
+      try {
+        result = await api<{ fallidos: number[] }>(`/sesiones/${sessionId}/cobrar`, init);
+      } catch (error) {
+        // 403: the amount is over the business PIN threshold; confirm the PIN once and retry.
+        if (!(error instanceof Error && error.message.startsWith("403"))) throw error;
+        const pin = window.prompt("Monto grande: escribe tu PIN para cobrar");
+        if (!pin) throw error;
+        await api(`/auth/personal/confirmar`, { method: "POST", body: JSON.stringify({ pin }) });
+        result = await api<{ fallidos: number[] }>(`/sesiones/${sessionId}/cobrar`, init);
+      }
       mark(result.fallidos.length ? "partial" : "sent");
     } catch (error) {
       mark(error instanceof Error && error.message.startsWith("409") ? "busy" : "error");

@@ -2,14 +2,16 @@ from functools import lru_cache
 from typing import Annotated
 
 import qrcode
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
-from sqlmodel import Session
+from sqlmodel import Session, select
 
 from app import db
 from app.config import get_settings
 from app.schemas import Cobro
 from app.services import cobros as service
+from app.services import personal, staff_auth
+from app.services.cuenta import shares as split_shares
 from app.services.pey.client import PeyClient
 from app.services.pey.fake import FakePey
 
@@ -48,13 +50,44 @@ class CobrarResponse(BaseModel):
     demo_data: bool = False  # True when the charges come from the Fake (DEMO_MODE, no key)
 
 
+def _require_pin(request: Request, session: Session, sesion_id: int, ids: list[int] | None) -> None:
+    """A signed-in staff member charging over `pin_sobre_monto` must have confirmed the PIN
+    (cookie apy_pin_ok, set by POST /auth/personal/confirmar). No staff cookie: unchanged."""
+    who = staff_auth.read_session(request.cookies.get(staff_auth.COOKIE))
+    if who is None:
+        return
+    sesion = session.get(db.SesionT, sesion_id)
+    negocio = session.get(db.NegocioT, who.negocio_id)
+    if sesion is None or personal.pin_threshold(negocio) is None:
+        return
+    todos = sorted(
+        session.exec(
+            select(db.ParticipanteT.id).where(
+                db.ParticipanteT.sesion_id == sesion_id, db.ParticipanteT.estado == "activo"
+            )
+        )
+    )
+    cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id)))
+    parts = split_shares(
+        cargos, sesion.propina_pct, [str(i) for i in todos], modo=sesion.modo_division
+    )
+    total = sum(v for k, v in parts.items() if ids is None or int(k) in ids)
+    if not personal.needs_pin(negocio, total):
+        return
+    confirmed = personal.read_confirmation(request.cookies.get(personal.CONFIRM_COOKIE))
+    if confirmed != who.personal_id:
+        raise HTTPException(status_code=403, detail="PIN requerido para este monto")
+
+
 @router.post("/sesiones/{sesion_id}/cobrar")
 def cobrar(
     sesion_id: int,
+    request: Request,
     session: Annotated[Session, Depends(get_session)],
     pey: Annotated[object, Depends(get_pey)],
     body: CobrarBody | None = None,
 ) -> CobrarResponse:
+    _require_pin(request, session, sesion_id, body.participante_ids if body else None)
     try:
         result = service.charge_session(
             session, sesion_id, pey, body.participante_ids if body else None
