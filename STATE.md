@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797274786
+Updated: 1797274792
 AVAILABLE: (60; last 12) ... APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-124 APY-125 APY-129 APY-020 APY-083 APY-126 
 CLAIMED: APY-044 APY-057 
 BLOCKED: -
@@ -15,16 +15,16 @@ APY-044 | CLAIMED | Dylan-cx | until 1797275995
 APY-049 | REVIEW | Dylan-h1 | until 1797287621
 APY-054 | REVIEW | Dylan-cc | until 1797289137
 APY-055 | REVIEW | Dylan-cc5 | until 1797287614
-APY-057 | CLAIMED | Dylan-h2 | until 1797277486
+APY-057 | CLAIMED | Dylan-h2 | until 1797277492
 APY-084 | REVIEW | Dylan-cc5 | until 1797281467
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797272364 | APY-057 | no new test file (outside Paths); verified endpoint by inline script | Why: Paths exclude app/tests
 - 1797272745 | APY-057 | done blocked until APY-038 integrated | Why: uak done CONFLICT: stands on APY-038 cc77bf7, must take in 5069c19
 - 1797272817 | APY-044 | Use netstandard2.1 logic for Unity reuse and net8.0 xUnit. JSON uses anchor_id and lugar_id from the idea and assumes Bearer staff authentication. | Why: K
 - 1797273134 | APY-057 | done blocked until APY-038 integrated | Why: uak done CONFLICT: APY-038 is REVIEW
 - 1797274724 | APY-054 | followed human #1263 | Why: within held symbol
+- 1797274792 | APY-057 | still blocked: APY-038 in REVIEW (round 6) | Why: uak done CONFLICT until 038 integrated
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

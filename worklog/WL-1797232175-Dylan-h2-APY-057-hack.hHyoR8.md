@@ -1,12 +1,12 @@
 # worklog/WL-1797232175-Dylan-h2-APY-057-hack.hHyoR8.md · APY-057
 
 ## Live summary
-- Done: 5069c19 merged and pushed (ca400835)
-- Decision: done blocked until APY-038 integrated
-- Why: uak done CONFLICT: APY-038 is REVIEW
+- Done: none new
+- Decision: still blocked: APY-038 in REVIEW (round 6)
+- Why: uak done CONFLICT until 038 integrated
 - Failing: none
-- Commands: uak wait APY-038 --for integrated; git fetch origin && git merge --no-edit origin/main; push; uak done APY-057 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/69 --to Dylan-cx2
-- Next: when APY-038 INTEGRATED: merge origin/main, push, uak done (critic rerun only if web/src changes)
+- Commands: uak wait APY-038 --for integrated; git fetch origin; git merge --no-edit origin/main; push; uak done APY-057 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/69 --to Dylan-cx2
+- Next: when APY-038 INTEGRATED merge main, push, uak done
 
 ## History
 - 1797232175 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-057`, then the tab.; lessons shown #2; ahead on APY-038's handed-in commit cc77bf7 | Harness: claude-code | Model: claude-default
@@ -35,3 +35,4 @@
 - 1797273726 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797276426 | Harness: claude-code | Model: claude-default
 - 1797274786 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797277486 | Harness: claude-code | Model: claude-default
 - 1797274786 | CLAIMED | Dylan-h2 | ahead: took in APY-038's 35393a7 (redo 2)
+- 1797274792 | CLAIMED | Dylan-h2 | checkpoint; next: when APY-038 INTEGRATED merge main, push, uak done | Harness: claude-code | Model: claude-default

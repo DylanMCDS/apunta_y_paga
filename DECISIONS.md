@@ -298,3 +298,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797272817 | APY-044 | Use netstandard2.1 logic for Unity reuse and net8.0 xUnit. JSON uses anchor_id and lugar_id from the idea and assumes Bearer staff authentication. | Why: Keep anchor logic independently testable from the Unity Editor and finish only the current criterion at critical pace.
 - 1797273134 | APY-057 | done blocked until APY-038 integrated | Why: uak done CONFLICT: APY-038 is REVIEW
 - 1797274724 | APY-054 | followed human #1263 | Why: within held symbol
+- 1797274792 | APY-057 | still blocked: APY-038 in REVIEW (round 6) | Why: uak done CONFLICT until 038 integrated
