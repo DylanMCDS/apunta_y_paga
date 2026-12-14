@@ -164,6 +164,9 @@ def _decode(archivos: list[dict]) -> list[tuple[str, bytes, str]]:
 
 
 _PDFIUM_LOCK = threading.Lock()
+_PDF_SCALE = 2
+_MAX_PAGE_SIDE = 6000  # rendered pixels per side
+_MAX_PAGE_PIXELS = 16_000_000  # rendered pixels per page (letter at 2x is ~1.9M)
 _PDF_STREAM = re.compile(rb"stream\r?\n(.*?)\r?\nendstream", re.S)
 
 
@@ -188,8 +191,13 @@ def _pdf_pages_locked(data: bytes) -> list[bytes]:
                 raise EscaneoRefused(422, f"Máximo {MAX_FILES} páginas por escaneo")
             out = []
             for page in pdf:
+                w, h = page.get_size()
+                if not (0 < w * _PDF_SCALE <= _MAX_PAGE_SIDE and 0 < h * _PDF_SCALE <= _MAX_PAGE_SIDE) or (
+                    w * h * _PDF_SCALE**2 > _MAX_PAGE_PIXELS
+                ):
+                    raise EscaneoRefused(422, "Una página del PDF es demasiado grande; exporta el menú en tamaño carta o A4")
                 buf = io.BytesIO()
-                page.render(scale=2).to_pil().convert("RGB").save(buf, "JPEG", quality=90)
+                page.render(scale=_PDF_SCALE).to_pil().convert("RGB").save(buf, "JPEG", quality=90)
                 out.append(buf.getvalue())
             return out
         finally:

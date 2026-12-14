@@ -255,7 +255,7 @@ def test_pdf_with_page_image_reaches_revision(api):
     assert _post(client, "x.pdf", "application/pdf", b"%PDF-1.4\nno images").status_code == 422
 
 
-def _text_pdf(pages=1):
+def _text_pdf(pages=1, box="0 0 612 792"):
     objs = []
     kids = " ".join(f"{3 + 2 * i} 0 R" for i in range(pages))
     objs.append(b"<< /Type /Catalog /Pages 2 0 R >>")
@@ -263,7 +263,7 @@ def _text_pdf(pages=1):
     for i in range(pages):
         content = b"BT /F1 24 Tf 50 700 Td (Tacos al pastor 45) Tj ET"
         objs.append(
-            f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents {4 + 2 * i} 0 R "
+            f"<< /Type /Page /Parent 2 0 R /MediaBox [{box}] /Contents {4 + 2 * i} 0 R "
             f"/Resources << /Font << /F1 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> >> >> >>".encode()
         )
         objs.append(b"<< /Length %d >>\nstream\n" % len(content) + content + b"\nendstream")
@@ -284,6 +284,23 @@ def test_text_vector_pdf_is_rasterized_to_jpeg_pages(api):
     assert len(pages) == 2 and all(p.startswith(b"\xff\xd8\xff") for p in pages)
     r = _post(api[0], "menu.pdf", "application/pdf", _text_pdf())
     assert r.status_code == 201 and r.json()["estado"] == "EN_REVISION", r.text
+
+
+def test_oversized_pdf_page_is_refused_before_rendering(api, monkeypatch):
+    import pypdfium2 as pdfium
+
+    from app.services.escaneo import service
+    from app.services.escaneo.service import EscaneoRefused
+
+    calls = []
+    monkeypatch.setattr(pdfium.PdfPage, "render", lambda self, *a, **k: calls.append(1))
+    for box in ("0 0 20000 20000", "0 0 200000 10", "0 0 10 200000"):
+        with pytest.raises(EscaneoRefused) as exc:
+            service._to_jpeg_pages("application/pdf", _text_pdf(box=box))
+        assert exc.value.status == 422
+    assert calls == []
+    r = _post(api[0], "big.pdf", "application/pdf", _text_pdf(box="0 0 20000 20000"))
+    assert r.status_code == 422, r.text
 
 
 def test_concurrent_pdf_renders_are_serialized(api, monkeypatch):
