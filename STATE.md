@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797239009
+Updated: 1797239015
 AVAILABLE: (66; last 12) ... APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 APY-053 APY-057 
 CLAIMED: APY-049 
 BLOCKED: -
@@ -22,11 +22,11 @@ APY-065 | REVIEW | Dylan-h1 | until 1797253400
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797234687 | APY-057 | UI built against GET /api/sesiones/{id}/cargos contract (not existing); requested from human msg #953 | Why: no endpoint returns cargo id + asignado_a; out
 - 1797234738 | APY-053 | Human decision #921 defers timeout/cancellation/non-enrollment; clarified in task reply #959. | Why: Production settlement bypasses the ladder, a concurren
 - 1797235085 | APY-057 | merge origin/main denied twice in headless; APY-038 still REVIEW (4 rejects), cargos GET absent | Why: done depends on APY-038 integrated + GET cargos
 - 1797236716 | APY-057 | release: blocked on APY-038 integrated + cargos GET | Why: done needs both; merge origin/main denied in headless
 - 1797236766 | APY-054 | ask human amend, do not hand in unchanged | Why: remaining findings need webhooks.py, barrido.py, db.py column, staff_auth outside Paths
+- 1797239015 | plan | Dylan/Dylan | tasks added: APY-123 | Why: backlog without PR (Plan-Channel: claims)
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
