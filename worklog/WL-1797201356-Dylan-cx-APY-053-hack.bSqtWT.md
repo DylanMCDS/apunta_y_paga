@@ -34,3 +34,4 @@
 - 1797234745 | AVAILABLE | Dylan-cx | handoff; next: Start a fresh session with uak next. APY-053 remains AVAILABLE. | Harness: codex | Model: codex-default
 - 1797247156 | AVAILABLE | Dylan-cx | handoff; next: Start a fresh session with uak next. APY-053 remains AVAILABLE. | Harness: codex | Model: codex-default
 - 1797247807 | AVAILABLE | Dylan-cx | handoff; next: Start a fresh session with uak next. APY-053 remains AVAILABLE. | Harness: codex | Model: codex-default
+- 1797256505 | CLAIMED | sebastian-2 | claim; next: Start a fresh session with uak next. APY-053 remains AVAILABLE.; lessons shown #2 | Harness: unknown | Model: unknown
