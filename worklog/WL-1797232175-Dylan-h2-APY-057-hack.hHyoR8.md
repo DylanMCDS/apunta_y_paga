@@ -1,12 +1,12 @@
 # worklog/WL-1797232175-Dylan-h2-APY-057-hack.hHyoR8.md · APY-057
 
 ## Live summary
-- Done: mock venue fields, hint 'se reparte entre todos', shots, lint pass at 11dd5a2
+- Done: vitest src/features/asignacion OK exit=0 at 11dd5a2; design-lint DESIGN_LINT_PASS; design-critic VERDICT: SHIP 11dd5a2; shots .uak-shots/APY-057/1280.png 390.png · red at cc77bf7: exit 1 (no assertion line recognized: the reviewer reads the log) · red at cc77bf7: exit 1 (no assertion line recognized: the reviewer reads the log) · red at cc77bf7: exit 1 (no assertion line recognized: the reviewer reads the log) · red at cc77bf7: exit 1 (no assertion line recognized: the reviewer reads the log)
 - Decision: critic once on 11dd5a2
 - Why: prior FIX was mock artifacts
 - Failing: none
 - Commands: python3 .apy057_shots.py; design-lint --changed
-- Next: if SHIP: uak done APY-057 --pr .../pull/69 --to Dylan-cx2
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/69; run .uak/bin/smoke
 
 ## History
 - 1797232175 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-057`, then the tab.; lessons shown #2; ahead on APY-038's handed-in commit cc77bf7 | Harness: claude-code | Model: claude-default
@@ -58,3 +58,4 @@
 - 1797285424 | REVIEW | Dylan-h2 | handoff; next: add venue fields to mock in .apy057_shots.py, optionally add a 'repartido entre todos' hint for unassigned lines in mesaTab.tsx, commit, re-shoot, new critic on new SHA, then uak done | Harness: claude-code | Model: claude-default
 - 1797287528 | REVIEW | Dylan-h2 | heartbeat; lease until 1797301928 | Harness: claude-code | Model: claude-default
 - 1797287552 | REVIEW | Dylan-h2 | checkpoint; next: if SHIP: uak done APY-057 --pr .../pull/69 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
+- 1797287586 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/69; evidence: vitest src/features/asignacion OK exit=0 at 11dd5a2; design-lint DESIGN_LINT_PASS; design-critic VERDICT: SHIP 11dd5a2; shots .uak-shots/APY-057/1280.png 390.png · red at cc77bf7: exit 1 (no assertion line recognized: the reviewer reads the log) · red at cc77bf7: exit 1 (no assertion line recognized: the reviewer reads the log) · red at cc77bf7: exit 1 (no assertion line recognized: the reviewer reads the log) · red at cc77bf7: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-default
