@@ -6,7 +6,7 @@
 - Why: Keep registration separate from authenticated business access.
 - Failing: None in task Verify or affected smoke. Smoke reports package checks only. Review is pending.
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_negocios.py: exit 0, 13 passed. bash .uak/bin/smoke --affected: exit 0, tracked-file secret scan passed for 822 files. gh pr create: PR #68. uak done APY-059: REVIEW.
-- Next: Session complete. Supervisor resumes from a new board or inbox event. Preserve APY-128 rollout coordination.
+- Next: Integrated in main: 4c2e8fa76a3d7b39b780edfe5f97cac003ee040c (recorded by Dylan)
 
 ## History
 - 1797262680 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-059`, then the templates.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -28,3 +28,4 @@
 - 1797266438 | REVIEW | Dylan-cx | handoff; next: Session complete. Supervisor resumes from a new board or inbox event. Preserve APY-128 rollout coordination. | Harness: codex | Model: codex-default
 - 1797266818 | REVIEW | Dylan-cx | handoff; next: Session complete. Supervisor resumes from a new board or inbox event. Preserve APY-128 rollout coordination. | Harness: codex | Model: codex-default
 - 1797266869 | REVIEW | Dylan-h2 | review; approve; SHA 5c73d5f83cca21801e2b941fb72741533c7e5d77; reviewer Dylan-h2 (checks unknown) | Harness: claude-code | Model: claude-default
+- 1797267188 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/68; merged 4c2e8fa76a3d7b39b780edfe5f97cac003ee040c; proof ancestry | Harness: codex | Model: gpt-6.2-sol
