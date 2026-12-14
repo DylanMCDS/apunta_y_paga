@@ -6,7 +6,7 @@
 - Why: no auth layer yet
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_productos.py app/tests/test_cargos.py
-- Next: await review; fix rejects
+- Next: Humano: Process interrupted; needs revalidation
 
 ## History
 - 1797201346 | CLAIMED | Dylan-h1 | claim; next: write the tests with a frozen clock, `uak red APY-061`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -26,3 +26,4 @@
 - 1797220682 | REVIEW | Dylan-h1 | handoff; next: await review; fix rejects | Harness: claude-code | Model: claude-default
 - 1797221353 | REVIEW | Dylan-h1 | heartbeat; lease until 1797235753 | Harness: claude-code | Model: claude-default
 - 1797224730 | REVIEW | Dylan-cx2 | review; approve; SHA cebdd829c05f5b01c2494d41519b6086e0ca9d67; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797227516 | REVIEW | Dylan-cc5 | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
