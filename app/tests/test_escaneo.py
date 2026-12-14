@@ -303,6 +303,58 @@ def test_oversized_pdf_page_is_refused_before_rendering(api, monkeypatch):
     assert r.status_code == 422, r.text
 
 
+def test_refuses_too_many_pages_without_rendering(api, monkeypatch):
+    import pypdfium2 as pdfium
+
+    from app.services.escaneo import service
+    from app.services.escaneo.service import EscaneoRefused
+
+    calls = []
+    monkeypatch.setattr(pdfium.PdfPage, "render", lambda self, *a, **k: calls.append(1))
+    with pytest.raises(EscaneoRefused) as exc:
+        service._to_jpeg_pages("application/pdf", _text_pdf(service.MAX_FILES + 1))
+    assert exc.value.status == 422 and calls == []
+    # Pages already taken by earlier files of the same scan count against the limit.
+    budget = service._RasterBudget()
+    budget.pages = 1
+    with pytest.raises(EscaneoRefused):
+        service._to_jpeg_pages("application/pdf", _text_pdf(2), budget)
+    assert calls == []
+
+
+def test_refuses_when_total_pixel_budget_exceeded(api, monkeypatch):
+    import pypdfium2 as pdfium
+
+    from app.services.escaneo import service
+    from app.services.escaneo.service import EscaneoRefused
+
+    calls = []
+    monkeypatch.setattr(pdfium.PdfPage, "render", lambda self, *a, **k: calls.append(1))
+    one_page = 612 * 792 * service._PDF_SCALE**2
+    monkeypatch.setattr(service, "MAX_TOTAL_PIXELS", one_page * 2.5)
+    budget = service._RasterBudget()
+    with pytest.raises(EscaneoRefused) as exc:  # 3 pages, each fine alone, too many together
+        service._to_jpeg_pages("application/pdf", _text_pdf(3), budget)
+    assert exc.value.status == 422 and calls == []
+    # Several PDFs of one scan share the budget: the second is refused before any page renders.
+    monkeypatch.undo()
+    monkeypatch.setattr(service, "MAX_TOTAL_PIXELS", one_page * 2.5)
+    real = pdfium.PdfPage.render
+
+    def counting(self, *a, **k):
+        calls.append(1)
+        return real(self, *a, **k)
+
+    monkeypatch.setattr(pdfium.PdfPage, "render", counting)
+    budget = service._RasterBudget()
+    service._to_jpeg_pages("application/pdf", _text_pdf(2), budget)
+    n = len(calls)
+    assert n == 2
+    with pytest.raises(EscaneoRefused):
+        service._to_jpeg_pages("application/pdf", _text_pdf(1), budget)
+    assert len(calls) == n
+
+
 def test_concurrent_pdf_renders_are_serialized(api, monkeypatch):
     import threading
     import time
