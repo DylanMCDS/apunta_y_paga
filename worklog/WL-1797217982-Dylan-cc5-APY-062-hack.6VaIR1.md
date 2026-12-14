@@ -16,3 +16,4 @@
 - 1797218093 | REVIEW | Dylan-cc5 | handoff; next: await review; fix rejects | Harness: claude-code | Model: claude-default
 - 1797219336 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797233736 | Harness: claude-code | Model: claude-default
 - 1797220556 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797234956 | Harness: claude-code | Model: claude-default
+- 1797224771 | REVIEW | Dylan-cx2 | review; reject; SHA 7e1fad930a65dee01808fedae148e863b4bdfa7a; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
