@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797265862
+Checkpoint: 1797266765
 
 ## Live summary
-- Done: Re-reviewed APY-075 at 1ebe6dd and recorded reject
-- Decision: Return prior-day validation and cross-business testing to the owner
-- Why: The PIN gate changes the prior-day response, and the tenant test never reaches the protected branch
-- Failing: Prior-day session returns 401 before service 409; cross-business regression permits unrelated errors
-- Commands: rv.sh APY-075 and smoke --affected both exited 0; uak review APY-075 recorded reject
-- Next: Fresh session takes the next eligible review; APY-055 request is unread
+- Done: Declined APY-059 under the cross-review rule. Reviewed APY-128 at 76b3685e and recorded changes requested.
+- Decision: Reject the APY-128 revision for a staff reconciliation failure on an unrelated orphan charge row.
+- Why: The scoped path dereferences every pending charge before checking its age or ownership.
+- Failing: Static review found a missing-session AttributeError path; the submitted Verify passed.
+- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-128 (uv run pytest -q app/tests/test_tenant_isolation.py, exit 0)
+- Next: Fresh session handles the next eligible review.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -32,3 +32,4 @@ Checkpoint: 1797265862
 - 1797262612 | checkpoint | Dylan-cx2 | session stable; next: Author revises APY-127. APY-049 remains queued for a later review session.
 - 1797265062 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session for pending offers APY-075 and APY-128
 - 1797265862 | checkpoint | Dylan-cx2 | session stable; next: Fresh session takes the next eligible review; APY-055 request is unread
+- 1797266765 | checkpoint | Dylan-cx2 | session stable; next: Fresh session handles the next eligible review.
