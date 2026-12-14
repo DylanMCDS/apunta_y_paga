@@ -1,27 +1,27 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	202
+#sum		fail	203
 #sum	pace	ok	241
 #sum	board	ok	328
 #sum	digest	ok	26
 #sum	dash	ok	11
 #sum	next	ok	175
 #sum	hook-next	ok	116
-#sum	hook-inbox	ok	652
+#sum	hook-inbox	ok	653
 #sum	hook-pr-sync	ok	255
 #sum	hook-status	ok	194
 #sum	hook-heartbeat	ok	180
 #sum	status	fail	8
 #sum	status	ok	380
-#sum	review	ok	135
+#sum	review	ok	136
 #sum	claim	ok	11
-#sum	inbox	ok	326
+#sum	inbox	ok	327
 #sum	msg	ok	125
 #sum	hook-away	ok	83
 #sum	timeline	ok	75
 #sum	recall	ok	16
 #sum	done	ok	48
 #sum	wait	fail	2
-#sum	checkpoint	ok	57
+#sum	checkpoint	ok	58
 #sum	red	ok	12
 #sum	done	fail	9
 #sum	extend	ok	1
@@ -58,10 +58,6 @@
 #sum	inbox	fail	8
 #sum	plan	ok	1
 #sum	dash	fail	1
-1797247131	hook-inbox	-	0	-	1319	Dylan-h1	claude-code
-1797247136	review	APY-049	0	-	5968	Dylan-cx	codex
-1797247143	inbox	-	0	-	3975	Dylan-cx	codex
-1797247153	checkpoint	-	0	-	3009	Dylan-cx	codex
 1797247154	hook-inbox	-	0	-	1132	Dylan-h1	claude-code
 1797247155	hook-inbox	-	0	-	1042	Dylan-cx	codex
 1797247159	handoff	APY-053	0	-	2927	Dylan-cx	codex
@@ -5058,3 +5054,7 @@
 1797282882	hook-heartbeat	APY-124	0	-	6746	Dylan-cc	claude-code
 1797282883	review	APY-124	0	-	1188	Dylan-cc5	claude-code
 1797282887	claim	APY-123	3	overlap	4661	Dylan-cc	claude-code
+1797282890	inbox	-	0	-	7206	Dylan-cc5	claude-code
+1797282891	hook-inbox	-	0	-	1203	Dylan-cx	codex
+1797282892	hook-inbox	-	0	-	1208	Dylan-cc5	claude-code
+1797282892	bb	-	0	-	3109	Dylan-h1	claude-code
