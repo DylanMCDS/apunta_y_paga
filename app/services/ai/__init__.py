@@ -30,7 +30,11 @@ _CACHE_SIZE = 256
 
 
 class GuardedAI:
-    """Per-session message cap plus a response cache for repeated text questions."""
+    """Per-session message cap plus a response cache for repeated text questions.
+
+    The token cap is soft by design: a call's cost is unknown before dispatch, so the
+    call that crosses it completes (overshoot bounded by ClaudeAI max_tokens=1024 output
+    plus its input) and every later call in that session is refused."""
 
     def __init__(
         self,

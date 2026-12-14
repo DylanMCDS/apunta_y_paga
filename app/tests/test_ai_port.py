@@ -167,3 +167,29 @@ def test_fake_schema_failure_also_counts_against_the_token_cap():
     with pytest.raises(AISessionCapExceeded, match="tokens"):
         ai.structured("q2", Plato, session_id="s")
     assert inner.calls == 1
+
+
+def test_vision_request_does_not_force_a_named_tool_choice():
+    import json
+
+    import httpx
+
+    seen = {}
+
+    def handler(request):
+        seen.update(json.loads(request.content))
+        return httpx.Response(
+            200,
+            json={
+                "content": [{"type": "tool_use", "name": "responder", "input": {"respuesta": "x"}}],
+                "usage": {"input_tokens": 5, "output_tokens": 5},
+            },
+        )
+
+    ai = ClaudeAI("k", client=httpx.Client(transport=httpx.MockTransport(handler)))
+    out = ai.structured("lee el menú", RespuestaMenu, session_id="s", image=b"test")
+    assert out.value.respuesta == "x"
+    assert seen["model"] == "claude-sonnet-5-5"
+    assert seen["tool_choice"] == {"type": "auto"}
+    assert seen["tools"][0]["strict"] is True
+    assert seen["max_tokens"] <= 1024  # bounds the overshoot of the soft session cap

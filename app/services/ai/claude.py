@@ -37,7 +37,9 @@ class ClaudeAI:
             "tools": tools,
         }
         if force:
-            body["tool_choice"] = {"type": "tool", "name": force}
+            # Named tool_choice is rejected (HTTP 400) by claude-sonnet-5-5: use auto + strict tool use.
+            body["tool_choice"] = {"type": "auto"}
+            body["tools"] = [{**t, "strict": True} if t["name"] == force else t for t in tools]
         try:
             r = self._client.post(
                 _URL,
@@ -52,7 +54,7 @@ class ClaudeAI:
         return data.get("content", []), usage.get("input_tokens", 0) + usage.get("output_tokens", 0)
 
     def structured(self, prompt, schema, *, session_id, image=None):
-        content: list = [{"type": "text", "text": prompt}]
+        content: list = [{"type": "text", "text": f"{prompt}\n\nResponde únicamente llamando a la herramienta responder."}]
         model = CHAT_MODEL
         if image is not None:
             model = VISION_MODEL
