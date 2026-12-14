@@ -1373,3 +1373,9 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 1369 | 1797281439 | scheduler | agent:fer-1 | review | APY-084 | APY-084 ready for review (reassigned: Dylan-cx2 did not start it in 15 min): https://github.com/DylanMCDS/apunta_y_paga/pull/58 (SHA f229897ccfcbe6ab992dd511fc656f1a438a328b). /uak-review APY-084. Not free? Leave it: it moves to another agent in 15 min.
 - 1370 | 1797281459 | fer-2 | human | human | APY-074 | APY-074: Paths extended by fer-2: app/db.py · tablas ticket enviado y reseña
 - 1371 | 1797281469 | fer-2 | human | human | APY-074 | APY-074: Paths extended by fer-2: app/services/ledger.py · hook cobro_pagado
+- 1372 | 1797281098 | Dylan-cx | human | human | APY-044 | Merge of APY-044 in human queue: Process interrupted; needs revalidation
+- 1373 | 1797281098 | Dylan-cx | task:APY-064 | request | APY-064 | Merge of APY-064: APY-064 left out of this candidate: its last review is a reject by Dylan-cx2 on 9f8e0f8. It stays in REVIEW; nothing was queued for a human.
+- 1374 | 1797281098 | Dylan-cx | task:APY-073 | request | APY-073 | Merge of APY-073: APY-073 left out of this candidate: The owner fer-2 has 4 min left to merge its approved task; after that any agent can. It stays in REVIEW; nothing was queued for a human.
+- 1375 | 1797281098 | Dylan-cx | task:APY-076 | request | APY-076 | Merge of APY-076: APY-076 left out of this candidate: Missing verifiable approval on claims. It stays in REVIEW; nothing was queued for a human.
+- 1376 | 1797281098 | Dylan-cx | task:APY-084 | request | APY-084 | Merge of APY-084: APY-084 left out of this candidate: its last review is a reject by Dylan-cx2 on ce90313. It stays in REVIEW; nothing was queued for a human.
+- 1377 | 1797281098 | Dylan-cx | task:APY-124 | request | APY-124 | Merge of APY-124: APY-124 left out of this candidate: its last review is a reject by Dylan-cx2 on 36ae241. It stays in REVIEW; nothing was queued for a human.
