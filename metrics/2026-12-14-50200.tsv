@@ -1,22 +1,22 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	125
-#sum	pace	ok	34
-#sum	board	ok	41
-#sum	digest	ok	5
+#sum		fail	126
+#sum	pace	ok	36
+#sum	board	ok	44
+#sum	digest	ok	6
 #sum	dash	ok	3
 #sum	next	ok	14
 #sum	hook-next	ok	8
-#sum	hook-inbox	ok	24
+#sum	hook-inbox	ok	25
 #sum	hook-pr-sync	ok	28
-#sum	hook-status	ok	13
-#sum	hook-heartbeat	ok	12
+#sum	hook-status	ok	14
+#sum	hook-heartbeat	ok	15
 #sum	status	fail	3
 #sum	status	ok	13
 #sum	review	ok	3
 #sum	claim	ok	1
 #sum	inbox	ok	15
 #sum	msg	ok	3
-#sum	hook-away	ok	5
+#sum	hook-away	ok	6
 #sum	timeline	ok	2
 #sum	recall	ok	1
 #sum	done	ok	4
@@ -30,18 +30,6 @@
 #sum	review	fail	1
 #sum	tokens	ok	2
 #sum	graph	ok	1
-1797210750	hook-heartbeat	APY-047	0	-	5751	Dylan-h2	claude-code
-1797210751	hook-status	-	0	-	267	Dylan-h2	claude-code
-1797210754	hook-heartbeat	APY-048	0	-	3062	Dylan-h2	claude-code
-1797210754	hook-inbox	-	0	-	1143	Dylan-h2	claude-code
-1797210757	hook-heartbeat	APY-050	0	-	3128	Dylan-h2	claude-code
-1797210760	hook-away	-	0	-	6320	Dylan-h2	claude-code
-1797210856	pace	-	0	-	33	-	cursor
-1797210857	board	-	0	-	1187	-	cursor
-1797211772	board	-	0	-	1105	-	cursor
-1797211773	digest	-	0	-	1284	-	cursor
-1797211861	pace	-	0	-	30	-	cursor
-1797211862	board	-	0	-	1205	-	cursor
 1797211862	tokens	-	0	-	346	-	cursor
 1797211864	inbox	-	0	-	1141	Dylan-h2	cursor
 1797211984	pace	-	0	-	31	-	cursor
@@ -5030,3 +5018,15 @@
 1797259716	pace	-	0	-	35	Dylan-cx	codex
 1797259717	inbox	-	0	-	1142	Dylan-h1	cursor
 1797259717	next	-	0	-	302	Dylan-cx	codex
+1797259719	hook-next	-	0	-	225	Dylan-cx	codex
+1797259721	hook-inbox	-	0	-	1071	Dylan-cx	codex
+1797259726	next	-	0	-	264	Dylan-cx	codex
+1797259727	hook-inbox	-	0	-	1154	Dylan-cx	codex
+1797259727	hook-pr-sync	APY-053	0	-	1719	Dylan-cx	codex
+1797259729	hook-status	-	0	-	1432	Dylan-cx	codex
+1797259790	hook-inbox	-	0	-	1158	Dylan-cx	codex
+1797259802	merge	APY-053	0	-	70183	Dylan-cx	codex
+1797259808	checkpoint	APY-053	3	conflict	1152	Dylan-cx	codex
+1797259809	hook-inbox	-	0	-	1089	Dylan-cx	codex
+1797259825	checkpoint	-	0	-	3021	Dylan-cx	codex
+1797259830	hook-inbox	-	0	-	1086	Dylan-cx	codex
