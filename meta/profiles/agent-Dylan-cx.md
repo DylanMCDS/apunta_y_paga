@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: Dylan-cx-1797201335
-Checkpoint: 1797247801
+Checkpoint: 1797248871
 
 ## Live summary
-- Done: Recorded APY-075 reject at 939f13a in the kit
-- Decision: One review unit this session
-- Why: Charge authorization has no PIN enforcement, owner-app 401 coverage is incomplete, and staff admin trusts stale roles
-- Failing: Affected smoke reported PRODUCT_UNVERIFIED; all prescribed checks passed
-- Commands: APY-075 Verify: 5 pytest, 4 Vitest, build, design-lint; bash .uak/bin/smoke --affected exit 0
-- Next: Fresh session starts with uak next
+- Done: Acknowledged inbox through #1040 and attempted the approved APY-046 merge
+- Decision: Leave PR #51 in the human merge queue
+- Why: The kit returned the merge to human review after the train was interrupted
+- Failing: Merge exited 143: Terminated. APY-046 remains in REVIEW: Process interrupted; needs revalidation
+- Commands: uak next; uak inbox --ack; uak merge APY-046; uak status --task APY-046
+- Next: On the next supervised launch, follow uak next; APY-046 requires human revalidation
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -29,3 +29,4 @@ Checkpoint: 1797247801
 - 1797246692 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Review unit complete. Start the next session from uak next.
 - 1797247150 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Fresh session starts with uak next. Re-review only an eligible new SHA when assigned.
 - 1797247801 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Fresh session starts with uak next
+- 1797248871 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: On the next supervised launch, follow uak next; APY-046 requires human revalidation
