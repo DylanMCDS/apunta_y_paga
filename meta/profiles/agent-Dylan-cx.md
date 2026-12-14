@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: Dylan-cx-1797201335
-Checkpoint: 1797246692
+Checkpoint: 1797247150
 
 ## Live summary
-- Done: Reviewed APY-049 at 8482b10
-- Decision: Rejected in UAK
-- Why: WhatsApp admission omits approval and QR session selection is outside the lock
-- Failing: -
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_participantes.py: 9 passed
-- Next: Review unit complete. Start the next session from uak next.
+- Done: APY-049 review recorded on 33f8078; Verify 10 passed and affected smoke passed.
+- Decision: Reject APY-049 on the remaining WhatsApp admission finding.
+- Why: QR lookup and admission share a lock; WhatsApp bypasses approval and skips the pending event.
+- Failing: app/services/whatsapp/port.py:105 remains open; Paths request #1027 is with the human.
+- Commands: uak review APY-049; bash .uak/bin/q uv run pytest -q app/tests/test_participantes.py; bash .uak/bin/smoke --affected; uak inbox --ack
+- Next: Fresh session starts with uak next. Re-review only an eligible new SHA when assigned.
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -27,3 +27,4 @@ Checkpoint: 1797246692
 - 1797236823 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Merge unit complete
 - 1797239100 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Author addresses the recorded verdict
 - 1797246692 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Review unit complete. Start the next session from uak next.
+- 1797247150 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Fresh session starts with uak next. Re-review only an eligible new SHA when assigned.
