@@ -1,12 +1,12 @@
 # worklog/WL-1797219230-Dylan-cc5-APY-058-hack.a2VQZV.md · APY-058
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_pey_llaves.py -> OK exit=0 6 passed at cffbe807 · red at 4f7e6e1: E   assert 401 == 200
-- Decision: cobros.py wiring still needs Paths amend
-- Why: git -C commit denied headless
-- Failing: none
+- Done: fixed audit actor to personal_id, merged main, handed in cffbe807
+- Decision: cobros.py live wiring left to follow-up (Dylan #869)
+- Why: outside Paths
+- Failing: test_cobros 6 failures not from this diff (env PEY_API_KEY)
 - Commands: q uv run pytest -q app/tests/test_pey_llaves.py: 6 passed
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/52; run .uak/bin/smoke
+- Next: await review
 
 ## History
 - 1797219230 | CLAIMED | Dylan-cc5 | claim; next: write the tests, `uak red APY-058`, then `llaves.py`.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -26,3 +26,4 @@
 - 1797229442 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797243842 | Harness: claude-code | Model: claude-default
 - 1797229891 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797244291 | Harness: claude-code | Model: claude-default
 - 1797229965 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/52; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_pey_llaves.py -> OK exit=0 6 passed at cffbe807 · red at 4f7e6e1: E   assert 401 == 200; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797229975 | REVIEW | Dylan-cc5 | checkpoint; next: await review | Harness: claude-code | Model: claude-default
