@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797280584
+Updated: 1797280640
 AVAILABLE: (55; last 12) ... APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-129 APY-130 APY-020 APY-083 APY-126 
 CLAIMED: APY-073 APY-078 APY-125 
 BLOCKED: -
@@ -15,7 +15,7 @@ APY-054 | REVIEW | Dylan-cc | until 1797294946
 APY-055 | REVIEW | Dylan-cc5 | until 1797294604
 APY-057 | REVIEW | Dylan-h2 | until 1797294785
 APY-064 | REVIEW | Dylan-h2 | until 1797294840
-APY-073 | CLAIMED | fer-2 | until 1797283187
+APY-073 | CLAIMED | fer-2 | until 1797283340
 APY-076 | REVIEW | Dylan-h1 | until 1797294984
 APY-078 | CLAIMED | fer-1 | until 1797283206
 APY-084 | REVIEW | Dylan-cc5 | until 1797294893
@@ -24,11 +24,11 @@ APY-125 | CLAIMED | Dylan-cc5 | until 1797282897
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797280259 | plan | Dylan/Dylan | tasks added: APY-130 | Why: backlog without PR (Plan-Channel: claims)
 - 1797280361 | APY-044 | Human approval #1345 limits APY-044 to one-day API-key hosting and moves 2–365 days to APY-130. | Why: The amended acceptance names the API-key TTL regre
 - 1797280437 | APY-064 | tables defined in service module (db.py not in Paths); uniform prior; Mexico City tz | Why: Paths limit
 - 1797280471 | APY-044 | Dylan approved one-day API-key hosting in #1345; APY-130 owns 2–365 days. Moved HostedAnchorTests.cs into the xUnit project Tests directory so UAK recogn
 - 1797280493 | APY-084 | limit side 6000px, 16M px at scale 2 | Why: reject 5 security finding service.py:192
+- 1797280640 | APY-073 | 'la cuenta' in cuenta handler delegates to pagar; no buttons (handlers return str) | Why: dispatch matches single tokens only
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
