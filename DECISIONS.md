@@ -207,3 +207,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797219153 | APY-122 | follow-up of APY-056 by Dylan: Fix red smoke on main: rename unused 'fake' to '_fake' in app/tests/test_mi_parte.py:75-138 (ruff RUF059/F841 x6) | Why: same Paths, no scope change
 - 1797219322 | APY-061 | staff_id dependency is the identity seam, no auth wiring (human #784) | Why: reject #764 minus auth
 - 1797219404 | APY-058 | llaves.get_pey added; cobros.py wiring not done | Why: cobros.py outside Paths
+- 1797219670 | APY-038 | blocked on staff identity (APY-047) | Why: reject #794 needs identity outside Paths
