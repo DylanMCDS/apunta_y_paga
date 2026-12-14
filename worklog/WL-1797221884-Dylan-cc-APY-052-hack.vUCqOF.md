@@ -6,7 +6,7 @@
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
 - Commands: `uv run pytest -q app/tests/test_alertas.py`
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/54; run .uak/bin/smoke
+- Next: Integrated in main: e7182be2c86abb7a74dab9dbfd1eb2b1084fc557 (recorded by Dylan)
 
 ## History
 - 1797221884 | CLAIMED | Dylan-cc | claim; next: write the tests with a frozen clock, `uak red APY-052`, then the service; read `app/routers/ws.py` for the presence hook.; lessons shown #8,#2,#1 | Harness: claude-code | Model: claude-default
@@ -35,3 +35,4 @@
 - 1797251015 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/54; evidence: f8051ec8: pytest app/tests -k alert passed; ruff clean · red at 4f7e6e1: E   assert 404 == 201 · red at 4f7e6e1: E   assert 404 == 201; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797251051 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/54; evidence: 7482c8e3: merged origin/main; pytest app/tests/test_alertas.py 8 passed; ruff clean · red at 4f7e6e1: E   assert 404 == 201 · red at 4f7e6e1: E   assert 404 == 201 · red at 4f7e6e1: E   assert 404 == 201 · red at 4f7e6e1: E   assert 404 == 201; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797251347 | REVIEW | Dylan-cx2 | review; approve; SHA 7482c8e3c1aececa5d66f38f9733736fce8945b4; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797253473 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/54; merged e7182be2c86abb7a74dab9dbfd1eb2b1084fc557; proof ancestry | Harness: codex | Model: gpt-6.2-sol
