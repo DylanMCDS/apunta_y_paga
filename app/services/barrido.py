@@ -57,11 +57,18 @@ def barrer(session: Session, pey: PeyPort, now: datetime | None = None) -> dict:
             continue
         out["revisados"] += 1
         pey_estado = charge.estado.value
-        if pey_estado == cobro.estado:
+        # a link settled locally by a late push payment can still be really paid: pey says PAGADO too
+        late_link = (
+            cobro.metodo == "link"
+            and cobro.estado == "PAGADO"
+            and cobro.reemplaza_a_cobro_id is not None
+            and charge.estado == CobroEstado.PAGADO
+        )
+        if pey_estado == cobro.estado and not late_link:
             continue
         diff = {"cobro_id": cobro.id, "local": cobro.estado, "pey": pey_estado}
         events = None
-        if cobro.estado == "ENVIADO" or (
+        if cobro.estado == "ENVIADO" or late_link or (
             charge.estado == CobroEstado.PAGADO and cobro.estado in ("EXPIRADO", "ERROR", "RECHAZADO", "CANCELADO")
         ):  # a replaced push that pey says was paid still settles its share through the ladder
             sesion = session.get(db.SesionT, cobro.sesion_id)
@@ -99,6 +106,8 @@ def barrer(session: Session, pey: PeyPort, now: datetime | None = None) -> dict:
         if events:
             ledger.publish_all(events)
         if cobro.estado == "ENVIADO" and charge.estado == CobroEstado.ENVIADO:
+            continue
+        if late_link and not events:  # nothing new to record
             continue
         out["discrepancias"].append(diff)
     return out

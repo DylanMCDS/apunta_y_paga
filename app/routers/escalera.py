@@ -13,7 +13,7 @@ from app.routers.cobros import get_pey, get_session
 from app.schemas import Cobro
 from app.services import escalera as service
 from app.services import mesa, staff_auth
-from app.services.pey.client import PeyClient
+from app.services.pey import llaves
 from app.services.pey.fake import FakePey
 from app.services.whatsapp import get_whatsapp
 
@@ -22,12 +22,11 @@ PERIOD_SECONDS = 30  # how often the timer looks for pushes past ESCALERA_TIMER_
 
 
 def _run_once() -> None:
-    settings = get_settings()
-    if not settings.pey_api_key:
-        return
-    pey = PeyClient(settings.pey_api_key, settings.pey_base_url)
     with Session(db.get_engine()) as session:
-        service.escalate_due(session, pey, get_whatsapp())
+        # per business key first, the global PEY_API_KEY as fallback (None: nothing to ask pey)
+        service.escalate_due(
+            session, whatsapp=get_whatsapp(), pey_for=lambda negocio_id: llaves.get_pey(session, negocio_id)
+        )
 
 
 @asynccontextmanager
@@ -63,8 +62,17 @@ def escalate_to_link(
     participante_id: int,
     session: Annotated[Session, Depends(get_session)],
     pey: Annotated[object, Depends(get_pey)],
+    apy_cliente: Annotated[str | None, Cookie()] = None,
+    apy_staff: Annotated[str | None, Cookie()] = None,
 ) -> LinkResponse:
     """The push expired or was refused: the same share becomes a hosted link."""
+    if get_settings().staff_auth:
+        sesion = session.get(db.SesionT, sesion_id)
+        participante = session.get(db.ParticipanteT, participante_id)
+        if sesion is None or participante is None or participante.sesion_id != sesion_id:
+            raise HTTPException(status_code=404, detail="no hay cobro para esta persona")
+        if not _may_see_share(session, sesion, participante, apy_cliente, apy_staff):
+            raise HTTPException(status_code=403, detail="este cobro no es tuyo")
     try:
         out = service.escalate(session, sesion_id, participante_id, pey, get_whatsapp())
     except service.EscaleraRefused as e:
@@ -79,18 +87,30 @@ def escalate_to_link(
     )
 
 
-def _may_see_link(
-    session: Session, cobro: db.CobroT, apy_cliente: str | None, apy_staff: str | None
+def _may_see_share(
+    session: Session,
+    sesion: db.SesionT,
+    participante: db.ParticipanteT,
+    apy_cliente: str | None,
+    apy_staff: str | None,
 ) -> bool:
-    """Staff of the cobro's business, or the customer who owns the share."""
+    """Staff of the session's business, or the customer who owns the share."""
     principal = staff_auth.read_session(apy_staff)
     if principal is not None:
-        sesion = session.get(db.SesionT, cobro.sesion_id)
         lugar = session.get(db.LugarT, sesion.lugar_id)
         return lugar.negocio_id == principal.negocio_id
     cliente_id = mesa.read_cookie(apy_cliente)
+    return cliente_id is not None and participante.cliente_id == cliente_id
+
+
+def _may_see_link(
+    session: Session, cobro: db.CobroT, apy_cliente: str | None, apy_staff: str | None
+) -> bool:
+    sesion = session.get(db.SesionT, cobro.sesion_id)
     participante = session.get(db.ParticipanteT, cobro.participante_id)
-    return cliente_id is not None and participante is not None and participante.cliente_id == cliente_id
+    if sesion is None or participante is None:
+        return False
+    return _may_see_share(session, sesion, participante, apy_cliente, apy_staff)
 
 
 @router.get("/cobros/{cobro_id}/link")

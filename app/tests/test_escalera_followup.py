@@ -127,3 +127,117 @@ def test_get_link_requires_authorization(env, monkeypatch):  # noqa: F811
     assert c.get(url, cookies={staff_auth.COOKIE: staff}).status_code == 200
     other = staff_auth.sign_session(staff_auth.Principal(2, 2, "operador"), now=time.time())
     assert c.get(url, cookies={staff_auth.COOKIE: other}).status_code in (403, 404)
+
+
+def test_timer_ignores_local_age_without_provider_confirmation(env):  # noqa: F811
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 60)  # old, but pey still says ENVIADO
+    with Session(engine) as s:
+        assert escalera.escalate_due(s, pey, FakeWhatsApp()) == []
+    assert [c.metodo for c in cobros_of(engine, 1)] == ["codi_push"]
+    pey.forced = CobroEstado.CANCELADO  # a confirmed cancellation does escalate
+    with Session(engine) as s:
+        assert {e.cobro.participante_id for e in escalera.escalate_due(s, pey, FakeWhatsApp())} == {1, 2}
+    assert cobros_of(engine, 1)[0].estado == "CANCELADO"
+
+
+def test_timer_recovers_push_the_sweep_marked_expired(env):  # noqa: F811
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.timer_seconds() + 10)
+    pey.forced = CobroEstado.EXPIRADO
+    with Session(engine) as s:
+        barrido.barrer(s, pey)  # the sweep marks every push EXPIRADO before the timer runs
+    assert {c.estado for c in cobros_of(engine, 1)} == {"EXPIRADO"}
+    with Session(engine) as s:
+        done = {e.cobro.participante_id for e in escalera.escalate_due(s, pey, FakeWhatsApp())}
+    assert done == {1, 2}
+    old, new = cobros_of(engine, 1)
+    assert old.estado == "EXPIRADO" and new.metodo == "link" and new.estado == "ENVIADO"
+    with Session(engine) as s:  # no second link on the next pass
+        assert escalera.escalate_due(s, pey, FakeWhatsApp()) == []
+
+
+def test_live_timer_uses_business_key_without_global_key(env, monkeypatch):  # noqa: F811
+    from app.routers import escalera as router
+
+    engine, pey = env
+    monkeypatch.setenv("PEY_API_KEY", "")
+    get_settings.cache_clear()
+    monkeypatch.setattr(router.db, "get_engine", lambda: engine)
+    monkeypatch.setattr(router.llaves, "get_pey", lambda session, negocio_id: pey)
+    monkeypatch.setattr(router, "get_whatsapp", lambda: FakeWhatsApp())
+    send_pushes(engine, pey, age_s=200)
+    pey.forced = CobroEstado.EXPIRADO
+    router._run_once()
+    assert [c.metodo for c in cobros_of(engine, 1)] == ["codi_push", "link"]
+
+
+def test_orphan_link_payment_is_recorded_as_sobrepago(env):  # noqa: F811
+    import pytest
+
+    from app.services.pey.webhook import Payment
+
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    push = cobros_of(engine, 1)[0]
+
+    class PaidMidway(StatusPey):
+        def create_charge(self, req):
+            with Session(engine) as other:
+                assert escalera.apply_payment(other, 1, Payment(push.pey_referencia, push.monto))
+                other.commit()
+            return super().create_charge(req)
+
+    pey2 = PaidMidway()
+    pey2.charges, pey2.forced = pey.charges, pey.forced
+    with Session(engine) as s, pytest.raises(escalera.EscaleraRefused):
+        escalera.escalate(s, 1, 1, pey2, FakeWhatsApp())
+    with Session(engine) as s:
+        tipo = next(m for m in s.exec(select(db.MovimientoT)) if m.tipo.startswith("link_huerfano:"))
+    ref = tipo.tipo.split(":", 1)[1]
+    assert tipo.actor.startswith("https://")  # the orphan's URL is kept with its reference
+    for _ in range(2):  # delivered twice: one record
+        with Session(engine) as s:
+            escalera.apply_payment(s, 1, Payment(ref, push.monto))
+            s.commit()
+    with Session(engine) as s:
+        movs = s.exec(select(db.MovimientoT).where(db.MovimientoT.tipo == "sobrepago")).all()
+    assert len(movs) == 1
+
+
+def test_sweep_records_real_link_payment_after_late_push_settlement(env):  # noqa: F811
+    engine, pey = env
+    _old, new = _escalated(engine, pey)
+    pey.forced = CobroEstado.PAGADO  # the replaced push was paid: the link settles locally
+    with Session(engine) as s:
+        barrido.barrer(s, pey)
+    pey.charges[new.idempotency_key] = pey.charges[new.idempotency_key].model_copy(
+        update={"estado": CobroEstado.PAGADO}
+    )  # now the customer also paid the link itself
+    for _ in range(3):
+        with Session(engine) as s:
+            barrido.barrer(s, pey)
+    with Session(engine) as s:
+        movs = s.exec(select(db.MovimientoT).where(db.MovimientoT.tipo == "sobrepago")).all()
+    assert len(movs) == 1 and movs[0].cobro_id == new.id
+
+
+def test_post_link_requires_ownership_when_staff_auth_on(env, monkeypatch):  # noqa: F811
+    from app.routers import escalera as router
+
+    monkeypatch.setenv("STAFF_AUTH", "1")
+    monkeypatch.setenv("SESSION_SECRET", "test-session-secret")
+    monkeypatch.setattr(router, "get_whatsapp", lambda: FakeWhatsApp())  # never the real Cloud API
+    get_settings.cache_clear()
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    url = "/sesiones/1/cobros/1/link"
+    c = TestClient(app)
+    assert c.post(url).status_code in (401, 403)  # anonymous
+    assert c.post(url, cookies={mesa.COOKIE: mesa.sign_cookie(2)}).status_code in (401, 403)  # customer
+    other = staff_auth.sign_session(staff_auth.Principal(2, 2, "operador"), now=time.time())
+    assert c.post(url, cookies={staff_auth.COOKIE: other}).status_code == 403  # staff of another business
+    assert len(cobros_of(engine, 1)) == 1
+    staff = staff_auth.sign_session(staff_auth.Principal(1, 1, "operador"), now=time.time())
+    r = c.post(url, cookies={staff_auth.COOKIE: staff})
+    assert r.status_code == 200 and r.json()["link_url"]

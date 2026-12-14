@@ -43,26 +43,38 @@ def timer_seconds() -> int:
     return max(TIMER_MIN_S, min(TIMER_MAX_S, wanted))
 
 
-def escalate_due(session: Session, pey, whatsapp=None) -> list[Escalated]:
-    """Escalate every push still pending after the timer, without a manual POST.
+def escalate_due(session: Session, pey=None, whatsapp=None, pey_for=None) -> list[Escalated]:
+    """Escalate every push pending past the timer (or already marked dead by the sweep).
 
-    escalate() itself decides: the link is issued only after provider expiry, a refusal by the
-    bank, or the push's own validity; otherwise the push is kept and the next pass looks again."""
+    The timer only acts on a provider-confirmed terminal status (expired, refused, error or
+    cancelled): local age alone never issues a link. `pey_for(negocio_id)` resolves the client of
+    each business (its own key, else the global one); `pey` is the single client for tests."""
     cutoff = datetime.now(UTC) - timedelta(seconds=timer_seconds())
-    pending = session.exec(
+    pushes = session.exec(
         select(db.CobroT).where(
-            db.CobroT.metodo == Metodo.codi_push.value, db.CobroT.estado == "ENVIADO"
+            db.CobroT.metodo == Metodo.codi_push.value,
+            db.CobroT.estado.in_(("ENVIADO",) + _DEAD),
         )
     ).all()
     shares = {
         (c.sesion_id, c.participante_id)
-        for c in pending
+        for c in pushes
         if c.enviado_en is not None and _aware(c.enviado_en) <= cutoff
     }
+    linked = {
+        (c.sesion_id, c.participante_id)
+        for c in session.exec(select(db.CobroT).where(db.CobroT.metodo == Metodo.link.value))
+    }  # a share that already has a link is not looked at again
     done: list[Escalated] = []
-    for sesion_id, participante_id in sorted(shares):
+    for sesion_id, participante_id in sorted(shares - linked):
+        client = pey
+        if pey_for is not None:
+            sesion = session.get(db.SesionT, sesion_id)
+            client = pey_for(session.get(db.LugarT, sesion.lugar_id).negocio_id)
+        if client is None:
+            continue  # no key for this business: nothing can be asked of pey
         try:
-            done.append(escalate(session, sesion_id, participante_id, pey, whatsapp))
+            done.append(escalate(session, sesion_id, participante_id, client, whatsapp, confirmed_only=True))
         except EscaleraRefused:
             session.rollback()  # still payable, unconfirmed or already paid: look again next pass
     return done
@@ -76,6 +88,7 @@ def link_url(cobro: db.CobroT) -> str | None:
     return cobro.link_url
 
 
+_ORPHAN = "link_huerfano:"  # + link reference: a link created while its push was being paid
 _LATE = "pago_tardio_push"  # marker: a replaced push was paid and settled its link cobro
 
 
@@ -101,11 +114,15 @@ def escalate(
     pey,
     whatsapp=None,
     expira_seg: int = EXPIRA_SEG,
+    confirmed_only: bool = False,
 ) -> Escalated:
     """Replace the participant's push with a link cobro once the push can no longer be paid.
 
     Idempotent: a live link cobro is returned as is, so one share never has two payable
-    instruments and the customer is not messaged twice."""
+    instruments and the customer is not messaged twice.
+
+    confirmed_only (the timer): act only on a terminal status reported by pey, never on age, and
+    also recover a push the sweep already marked dead when no link was ever created."""
     cobros = session.exec(
         select(db.CobroT)
         .where(db.CobroT.sesion_id == sesion_id, db.CobroT.participante_id == participante_id)
@@ -122,6 +139,10 @@ def escalate(
         if c.metodo == Metodo.link.value:
             return Escalated(c, link_url(c), False)
     push = next((c for c in live if c.metodo == Metodo.codi_push.value), None)
+    if push is None and confirmed_only and not any(c.metodo == Metodo.link.value for c in cobros):
+        push = next(
+            (c for c in reversed(cobros) if c.metodo == Metodo.codi_push.value and c.estado in _DEAD), None
+        )
     if push is None:
         raise EscaleraRefused(409, "solo un cobro CoDi push se escala a link")
 
@@ -131,7 +152,12 @@ def escalate(
         raise EscaleraRefused(409, "no se pudo confirmar el estado del push")
     if estado == CobroEstado.PAGADO:
         raise EscaleraRefused(409, "el cobro push ya se pagó")
-    if estado in (CobroEstado.RECHAZADO, CobroEstado.ERROR):
+    terminal = (CobroEstado.RECHAZADO, CobroEstado.ERROR, CobroEstado.EXPIRADO, CobroEstado.CANCELADO)
+    if confirmed_only and estado not in terminal:
+        raise EscaleraRefused(409, "pey no confirma que el push haya terminado")
+    if estado == CobroEstado.CANCELADO:
+        nuevo = "CANCELADO"
+    elif estado in (CobroEstado.RECHAZADO, CobroEstado.ERROR):
         nuevo = "ERROR"  # not enrolled in CoDi: no reason to wait
     else:
         age = (datetime.now(UTC) - _aware(push.enviado_en or datetime.now(UTC))).total_seconds()
@@ -142,11 +168,12 @@ def escalate(
     # Claim the push before pey is called, with the same marker as the QR reissue: only one
     # request (link or QR) creates a replacement instrument for this share.
     push_ref = push.pey_referencia
+    was = push.estado  # ENVIADO, or a dead state the sweep set (timer recovery)
     claimed = session.exec(
         update(db.CobroT)
         .where(
             db.CobroT.id == push.id,
-            db.CobroT.estado == "ENVIADO",
+            db.CobroT.estado == was,
             db.CobroT.pey_referencia == push_ref,
         )
         .values(pey_referencia=f"{REISSUING}{push_ref}")
@@ -176,17 +203,21 @@ def escalate(
         update(db.CobroT)
         .where(
             db.CobroT.id == push.id,
-            db.CobroT.estado == "ENVIADO",
+            db.CobroT.estado == was,
             db.CobroT.pey_referencia == f"{REISSUING}{push_ref}",
         )
-        .values(estado=transition_cobro("ENVIADO", nuevo), pey_referencia=push_ref)
+        .values(estado=transition_cobro("ENVIADO", nuevo) if was == "ENVIADO" else was, pey_referencia=push_ref)
     )  # push_ref again: a late payment on the old push still finds its row
     if retired.rowcount != 1:
         session.rollback()
-        # pey has no cancel route: keep the orphan link's reference so it stays recoverable.
+        # pey has no cancel route: keep the live link's reference and URL on the push's ledger so a
+        # later payment on it is found by apply_payment and recorded as sobrepago, never lost.
         session.add(
             db.MovimientoT(
-                cobro_id=push.id, tipo=f"link_huerfano:{charge.reference}", monto=push.monto, actor="pey"
+                cobro_id=push.id,
+                tipo=f"{_ORPHAN}{charge.reference}",
+                monto=push.monto,
+                actor=charge.link_url or "pey",
             )
         )
         session.commit()
@@ -246,6 +277,13 @@ def apply_payment(session: Session, negocio_id: int, payment: Payment) -> list[t
     cobro = session.exec(
         select(db.CobroT).where(db.CobroT.pey_referencia.in_([ref, f"{REISSUING}{ref}"]))
     ).first()
+    orphan = False
+    if cobro is None:  # the reference of a link orphaned while its push settled
+        mov = session.exec(
+            select(db.MovimientoT).where(db.MovimientoT.tipo == f"{_ORPHAN}{ref}")
+        ).first()
+        cobro = session.get(db.CobroT, mov.cobro_id) if mov is not None else None
+        orphan = cobro is not None
     if cobro is None:
         return None
     sesion = session.get(db.SesionT, cobro.sesion_id)
@@ -254,7 +292,9 @@ def apply_payment(session: Session, negocio_id: int, payment: Payment) -> list[t
         return None
     if payment.amount_cents not in (cobro.monto, cobro.monto + cobro.propina):
         return None
-    if cobro.pey_referencia != ref:  # paid while a replacement was being created
+    if orphan:
+        pass  # straight to the sobrepago record below
+    elif cobro.pey_referencia != ref:  # paid while a replacement was being created
         if cobro.estado != "ENVIADO":
             return None
         session.exec(
@@ -264,7 +304,7 @@ def apply_payment(session: Session, negocio_id: int, payment: Payment) -> list[t
         )  # the push wins: escalate() sees its claim gone and drops the replacement
         session.flush()
         session.refresh(cobro)
-    if cobro.estado == "ENVIADO":
+    if cobro.estado == "ENVIADO" and not orphan:
         return ledger.apply_payment(session, negocio_id, payment)
     siblings = session.exec(
         select(db.CobroT).where(
@@ -272,7 +312,9 @@ def apply_payment(session: Session, negocio_id: int, payment: Payment) -> list[t
             db.CobroT.participante_id == cobro.participante_id,
         )
     ).all()
-    if cobro.estado == "PAGADO":
+    if orphan:
+        pass
+    elif cobro.estado == "PAGADO":
         # The same instrument delivered again is a replay; only a link whose share an older
         # push already settled can really be paid a second time.
         if cobro.reemplaza_a_cobro_id is None or not _has(session, cobro.reemplaza_a_cobro_id, _LATE):
