@@ -140,7 +140,7 @@ def clear_failures(keys: list[str]) -> None:
 
 _STAFF_PATH = re.compile(
     r"^/(negocio(/|$)|internal/|ws/negocio$|menu/|productos/|pedidos(/|$)|reportes/"
-    r"|sesiones/\d+/(cargos|cobrar)$|sesiones/\d+/cobros/|cobros/\d+/(marcar-pagado|devolver)$)"
+    r"|sesiones/\d+/(cargos|cobrar)$|sesiones/\d+/cobros/|cobros/\d+/(marcar-pagado|devolver)$|cargos/\d+/cancelar$)"
 )
 _ALWAYS_MANAGER = re.compile(r"^/(cobros/\d+/devolver$|negocio/personal)")
 _WRITE_MANAGER = re.compile(r"^/(menu|productos)/")

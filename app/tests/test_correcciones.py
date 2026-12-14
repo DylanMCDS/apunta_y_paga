@@ -145,3 +145,17 @@ def test_cancel_allowed_after_cuenta_pedida(ctx):
         f"/cargos/{ids['pastor']}/cancelar", json={"cantidad": 1, "motivo": "antes de cobrar"}
     )
     assert r.status_code == 200
+
+
+def test_cancelled_cargo_excluded_from_billing_total(ctx):
+    client, engine, ids = ctx
+    from app.services import cuenta
+
+    r = client.post(f"/cargos/{ids['pastor']}/cancelar", json={"cantidad": 3, "motivo": "error"})
+    assert r.status_code == 200
+    with Session(engine) as session:
+        assert cuenta.previa(session, ids["sesion"], 0)["total"] == 500
+
+
+def test_cancel_path_is_staff_gated():
+    assert staff_auth.is_staff_path("/api/cargos/7/cancelar")

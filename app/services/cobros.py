@@ -91,7 +91,7 @@ def charge_session(
             )
         )
     )
-    cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id)))
+    cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id, db.CargoT.cancelado_en == None)))  # noqa: E711
     shares = split_shares(
         cargos,
         sesion.propina_pct,
