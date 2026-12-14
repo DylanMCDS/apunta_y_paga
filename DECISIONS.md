@@ -291,3 +291,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797269800 | APY-038 | no staff identity wiring in APY-038 | Why: human #1225
 - 1797270865 | plan --amend | Dylan/Dylan | amended: APY-054 Paths: app/services/escalera.py, app/routers/escalera.py, app/services/pey/client.py#PeyClient, app/tests/test_escalera.py → app/services/escalera.py, app/routers/escalera.py, app/services/pey/client.py#PeyClient, app/services/pey/client.py#new:_DECLINED, app/tests/test_escalera.py; | Why: scope or criteria fixed before review
 - 1797272002 | APY-057 | wait for Paths amend adding app/routers/cargos_lectura.py | Why: uak extend refuses new files
+- 1797272104 | APY-044 | Hand off before beginning implementation because pace is critical | Why: No acceptance criterion was in progress when the claim was created
