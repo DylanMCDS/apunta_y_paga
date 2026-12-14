@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797280250
+Updated: 1797280255
 AVAILABLE: (57; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-129 APY-020 APY-083 APY-126 
 CLAIMED: APY-044 APY-125 
 BLOCKED: -
@@ -21,11 +21,11 @@ APY-125 | CLAIMED | Dylan-cc5 | until 1797282897
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797278231 | APY-044 | Use editor build wrapper and key-free platform settings. | Why: The pinned SDK reads singleton fields and generates a preloaded iOS asset and Android manif
 - 1797278457 | APY-044 | Use two Unity editor menu commands and API-key authorization for the one-day build. Document Android keyless and iOS short-lived token authorization for 2â
 - 1797279301 | APY-125 | keep claim until APY-084 INTEGRATED | Why: uak done refuses while APY-084 is REVIEW
 - 1797280011 | APY-044 | Opened an unauthorized scope decision proposing one-day API-key acceptance and a split 2â€“365-day keyless/token follow-up. Current acceptance remains in f
 - 1797280020 | APY-076 | state from ws events only (no list endpoint exists) | Why: Paths limited to web participantes; backend has no GET participants/own estado
+- 1797280255 | plan --amend | Dylan/Dylan | amended: APY-044 | Why: scope or criteria fixed before review
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

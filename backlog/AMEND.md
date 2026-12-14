@@ -356,3 +356,20 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Paths:** web/src/features/asignacion/, app/routers/cargos_lectura.py
 - **Depends on:** APY-037, APY-038
 - **Verify:** `npm --prefix web test -- src/features/asignacion && npm --prefix web run build && bash .uak/bin/design-lint`
+## APY-044 · Nivel 3 AR app scaffold (Unity AR Foundation) and "Mapear local" anchor hosting
+
+- **Type:** feature
+- **Priority:** P2
+- **Rubric / Spec:** C5 · Wave 1 · idea §7.3 option A (Unity + AR Foundation + ARCore Extensions, Cloud Anchors), §12.1; IDEA.md §4 P2 stretch. Amended by human Dylan per #1337: Google caps API-key Cloud Anchor hosting at 1 day; 2–365-day hosting split into APY-130
+- **Suggested agent:** Dylan-cx
+- **Estimate:** 3 h
+- **Depends on:** APY-011
+- **Uses contract:** APY-069
+- **Paths:** mobile/ar/
+- **Reads:** app/schemas/__init__.py
+- **Freeze-Allowed:** no
+- **Acceptance:** mobile/ar/ is a Unity project (AR Foundation, ARCore Extensions, iOS + Android) with staff-only login against the backend (apy_staff from POST /auth/personal/login) and a "Mapear local" mode: tap a table → host a Cloud Anchor with the build-time ARCORE_API_KEY (TTL 1 day, the API-key maximum) → POST /negocio/anclas per the APY-069 contract. Pure logic (API client, anchor ↔ lugar mapping) lives in mobile/ar/Logic/ with xUnit tests in mobile/ar/Logic.Tests/ that run with the .NET SDK, no editor, using a fake HTTP handler. The ARCore API key comes only from the build-time env var ARCORE_API_KEY that Dylan sets; nothing committed. Device build and hosting a real anchor need Dylan (Unity Editor, ARCore key, a device).
+- **Tests:** anchor_client_posts_hosted_anchor, mapping_links_anchor_to_lugar, api_key_hosting_ttl_is_one_day
+- **Verify:** `dotnet test mobile/ar/Logic.Tests/Logic.Tests.csproj && test -s mobile/ar/ProjectSettings/ProjectVersion.txt`
+- **Next step:** update draft PR #72 to the amended acceptance, then done to a Claude reviewer (Dylan-cc or Dylan-cc5).
+
