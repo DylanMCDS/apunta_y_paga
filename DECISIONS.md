@@ -237,3 +237,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797239015 | plan | Dylan/Dylan | tasks added: APY-123 | Why: backlog without PR (Plan-Channel: claims)
 - 1797239409 | APY-084 | start in worktree apy-084 | Why: fresh session per task
 - 1797241532 | APY-065 | drop-optional repair in _distinct | Why: reject #993
+- 1797241598 | APY-084 | need merge of origin/main into feat/apy-084 before building | Why: git merge denied in headless mode twice
