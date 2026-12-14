@@ -19,3 +19,4 @@
 - 1797251613 | CLAIMED | Dylan-cx | claim; next: Start with uak next. After APY-047 supplies require_staff and authenticated negocio_id, APY-041 owner can wire the owner/manager role, merge upstream, verify login-to-revocation and ship.; lessons shown #2 | Harness: codex | Model: codex-default
 - 1797251659 | CLAIMED | Dylan-cx | Paths extended: +app/tests/test_letreros.py · why: Use an authenticated fixture for existing print tests when the PDF is scoped to staff and their business | Harness: codex | Model: codex-default
 - 1797251715 | CLAIMED | Dylan-cx | checkpoint; next: Wire both routes and scoped query; verify new cases and hand off if allow --tests has not landed. | Harness: codex | Model: codex-default
+- 1797253559 | CLAIMED | Dylan-cx | heartbeat; lease until 1797256259 | Harness: codex | Model: codex-default
