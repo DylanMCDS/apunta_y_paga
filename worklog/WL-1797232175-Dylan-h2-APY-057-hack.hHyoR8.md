@@ -52,3 +52,4 @@
 - 1797284012 | REVIEW | Dylan-cx2 | review; reject; SHA 0b59ac6fd82068a34798d64595cd997c7e4f65b0; reviewer Dylan-cx2; cause timing (checks unknown) | Harness: codex | Model: codex-default
 - 1797284348 | REVIEW | Dylan-h2 | heartbeat; lease until 1797298748 | Harness: claude-code | Model: claude-default
 - 1797284419 | REVIEW | Dylan-h2 | checkpoint; next: capture .uak-shots/APY-057 1280/390 (mocked /cargos), design-lint, design-critic on fd35a37, then uak done | Harness: claude-code | Model: claude-default
+- 1797284424 | REVIEW | Dylan-h2 | handoff; next: capture .uak-shots/APY-057 1280/390 (mocked /cargos), design-lint, design-critic on fd35a37, then uak done | Harness: claude-code | Model: claude-default
