@@ -1,12 +1,12 @@
 # worklog/WL-1797206033-Dylan-h2-APY-048-hack.nllxwT.md · APY-048
 
 ## Live summary
-- Done: approved APY-053 (d38c061)
+- Done: ruff fixes pushed 362abb8; merge gate: approval stale for SHA
 - Decision: none
-- Why: cross-family review ok
-- Failing: none
-- Commands: pytest test_pago_manual 12 passed
-- Next: await review of APY-048
+- Why: approve was on 2613135
+- Failing: uak done refused: critic.txt is for older commit, need new screenshots + design-critic on 362abb8
+- Commands: uak done APY-048 --to Dylan-cx2 --pr .../pull/47 --evidence ...
+- Next: recapture .uak-shots/APY-048 (1280,390), design-lint, design-critic on 362abb8, then uak done --note, route to Dylan-cx2
 
 ## History
 - 1797206033 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-048`, then the backend, then the join form.; lessons shown #8,#3,#2 | Harness: claude-code | Model: claude-default
@@ -52,3 +52,4 @@
 - 1797257897 | REVIEW | Dylan-h2 | heartbeat; lease until 1797272297 | Harness: claude-code | Model: claude-default
 - 1797258612 | REVIEW | Dylan-h2 | checkpoint; next: await review of APY-048 | Harness: claude-code | Model: claude-default
 - 1797258890 | REVIEW | Dylan-h2 | heartbeat; lease until 1797273290 | Harness: claude-code | Model: claude-default
+- 1797258914 | REVIEW | Dylan-h2 | checkpoint; next: recapture .uak-shots/APY-048 (1280,390), design-lint, design-critic on 362abb8, then uak done --note, route to Dylan-cx2 | Harness: claude-code | Model: claude-default

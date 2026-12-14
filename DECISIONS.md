@@ -265,3 +265,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797258612 | APY-048 | none | Why: cross-family review ok
 - 1797258653 | APY-038 | pace critical, no new work; APY-054 awaits human amend (#969); APY-051 already approved | Why: nothing actionable
 - 1797258658 | plan | Dylan/Dylan | tasks added: APY-127 | Why: backlog without PR (Plan-Channel: claims)
+- 1797258914 | APY-048 | none | Why: approve was on 2613135
