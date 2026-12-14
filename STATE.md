@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797282892
+Updated: 1797282900
 AVAILABLE: (52; last 12) ... APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-129 APY-130 APY-020 APY-083 APY-126 
 CLAIMED: APY-077 APY-079 APY-125 
 BLOCKED: -
@@ -15,13 +15,13 @@ APY-055 | REVIEW | Dylan-cc5 | until 1797294604
 APY-057 | REVIEW | Dylan-h2 | until 1797296705
 APY-064 | REVIEW | Dylan-h2 | until 1797296637
 APY-074 | REVIEW | fer-2 | until 1797295998
-APY-076 | REVIEW | Dylan-h1 | until 1797297275
+APY-076 | REVIEW | Dylan-h1 | until 1797297300
 APY-077 | CLAIMED | fer-1 | until 1797285425
 APY-078 | REVIEW | fer-1 | until 1797297136
 APY-079 | CLAIMED | fer-2 | until 1797285428
 APY-084 | REVIEW | Dylan-cc5 | until 1797297266
 APY-124 | REVIEW | Dylan-cc | until 1797297279
-APY-125 | CLAIMED | Dylan-cc5 | until 1797282897
+APY-125 | CLAIMED | Dylan-cc5 | until 1797282897 (EXPIRED: release --expired --read-summary TOKEN)
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
