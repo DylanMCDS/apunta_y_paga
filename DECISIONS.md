@@ -235,3 +235,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797236716 | APY-057 | release: blocked on APY-038 integrated + cargos GET | Why: done needs both; merge origin/main denied in headless
 - 1797236766 | APY-054 | ask human amend, do not hand in unchanged | Why: remaining findings need webhooks.py, barrido.py, db.py column, staff_auth outside Paths
 - 1797239015 | plan | Dylan/Dylan | tasks added: APY-123 | Why: backlog without PR (Plan-Channel: claims)
+- 1797239409 | APY-084 | start in worktree apy-084 | Why: fresh session per task
