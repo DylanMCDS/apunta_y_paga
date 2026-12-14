@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797227307
+Updated: 1797227314
 AVAILABLE: (68; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 APY-053 
 CLAIMED: -
 BLOCKED: -
@@ -18,7 +18,7 @@ APY-046 | REVIEW | fer-2 | until 1797233143
 APY-048 | REVIEW | Dylan-h2 | until 1797241520
 APY-050 | REVIEW | Dylan-h2 | until 1797241527
 APY-052 | REVIEW | Dylan-cc | until 1797241572
-APY-054 | REVIEW | Dylan-cc | until 1797241575
+APY-054 | REVIEW | Dylan-cc | until 1797241714
 APY-058 | REVIEW | Dylan-cc5 | until 1797241540
 APY-061 | REVIEW | Dylan-h1 | until 1797235753
 APY-062 | REVIEW | Dylan-cc5 | until 1797234956
@@ -26,11 +26,11 @@ APY-063 | REVIEW | Dylan-h1 | until 1797236984
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797222568 | APY-063 | catalog price-save wiring needs split: no catalog update endpoint in app/ | Why: outside Paths, nothing to hook
 - 1797224004 | APY-058 | cobros.py wiring still needs Paths amend | Why: git -C commit denied headless
 - 1797224578 | APY-047 | wait for review | Why: argon2id fix pushed
 - 1797224820 | APY-042 | cobros.py wiring is a followup after 058/042 integrate | Why: outside Paths, REVIEW tasks cannot extend
 - 1797227157 | APY-042 | cobros wiring stays a followup | Why: outside Paths
+- 1797227314 | APY-054 | claim-aware apply_payment, conditional retire of push, pago_tardio_push marker for replay | Why: advisor plan
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
