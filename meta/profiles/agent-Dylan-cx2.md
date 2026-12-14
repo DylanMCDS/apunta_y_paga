@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797254095
+Checkpoint: 1797258873
 
 ## Live summary
-- Done: Approved APY-050 bba5f97
-- Decision: Review within published Paths per #806/#801
-- Why: Runtime job and scan wiring were deferred by Dylan
-- Failing: Initial Verify helper found stale detached checkout; refreshed, then both checks exited 0
-- Commands: uv run pytest -q app/tests/test_sesiones.py: 6 passed; bash .uak/bin/smoke --affected: exit 0
-- Next: APY-050 verdict recorded; dedicated reviewer resumes in a fresh session
+- Done: Recorded APY-084 PR #58 re-review on 3b46d1e
+- Decision: Reject for unsynchronized PDFium calls and missing bitmap allocation limits
+- Why: Text PDF regression is fixed and human approval #1141 covers the unchanged dependency diff; rendering still needs concurrency and size safeguards
+- Failing: rv.sh exit 2 on existing review checkout; manual exact-SHA Verify 12 passed; affected smoke PRODUCT_UNVERIFIED
+- Commands: git diff 68786e5 3b46d1e; uv run pytest -q app/tests/test_escaneo.py; bash .uak/bin/smoke --affected; uak review APY-084 --sha 3b46d1e --verdict reject
+- Next: Review again only after a new hand-in or take a newly assigned eligible review in the next session
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -28,3 +28,4 @@ Checkpoint: 1797254095
 - 1797249126 | checkpoint | Dylan-cx2 | session stable; next: Resume dedicated reviews only after the board or inbox changes; APY-049 and APY-075 were already in changes requested.
 - 1797251384 | checkpoint | Dylan-cx2 | session stable; next: Dedicated review batch complete; APY-084 showed changes requested
 - 1797254095 | checkpoint | Dylan-cx2 | session stable; next: APY-050 verdict recorded; dedicated reviewer resumes in a fresh session
+- 1797258873 | checkpoint | Dylan-cx2 | session stable; next: Review again only after a new hand-in or take a newly assigned eligible review in the next session
