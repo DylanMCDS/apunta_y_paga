@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797247807
+Updated: 1797248741
 AVAILABLE: (65; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-020 APY-041 APY-053 APY-057 
 CLAIMED: APY-084 
 BLOCKED: -
@@ -22,11 +22,11 @@ APY-084 | CLAIMED | Dylan-cc5 | until 1797250377
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797244130 | APY-049 | patch mesa.join from participantes.py | Why: mesa.py outside Paths, task in REVIEW
 - 1797244157 | APY-038 | get_staff fail closed, wiring is follow-up | Why: Dylan #804/#1008
 - 1797246696 | APY-084 | base64 JSON upload (no python-multipart dep); sync processing; table EscaneoT in services/escaneo | Why: pyproject not in Paths
 - 1797246741 | APY-049 | port.py finding needs Paths amend | Why: port.py outside Paths, held by APY-046
 - 1797247572 | APY-075 | PIN gate exposed via /auth/personal/pin-requerido + signed apy_pin_ok cookie; cobros router wiring is outside Paths | Why: cobros.py not in Paths
+- 1797248741 | plan | Dylan/Dylan | tasks added: APY-124 | Why: backlog without PR (Plan-Channel: claims)
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

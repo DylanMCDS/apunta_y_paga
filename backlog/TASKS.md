@@ -1663,3 +1663,18 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** pending_push_auto_escalates_on_timer, webhook_settlement_goes_through_ladder, sweep_settlement_goes_through_ladder, link_url_survives_restart, get_link_requires_authorization
 - **Verify:** `uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py`
 - **Next step:** after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.
+## APY-124 · WhatsApp inbound join goes through participant approval (join_by_phone)
+
+- **Type:** fix
+- **Priority:** P1
+- **Rubric / Spec:** follow-up of APY-049 (reject #1022, split by human Dylan because app/services/whatsapp/port.py is also touched by APY-046)
+- **Suggested agent:** Dylan-h1
+- **Estimate:** 30 min
+- **Depends on:** APY-049, APY-046
+- **Uses contract:** None
+- **Paths:** app/services/whatsapp/port.py, app/tests/test_whatsapp_join.py
+- **Freeze-Allowed:** no
+- **Acceptance:** process_inbound no longer inserts an activo participant directly; it calls participantes.join_by_phone(session, letrero.lugar_id, phone), so a WhatsApp join follows the same host/staff approval rules and locking as QR/OTP joins (pending until approved when the session has a host). Existing WhatsApp tests keep passing.
+- **Tests:** whatsapp_join_is_pending_until_host_approves, whatsapp_join_uses_join_by_phone
+- **Verify:** `uv run pytest -q app/tests/test_whatsapp_join.py app/tests/test_whatsapp.py app/tests/test_participantes.py`
+- **Next step:** after APY-049 and APY-046 are integrated, claim, write red tests, replace the direct insert, open the PR and hand in.

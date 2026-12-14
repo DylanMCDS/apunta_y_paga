@@ -243,3 +243,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797246696 | APY-084 | base64 JSON upload (no python-multipart dep); sync processing; table EscaneoT in services/escaneo | Why: pyproject not in Paths
 - 1797246741 | APY-049 | port.py finding needs Paths amend | Why: port.py outside Paths, held by APY-046
 - 1797247572 | APY-075 | PIN gate exposed via /auth/personal/pin-requerido + signed apy_pin_ok cookie; cobros router wiring is outside Paths | Why: cobros.py not in Paths
+- 1797248741 | plan | Dylan/Dylan | tasks added: APY-124 | Why: backlog without PR (Plan-Channel: claims)
