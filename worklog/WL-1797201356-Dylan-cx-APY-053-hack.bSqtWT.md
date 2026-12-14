@@ -1,12 +1,12 @@
 # worklog/WL-1797201356-Dylan-cx-APY-053-hack.bSqtWT.md · APY-053
 
 ## Live summary
-- Done: uv run pytest -q app/tests/test_pago_manual.py exit 0 (9 passed); app/tests exit 0; smoke red only on pre-existing main ruff (ws.py:63, test_sesiones.py:3) · red at a25dd1b: E   AssertionError: {"detail":"pendiente"}
-- Decision: Human decision #921 defers timeout/cancellation/non-enrollment; clarified in task reply #959.
-- Why: Production settlement bypasses the ladder, a concurrent push settlement can orphan the provider link, and the GET lacks durable retrieval and authorization.
-- Failing: No verification failures; first verdict refused stale f9825d0 and was rerun on e0430e41.
-- Commands: APY-054 Verify on e0430e41: 41 passed; bash .uak/bin/smoke --affected: exit 0.
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/61; run .uak/bin/smoke
+- Done: router + pey cancel/replace + failed-cobro replace + active-cobro guard; PR#61
+- Decision: ENVIADO→CANCELADO + new PAGADO row; EXPIRADO/RECHAZADO/ERROR → new PAGADO row
+- Why: idea §9.2 one active cobro per participant; pey port has no cancel
+- Failing: smoke red on main ruff ws.py:63 test_sesiones.py:3 (not ours)
+- Commands: uv run pytest -q app/tests/test_pago_manual.py
+- Next: Wait for review of SHA 333d6ba3
 
 ## History
 - 1797201356 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-053`, then the service via the ledger.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -36,3 +36,4 @@
 - 1797247807 | AVAILABLE | Dylan-cx | handoff; next: Start a fresh session with uak next. APY-053 remains AVAILABLE. | Harness: codex | Model: codex-default
 - 1797256505 | CLAIMED | sebastian-2 | claim; next: Start a fresh session with uak next. APY-053 remains AVAILABLE.; lessons shown #2 | Harness: unknown | Model: unknown
 - 1797256800 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/61; evidence: uv run pytest -q app/tests/test_pago_manual.py exit 0 (9 passed); app/tests exit 0; smoke red only on pre-existing main ruff (ws.py:63, test_sesiones.py:3) · red at a25dd1b: E   AssertionError: {"detail":"pendiente"}; reviewer: -; reads changed: app/services/ledger.py by APY-056 (Dylan-h2) | Harness: unknown | Model: unknown
+- 1797256835 | REVIEW | sebastian-2 | checkpoint; next: Wait for review of SHA 333d6ba3 | Harness: unknown | Model: unknown
