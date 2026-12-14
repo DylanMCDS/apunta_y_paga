@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797283635
+Checkpoint: 1797284022
 
 ## Live summary
-- Done: Approved APY-055 at 360ab860 in PR #63
-- Decision: SQLite charge/correction race and PeyUncertain freeze follow APY-129
-- Why: Dylan split both findings in #1242
-- Failing: None in Verify or affected smoke
-- Commands: uv run pytest -q app/tests/test_correcciones.py: 9 passed. bash .uak/bin/smoke --affected: exit 0.
-- Next: Fresh reviewer session can take the next eligible review from the board.
+- Done: Reviewed APY-057 SHA 0b59ac6f and recorded changes requested
+- Decision: Reject for running amounts diverging from billing and stale PATCH response overwriting realtime state
+- Why: Acceptance requires accurate running amounts, live updates and locking at COBRANDO
+- Failing: Verify passed. Board lookup could not read claims.
+- Commands: uak brief APY-057 --for review, uak review APY-057 --start, rv.sh APY-057, uak review APY-057 --sha 0b59ac6f --verdict reject
+- Next: APY-057 returns to its author. End the review session.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -42,3 +42,4 @@ Checkpoint: 1797283635
 - 1797280993 | checkpoint | Dylan-cx2 | session stable; next: Start the next review session with uak next
 - 1797282301 | checkpoint | Dylan-cx2 | session stable; next: Fresh session starts with uak next; APY-078 was also offered in the inbox
 - 1797283635 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session can take the next eligible review from the board.
+- 1797284022 | checkpoint | Dylan-cx2 | session stable; next: APY-057 returns to its author. End the review session.
