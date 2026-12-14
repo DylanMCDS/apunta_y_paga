@@ -23,3 +23,4 @@
 - 1797220560 | REVIEW | Dylan-cc | heartbeat; lease until 1797234960 | Harness: claude-code | Model: claude-default
 - 1797221379 | REVIEW | Dylan-cc | checkpoint; next: uak done APY-054 --note with #831 | Harness: claude-code | Model: claude-default
 - 1797221386 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/48; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_escalera.py -> OK exit=0, 10 passed on 6b3b348d · red at 257be55: E   AssertionError: assert 500 == 409; reviewer: -; reads changed: app/services/cobros.py by APY-039 (Dylan-cc5); app/services/ledger.py by APY-056 (Dylan-h2) | Harness: claude-code | Model: claude-default
+- 1797221396 | REVIEW | Dylan-cc | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/48; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
