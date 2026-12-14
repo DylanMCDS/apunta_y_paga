@@ -17,6 +17,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797205943	pace	-	0	-	40	-	cursor
 1797205944	board	-	0	-	1049	-	cursor
 1797205945	digest	-	0	-	1328	-	cursor
@@ -827,3 +828,34 @@
 1797219570	status	APY-046	0	-	1588	Dylan-cc	claude-code
 1797219576	status	APY-038	0	-	1663	Dylan-cx2	codex
 1797219578	hook-inbox	-	0	-	1014	Dylan-cx2	codex
+1797219601	status	APY-038	0	-	1696	Dylan-cx2	codex
+1797219602	bb	-	0	-	2848	Dylan-cx2	codex
+1797219603	status	APY-038	0	-	1692	Dylan-cx2	codex
+1797219607	inbox	-	0	-	1097	Dylan-cx2	codex
+1797219616	status	APY-047	0	-	715	Dylan-cx2	codex
+1797219627	review	APY-038	0	-	5215	Dylan-cx2	codex
+1797219629	hook-inbox	-	0	-	1077	Dylan-cx2	codex
+1797219629	wait	APY-046	0	-	61000	Dylan-cc	claude-code
+1797219631	hook-inbox	-	0	-	1084	Dylan-cc	claude-code
+1797219633	msg	-	0	-	2817	Dylan-cx2	codex
+1797219639	checkpoint	APY-038	3	not-owner	1233	Dylan-cx2	codex
+1797219642	inbox	-	0	-	975	Dylan-cx2	codex
+1797219647	handoff	APY-038	3	not-owner	1104	Dylan-cx2	codex
+1797219649	hook-inbox	-	0	-	1053	Dylan-cx2	codex
+1797219657	msg	-	0	-	2788	Dylan-cx2	codex
+1797219660	review	APY-062	0	-	1203	Dylan-cx2	codex
+1797219662	review	APY-046	0	-	9220	Dylan-cc	claude-code
+1797219663	hook-inbox	-	0	-	998	Dylan-cc	claude-code
+1797219666	review	APY-058	0	-	5813	Dylan-cx2	codex
+1797219669	pace	-	0	-	31	-	cursor
+1797219670	msg	-	0	-	5664	Dylan-cc	claude-code
+1797219670	board	-	0	-	1216	-	cursor
+1797219672	inbox	-	0	-	1109	Dylan-h1	cursor
+1797219673	board	-	0	-	1123	-	cursor
+1797219673	inbox	-	0	-	1055	Dylan-h2	cursor
+1797219673	pace	-	0	-	33	Dylan-h1	claude-code
+1797219673	checkpoint	APY-038	0	-	2927	Dylan-cc	claude-code
+1797219674	board	-	0	-	1125	-	cursor
+1797219674	pace	-	0	-	29	Dylan-h2	claude-code
+1797219674	next	-	0	-	1266	Dylan-h1	claude-code
+1797219675	next	-	1	-	274	Dylan-h2	claude-code
