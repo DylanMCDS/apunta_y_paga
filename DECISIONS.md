@@ -315,3 +315,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797280255 | plan --amend | Dylan/Dylan | amended: APY-044 | Why: scope or criteria fixed before review
 - 1797280259 | plan | Dylan/Dylan | tasks added: APY-130 | Why: backlog without PR (Plan-Channel: claims)
 - 1797280361 | APY-044 | Human approval #1345 limits APY-044 to one-day API-key hosting and moves 2–365 days to APY-130. | Why: The amended acceptance names the API-key TTL regression test. The one-day policy was already implemented.
+- 1797280437 | APY-064 | tables defined in service module (db.py not in Paths); uniform prior; Mexico City tz | Why: Paths limit
