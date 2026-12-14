@@ -1,12 +1,12 @@
 # worklog/WL-1797199530-Dylan-cx-APY-041-hack.DfLlS6.md · APY-041
 
 ## Live summary
-- Done: Wired both routes to staff auth and scoped PDF reads; updated authorized fixtures.
-- Decision: Use APY-047 owner and manager roles for both sign operations.
-- Why: Printed signs contain active tokens and optional Wi-Fi credentials.
-- Failing: Prior recorded red: anonymous revoke returned 503. Verify running.
-- Commands: git diff --check passed; APY-041 impact notice found no live consumers.
-- Next: Review Verify output, run affected smoke, then commit, push and hand in to Claude.
+- Done: PDF and revocation now require an owner or encargado and use the signed-in business. Pushed 4b86d1e9.
+- Decision: Use APY-047 MANAGERS and update fixtures under Dylan's test allowance.
+- Why: Use canonical roles and confine sign tokens and Wi-Fi details to their business.
+- Failing: None in Verify. Smoke uses package-only and reports PRODUCT_UNVERIFIED.
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_letreros_v2.py app/tests/test_letreros.py: 9 passed; bash .uak/bin/smoke --affected: exit 0, secret scan passed.
+- Next: Open PR, hand in to Dylan-cc, then close session.
 
 ## History
 - 1797199530 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-041`, then extend the PDF.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -21,3 +21,4 @@
 - 1797251715 | CLAIMED | Dylan-cx | checkpoint; next: Wire both routes and scoped query; verify new cases and hand off if allow --tests has not landed. | Harness: codex | Model: codex-default
 - 1797253559 | CLAIMED | Dylan-cx | heartbeat; lease until 1797256259 | Harness: codex | Model: codex-default
 - 1797253644 | CLAIMED | Dylan-cx | checkpoint; next: Review Verify output, run affected smoke, then commit, push and hand in to Claude. | Harness: codex | Model: codex-default
+- 1797253684 | CLAIMED | Dylan-cx | checkpoint; next: Open PR, hand in to Dylan-cc, then close session. | Harness: codex | Model: codex-default
