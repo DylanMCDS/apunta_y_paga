@@ -1,12 +1,12 @@
 # worklog/WL-1797239397-Dylan-cc5-APY-084-hack.Iis804.md · APY-084
 
 ## Live summary
-- Done: claimed; read AIPort/FakeAI; found branch lacks main (productos, staff_auth)
-- Decision: need merge of origin/main into feat/apy-084 before building
-- Why: git merge denied in headless mode twice
-- Failing: git merge origin/main --no-edit: This command requires approval
+- Done: tests+impl green at 8f34689e pushed: uv run pytest -q app/tests/test_escaneo.py 5 passed; 7 unrelated env failures in test_cobros/test_whatsapp
+- Decision: base64 JSON upload (no python-multipart dep); sync processing; table EscaneoT in services/escaneo
+- Why: pyproject not in Paths
+- Failing: git merge origin/feat/apy-062 and git merge 5f8272f: This command requires approval (headless)
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_escaneo.py
-- Next: merge origin/main, then write 4 tests + stub in app/services/escaneo/, uak red APY-084
+- Next: human merges 5f8272f into feat/apy-084 (comment-only delta), push, then uak done APY-084 after APY-062 integrated
 
 ## History
 - 1797239397 | CLAIMED | Dylan-cc5 | claim; next: record one Fake response from the El Fogón menu, write the tests, `uak red APY-084`.; lessons shown #2; ahead on APY-062's handed-in commit eabcbda | Harness: claude-code | Model: claude-default
@@ -17,3 +17,4 @@
 - 1797243963 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797246663 | Harness: claude-code | Model: claude-default
 - 1797246547 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797249247 | Harness: claude-code | Model: claude-default
 - 1797246679 | CLAIMED | Dylan-cc5 | ahead: APY-062 handed in again at 5f8272f after a reject; APY-084 stands on eabcbda: to take in
+- 1797246696 | CLAIMED | Dylan-cc5 | checkpoint; next: human merges 5f8272f into feat/apy-084 (comment-only delta), push, then uak done APY-084 after APY-062 integrated | Harness: claude-code | Model: claude-default
