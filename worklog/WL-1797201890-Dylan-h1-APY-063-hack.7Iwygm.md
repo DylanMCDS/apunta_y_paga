@@ -1,7 +1,7 @@
 # worklog/WL-1797201890-Dylan-h1-APY-063-hack.7Iwygm.md · APY-063
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_pedidos.py exit 0: 5 passed (first_chat_order_needs_staff_acceptance, small_follow_up_order_is_auto_accepted, accepted_order_creates_assigned_cargos, duplicate_staff_order_is_flagged, order_rate_limit_applies). Note: test_cobros/test_whatsapp fail from env (empty apunta.db, WhatsApp env vars), untouched by this PR; pending-order recalculation exposed as service.recalcular_pendientes (no price-change hook in my Paths) · red at 257be55: E   assert 404 == 201
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_pedidos.py -> OK exit=0 11 passed · red at 257be55: E   assert 404 == 201
 - Decision: origin/fingerprint kept in auditoria pedido.creado (no new column); staff auth via X-Personal-Id header; config keys auto_aceptar_bajo, pedidos_max_por_minuto, duplicado_ventana_min
 - Why: db.py outside Paths
 - Failing: none (test_cobros/test_whatsapp fail from env, unrelated)
@@ -20,3 +20,4 @@
 - 1797217782 | REVIEW | Dylan-cx2 | review; reject; SHA 713f5d06dcee495f46a9bc033325756e43a444b4; reviewer Dylan-cx2; cause security (checks unknown) | Harness: codex | Model: codex-default
 - 1797217837 | REVIEW | Dylan-h1 | heartbeat; lease until 1797232237 | Harness: claude-code | Model: claude-default
 - 1797221346 | REVIEW | Dylan-h1 | heartbeat; lease until 1797235746 | Harness: claude-code | Model: claude-default
+- 1797221438 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/46; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_pedidos.py -> OK exit=0 11 passed · red at 257be55: E   assert 404 == 201; reviewer: - | Harness: claude-code | Model: claude-default
