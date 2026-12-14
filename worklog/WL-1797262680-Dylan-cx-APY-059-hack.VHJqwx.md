@@ -22,3 +22,4 @@
 - 1797265186 | CLAIMED | Dylan-cx | heartbeat; lease until 1797267886 | Harness: codex | Model: codex-default
 - 1797265223 | CLAIMED | Dylan-cx | checkpoint; next: Finish affected smoke on 5c73d5f8, open PR, and route uak done to Dylan-cc or Dylan-cc5. Follow pace and risky-diff checkpoint rules. Keep release coordination with APY-128 (#1210). | Harness: codex | Model: codex-default
 - 1797265228 | CLAIMED | Dylan-cx | handoff; next: Finish affected smoke on 5c73d5f8, open PR, and route uak done to Dylan-cc or Dylan-cc5. Follow pace and risky-diff checkpoint rules. Keep release coordination with APY-128 (#1210). | Harness: codex | Model: codex-default
+- 1797266343 | CLAIMED | Dylan-cx | heartbeat; lease until 1797269043 | Harness: codex | Model: codex-default
