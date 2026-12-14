@@ -318,3 +318,19 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** existing app/tests/test_sesiones.py keeps passing
 - **Verify:** `uv run ruff check app/routers/ws.py app/tests/test_sesiones.py && uv run pytest -q app/tests/test_sesiones.py`
 - **Next step:** DO NOT CLAIM: already fixed on main by a00985dd (human Dylan, Dec 14 10:10); kept only as record.
+
+## APY-128 · Staff tenant isolation: negocio and reconcile routes scoped to the staff member's business
+
+- **Type:** fix
+- **Priority:** P1
+- **Rubric / Spec:** split from APY-059 (#1193, human Dylan): app/routers/negocio.py:15 selects the first business for any staff cookie; app/routers/reconcile.py:62 has no tenant boundary. idea §16.1–16.2 (roles, abuse)
+- **Suggested agent:** Dylan-h1
+- **Estimate:** 1.5 h
+- **Depends on:** APY-047
+- **Uses contract:** APY-047
+- **Paths:** app/routers/negocio.py, app/routers/reconcile.py, app/tests/test_tenant_isolation.py, app/services/reconcile.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** every negocio and reconcile endpoint resolves the business from the signed-in staff principal (never "first business"); a staff member of business A gets 403/404 on any resource of business B; behavior with STAFF_AUTH unset stays as today (existing tests green).
+- **Tests:** negocio_uses_staff_business_not_first, staff_of_a_cannot_read_b, reconcile_scoped_to_staff_business, guard_off_when_flag_unset_unchanged
+- **Verify:** `uv run pytest -q app/tests/test_tenant_isolation.py`
+- **Next step:** claim, write red tests with two fake businesses, scope both routers by the staff principal, PR, hand in to a Codex reviewer.

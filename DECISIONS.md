@@ -278,3 +278,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797263527 | APY-059 | Use the existing staff phone normalization, a four-to-six digit PIN, and SQLite writer serialization for the duplicate check. Leave registration HTTP wiring pending the provisioning boundary. | Why: Current staff cookies reach first-business map and unscoped reconcile. Requested a provisioning or tenant-isolation decision in #1193.
 - 1797264457 | plan | Dylan/Dylan | tasks added: APY-128 | Why: backlog without PR (Plan-Channel: claims)
 - 1797264477 | plan --amend | Dylan/Dylan | amended: APY-126 | Why: scope or criteria fixed before review
+- 1797264549 | extend APY-128 | Dylan-h2 | +app/services/reconcile.py | Why: reconcile() needs an optional negocio_id filter so the route can scope by staff principal
