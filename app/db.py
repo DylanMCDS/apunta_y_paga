@@ -171,6 +171,31 @@ class ClienteNegocioT(SQLModel, table=True):
     datos_factura_cifrados: str | None = None  # encrypted, server-only
 
 
+class NotificacionT(SQLModel, table=True):
+    """APY-074: one ticket sent per cobro (unique cobro_id = idempotent) and its rating."""
+
+    __tablename__ = "notificacion"
+    id: int | None = Field(default=None, primary_key=True)
+    cobro_id: int = Field(foreign_key="cobro.id", unique=True)
+    cliente_id: int = Field(foreign_key="cliente.id", index=True)
+    negocio_id: int = Field(foreign_key="negocio.id", index=True)
+    canal: str = "whatsapp"
+    calificada: bool = False
+    enviada_en: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class ResenaT(SQLModel, table=True):
+    """APY-074: a 1-3 star comment, private to the owner."""
+
+    __tablename__ = "resena"
+    id: int | None = Field(default=None, primary_key=True)
+    negocio_id: int = Field(foreign_key="negocio.id", index=True)
+    cliente_id: int = Field(foreign_key="cliente.id")
+    estrellas: int
+    comentario: str | None = None
+    creada_en: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
 class SeccionMenuT(SQLModel, table=True):
     __tablename__ = "seccion_menu"
     id: int | None = Field(default=None, primary_key=True)

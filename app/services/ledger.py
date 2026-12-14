@@ -1,5 +1,7 @@
 """Applies a confirmed pey payment: cobro ENVIADO -> PAGADO, append-only movimiento, sesion state."""
 
+import logging
+
 from sqlmodel import Session, select
 
 from app import db
@@ -25,7 +27,7 @@ def _publish(
 
 
 def apply_payment(
-    session: Session, negocio_id: int, payment: Payment
+    session: Session, negocio_id: int, payment: Payment, wa=None
 ) -> list[tuple] | None:
     """Mutate the session (caller commits). Returns events to publish after commit, or None."""
     cobro = session.exec(
@@ -61,6 +63,15 @@ def apply_payment(
     if payer is not None and payer.estado == "activo":  # paid: leaves the table (APY-056)
         payer.estado = "inactivo"
         session.add(payer)
+    try:  # a ticket that fails to send never blocks the payment
+        from app.services import (
+            notificaciones,  # local: keeps ledger importable on its own
+        )
+        from app.services.whatsapp import get_whatsapp
+
+        notificaciones.enviar_ticket(session, cobro, wa or get_whatsapp())
+    except Exception:
+        logging.getLogger(__name__).exception("ticket for cobro %s not sent", cobro.id)
     # Someone who has not been charged yet (pays their own share later) keeps the session PARCIAL.
     charged = {c.participante_id for c in cobros}
     if all_paid:
