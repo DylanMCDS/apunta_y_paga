@@ -193,3 +193,40 @@ def test_vision_request_does_not_force_a_named_tool_choice():
     assert seen["tool_choice"] == {"type": "auto"}
     assert seen["tools"][0]["strict"] is True
     assert seen["max_tokens"] <= 1024  # bounds the overshoot of the soft session cap
+
+
+def test_claude_request_schema_is_strict_but_validation_uses_the_model():
+    import json
+
+    import httpx
+
+    seen = {}
+
+    def handler(request):
+        seen.update(json.loads(request.content))
+        return httpx.Response(
+            200,
+            json={
+                "content": [{"type": "tool_use", "name": "responder", "input": {"respuesta": "x"}}],
+                "usage": {"input_tokens": 1, "output_tokens": 1},
+            },
+        )
+
+    ai = ClaudeAI("k", client=httpx.Client(transport=httpx.MockTransport(handler)))
+    ai.structured("hola", RespuestaMenu, session_id="s")
+
+    def objects(n):
+        if isinstance(n, dict):
+            if n.get("type") == "object" or "properties" in n:
+                yield n
+            for v in n.values():
+                yield from objects(v)
+        elif isinstance(n, list):
+            for v in n:
+                yield from objects(v)
+
+    objs = list(objects(seen["tools"][0]["input_schema"]))
+    assert objs
+    for o in objs:
+        assert o["additionalProperties"] is False
+        assert set(o["required"]) == set(o.get("properties", []))

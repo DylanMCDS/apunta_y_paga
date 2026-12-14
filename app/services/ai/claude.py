@@ -17,10 +17,26 @@ from app.services.ai.port import (
 from app.services.ai.stt import STT
 
 _URL = "https://api.anthropic.com/v1/messages"
+MAX_OUTPUT_TOKENS = 1024
+
+
+def strict_schema(node):
+    """Anthropic strict tool use needs additionalProperties:false and every property required
+    on each object. Applied to the request copy only; validation uses the original model."""
+    if isinstance(node, list):
+        return [strict_schema(n) for n in node]
+    if not isinstance(node, dict):
+        return node
+    out = {k: strict_schema(v) for k, v in node.items()}
+    if out.get("type") == "object" or "properties" in out:
+        out["additionalProperties"] = False
+        out["required"] = list(out.get("properties", {}))
+    return out
 
 
 class ClaudeAI:
     demo_data = False
+    max_output_tokens = MAX_OUTPUT_TOKENS
 
     def __init__(self, api_key: str, stt: STT | None = None, client: httpx.Client | None = None):
         self._key = api_key
@@ -32,7 +48,7 @@ class ClaudeAI:
     ) -> tuple[list[dict], int]:
         body: dict = {
             "model": model,
-            "max_tokens": 1024,
+            "max_tokens": MAX_OUTPUT_TOKENS,
             "messages": [{"role": "user", "content": content}],
             "tools": tools,
         }
@@ -62,7 +78,7 @@ class ClaudeAI:
             content.insert(
                 0, {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": data}}
             )
-        tool = {"name": "responder", "description": "Responde con este esquema", "input_schema": schema.model_json_schema()}
+        tool = {"name": "responder", "description": "Responde con este esquema", "input_schema": strict_schema(schema.model_json_schema())}
         blocks, tokens = self._post(model, content, [tool], force="responder")
         raw = next((b["input"] for b in blocks if b.get("type") == "tool_use"), None)
         try:
