@@ -1,12 +1,12 @@
 # worklog/WL-1797257772-Dylan-cc5-APY-055-hack.9zLt1Q.md · APY-055
 
 ## Live summary
-- Done: cancel/reduce cargo, audit, COBRANDO refusal; 4 tests green; PR 63 in REVIEW
-- Decision: full cancel sets cancelado_en; partial reduces cantidad; X-Personal-Id staff like pedidos
-- Why: matches existing staff pattern
+- Done: require_staff on route, CUENTA_PEDIDA allowed, 401 test; 6 tests green, pushed 9853d93
+- Decision: billing filter + staff matcher need Paths amend (staff_auth.py, cuenta.py, cobros.py)
+- Why: REVIEW tasks cannot extend; human msg #1147 sent
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_correcciones.py
-- Next: await review; add /cargos/\d+/cancelar to staff_auth._STAFF_PATH via owner
+- Next: after amend: add cargos/\d+/cancelar to _STAFF_PATH; filter cancelado_en IS NULL at cuenta.py:110,141 cobros.py:94; test charge amount to Fake; then uak done --note
 
 ## History
 - 1797257772 | CLAIMED | Dylan-cc5 | claim; next: write the tests, `uak red APY-055`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -15,3 +15,4 @@
 - 1797257852 | REVIEW | Dylan-cc5 | checkpoint; next: await review; add /cargos/\d+/cancelar to staff_auth._STAFF_PATH via owner | Harness: claude-code | Model: claude-default
 - 1797258625 | REVIEW | Dylan-cx | review; reject; SHA 09c8dc467f7ece6c0c27fd6a82d339832d753c84; reviewer Dylan-cx; cause security (checks unknown) | Harness: codex | Model: codex-default
 - 1797259406 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797273806 | Harness: claude-code | Model: claude-default
+- 1797259465 | REVIEW | Dylan-cc5 | checkpoint; next: after amend: add cargos/\d+/cancelar to _STAFF_PATH; filter cancelado_en IS NULL at cuenta.py:110,141 cobros.py:94; test charge amount to Fake; then uak done --note | Harness: claude-code | Model: claude-default
