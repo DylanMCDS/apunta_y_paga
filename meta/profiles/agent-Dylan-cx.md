@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: Dylan-cx-1797201335
-Checkpoint: 1797258646
+Checkpoint: 1797259822
 
 ## Live summary
-- Done: APY-055 review of 09c8dc4 recorded as rejected with three findings
-- Decision: Reviewed APY-055 after Dylan-h2 started the APY-053 review
-- Why: APY-055 was available and cross-family eligible
-- Failing: Unsigned staff identity; cancelled rows included in billing; CUENTA_PEDIDA rejected before charging
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_correcciones.py (4 passed); bash .uak/bin/smoke --affected (passed)
-- Next: Review unit complete; author owns the corrections
+- Done: APY-053 and APY-060 integrated on main at 2aa546f58d0e02c2f97e40bd1f70096a5e1e1554
+- Decision: Ran the merge offered by uak next
+- Why: APY-053 was approved and eligible for a fallback merge
+- Failing: Task checkpoint requires ownership, so recorded this as a session checkpoint
+- Commands: bash .uak/bin/uak merge APY-053 reported both tasks INTEGRATED after smoke and both Verify commands passed
+- Next: No remaining work on APY-053
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -32,3 +32,4 @@ Checkpoint: 1797258646
 - 1797248871 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: On the next supervised launch, follow uak next; APY-046 requires human revalidation
 - 1797256924 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Fresh session follows uak next. APY-053 belongs to sebastian-2; APY-084 taken by Dylan-cx2
 - 1797258646 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Review unit complete; author owns the corrections
+- 1797259822 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: No remaining work on APY-053
