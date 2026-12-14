@@ -262,3 +262,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797257852 | APY-055 | full cancel sets cancelado_en; partial reduces cantidad; X-Personal-Id staff like pedidos | Why: matches existing staff pattern
 - 1797257985 | APY-060 | plano and asignaciones in negocio.config_json | Why: db.py outside Paths, no migration
 - 1797258594 | APY-084 | pdfium first, embedded-JPEG fallback keeps old test green | Why: human decision re #1113
+- 1797258612 | APY-048 | none | Why: cross-family review ok

@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797258607
+Updated: 1797258612
 AVAILABLE: (62; last 12) ... APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-124 APY-125 APY-126 APY-020 APY-057 APY-083 
 CLAIMED: -
 BLOCKED: -
@@ -12,7 +12,7 @@ CANCELLED: APY-025
 Claims (first 24; status --task ID shows detail):
 APY-038 | REVIEW | Dylan-cc | until 1797272293
 APY-046 | REVIEW | fer-2 | until 1797233143
-APY-048 | REVIEW | Dylan-h2 | until 1797272297
+APY-048 | REVIEW | Dylan-h2 | until 1797273012
 APY-049 | REVIEW | Dylan-h1 | until 1797272966
 APY-051 | REVIEW | sebastian-1 | until 1797271424
 APY-053 | REVIEW | sebastian-2 | until 1797272137
@@ -24,11 +24,11 @@ APY-084 | REVIEW | Dylan-cc5 | until 1797272997
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797257024 | APY-051 | merged session set CERRADA directly; staff principal from middleware or cookie | Why: states.py and staff_auth.py outside Paths
 - 1797257803 | plan | Dylan/Dylan | tasks added: APY-126 | Why: backlog without PR (Plan-Channel: claims)
 - 1797257852 | APY-055 | full cancel sets cancelado_en; partial reduces cantidad; X-Personal-Id staff like pedidos | Why: matches existing staff pattern
 - 1797257985 | APY-060 | plano and asignaciones in negocio.config_json | Why: db.py outside Paths, no migration
 - 1797258594 | APY-084 | pdfium first, embedded-JPEG fallback keeps old test green | Why: human decision re #1113
+- 1797258612 | APY-048 | none | Why: cross-family review ok
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
