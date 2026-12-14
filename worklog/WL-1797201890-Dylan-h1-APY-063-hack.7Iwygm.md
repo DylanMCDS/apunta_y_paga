@@ -21,3 +21,4 @@
 - 1797217837 | REVIEW | Dylan-h1 | heartbeat; lease until 1797232237 | Harness: claude-code | Model: claude-default
 - 1797221346 | REVIEW | Dylan-h1 | heartbeat; lease until 1797235746 | Harness: claude-code | Model: claude-default
 - 1797221438 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/46; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_pedidos.py -> OK exit=0 11 passed · red at 257be55: E   assert 404 == 201; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797221447 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/46; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
