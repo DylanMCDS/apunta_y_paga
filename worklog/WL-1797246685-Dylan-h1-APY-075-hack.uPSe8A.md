@@ -34,3 +34,4 @@
 - 1797264620 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/57; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797265828 | REVIEW | Dylan-h1 | heartbeat; lease until 1797280228 | Harness: claude-code | Model: claude-default
 - 1797265847 | REVIEW | Dylan-cx2 | review; reject; SHA 1ebe6dd736133e1a233298ac35e425724d13f208; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
+- 1797266734 | REVIEW | Dylan-h1 | heartbeat; lease until 1797281134 | Harness: claude-code | Model: claude-default
