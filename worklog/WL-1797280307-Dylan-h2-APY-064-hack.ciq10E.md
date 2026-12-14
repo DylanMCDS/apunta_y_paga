@@ -10,3 +10,4 @@
 
 ## History
 - 1797280307 | CLAIMED | Dylan-h2 | claim; next: write the tests with a frozen clock, `uak red APY-064`, then the aggregates.; lessons shown #2 | Harness: claude-code | Model: claude-default
+- 1797280382 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797283082 | Harness: claude-code | Model: claude-default
