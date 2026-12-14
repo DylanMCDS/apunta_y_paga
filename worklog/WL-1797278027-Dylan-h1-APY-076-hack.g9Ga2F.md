@@ -1,12 +1,12 @@
 # worklog/WL-1797278027-Dylan-h1-APY-076-hack.g9Ga2F.md · APY-076
 
 ## Live summary
-- Done: npm --prefix web test -- src/features/participantes: OK (3 tests host_sees_pending_joiner_live, joiner_sees_waiting_state, staff_removes_participant); npm --prefix web run build: built; design-lint: DESIGN_LINT_PASS; design-critic VERDICT: SHIP 0eab781b; shots .uak-shots/APY-076/{1280,390}.png · no red: tests and UI written together in the previous session start; red step was skipped (session handoff), tests assert on rendered text and fetch calls
-- Decision: state from ws events only (no list endpoint exists)
-- Why: Paths limited to web participantes; backend has no GET participants/own estado
+- Done: reject #1425 read and acked
+- Decision: blocked on backend scope: GET participantes + nombre in events
+- Why: findings need app/ files outside Paths
 - Failing: none
-- Commands: npm --prefix web test -- src/features/participantes
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/73; run .uak/bin/smoke
+- Commands: none
+- Next: after human extends Paths: seed state from GET, host gating, persisted timestamp, tests for initial join and late-open staff
 
 ## History
 - 1797278027 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-076`, then the slot files.; lessons shown #2; ahead on APY-049's handed-in commit 05c9023 | Harness: claude-code | Model: claude-default
@@ -24,3 +24,4 @@
 - 1797285653 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/73; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797286027 | REVIEW | Dylan-cx | review; reject; SHA 0eab781b0676e15354079942b92db98e57ec25e3; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797287517 | REVIEW | Dylan-h1 | heartbeat; lease until 1797301917 | Harness: claude-code | Model: claude-default
+- 1797287548 | REVIEW | Dylan-h1 | checkpoint; next: after human extends Paths: seed state from GET, host gating, persisted timestamp, tests for initial join and late-open staff | Harness: claude-code | Model: claude-default
