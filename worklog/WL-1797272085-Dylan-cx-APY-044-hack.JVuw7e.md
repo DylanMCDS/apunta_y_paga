@@ -1,12 +1,12 @@
 # worklog/WL-1797272085-Dylan-cx-APY-044-hack.JVuw7e.md · APY-044
 
 ## Live summary
-- Done: PR #72 ready at b9742c9b; uak done succeeded and routed APY-044 to Dylan-cc5 in REVIEW.
-- Decision: Dylan approved one-day API-key hosting in #1345; APY-130 owns 2–365 days. Moved HostedAnchorTests.cs into the xUnit project Tests directory so UAK recognizes its three required test names.
-- Why: The kit test gate recognizes a Tests directory. The file move preserves every assertion and the exact Verify entry point.
-- Failing: Unity Editor compilation, real-device hosting and live APY-069 registration remain unverified. Affected smoke reports PRODUCT_UNVERIFIED.
-- Commands: Exact Verify: 15 passed, 0 failed, 0 skipped, exit 0; affected smoke 5671de9c: SECRET_SCAN_PASS, PRODUCT_UNVERIFIED, exit 0; diff checks and push: exit 0; uak done: OK APY-044 REVIEW.
-- Next: Integrated in main: 1cd8aed2ac707c27bf45c663afc9011f40a7bc2d (recorded by Dylan)
+- Done: PR #72 merged; claims show INTEGRATED on main at 1cd8aed2ac707c27bf45c663afc9011f40a7bc2d.
+- Decision: Integrate the approved one-day API-key scope; APY-130 owns 2–365-day hosting.
+- Why: Dylan-h1 approved b9742c9; GitHub and claims independently confirm integration.
+- Failing: Unity Editor compilation, device hosting, and live APY-069 registration remain unverified. Merge command exited 143; integration confirmed independently and kit bug recorded.
+- Commands: uak merge APY-044: exit 143; gh pr view 72: MERGED; uak status --task APY-044 --summary: INTEGRATED.
+- Next: APY-044 is integrated. End this session.
 
 ## History
 - 1797272085 | CLAIMED | Dylan-cx | claim; next: create the Unity project skeleton and the `Logic` library, write the xUnit tests, `uak red APY-044`.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -39,3 +39,4 @@
 - 1797281098 | REVIEW | Dylan-cx | merge rechazado; Process interrupted; needs revalidation | Harness: codex | Model: codex-default
 - 1797281511 | REVIEW | Dylan-cx | heartbeat; lease until 1797295911 | Harness: codex | Model: codex-default
 - 1797281527 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/72; merged 1cd8aed2ac707c27bf45c663afc9011f40a7bc2d; proof ancestry | Harness: codex | Model: gpt-6.2-sol
+- 1797281854 | INTEGRATED | Dylan-cx | checkpoint; next: APY-044 is integrated. End this session. | Harness: codex | Model: codex-default

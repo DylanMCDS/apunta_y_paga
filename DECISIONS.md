@@ -323,3 +323,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797280892 | deadline decision/APY-044-1797279953/1797280853 | BLOCKED_OTHER_TASK | Option: Amend APY-044 to accept one-day hosting with ARCORE_API_KEY and split 2–365-day hosting into an Android keyless and iOS short-lived token follow-up; Why: Google caps API-key hosting at one day. The implemented flow uses that build-time key. Full-range iOS hosting needs an approved short-lived token delivery contract. The current acceptance remains unmet until amended or implemented.; no money, accounts, publishing or scope expansion.
 - 1797281459 | extend APY-074 | fer-2 | +app/db.py | Why: tablas ticket enviado y reseña
 - 1797281469 | extend APY-074 | fer-2 | +app/services/ledger.py | Why: hook cobro_pagado
+- 1797281854 | APY-044 | Integrate the approved one-day API-key scope; APY-130 owns 2–365-day hosting. | Why: Dylan-h1 approved b9742c9; GitHub and claims independently confirm integration.
