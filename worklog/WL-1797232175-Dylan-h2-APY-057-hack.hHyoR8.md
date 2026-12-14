@@ -14,3 +14,4 @@
 - 1797232196 | CLAIMED | Dylan-h2 | handoff; next: read web/DESIGN.md row, write 3 tests + stub, uak red APY-057, implement mesaTab.tsx | Harness: claude-code | Model: claude-default
 - 1797234567 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797237267 | Harness: claude-code | Model: claude-default
 - 1797234687 | CLAIMED | Dylan-h2 | checkpoint; next: merge origin/main; screenshots 1280/390 into .uak-shots/APY-057 (stub fetch in playwright), design-lint, design-critic once, uak done after APY-038 integrated and the cargos GET exists | Harness: claude-code | Model: claude-default
+- 1797234693 | CLAIMED | Dylan-h2 | handoff; next: merge origin/main; screenshots 1280/390 into .uak-shots/APY-057 (stub fetch in playwright), design-lint, design-critic once, uak done after APY-038 integrated and the cargos GET exists | Harness: claude-code | Model: claude-default
