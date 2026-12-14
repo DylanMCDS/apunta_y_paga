@@ -11,3 +11,4 @@
 ## History
 - 1797264531 | CLAIMED | Dylan-h2 | claim; next: claim, write red tests with two fake businesses, scope both routers by the staff principal, PR, hand in to a Codex reviewer.; lessons shown #2,#1 | Harness: claude-code | Model: claude-default
 - 1797264549 | CLAIMED | Dylan-h2 | Paths extended: +app/services/reconcile.py · why: reconcile() needs an optional negocio_id filter so the route can scope by staff principal | Harness: claude-code | Model: claude-default
+- 1797264613 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797267313 | Harness: claude-code | Model: claude-default
