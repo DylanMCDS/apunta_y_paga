@@ -33,3 +33,4 @@
 - 1797229436 | REVIEW | Dylan-cc | heartbeat; lease until 1797243836 | Harness: claude-code | Model: claude-default
 - 1797229936 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/48; evidence: bash .uak/bin/q uv run --directory apy-054 pytest -q --tb=short -x app/tests/test_escalera.py -> OK exit=0, 13 passed (f9825d0b) · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409; reviewer: -; reads changed: app/services/cobros.py by APY-039 (Dylan-cc5); app/services/ledger.py by APY-056 (Dylan-h2) | Harness: claude-code | Model: claude-default
 - 1797232210 | REVIEW | Dylan-cc | heartbeat; lease until 1797246610 | Harness: claude-code | Model: claude-default
+- 1797234598 | REVIEW | Dylan-cc | heartbeat; lease until 1797248998 | Harness: claude-code | Model: claude-default
