@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797288085
+Updated: 1797288088
 AVAILABLE: (50; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-020 APY-126 
 CLAIMED: APY-069 APY-079 APY-125 
 BLOCKED: -
@@ -21,15 +21,15 @@ APY-083 | REVIEW | fer-1 | until 1797298359
 APY-084 | REVIEW | Dylan-cc5 | until 1797301980
 APY-123 | REVIEW | Dylan-cc | until 1797302164
 APY-124 | REVIEW | Dylan-cc | until 1797302100
-APY-125 | CLAIMED | Dylan-cc5 | until 1797282897 (EXPIRED: release --expired --read-summary TOKEN)
+APY-125 | CLAIMED | Dylan-cc5 | until 1797290788
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797287005 | deadline lease/APY-069/1797286649 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797287548 | APY-076 | blocked on backend scope: GET participantes + nombre in events | Why: findings need app/ files outside Paths
 - 1797287552 | APY-057 | critic once on 11dd5a2 | Why: prior FIX was mock artifacts
 - 1797287577 | APY-084 | MAX_TOTAL_PIXELS 40M, shared _RasterBudget across files | Why: reject 6 aggregate rasterization
 - 1797287666 | plan | Dylan/Dylan | tasks added: APY-131 | Why: backlog without PR (Plan-Channel: claims)
+- 1797288088 | APY-125 | merge accf0c2 blocked by permission | Why: git merge in apy-125 worktree denied twice headless
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

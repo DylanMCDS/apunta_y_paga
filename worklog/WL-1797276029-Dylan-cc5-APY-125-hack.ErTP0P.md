@@ -1,12 +1,12 @@
 # worklog/WL-1797276029-Dylan-cc5-APY-125-hack.ErTP0P.md · APY-125
 
 ## Live summary
-- Done: PR70 open, 20 tests green
-- Decision: keep claim until APY-084 INTEGRATED
-- Why: uak done refuses while APY-084 is REVIEW
-- Failing: none new
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_ai_claude_media.py app/tests/test_ai_port.py
-- Next: when APY-084 INTEGRATED: merge origin/main, push, uak done APY-125 --pr PR70 --to Dylan-cx2
+- Done: PR70, 20 tests green
+- Decision: merge accf0c2 blocked by permission
+- Why: git merge in apy-125 worktree denied twice headless
+- Failing: none
+- Commands: git -C /workspace/apunta_y_paga-wt/apy-125 merge --no-edit accf0c2f3356b86927e7b489439643f65515e79e
+- Next: merge accf0c2, push, then when APY-084 INTEGRATED: uak done APY-125 --pr PR70 --to Dylan-cx2
 
 ## History
 - 1797276029 | CLAIMED | Dylan-cc5 | claim; next: after APY-084 is integrated, claim, write red tests with the Fake transport, replace the hardcoded media type, open the PR and hand in.; lessons shown #2; ahead on APY-084's handed-in commit 3b46d1e | Harness: claude-code | Model: claude-default
@@ -25,3 +25,4 @@
 - 1797280487 | CLAIMED | Dylan-cc5 | ahead: APY-084 handed in again at f229897 after a reject; APY-125 stands on 3b46d1e: to take in
 - 1797281641 | CLAIMED | Dylan-cc5 | ahead: took in APY-084's f229897 (redo 1)
 - 1797287567 | CLAIMED | Dylan-cc5 | ahead: APY-084 handed in again at accf0c2 after a reject; APY-125 stands on f229897: to take in
+- 1797288088 | CLAIMED | Dylan-cc5 | checkpoint; next: merge accf0c2, push, then when APY-084 INTEGRATED: uak done APY-125 --pr PR70 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
