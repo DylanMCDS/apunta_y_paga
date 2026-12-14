@@ -1,7 +1,7 @@
 # worklog/WL-1797217982-Dylan-cc5-APY-062-hack.6VaIR1.md · APY-062
 
 ## Live summary
-- Done: Verify on eabcbda: uv run pytest -q app/tests/test_ai_port.py -> 15 passed (per #994) · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'}
+- Done: uv run pytest -q app/tests/test_ai_port.py -> 15 passed (run in apy-062 worktree) · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'}
 - Decision: AISchemaError carries tokens; GuardedAI adds them
 - Why: reject #947 cap bypass
 - Failing: none
@@ -42,3 +42,4 @@
 - 1797243955 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/49; evidence: Verify on eabcbda: uv run pytest -q app/tests/test_ai_port.py -> 15 passed (per #994) · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797243972 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797258372 | Harness: claude-code | Model: claude-default
 - 1797246555 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797260955 | Harness: claude-code | Model: claude-default
+- 1797246679 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/49; evidence: uv run pytest -q app/tests/test_ai_port.py -> 15 passed (run in apy-062 worktree) · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'}; reviewer: - | Harness: claude-code | Model: claude-default

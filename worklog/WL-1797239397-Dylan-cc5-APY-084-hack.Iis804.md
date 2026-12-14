@@ -16,3 +16,4 @@
 - 1797241606 | CLAIMED | Dylan-cc5 | handoff; next: merge origin/main, then write 4 tests + stub in app/services/escaneo/, uak red APY-084 | Harness: claude-code | Model: claude-default
 - 1797243963 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797246663 | Harness: claude-code | Model: claude-default
 - 1797246547 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797249247 | Harness: claude-code | Model: claude-default
+- 1797246679 | CLAIMED | Dylan-cc5 | ahead: APY-062 handed in again at 5f8272f after a reject; APY-084 stands on eabcbda: to take in
