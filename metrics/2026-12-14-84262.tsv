@@ -3,6 +3,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797209246	hook-digest	-	0	-	2000	-	claude-code
 1797209298	hook-digest	-	0	-	1000	-	claude-code
 1797209326	dash	-	0	-	2952	-	claude-code
@@ -214,3 +215,52 @@
 1797283390	hook-inbox	-	0	-	1000	fer-1	claude-code
 1797283408	status	APY-083	0	-	2000	fer-1	claude-code
 1797283410	status	APY-083	0	-	1000	fer-1	claude-code
+1797283509	hook-inbox	-	0	-	1000	fer-1	claude-code
+1797283521	msg	-	0	-	3000	fer-1	claude-code
+1797283550	hook-inbox	-	0	-	1000	fer-1	claude-code
+1797283580	done	APY-083	0	-	6000	fer-1	claude-code
+1797283593	hook-inbox	-	0	-	1000	fer-1	claude-code
+1797283597	msg	-	0	-	3000	fer-1	claude-code
+1797283601	hook-inbox	-	0	-	0	fer-1	claude-code
+1797283607	inbox	-	0	-	9000	fer-1	claude-code
+1797283767	status	APY-123	0	-	1000	fer-1	claude-code
+1797283772	claim	APY-123	3	overlap	3000	fer-1	claude-code
+1797283781	status	APY-116	0	-	1000	fer-1	claude-code
+1797283784	claim	APY-116	3	dependency-pending	1000	fer-1	claude-code
+1797283793	status	APY-119	0	-	1000	fer-1	claude-code
+1797283796	claim	APY-119	3	dependency-pending	1000	fer-1	claude-code
+1797283800	status	APY-118	0	-	1000	fer-1	claude-code
+1797283803	claim	APY-118	3	dependency-pending	1000	fer-1	claude-code
+1797283812	status	APY-069	0	-	1000	fer-1	claude-code
+1797284109
+1797283815	claim	APY-069	1	-	3000	fer-1	claude-code
+1797283822	status	APY-069	0	-	1000	fer-1	claude-code
+1797283834	status	APY-069	0	-	3000	fer-1	claude-code
+1797283838	claim	APY-069	0	-	3000	fer-1	claude-code
+1797283841	inbox	-	0	-	1000	fer-1	claude-code
+1797283949	hook-inbox	-	0	-	1000	fer-1	claude-code
+1797283949	hook-pr-sync	APY-069	0	-	1000	fer-1	claude-code
+1797283949	hook-heartbeat	APY-069	0	-	3000	fer-1	claude-code
+1797283951	hook-status	-	0	-	2000	fer-1	claude-code
+1797283952	hook-status	-	0	-	1000	fer-1	claude-code
+1797283953	hook-pr-sync	APY-077	0	-	2000	fer-1	claude-code
+1797283953	hook-heartbeat	APY-077	0	-	3000	fer-1	claude-code
+1797283955	hook-pr-sync	APY-078	0	-	2000	fer-1	claude-code
+1797283956	hook-heartbeat	APY-078	0	-	3000	fer-1	claude-code
+1797283958	hook-pr-sync	APY-083	0	-	2000	fer-1	claude-code
+1797283959	hook-heartbeat	APY-083	0	-	2000	fer-1	claude-code
+1797283997	hook-inbox	-	0	-	1000	fer-1	claude-code
+1797283997	hook-pr-sync	APY-077	0	-	1000	fer-1	claude-code
+1797283997	hook-heartbeat	APY-077	0	-	2000	fer-1	claude-code
+1797283999	hook-status	-	0	-	2000	fer-1	claude-code
+1797284001	hook-pr-sync	APY-078	0	-	1000	fer-1	claude-code
+1797284002	hook-pr-sync	APY-083	0	-	2000	fer-1	claude-code
+1797284029	hook-inbox	-	0	-	1000	fer-1	claude-code
+1797284048	hook-inbox	-	0	-	1000	fer-1	claude-code
+1797284079	hook-inbox	-	0	-	1000	fer-1	claude-code
+1797284078	msg	-	0	-	3000	fer-1	claude-code
+1797284091	hook-inbox	-	0	-	1000	fer-1	claude-code
+1797284096	msg	-	0	-	2000	fer-1	claude-code
+1797284099	hook-inbox	-	0	-	1000	fer-1	claude-code
+1797284099	msg	-	0	-	3000	fer-1	claude-code
+1797284101	inbox	-	0	-	4000	fer-1	claude-code
