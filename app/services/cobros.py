@@ -42,8 +42,14 @@ def _key(sesion_id: int, participante_id: int) -> str:
 
 
 def charge_session(
-    session: Session, sesion_id: int, pey: PeyPort, participante_ids: list[int] | None
+    session: Session,
+    sesion_id: int,
+    pey: PeyPort,
+    participante_ids: list[int] | None,
+    holder: str = "Otra persona del equipo",  # no staff identity reaches the router yet
 ) -> Result:
+    from app.services import locks
+
     sesion = session.get(db.SesionT, sesion_id)
     if sesion is None:
         raise CobroRefused(404, "sesión no encontrada")
@@ -90,55 +96,64 @@ def charge_session(
         cargos,
         sesion.propina_pct,
         [str(i) for i in todos],
-        por_consumo=sesion.modo_division == "por_consumo",
+        modo=sesion.modo_division,
     )
 
-    result = Result()
-    existing = {
-        c.idempotency_key: c
-        for c in session.exec(select(db.CobroT).where(db.CobroT.sesion_id == sesion_id))
-    }
-    for pid, part in activos.items():
-        key = _key(sesion_id, pid)
-        if shares[str(pid)] <= 0:  # por consumo: nothing to charge this person
-            continue
-        if key in existing:  # same key: never call pey twice
-            result.cobros.append(existing[key])
-            continue
-        cliente = session.get(db.ClienteT, part.cliente_id)
-        cobro = _charge_one(pey, key, shares[str(pid)], cliente.telefono_e164)
-        if cobro is None:
-            result.fallidos.append(pid)
-            continue
-        cobro.sesion_id, cobro.participante_id = sesion_id, pid
-        session.add(cobro)
-        result.cobros.append(cobro)
+    # One staff member charges a table at a time (idea §6.6): two requests reading `existing`
+    # together would each create a cobro for the same person.
+    key_lock = locks.sesion_key(sesion_id)
+    token = locks.cobros.acquire(key_lock, holder)
+    if token is None:
+        raise CobroRefused(409, f"{locks.cobros.holder(key_lock) or holder} ya está cobrando esta mesa")
+    try:
+        result = Result()
+        existing = {
+            c.idempotency_key: c
+            for c in session.exec(select(db.CobroT).where(db.CobroT.sesion_id == sesion_id))
+        }
+        for pid, part in activos.items():
+            key = _key(sesion_id, pid)
+            if shares[str(pid)] <= 0:  # por consumo: nothing to charge this person
+                continue
+            if key in existing:  # same key: never call pey twice
+                result.cobros.append(existing[key])
+                continue
+            cliente = session.get(db.ClienteT, part.cliente_id)
+            cobro = _charge_one(pey, key, shares[str(pid)], cliente.telefono_e164)
+            if cobro is None:
+                result.fallidos.append(pid)
+                continue
+            cobro.sesion_id, cobro.participante_id = sesion_id, pid
+            session.add(cobro)
+            result.cobros.append(cobro)
 
-    if any(c.id is None for c in result.cobros) and sesion.estado == "CUENTA_PEDIDA":
-        sesion.estado = transition_sesion(sesion.estado, "COBRANDO")
-        session.add(sesion)
-    elif not result.cobros:
+        if any(c.id is None for c in result.cobros) and sesion.estado == "CUENTA_PEDIDA":
+            sesion.estado = transition_sesion(sesion.estado, "COBRANDO")
+            session.add(sesion)
+        elif not result.cobros:
+            return result
+        session.commit()
+        for c in result.cobros:
+            session.refresh(c)
+        ledger.publish_all(
+            [
+                (
+                    lugar.negocio_id,
+                    sesion_id,
+                    "ENVIADO",
+                    "cobro.actualizado",
+                    {
+                        "cobro_id": c.id,
+                        "participante_id": c.participante_id,
+                        "metodo": c.metodo,
+                    },
+                )
+                for c in result.cobros
+            ]
+        )
         return result
-    session.commit()
-    for c in result.cobros:
-        session.refresh(c)
-    ledger.publish_all(
-        [
-            (
-                lugar.negocio_id,
-                sesion_id,
-                "ENVIADO",
-                "cobro.actualizado",
-                {
-                    "cobro_id": c.id,
-                    "participante_id": c.participante_id,
-                    "metodo": c.metodo,
-                },
-            )
-            for c in result.cobros
-        ]
-    )
-    return result
+    finally:
+        locks.cobros.release(key_lock, token)
 
 
 def _charge_one(pey: PeyPort, key: str, amount: int, phone: str) -> db.CobroT | None:
