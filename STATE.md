@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797209662
+Updated: 1797209667
 AVAILABLE: (71; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 APY-053 
 CLAIMED: APY-040 APY-046 APY-054 
 BLOCKED: -
@@ -14,7 +14,7 @@ APY-038 | REVIEW | Dylan-cc | until 1797218083
 APY-040 | CLAIMED | fer-1 | until 1797212091
 APY-042 | REVIEW | Dylan-cc5 | until 1797218079
 APY-043 | REVIEW | Dylan-h1 | until 1797221588
-APY-046 | CLAIMED | fer-2 | until 1797212127
+APY-046 | CLAIMED | fer-2 | until 1797212367
 APY-047 | REVIEW | Dylan-h2 | until 1797222673
 APY-048 | REVIEW | Dylan-h2 | until 1797222676
 APY-050 | REVIEW | Dylan-h2 | until 1797222679
@@ -24,11 +24,11 @@ APY-063 | REVIEW | Dylan-h1 | until 1797220428
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797203777 | APY-047 | await human Paths amend | Why: extend refuses REVIEW/lockfile
 - 1797206349 | APY-048 | extend join() with nickname, add privacidad router/service (DELETE /clientes/yo, purge on close) | Why: Paths limit edits to mesa.py#join and mesa.py#verif
 - 1797207176 | deadline lease/APY-054/1797206408 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797207338 | APY-048 | re-entry via verificar with no phone/code + signed cookie; button 'Ya me verifiqué aquí antes'; wa.me/?text without number | Why: no silent auto-join to 
 - 1797207478 | extend APY-048 | Dylan-h2 | +app/routers/mesa.py#Verificar | Why: Verificar model needs optional telefono/codigo and nickname for cookie re-entry
+- 1797209667 | APY-046 | fail closed: join reply drops the link and logs when PUBLIC_BASE_URL is empty | Why: criterion: never a relative link
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
