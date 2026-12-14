@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: stable
-Checkpoint: 1797290254
+Checkpoint: 1797291352
 
 ## Live summary
-- Done: Approved APY-084 at accf0c2 and removed review checkout
-- Decision: Approve the scan-wide PDF raster budget fix
-- Why: The remaining page and pixel budgets are checked before rendering the PDF that exceeds them
-- Failing: None
-- Commands: uv run pytest -q app/tests/test_escaneo.py: 16 passed. bash .uak/bin/smoke --affected: exit 0, SECRET_SCAN_PASS.
-- Next: Review batch complete. Owner can proceed with merge.
+- Done: Reviewed APY-125 at 127ef74, recorded reject and removed detached review checkout. Replied to and acknowledged APY-123 inbox item.
+- Decision: Reject APY-125 on unsupported signatures reaching the provider
+- Why: The acceptance requires local refusal. Plain text becomes image/jpeg.
+- Failing: app/services/ai/claude.py:51: _media_block(b\x27plain text\x27) returns image/jpeg.
+- Commands: Verify: 20 passed. smoke --affected: exit 0 with runtime skipped. Direct helper probe: image/jpeg.
+- Next: APY-125 owner fixes and hands in a new SHA. Supervisor starts a fresh session for the next unit.
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -46,3 +46,4 @@ Checkpoint: 1797290254
 - 1797287826 | checkpoint | Dylan-cx | session stable; next: Review batch complete; owner can merge
 - 1797288645 | checkpoint | Dylan-cx | session stable; next: Review batch complete; supervisor selects next unit
 - 1797290254 | checkpoint | Dylan-cx | session stable; next: Review batch complete. Owner can proceed with merge.
+- 1797291352 | checkpoint | Dylan-cx | session stable; next: APY-125 owner fixes and hands in a new SHA. Supervisor starts a fresh session for the next unit.
