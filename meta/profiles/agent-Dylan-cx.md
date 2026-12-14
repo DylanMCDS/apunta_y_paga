@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: Dylan-cx-1797201335
-Checkpoint: 1797239100
+Checkpoint: 1797246692
 
 ## Live summary
-- Done: APY-065 re-review recorded on 67777e9
-- Decision: Reject
-- Why: Group diversity regression, bounds validation order, and choice authorization
-- Failing: Focused synthetic group case returns duplicate discovery
-- Commands: Optimizer pytest: 12 passed. Affected smoke: exit 0.
-- Next: Author addresses the recorded verdict
+- Done: Reviewed APY-049 at 8482b10
+- Decision: Rejected in UAK
+- Why: WhatsApp admission omits approval and QR session selection is outside the lock
+- Failing: -
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_participantes.py: 9 passed
+- Next: Review unit complete. Start the next session from uak next.
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -26,3 +26,4 @@ Checkpoint: 1797239100
 - 1797229732 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Review unit complete. Supervisor starts the next session on board or inbox change.
 - 1797236823 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Merge unit complete
 - 1797239100 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Author addresses the recorded verdict
+- 1797246692 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Review unit complete. Start the next session from uak next.
