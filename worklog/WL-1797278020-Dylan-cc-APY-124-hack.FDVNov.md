@@ -6,7 +6,7 @@
 - Why: acceptance APY-124
 - Failing: test_whatsapp cloud_adapter env test fails pre-change (env WHATSAPP vars)
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_whatsapp_join.py app/tests/test_whatsapp.py app/tests/test_participantes.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/71; run .uak/bin/smoke
+- Next: Integrated in main: 950c3f68698d7fb5fb0c827aef0c8b7fed852001 (recorded by Dylan)
 
 ## History
 - 1797278020 | CLAIMED | Dylan-cc | claim; next: after APY-049 and APY-046 are integrated, claim, write red tests, replace the direct insert, open the PR and hand in.; lessons shown #12,#2; ahead on APY-049's handed-in commit 05c9023 | Harness: claude-code | Model: claude-default
@@ -26,3 +26,4 @@
 - 1797287539 | REVIEW | Dylan-cc | heartbeat; lease until 1797301939 | Harness: claude-code | Model: claude-default
 - 1797287700 | REVIEW | Dylan-cc | heartbeat; lease until 1797302100 | Harness: claude-code | Model: claude-default
 - 1797287811 | REVIEW | Dylan-cx | review; approve; SHA d94f73b0cd51b3848461bb7db89d9436a1b63c17; reviewer Dylan-cx (checks unknown) | Harness: codex | Model: codex-default
+- 1797288538 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/71; merged 950c3f68698d7fb5fb0c827aef0c8b7fed852001; proof ancestry | Harness: codex | Model: gpt-6.2-sol
