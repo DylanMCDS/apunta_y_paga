@@ -54,6 +54,15 @@ public sealed class HostedAnchorTests
         Assert.Equal(expectedDays, HostedAnchor.GetHostingTtlDays(requestedDays, usesApiKey));
     }
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    [InlineData(365)]
+    public void api_key_hosting_ttl_is_one_day(int requestedDays)
+    {
+        Assert.Equal(1, HostedAnchor.GetHostingTtlDays(requestedDays, usesApiKey: true));
+    }
+
     private sealed class RecordingBackend : HttpMessageHandler
     {
         public HttpMethod Method { get; private set; }
