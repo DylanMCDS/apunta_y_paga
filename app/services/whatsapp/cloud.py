@@ -35,15 +35,47 @@ class CloudWhatsApp:
         return port.process_inbound(session, payload)
 
     def send_message(self, to: str, text: str) -> None:
+        self._post(to, {"type": "text", "text": {"body": text}})
+
+    def send_template(self, to: str, name: str, params: list[str]) -> None:
+        body = [{"type": "text", "text": p} for p in params]
+        self._post(
+            to,
+            {
+                "type": "template",
+                "template": {
+                    "name": name,
+                    "language": {"code": "es_MX"},
+                    "components": [{"type": "body", "parameters": body}]
+                    if body
+                    else [],
+                },
+            },
+        )
+
+    def send_buttons(self, to: str, text: str, buttons: list[str]) -> None:
+        # Meta allows at most 3 reply buttons, titles up to 20 characters.
+        replies = [
+            {"type": "reply", "reply": {"id": b[:256], "title": b[:20]}}
+            for b in buttons[:3]
+        ]
+        self._post(
+            to,
+            {
+                "type": "interactive",
+                "interactive": {
+                    "type": "button",
+                    "body": {"text": text},
+                    "action": {"buttons": replies},
+                },
+            },
+        )
+
+    def _post(self, to: str, message: dict) -> None:
         r = self._client.post(
             f"{GRAPH}/{self._phone_number_id}/messages",
             headers={"Authorization": f"Bearer {self._token}"},
-            json={
-                "messaging_product": "whatsapp",
-                "to": to.lstrip("+"),
-                "type": "text",
-                "text": {"body": text},
-            },
+            json={"messaging_product": "whatsapp", "to": to.lstrip("+"), **message},
         )
         r.raise_for_status()  # a failed send must never look like a success
 

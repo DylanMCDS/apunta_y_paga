@@ -16,9 +16,10 @@ INDEX = Path(__file__).resolve().parents[2] / "web" / "dist" / "index.html"
 
 class Verificar(BaseModel):
     qr_token: str
-    telefono: str
-    codigo: str
+    telefono: str | None = None  # omitted by a returning customer: the cookie identifies them
+    codigo: str | None = None
     consentimiento: bool = False
+    nickname: str | None = None
 
 
 @router.get("/api/l/{qr_token}")
@@ -50,19 +51,28 @@ def table_page(
 @router.post("/auth/otp/verificar", include_in_schema=False)  # path as written in the task
 @router.post("/api/auth/otp/verificar")
 def verify_otp(
-    body: Verificar, response: Response, session: Annotated[Session, Depends(get_session)]
+    body: Verificar,
+    response: Response,
+    session: Annotated[Session, Depends(get_session)],
+    apy_cliente: Annotated[str | None, Cookie()] = None,
 ) -> dict:
+    from app.db import ClienteT  # local: keeps the change inside verify_otp
+
     letrero = mesa.active_letrero(session, body.qr_token)
     if letrero is None:
         raise HTTPException(status_code=404, detail="Letrero no válido")
     if not body.consentimiento:
         raise HTTPException(status_code=400, detail="Acepta el aviso de privacidad")
-    phone = mesa.normalize_phone(body.telefono)
-    if phone is None:
-        raise HTTPException(status_code=400, detail="Número no válido")
-    if body.codigo != mesa.OTP_DEMO_CODE:
-        raise HTTPException(status_code=400, detail="Código incorrecto")
-    cliente, participante = mesa.join(session, letrero, phone)
+    known = session.get(ClienteT, mesa.read_cookie(apy_cliente) or 0)
+    if known is not None and known.verificado_en is not None and body.codigo is None:
+        phone = known.telefono_e164  # returning customer: the signed cookie skips the OTP
+    else:
+        phone = mesa.normalize_phone(body.telefono or "")
+        if phone is None:
+            raise HTTPException(status_code=400, detail="Número no válido")
+        if body.codigo != mesa.OTP_DEMO_CODE:
+            raise HTTPException(status_code=400, detail="Código incorrecto")
+    cliente, participante = mesa.join(session, letrero, phone, body.nickname)
     response.set_cookie(
         mesa.COOKIE,
         mesa.sign_cookie(cliente.id),
@@ -73,6 +83,7 @@ def verify_otp(
     return {
         **mesa.table_info(session, letrero, cliente.id),
         "participante_id": participante.id,
+        "nombre": cliente.nombre_opcional,
         "verificado": True,
         "demo_data": True,  # the OTP is simulated
     }
