@@ -255,3 +255,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797253684 | APY-041 | Use APY-047 MANAGERS and update fixtures under Dylan's test allowance. | Why: Use canonical roles and confine sign tokens and Wi-Fi details to their business.
 - 1797253717 | APY-041 | Use APY-047 MANAGERS for both routes and scope PDF selection to the signed-in business. | Why: Printable signs include active table tokens and optional Wi-Fi credentials.
 - 1797256209 | APY-048 | none | Why: stale smoke log predates fixes
+- 1797256446 | APY-041 | Use manager authorization and business-scoped signs on both routes. | Why: Signs include table tokens and can contain Wi-Fi credentials.

@@ -1,12 +1,12 @@
 # worklog/WL-1797199530-Dylan-cx-APY-041-hack.DfLlS6.md · APY-041
 
 ## Live summary
-- Done: PR #59 at 4b86d1e9 handed in to Dylan-cc; task is in REVIEW.
-- Decision: Use APY-047 MANAGERS for both routes and scope PDF selection to the signed-in business.
-- Why: Printable signs include active table tokens and optional Wi-Fi credentials.
-- Failing: None in Verify. Affected smoke was package-only and reports PRODUCT_UNVERIFIED.
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_letreros_v2.py app/tests/test_letreros.py: 9 passed; bash .uak/bin/smoke --affected: exit 0; uak done APY-041: REVIEW.
-- Next: Integrated in main: eeac138d3a958b9fe1563d41aa4ddb2c7b49c549 (recorded by Dylan)
+- Done: PR #59 integrated in main at eeac138d; working tree clean.
+- Decision: Use manager authorization and business-scoped signs on both routes.
+- Why: Signs include table tokens and can contain Wi-Fi credentials.
+- Failing: Merge command exited 143; kit status independently confirms INTEGRATED. Affected smoke was package-only and reported PRODUCT_UNVERIFIED.
+- Commands: uak merge APY-041; uak status --task APY-041 --summary; git status --short. Reviewer ran exact Verify on 4b86d1e: 9 passed.
+- Next: APY-041 closed; no action remains on this task.
 
 ## History
 - 1797199530 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-041`, then extend the PDF.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -28,3 +28,4 @@
 - 1797254104 | REVIEW | Dylan-h1 | review; approve; SHA 4b86d1e9844eb07fdafb55ac5e82c0904ad16168; reviewer Dylan-h1 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797254214 | REVIEW | Dylan-cx | merge rechazado; Process interrupted; needs revalidation | Harness: codex | Model: codex-default
 - 1797256162 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/59; merged eeac138d3a958b9fe1563d41aa4ddb2c7b49c549; proof ancestry | Harness: codex | Model: gpt-6.2-sol
+- 1797256446 | INTEGRATED | Dylan-cx | checkpoint; next: APY-041 closed; no action remains on this task. | Harness: codex | Model: codex-default

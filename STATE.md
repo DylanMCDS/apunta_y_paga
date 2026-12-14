@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797256260
+Updated: 1797256446
 AVAILABLE: (65; last 12) ... APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-124 APY-125 APY-020 APY-053 APY-057 APY-083 
 CLAIMED: -
 BLOCKED: -
@@ -21,11 +21,11 @@ APY-084 | REVIEW | Dylan-cc5 | until 1797270602
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797253573 | APY-045 | pey statements marked unverified, web read denied; recommend keep model A | Why: no invented facts
 - 1797253644 | APY-041 | Use APY-047 owner and manager roles for both sign operations. | Why: Printed signs contain active tokens and optional Wi-Fi credentials.
 - 1797253684 | APY-041 | Use APY-047 MANAGERS and update fixtures under Dylan's test allowance. | Why: Use canonical roles and confine sign tokens and Wi-Fi details to their busine
 - 1797253717 | APY-041 | Use APY-047 MANAGERS for both routes and scope PDF selection to the signed-in business. | Why: Printable signs include active table tokens and optional Wi-
 - 1797256209 | APY-048 | none | Why: stale smoke log predates fixes
+- 1797256446 | APY-041 | Use manager authorization and business-scoped signs on both routes. | Why: Signs include table tokens and can contain Wi-Fi credentials.
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
