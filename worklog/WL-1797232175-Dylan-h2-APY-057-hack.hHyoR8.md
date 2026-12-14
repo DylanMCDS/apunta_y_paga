@@ -27,3 +27,4 @@
 - 1797272364 | CLAIMED | Dylan-h2 | checkpoint; next: build, screenshots 1280/390 into .uak-shots/APY-057, design-lint, design-critic once, uak done | Harness: claude-code | Model: claude-default
 - 1797272638 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797275338 | Harness: claude-code | Model: claude-default
 - 1797272745 | CLAIMED | Dylan-h2 | checkpoint; next: take in 5069c19, push, wait APY-038 integrated, merge main, push; critic needs re-run only if web/src changes; uak done | Harness: claude-code | Model: claude-default
+- 1797272752 | CLAIMED | Dylan-h2 | handoff; next: take in 5069c19, push, wait APY-038 integrated, merge main, push; critic needs re-run only if web/src changes; uak done | Harness: claude-code | Model: claude-default
