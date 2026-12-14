@@ -12,12 +12,16 @@ from app.main import app
 from app.routers import sesiones
 from app.services import realtime
 from app.services import sesiones as service
+from app.services import staff_auth
+from app.config import get_settings
 
 NOW = datetime(2026, 12, 13, 20, 0, 0, tzinfo=UTC)
 
 
 @pytest.fixture
-def env():
+def env(monkeypatch):
+    monkeypatch.setenv("SESSION_SECRET", "test-secret-not-real")
+    get_settings.cache_clear()
     engine = create_engine(
         "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
     )
@@ -40,6 +44,7 @@ def env():
     app.dependency_overrides[sesiones.get_session] = override
     yield engine
     app.dependency_overrides.clear()
+    get_settings.cache_clear()
 
 
 def sesion(
@@ -93,6 +98,13 @@ def sesion(
         s.commit()
 
 
+def staff_client(negocio_id=1):
+    c = TestClient(app)
+    cookie = staff_auth.sign_session(staff_auth.Principal(1, negocio_id, "encargado"))
+    c.cookies.set(staff_auth.COOKIE, cookie)
+    return c
+
+
 def estado(engine, id=1):
     with Session(engine) as s:
         return s.get(db.SesionT, id).estado
@@ -102,7 +114,7 @@ def test_liberar_closes_paid_session(env):
     sesion(env, "PAGADA", pagada_hace=1)
     sub = realtime.subscribe("negocio:1")
     try:
-        r = TestClient(app).post("/sesiones/1/liberar")
+        r = staff_client().post("/sesiones/1/liberar")
         assert r.status_code == 200
         assert estado(env) == "CERRADA"
         with Session(env) as s:
@@ -117,7 +129,7 @@ def test_liberar_closes_paid_session(env):
 
 def test_liberar_refused_with_balance(env):
     sesion(env, "PAGADA", pagada_hace=1, pagado=False)
-    r = TestClient(app).post("/sesiones/1/liberar")
+    r = staff_client().post("/sesiones/1/liberar")
     assert r.status_code == 409
     assert estado(env) == "PAGADA"
 
@@ -158,3 +170,11 @@ def test_idle_age_counts_recent_order_and_join(env):
     assert r["descartadas"] == [1]
     assert estado(env, 2) == "ABIERTA"
     assert estado(env, 3) == "ABIERTA"
+
+
+def test_liberar_requires_staff_of_the_same_business(env):
+    sesion(env, "PAGADA", pagada_hace=1)
+    assert TestClient(app).post("/sesiones/1/liberar").status_code == 401
+    assert TestClient(app).post("/api/sesiones/1/liberar").status_code == 401
+    assert staff_client(negocio_id=2).post("/sesiones/1/liberar").status_code == 403
+    assert estado(env) == "PAGADA"
