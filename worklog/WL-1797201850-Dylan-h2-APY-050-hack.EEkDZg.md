@@ -1,7 +1,7 @@
 # worklog/WL-1797201850-Dylan-h2-APY-050-hack.EEkDZg.md · APY-050
 
 ## Live summary
-- Done: no code change since 2b01e6a; uv run pytest -q app/tests/test_sesiones.py: 4 passed (reviewer-confirmed) · red at 257be55: E   assert 404 == 200
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_sesiones.py -> OK exit=0, 5 passed at 575930a1 · red at 257be55: E   assert 404 == 200
 - Decision: await human Paths amend (main.py, mesa.py)
 - Why: extend refuses REVIEW
 - Failing: none
@@ -39,3 +39,4 @@
 - 1797248788 | REVIEW | Dylan-h2 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/45; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797248796 | REVIEW | Dylan-h2 | heartbeat; lease until 1797263196 | Harness: claude-code | Model: claude-default
 - 1797251116 | REVIEW | Dylan-h2 | heartbeat; lease until 1797265516 | Harness: claude-code | Model: claude-default
+- 1797251173 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/45; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_sesiones.py -> OK exit=0, 5 passed at 575930a1 · red at 257be55: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
