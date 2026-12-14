@@ -289,3 +289,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797268282 | plan | Dylan/Dylan | tasks added: APY-129 | Why: backlog without PR (Plan-Channel: claims)
 - 1797269427 | APY-038 | no staff identity wiring in APY-038 | Why: human #1225
 - 1797269800 | APY-038 | no staff identity wiring in APY-038 | Why: human #1225
+- 1797270865 | plan --amend | Dylan/Dylan | amended: APY-054 Paths: app/services/escalera.py, app/routers/escalera.py, app/services/pey/client.py#PeyClient, app/tests/test_escalera.py → app/services/escalera.py, app/routers/escalera.py, app/services/pey/client.py#PeyClient, app/services/pey/client.py#new:_DECLINED, app/tests/test_escalera.py; | Why: scope or criteria fixed before review

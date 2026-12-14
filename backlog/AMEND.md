@@ -334,3 +334,20 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** negocio_uses_staff_business_not_first, staff_of_a_cannot_read_b, reconcile_scoped_to_staff_business, guard_off_when_flag_unset_unchanged
 - **Verify:** `uv run pytest -q app/tests/test_tenant_isolation.py`
 - **Next step:** claim, write red tests with two fake businesses, scope both routers by the staff principal, PR, hand in to a Codex reviewer.
+## APY-054 · Payment ladder automation: expiry timer, pey payment link, one active cobro, overpayment detection
+
+- **Type:** feature
+- **Priority:** P1
+- **Rubric / Spec:** C1 · Wave 2 · idea §6.6 (timer per cobro), §6.7 (link fallback by page and WhatsApp), §9.2 ladder step 3 and rules, §15 `GET /cobros/{id}/link`
+- **Suggested agent:** Dylan-cc
+- **Estimate:** 4 h
+- **Depends on:** APY-035
+- **Uses contract:** APY-046
+- **Paths:** app/services/escalera.py, app/routers/escalera.py, app/services/pey/client.py#PeyClient, app/services/pey/client.py#new:_DECLINED, app/tests/test_escalera.py
+- **Reads:** app/services/cobros.py, app/services/ledger.py, docs/spikes/pey-codi.md
+- **Freeze-Allowed:** no
+- **Acceptance:** `PeyClient` supports `metodo="link"` (hosted link: CoDi + card + Apple/Google Pay) per the pey docs (field names unverified until checked). A push with no acceptance after `expira_seg` (90–180 s config) or rejected as not enrolled is EXPIRADO/ERROR and a new link cobro is created with `reemplaza_a_cobro_id` (the old one cancelled at pey when supported); `GET /cobros/{id}/link` returns it; the link is sent through the WhatsApp port when the customer accepted WhatsApp. Two payments for one share record a sobrepago (`movimiento` + alert). Fake pey in tests only.
+- **Tests:** expired_push_escalates_to_link, not_enrolled_push_escalates_immediately, only_one_active_cobro_per_participant, double_payment_records_overpayment
+- **Verify:** `uv run pytest -q app/tests/test_escalera.py app/tests/test_cobros.py`
+- **Next step:** check the link endpoint in `docs/spikes/pey-codi.md` / docs.pey.mx, write the tests, `uak red APY-054`.
+
