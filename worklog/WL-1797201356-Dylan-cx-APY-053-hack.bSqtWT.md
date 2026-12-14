@@ -39,3 +39,4 @@
 - 1797256835 | REVIEW | sebastian-2 | checkpoint; next: Wait for review of SHA 333d6ba3 | Harness: unknown | Model: unknown
 - 1797256912 | REVIEW | Dylan-cx | review; reject; SHA 333d6ba39f5cca532f7660f698691e28b7abf6e5; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797257737 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/61; evidence: uv run pytest -q app/tests/test_pago_manual.py exit 0 (12 passed); app/tests exit 0 · red at a25dd1b: E   AssertionError: {"detail":"pendiente"}; reviewer: -; reads changed: app/services/ledger.py by APY-056 (Dylan-h2) | Harness: unknown | Model: unknown
+- 1797258601 | REVIEW | Dylan-h2 | review; approve; SHA d38c0610e53ece8c3b5686230c09eca5502a6048; reviewer Dylan-h2 (checks unknown) | Harness: claude-code | Model: claude-default
