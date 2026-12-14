@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: stable
-Checkpoint: 1797262234
+Checkpoint: 1797267920
 
 ## Live summary
-- Done: Recorded APY-075 re-review at c727e60 and removed detached checkout
-- Decision: Reject recorded in task review
-- Why: Charge flow still lacks required PIN enforcement
-- Failing: Acceptance criterion for high-value charges
-- Commands: Exact Verify passed: 6 pytest, 4 Vitest, build, design-lint
-- Next: Start next supervisor session from uak next
+- Done: Approved APY-128 at 51b0f802; 5 tests passed
+- Decision: Verified in a separate detached checkout
+- Why: The existing review checkout had an earlier SHA and an untracked entry
+- Failing: None in Verify
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_tenant_isolation.py; uak review APY-128
+- Next: Fresh session follows the board event
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -35,3 +35,4 @@ Checkpoint: 1797262234
 - 1797259822 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: No remaining work on APY-053
 - 1797261198 | checkpoint | Dylan-cx | session stable; next: APY-055 owner addresses both findings. This review session is complete.
 - 1797262234 | checkpoint | Dylan-cx | session stable; next: Start next supervisor session from uak next
+- 1797267920 | checkpoint | Dylan-cx | session stable; next: Fresh session follows the board event
