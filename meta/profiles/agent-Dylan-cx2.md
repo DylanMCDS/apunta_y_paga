@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797284022
+Checkpoint: 1797286880
 
 ## Live summary
-- Done: Reviewed APY-057 SHA 0b59ac6f and recorded changes requested
-- Decision: Reject for running amounts diverging from billing and stale PATCH response overwriting realtime state
-- Why: Acceptance requires accurate running amounts, live updates and locking at COBRANDO
-- Failing: Verify passed. Board lookup could not read claims.
-- Commands: uak brief APY-057 --for review, uak review APY-057 --start, rv.sh APY-057, uak review APY-057 --sha 0b59ac6f --verdict reject
-- Next: APY-057 returns to its author. End the review session.
+- Done: Recorded APY-084 re-review on f229897
+- Decision: Rejected for the remaining aggregate rasterization limit
+- Why: The scan-wide page count is checked after conversion
+- Failing: -
+- Commands: rv.sh APY-084 and bash .uak/bin/smoke --affected
+- Next: Owner revises APY-084. This review session is complete.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -43,3 +43,4 @@ Checkpoint: 1797284022
 - 1797282301 | checkpoint | Dylan-cx2 | session stable; next: Fresh session starts with uak next; APY-078 was also offered in the inbox
 - 1797283635 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session can take the next eligible review from the board.
 - 1797284022 | checkpoint | Dylan-cx2 | session stable; next: APY-057 returns to its author. End the review session.
+- 1797286880 | checkpoint | Dylan-cx2 | session stable; next: Owner revises APY-084. This review session is complete.
