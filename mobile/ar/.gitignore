@@ -7,3 +7,7 @@
 /ProjectSettings/ARCoreExtensionsProjectSettings.json
 **/bin/
 **/obj/
+
+# Unity generates these ARCore assets during a build.
+/Assets/ExtensionsAssets/
+/Assets/ExtensionsAssets.meta
