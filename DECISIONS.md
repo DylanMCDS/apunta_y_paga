@@ -258,3 +258,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797256446 | APY-041 | Use manager authorization and business-scoped signs on both routes. | Why: Signs include table tokens and can contain Wi-Fi credentials.
 - 1797256835 | APY-053 | ENVIADO→CANCELADO + new PAGADO row; EXPIRADO/RECHAZADO/ERROR → new PAGADO row | Why: idea §9.2 one active cobro per participant; pey port has no cancel
 - 1797257024 | APY-051 | merged session set CERRADA directly; staff principal from middleware or cookie | Why: states.py and staff_auth.py outside Paths
+- 1797257803 | plan | Dylan/Dylan | tasks added: APY-126 | Why: backlog without PR (Plan-Channel: claims)

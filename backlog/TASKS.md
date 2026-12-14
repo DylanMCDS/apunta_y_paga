@@ -1693,3 +1693,18 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** png_scan_sends_image_png, webp_scan_sends_image_webp, pdf_scan_sends_document_block, unknown_type_refused_without_provider_call
 - **Verify:** `uv run pytest -q app/tests/test_ai_claude_media.py app/tests/test_ai_port.py`
 - **Next step:** after APY-084 is integrated, claim, write red tests with the Fake transport, replace the hardcoded media type, open the PR and hand in.
+## APY-126 · Smoke green on main: ruff import order in ws.py and test_sesiones.py
+
+- **Type:** fix
+- **Priority:** P0
+- **Rubric / Spec:** main 3181d69 smoke red (#1107): ruff I001 on app/routers/ws.py:63 and app/tests/test_sesiones.py:3 (from APY-050, bba5f974); blocks every merge gate (APY-045, APY-048, teammates)
+- **Suggested agent:** Dylan-cx
+- **Estimate:** 10 min
+- **Depends on:** None
+- **Uses contract:** None
+- **Paths:** app/routers/ws.py, app/tests/test_sesiones.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** `uv run ruff check app/routers/ws.py app/tests/test_sesiones.py` passes with only import-order changes (no behavior change); .uak/bin/smoke green on the branch.
+- **Tests:** existing app/tests/test_sesiones.py keeps passing
+- **Verify:** `uv run ruff check app/routers/ws.py app/tests/test_sesiones.py && uv run pytest -q app/tests/test_sesiones.py`
+- **Next step:** claim, run uv run ruff check --fix on the 2 files, verify, open the PR and hand in to a Claude reviewer.
