@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797265062
+Checkpoint: 1797265862
 
 ## Live summary
-- Done: APY-048 review recorded for 362abb8f
-- Decision: Approve
-- Why: Exact Verify passed and changes since previous approval are within Paths
-- Failing: None
-- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-048 → SHA 362abb8f, VERIFY_EXIT=0
-- Next: Fresh reviewer session for pending offers APY-075 and APY-128
+- Done: Re-reviewed APY-075 at 1ebe6dd and recorded reject
+- Decision: Return prior-day validation and cross-business testing to the owner
+- Why: The PIN gate changes the prior-day response, and the tenant test never reaches the protected branch
+- Failing: Prior-day session returns 401 before service 409; cross-business regression permits unrelated errors
+- Commands: rv.sh APY-075 and smoke --affected both exited 0; uak review APY-075 recorded reject
+- Next: Fresh session takes the next eligible review; APY-055 request is unread
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -31,3 +31,4 @@ Checkpoint: 1797265062
 - 1797258873 | checkpoint | Dylan-cx2 | session stable; next: Review again only after a new hand-in or take a newly assigned eligible review in the next session
 - 1797262612 | checkpoint | Dylan-cx2 | session stable; next: Author revises APY-127. APY-049 remains queued for a later review session.
 - 1797265062 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session for pending offers APY-075 and APY-128
+- 1797265862 | checkpoint | Dylan-cx2 | session stable; next: Fresh session takes the next eligible review; APY-055 request is unread
