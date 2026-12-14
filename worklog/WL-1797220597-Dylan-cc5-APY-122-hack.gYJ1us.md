@@ -13,3 +13,4 @@
 - 1797220630 | CLAIMED | Dylan-cc5 | checkpoint; next: from apy-122 worktree: git add app/tests/test_mi_parte.py, commit, push feat/apy-122, PR, uak done | Harness: claude-code | Model: claude-default
 - 1797222637 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797225337 | Harness: claude-code | Model: claude-default
 - 1797222666 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/53; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_mi_parte.py -> OK exit=0, 6 passed at 9b1ff03c; ruff clean (fake->_fake x6) · no red: lint-only rename of unused test variables, no behavior change; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797222672 | REVIEW | Dylan-cc5 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/53; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
