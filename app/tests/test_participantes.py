@@ -207,3 +207,31 @@ def test_join_with_unset_host_keeps_first_active_as_host(env):
     assert join(2).json()["estado"] == "pendiente"
     with Session(env) as s:
         assert s.get(db.SesionT, 1).anfitrion_cliente_id == 1
+
+
+def test_concurrent_first_joins_keep_one_open_session(env):
+    import threading
+
+    from app.services import participantes
+
+    with Session(env) as s:
+        for sesion in s.exec(select(db.SesionT)).all():
+            sesion.estado = "CERRADA"
+            s.add(sesion)
+        s.commit()
+    barrier = threading.Barrier(2)
+
+    def go(phone):
+        barrier.wait()
+        with Session(env) as s:
+            participantes.join_by_phone(s, 4, phone)
+
+    threads = [threading.Thread(target=go, args=(p,)) for p in ("+5215511111111", "+5215522222222")]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    with Session(env) as s:
+        abiertas = s.exec(select(db.SesionT).where(db.SesionT.lugar_id == 4, db.SesionT.estado == "ABIERTA")).all()
+        assert len(abiertas) == 1
+        assert abiertas[0].anfitrion_cliente_id is not None

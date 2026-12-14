@@ -124,27 +124,37 @@ def unirse(session: Session, sesion_id: int, cliente_id: int) -> db.Participante
     return participante
 
 
-def _join_with_approval(
-    session: Session, letrero: db.LetreroT, phone: str
+def join_by_phone(
+    session: Session, lugar_id: int, phone: str
 ) -> tuple[db.ClienteT, db.ParticipanteT]:
-    """mesa.join (QR + OTP entry point) under the same approval rules as unirse."""
-    cliente = session.exec(select(db.ClienteT).where(db.ClienteT.telefono_e164 == phone)).first()
-    if cliente is None:
-        cliente = db.ClienteT(telefono_e164=phone)
-        session.add(cliente)
-    if cliente.verificado_en is None:
-        cliente.verificado_en = _now()
-    sesion = mesa.open_sesion(session, letrero.lugar_id)
-    if sesion is None:
-        sesion = db.SesionT(lugar_id=letrero.lugar_id, abierta_en=_now())
-        session.add(sesion)
-    session.flush()
+    """Shared admission for the QR+OTP and WhatsApp entry points: one lock covers the
+    session lookup/creation and the host assignment, so a table keeps one open session."""
     with _JOIN_LOCK:
+        cliente = session.exec(
+            select(db.ClienteT).where(db.ClienteT.telefono_e164 == phone)
+        ).first()
+        if cliente is None:
+            cliente = db.ClienteT(telefono_e164=phone)
+            session.add(cliente)
+        if cliente.verificado_en is None:
+            cliente.verificado_en = _now()
+        sesion = mesa.open_sesion(session, lugar_id)
+        if sesion is None:
+            sesion = db.SesionT(lugar_id=lugar_id, abierta_en=_now())
+            session.add(sesion)
+        session.flush()
         participante, created = _admit(session, sesion, cliente.id)
         session.commit()
     if created:
         _announce(session, sesion, participante)
     return cliente, participante
+
+
+def _join_with_approval(
+    session: Session, letrero: db.LetreroT, phone: str
+) -> tuple[db.ClienteT, db.ParticipanteT]:
+    """mesa.join (QR + OTP entry point) under the same approval rules as unirse."""
+    return join_by_phone(session, letrero.lugar_id, phone)
 
 
 # mesa.py is not in this task's Paths: the QR/OTP join is routed through the approval rules here.
