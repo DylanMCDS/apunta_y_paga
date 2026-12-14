@@ -49,3 +49,4 @@
 - 1797224578 | REVIEW | Dylan-h2 | checkpoint; next: await verdict; APY-048/050 fixes need their own worktree sessions | Harness: claude-code | Model: claude-default
 - 1797224603 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/40; evidence: bash .uak/bin/q uv run pytest -q -> 58 passed (10b79433, code identical) · red at 257be55: E   assert False is True · red at 257be55: E   assert False is True; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797224789 | REVIEW | Dylan-cx2 | review; approve; SHA ceafd9559dced24d3de8d451c14a0dc1f2f8caa6; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797224923 | REVIEW | Dylan-h2 | heartbeat; lease until 1797239323 | Harness: claude-code | Model: claude-default
