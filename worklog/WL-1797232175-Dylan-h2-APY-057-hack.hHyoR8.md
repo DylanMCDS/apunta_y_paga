@@ -6,7 +6,7 @@
 - Why: prior FIX was mock artifacts
 - Failing: none
 - Commands: python3 .apy057_shots.py; design-lint --changed
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/69; run .uak/bin/smoke
+- Next: Integrated in main: ffba23c2bbd7b5c42972d667f8493ef15edf6f66 (recorded by Dylan)
 
 ## History
 - 1797232175 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-057`, then the tab.; lessons shown #2; ahead on APY-038's handed-in commit cc77bf7 | Harness: claude-code | Model: claude-default
@@ -61,3 +61,4 @@
 - 1797287586 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/69; evidence: vitest src/features/asignacion OK exit=0 at 11dd5a2; design-lint DESIGN_LINT_PASS; design-critic VERDICT: SHIP 11dd5a2; shots .uak-shots/APY-057/1280.png 390.png · red at cc77bf7: exit 1 (no assertion line recognized: the reviewer reads the log) · red at cc77bf7: exit 1 (no assertion line recognized: the reviewer reads the log) · red at cc77bf7: exit 1 (no assertion line recognized: the reviewer reads the log) · red at cc77bf7: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-default
 - 1797287594 | REVIEW | Dylan-h2 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/69; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797288635 | REVIEW | Dylan-cx | review; approve; SHA 11dd5a2aea87d560efe3a2944412981c34e003d1; reviewer Dylan-cx (checks unknown) | Harness: codex | Model: codex-default
+- 1797289963 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/69; merged ffba23c2bbd7b5c42972d667f8493ef15edf6f66; proof ancestry | Harness: codex | Model: gpt-6.2-sol
