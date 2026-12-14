@@ -25,6 +25,9 @@ __all__ = [
 ]
 
 DEFAULT_MAX_MESSAGES = 30
+# SOFT cap (Dylan's decision, APY-062 #996): a request may overshoot by at most one
+# response (<= 1024 output tokens + that request's input); once reached, no further
+# provider request is dispatched in the session. Billed invalid-structured responses count.
 DEFAULT_MAX_TOKENS = 40_000
 _CACHE_SIZE = 256
 
