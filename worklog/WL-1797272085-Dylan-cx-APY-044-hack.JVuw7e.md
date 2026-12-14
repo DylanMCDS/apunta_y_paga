@@ -1,12 +1,12 @@
 # worklog/WL-1797272085-Dylan-cx-APY-044-hack.JVuw7e.md · APY-044
 
 ## Live summary
-- Done: Dylan amended APY-044. Added api_key_hosting_ttl_is_one_day for requests of 1, 2 and 365 days. Pushed 8fd022b0.
+- Done: b9742c9b. bash .uak/bin/q bash -c 'dotnet test mobile/ar/Logic.Tests/Logic.Tests.csproj && test -s mobile/ar/ProjectSettings/ProjectVersion.txt' exited 0, 15 passed, 0 failed, 0 skipped. bash .uak/bin/smoke --affected 5671de9c exited 0 with SECRET_SCAN_PASS and PRODUCT_UNVERIFIED. Working-tree, staged and branch diff checks exited 0. Dylan amended APY-044 per #1345 to one-day API-key hosting. Unity Editor compilation, real-device hosting and live APY-069 registration remain unverified. · red at 56e8c05: Expected: 1 · red at 56e8c05: Expected: 1
 - Decision: Human approval #1345 limits APY-044 to one-day API-key hosting and moves 2–365 days to APY-130.
 - Why: The amended acceptance names the API-key TTL regression test. The one-day policy was already implemented.
 - Failing: Unity Editor compilation, real-device cloud hosting, and live APY-069 registration remain unverified.
 - Commands: Exact Verify exit 0 with 15 passed; bash .uak/bin/smoke --affected 5671de9c exit 0, SECRET_SCAN_PASS and PRODUCT_UNVERIFIED; both diff checks exit 0; git push origin feat/apy-044 exit 0.
-- Next: Update PR #72 and submit APY-044 to Dylan-cc5 for review.
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/72; run .uak/bin/smoke
 
 ## History
 - 1797272085 | CLAIMED | Dylan-cx | claim; next: create the Unity project skeleton and the `Logic` library, write the xUnit tests, `uak red APY-044`.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -31,3 +31,4 @@
 - 1797280011 | CLAIMED | Dylan-cx | checkpoint; next: If Dylan approves the scope amendment, update draft PR #72 and route done to Dylan-cc or Dylan-cc5. Otherwise preserve acceptance and implement Android keyless hosting within mobile/ar; coordinate the iOS token delivery contract via UAK. Keep PR draft until the criterion is satisfied. | Harness: codex | Model: codex-default
 - 1797280016 | CLAIMED | Dylan-cx | handoff; next: If Dylan approves the scope amendment, update draft PR #72 and route done to Dylan-cc or Dylan-cc5. Otherwise preserve acceptance and implement Android keyless hosting within mobile/ar; coordinate the iOS token delivery contract via UAK. Keep PR draft until the criterion is satisfied. | Harness: codex | Model: codex-default
 - 1797280361 | CLAIMED | Dylan-cx | checkpoint; next: Update PR #72 and submit APY-044 to Dylan-cc5 for review. | Harness: codex | Model: codex-default
+- 1797280456 | REVIEW | Dylan-cx | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/72; evidence: b9742c9b. bash .uak/bin/q bash -c 'dotnet test mobile/ar/Logic.Tests/Logic.Tests.csproj && test -s mobile/ar/ProjectSettings/ProjectVersion.txt' exited 0, 15 passed, 0 failed, 0 skipped. bash .uak/bin/smoke --affected 5671de9c exited 0 with SECRET_SCAN_PASS and PRODUCT_UNVERIFIED. Working-tree, staged and branch diff checks exited 0. Dylan amended APY-044 per #1345 to one-day API-key hosting. Unity Editor compilation, real-device hosting and live APY-069 registration remain unverified. · red at 56e8c05: Expected: 1 · red at 56e8c05: Expected: 1; reviewer: - | Harness: codex | Model: codex-default
