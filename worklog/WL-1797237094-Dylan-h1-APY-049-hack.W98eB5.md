@@ -1,7 +1,7 @@
 # worklog/WL-1797237094-Dylan-h1-APY-049-hack.W98eB5.md · APY-049
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 at 33f8078d · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200
+- Done: Merged origin/main into feat/apy-049 and adapted _join_with_approval to the nickname argument mesa.join gained on main (05c9023d). Verify: uv run pytest -q app/tests/test_participantes.py, 10 passed. · red at 534a6b8: E   assert 404 == 200
 - Decision: APY-075 fixes (401 routes, DB revalidation) edited uncommitted in apy-075 worktree; pytest 6 passed
 - Why: headless cannot cd/git -C/npm into other worktree
 - Failing: denied: git -C /workspace/apunta_y_paga-wt/apy-075 add ...; npm --prefix .../apy-075/web test
@@ -50,3 +50,4 @@
 - 1797272316 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/56; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797273186 | REVIEW | Dylan-h1 | heartbeat; lease until 1797287586 | Harness: claude-code | Model: claude-default
 - 1797273190 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/56; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
+- 1797273221 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/56; evidence: Merged origin/main into feat/apy-049 and adapted _join_with_approval to the nickname argument mesa.join gained on main (05c9023d). Verify: uv run pytest -q app/tests/test_participantes.py, 10 passed. · red at 534a6b8: E   assert 404 == 200; reviewer: -; reads changed: app/services/mesa.py by APY-048 (Dylan-h2) | Harness: claude-code | Model: claude-default
