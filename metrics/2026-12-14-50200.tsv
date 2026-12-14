@@ -5,6 +5,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797205943	pace	-	0	-	40	-	cursor
 1797205944	board	-	0	-	1049	-	cursor
 1797205945	digest	-	0	-	1328	-	cursor
@@ -268,3 +269,31 @@
 1797211984	pace	-	0	-	31	-	cursor
 1797211985	board	-	0	-	1046	-	cursor
 1797211986	inbox	-	0	-	1132	Dylan-h2	cursor
+1797212850	board	-	0	-	1139	-	cursor
+1797212855	board	-	0	-	1082	-	cursor
+1797212857	digest	-	0	-	1308	-	cursor
+1797212918	pace	-	0	-	28	-	cursor
+1797212919	board	-	0	-	1064	-	cursor
+1797212920	inbox	-	0	-	1152	Dylan-h2	cursor
+1797212921	board	-	0	-	1046	-	cursor
+1797212922	board	-	0	-	991	-	cursor
+1797212922	pace	-	0	-	30	Dylan-h2	claude-code
+1797212925	next	-	0	-	3197	Dylan-h2	claude-code
+1797212927	hook-next	-	0	-	1353	Dylan-h2	claude-code
+1797212929	hook-inbox	-	0	-	1047	Dylan-h2	claude-code
+1797212929	next	-	0	-	306	Dylan-h2	claude-code
+1797212931	hook-pr-sync	APY-047	0	-	1681	Dylan-h2	claude-code
+1797212931	hook-status	-	0	-	238	Dylan-h2	claude-code
+1797212931	status	APY-043	0	-	822	Dylan-h2	claude-code
+1797212932	hook-pr-sync	APY-048	0	-	1602	Dylan-h2	claude-code
+1797212934	hook-pr-sync	APY-050	0	-	1524	Dylan-h2	claude-code
+1797212934	hook-heartbeat	APY-047	0	-	5364	Dylan-h2	claude-code
+1797212934	board	-	0	-	1140	Dylan-h2	claude-code
+1797212934	hook-status	-	0	-	229	Dylan-h2	claude-code
+1797212937	hook-heartbeat	APY-048	0	-	2759	Dylan-h2	claude-code
+1797212940	hook-inbox	-	0	-	1024	Dylan-h2	claude-code
+1797212940	hook-heartbeat	APY-050	0	-	2801	Dylan-h2	claude-code
+1797212944	inbox	-	0	-	3722	Dylan-h2	claude-code
+1797212949	hook-away	-	0	-	2848	Dylan-h2	claude-code
+1797213134	pace	-	0	-	141	-	cursor
+1797213135	board	-	0	-	1307	-	cursor
