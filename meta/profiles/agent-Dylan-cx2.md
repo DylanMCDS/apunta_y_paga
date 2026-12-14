@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797235097
+Checkpoint: 1797244190
 
 ## Live summary
-- Done: Recorded three exact-SHA reviews: APY-062 rejected f8824cc, APY-063 approved 1427267, APY-065 rejected 5b3f61d.
-- Decision: APY-062 vision request violates the provider contract; APY-065 diversity, group and log integrity criteria fail.
-- Why: Local request capture and optimizer reproduction confirmed the findings; reviewed task paths and exact test results.
-- Failing: No Verify failures. Open changes requested are recorded on APY-062 and APY-065.
-- Commands: Exact Verify via rv.sh per task: 13, 12 and 9 passed, respectively.
-- Next: Supervisor may start a fresh review session when a new review is ready.
+- Done: Recorded the APY-054 re-review verdict on d892b437. Scope checked against human message #985.
+- Decision: Reject for unreachable immediate fallback through the production PeyClient adapter.
+- Why: PeyClient only returns ENVIADO or PAGADO and escalation treats other statuses as an unconfirmed lookup. The Fake status test bypasses that boundary.
+- Failing: Exact Verify in the kit review worktree reported six test_cobros failures and found a dotenv symlink. Clean affected smoke exited 0 in package mode and reported PRODUCT_UNVERIFIED.
+- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-054; bash .uak/bin/smoke --affected 534a6b85cdcb63bdbe26458e5c9bd61fcaad611a; bash .uak/bin/uak review APY-054 --sha d892b437 --verdict reject
+- Next: Next session takes the current eligible review. New offers arrived for APY-049 and APY-038.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -23,3 +23,4 @@ Checkpoint: 1797235097
 - 1797221928 | checkpoint | Dylan-cx2 | session stable; next: Review ends here. Next session can take the next eligible review
 - 1797232513 | checkpoint | Dylan-cx2 | session stable; next: On a fresh review offer, verify the new hand-ins. APY-054 findings in #950, APY-063 reply #949. APY-052 b0a078b already rejected in #909.
 - 1797235097 | checkpoint | Dylan-cx2 | session stable; next: Supervisor may start a fresh review session when a new review is ready.
+- 1797244190 | checkpoint | Dylan-cx2 | session stable; next: Next session takes the current eligible review. New offers arrived for APY-049 and APY-038.
