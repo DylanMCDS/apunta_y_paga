@@ -192,3 +192,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797207338 | APY-048 | re-entry via verificar with no phone/code + signed cookie; button 'Ya me verifiqué aquí antes'; wa.me/?text without number | Why: no silent auto-join to keep existing tests call counts
 - 1797207478 | extend APY-048 | Dylan-h2 | +app/routers/mesa.py#Verificar | Why: Verificar model needs optional telefono/codigo and nickname for cookie re-entry
 - 1797209667 | APY-046 | fail closed: join reply drops the link and logs when PUBLIC_BASE_URL is empty | Why: criterion: never a relative link
+- 1797209752 | APY-040 | preview-only split change; generic holder name | Why: router/cuenta outside Paths
