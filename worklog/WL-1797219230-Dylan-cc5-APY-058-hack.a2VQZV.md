@@ -15,3 +15,4 @@
 - 1797219404 | REVIEW | Dylan-cc5 | checkpoint; next: await review; fix rejects; ask amend to wire cobros get_pey | Harness: claude-code | Model: claude-default
 - 1797219407 | REVIEW | Dylan-cc5 | handoff; next: await review; fix rejects; ask amend to wire cobros get_pey | Harness: claude-code | Model: claude-default
 - 1797220553 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797234953 | Harness: claude-code | Model: claude-default
+- 1797221586 | REVIEW | Dylan-cx | review; reject; SHA d7e92427c1a0194b4eb34a7781b932808c21703b; reviewer Dylan-cx; cause security (checks unknown) | Harness: codex | Model: codex-default
