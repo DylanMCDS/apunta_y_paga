@@ -9,6 +9,7 @@ import io
 import re
 import shutil
 import tempfile
+import threading
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -162,11 +163,20 @@ def _decode(archivos: list[dict]) -> list[tuple[str, bytes, str]]:
     return out
 
 
+_PDFIUM_LOCK = threading.Lock()
 _PDF_STREAM = re.compile(rb"stream\r?\n(.*?)\r?\nendstream", re.S)
 
 
 def _pdf_pages(data: bytes) -> list[bytes]:
-    """Rasterize every page (text, vector or scanned) to JPEG; capped at MAX_FILES pages."""
+    """Rasterize every page (text, vector or scanned) to JPEG; capped at MAX_FILES pages.
+
+    PDFium is not thread-safe and the sync route runs in a thread pool: the whole document, page and
+    bitmap lifecycle is serialized by one process-wide lock."""
+    with _PDFIUM_LOCK:
+        return _pdf_pages_locked(data)
+
+
+def _pdf_pages_locked(data: bytes) -> list[bytes]:
     import pypdfium2 as pdfium
 
     try:

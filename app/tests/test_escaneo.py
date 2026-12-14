@@ -284,3 +284,33 @@ def test_text_vector_pdf_is_rasterized_to_jpeg_pages(api):
     assert len(pages) == 2 and all(p.startswith(b"\xff\xd8\xff") for p in pages)
     r = _post(api[0], "menu.pdf", "application/pdf", _text_pdf())
     assert r.status_code == 201 and r.json()["estado"] == "EN_REVISION", r.text
+
+
+def test_concurrent_pdf_renders_are_serialized(api, monkeypatch):
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    from app.services.escaneo import service
+
+    real = service._pdf_pages_locked
+    state = {"now": 0, "max": 0}
+    guard = threading.Lock()
+
+    def probe(data):
+        with guard:
+            state["now"] += 1
+            state["max"] = max(state["max"], state["now"])
+        time.sleep(0.02)
+        try:
+            return real(data)
+        finally:
+            with guard:
+                state["now"] -= 1
+
+    monkeypatch.setattr(service, "_pdf_pages_locked", probe)
+    pdf = _text_pdf(2)
+    with ThreadPoolExecutor(8) as pool:
+        results = list(pool.map(lambda _: service._to_jpeg_pages("application/pdf", pdf), range(8)))
+    assert state["max"] == 1
+    assert all(len(r) == 2 and all(p.startswith(b"\xff\xd8\xff") for p in r) for r in results)
