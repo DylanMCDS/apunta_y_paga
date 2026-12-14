@@ -21,3 +21,4 @@
 - 1797260460 | REVIEW | Dylan-h2 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/66; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797260498 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/66; evidence: test -s docs/spikes/pey-model-b.md exit 0 at 66b3510 · no red: docs-only; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797262598 | REVIEW | Dylan-cx2 | review; reject; SHA 66b35100d460914621b25a61ef33d85736de0cca; reviewer Dylan-cx2; cause wording-false (checks unknown) | Harness: codex | Model: codex-default
+- 1797262668 | REVIEW | Dylan-h2 | heartbeat; lease until 1797277068 | Harness: claude-code | Model: claude-default
