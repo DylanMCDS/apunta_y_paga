@@ -1,16 +1,16 @@
 # Session checkpoint · Dylan-cx
 
 Agent: Dylan-cx
-Session: Dylan-cx-1797201335
-Checkpoint: 1797259822
+Session: stable
+Checkpoint: 1797261198
 
 ## Live summary
-- Done: APY-053 and APY-060 integrated on main at 2aa546f58d0e02c2f97e40bd1f70096a5e1e1554
-- Decision: Ran the merge offered by uak next
-- Why: APY-053 was approved and eligible for a fallback merge
-- Failing: Task checkpoint requires ownership, so recorded this as a session checkpoint
-- Commands: bash .uak/bin/uak merge APY-053 reported both tasks INTEGRATED after smoke and both Verify commands passed
-- Next: No remaining work on APY-053
+- Done: APY-055 re-review of 524d6f2 recorded as reject. Review checkout removed.
+- Decision: Reject for charging race and an invalidated monto_libre split.
+- Why: Cancellation can commit after the charge snapshots shares. Charging can raise ValueError after a cancellation makes fixed amounts exceed the new total.
+- Failing: Missing charge Fake regression and correction/charge serialization. Exact Verify passed.
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_correcciones.py: exit 0, 8 passed.
+- Next: APY-055 owner addresses both findings. This review session is complete.
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -33,3 +33,4 @@ Checkpoint: 1797259822
 - 1797256924 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Fresh session follows uak next. APY-053 belongs to sebastian-2; APY-084 taken by Dylan-cx2
 - 1797258646 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Review unit complete; author owns the corrections
 - 1797259822 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: No remaining work on APY-053
+- 1797261198 | checkpoint | Dylan-cx | session stable; next: APY-055 owner addresses both findings. This review session is complete.
