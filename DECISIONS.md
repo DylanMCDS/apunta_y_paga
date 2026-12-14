@@ -260,3 +260,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797257024 | APY-051 | merged session set CERRADA directly; staff principal from middleware or cookie | Why: states.py and staff_auth.py outside Paths
 - 1797257803 | plan | Dylan/Dylan | tasks added: APY-126 | Why: backlog without PR (Plan-Channel: claims)
 - 1797257852 | APY-055 | full cancel sets cancelado_en; partial reduces cantidad; X-Personal-Id staff like pedidos | Why: matches existing staff pattern
+- 1797257985 | APY-060 | plano and asignaciones in negocio.config_json | Why: db.py outside Paths, no migration
