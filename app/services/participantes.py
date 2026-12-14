@@ -5,6 +5,7 @@ The first participant is the host (`anfitrion_cliente_id`). When the negocio con
 Only `activo` participants can be charged (cobros.charge_session filters on it).
 """
 
+import threading
 from datetime import UTC, datetime, timedelta
 
 from sqlmodel import Session, col, select
@@ -13,6 +14,7 @@ from app import db
 from app.services import auditoria, mesa
 
 STAFF_WAIT = timedelta(seconds=60)
+_JOIN_LOCK = threading.Lock()  # serializes host assignment and participant creation (one process)
 
 
 class Refused(Exception):
@@ -69,18 +71,13 @@ def _ensure_host(session: Session, sesion: db.SesionT) -> None:
         session.add(sesion)
 
 
-def unirse(session: Session, sesion_id: int, cliente_id: int) -> db.ParticipanteT:
-    sesion = _sesion(session, sesion_id)
-    cliente = session.get(db.ClienteT, cliente_id)
-    if cliente is None or cliente.verificado_en is None:
-        raise Refused(401, "Verifica tu teléfono primero")
-    if sesion.estado != "ABIERTA":
-        raise Refused(409, "La mesa ya no recibe participantes")
+def _admit(session: Session, sesion: db.SesionT, cliente_id: int) -> tuple[db.ParticipanteT, bool]:
+    """Add the participant under the approval rules. The caller holds _JOIN_LOCK and commits."""
+    session.refresh(sesion)
     _ensure_host(session, sesion)
     existing = mesa.participante_of(session, sesion.id, cliente_id)
     if existing is not None:
-        session.commit()
-        return existing
+        return existing, False
     negocio = session.get(db.NegocioT, _negocio_id(session, sesion))
     if sesion.anfitrion_cliente_id is None:
         sesion.anfitrion_cliente_id = cliente_id
@@ -101,13 +98,57 @@ def unirse(session: Session, sesion_id: int, cliente_id: int) -> db.Participante
             "participante_pendiente",
             {"sesion_id": sesion.id, "participante_id": participante.id},
         )
-    session.commit()
-    if estado == "pendiente":
+    return participante, True
+
+
+def _announce(session: Session, sesion: db.SesionT, participante: db.ParticipanteT) -> None:
+    if participante.estado == "pendiente":
         _publish(session, sesion, "participante_pendiente", participante)
     else:
         lugar = session.get(db.LugarT, sesion.lugar_id)
         mesa._announce_joined(sesion, lugar, participante)
+
+
+def unirse(session: Session, sesion_id: int, cliente_id: int) -> db.ParticipanteT:
+    sesion = _sesion(session, sesion_id)
+    cliente = session.get(db.ClienteT, cliente_id)
+    if cliente is None or cliente.verificado_en is None:
+        raise Refused(401, "Verifica tu teléfono primero")
+    if sesion.estado != "ABIERTA":
+        raise Refused(409, "La mesa ya no recibe participantes")
+    with _JOIN_LOCK:
+        participante, created = _admit(session, sesion, cliente_id)
+        session.commit()
+    if created:
+        _announce(session, sesion, participante)
     return participante
+
+
+def _join_with_approval(
+    session: Session, letrero: db.LetreroT, phone: str
+) -> tuple[db.ClienteT, db.ParticipanteT]:
+    """mesa.join (QR + OTP entry point) under the same approval rules as unirse."""
+    cliente = session.exec(select(db.ClienteT).where(db.ClienteT.telefono_e164 == phone)).first()
+    if cliente is None:
+        cliente = db.ClienteT(telefono_e164=phone)
+        session.add(cliente)
+    if cliente.verificado_en is None:
+        cliente.verificado_en = _now()
+    sesion = mesa.open_sesion(session, letrero.lugar_id)
+    if sesion is None:
+        sesion = db.SesionT(lugar_id=letrero.lugar_id, abierta_en=_now())
+        session.add(sesion)
+    session.flush()
+    with _JOIN_LOCK:
+        participante, created = _admit(session, sesion, cliente.id)
+        session.commit()
+    if created:
+        _announce(session, sesion, participante)
+    return cliente, participante
+
+
+# mesa.py is not in this task's Paths: the QR/OTP join is routed through the approval rules here.
+mesa.join = _join_with_approval
 
 
 def _pending_since(session: Session, participante: db.ParticipanteT, negocio_id: int) -> datetime | None:

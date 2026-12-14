@@ -169,3 +169,41 @@ def test_host_can_remove_but_not_the_host_itself(env):
         host_pid = s.exec(select(db.ParticipanteT.id).where(db.ParticipanteT.cliente_id == 1)).one()
     assert customer(1).post(f"/sesiones/1/participantes/{host_pid}/remover").status_code == 409
     assert customer(1).post(f"/sesiones/1/participantes/{pid}/remover").status_code == 200
+
+
+def otp_join(phone, token="mesa-cuatro"):
+    return TestClient(app).post(
+        "/api/auth/otp/verificar",
+        json={"qr_token": token, "telefono": phone, "codigo": mesa.OTP_DEMO_CODE, "consentimiento": True},
+    )
+
+
+def test_qr_otp_join_respects_approval(env):
+    with Session(env) as s:
+        s.add(db.LetreroT(qr_token="mesa-cuatro", lugar_id=4, marker_id=4))
+        s.commit()
+    sub = realtime.subscribe("negocio:1")
+    first = otp_join("5512345678")
+    second = otp_join("5587654321")
+    assert first.status_code == 200
+    assert second.status_code == 200
+    with Session(env) as s:
+        first_p = s.get(db.ParticipanteT, first.json()["participante_id"])
+        assert s.get(db.SesionT, 1).anfitrion_cliente_id == first_p.cliente_id
+        assert first_p.estado == "activo"
+        assert s.get(db.ParticipanteT, second.json()["participante_id"]).estado == "pendiente"
+    tipos = []
+    while not sub.queue.empty():
+        tipos.append(sub.queue.get_nowait()["tipo"])
+    assert "participante_pendiente" in tipos
+    sub.close()
+
+
+def test_join_with_unset_host_keeps_first_active_as_host(env):
+    # a first participant exists but anfitrion_cliente_id was never set (lost race, older rows)
+    with Session(env) as s:
+        s.add(db.ParticipanteT(sesion_id=1, cliente_id=1, estado="activo"))
+        s.commit()
+    assert join(2).json()["estado"] == "pendiente"
+    with Session(env) as s:
+        assert s.get(db.SesionT, 1).anfitrion_cliente_id == 1
