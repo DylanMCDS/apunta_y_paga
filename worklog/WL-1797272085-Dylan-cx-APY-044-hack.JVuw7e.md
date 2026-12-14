@@ -26,3 +26,4 @@
 - 1797278231 | CLAIMED | Dylan-cx | checkpoint; next: Implement and verify Unity build configuration criterion, then hand off at critical pace. | Harness: codex | Model: codex-default
 - 1797278457 | CLAIMED | Dylan-cx | checkpoint; next: Run affected smoke via uak-runner. Resolve recorded one-day versus 1–365-day acceptance with uak decision or implement if required. Open PR with real verification and device/APY-069 limits, then uak done to Dylan-cc or Dylan-cc5. | Harness: codex | Model: codex-default
 - 1797278478 | CLAIMED | Dylan-cx | handoff; next: Run affected smoke via uak-runner. Resolve recorded one-day versus 1–365-day acceptance with uak decision or implement if required. Open PR with real verification and device/APY-069 limits, then uak done to Dylan-cc or Dylan-cc5. | Harness: codex | Model: codex-default
+- 1797279551 | CLAIMED | Dylan-cx | heartbeat; lease until 1797282251 | Harness: codex | Model: codex-default
