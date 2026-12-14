@@ -337,3 +337,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797288088 | APY-125 | merge accf0c2 blocked by permission | Why: git merge in apy-125 worktree denied twice headless
 - 1797288470 | plan | Dylan/Dylan | tasks added: APY-132 | Why: backlog without PR (Plan-Channel: claims)
 - 1797288709 | APY-123 | escalate_due confirmed_only; orphan kept as movimiento found by apply_payment | Why: keep APY-054 integrated tests green
+- 1797290056 | APY-123 | authz always on; manual escalate needs terminal pey; sweep orphan links | Why: human #1455 + reject findings
