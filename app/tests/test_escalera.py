@@ -1,0 +1,182 @@
+"""APY-054: push -> link escalation, one active cobro per share, overpayment. Fake data only."""
+
+from datetime import UTC, datetime, timedelta
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.pool import StaticPool
+from sqlmodel import Session, SQLModel, create_engine, select
+
+from app import db
+from app.config import get_settings
+from app.main import app
+from app.routers import cobros
+from app.schemas import CobroEstado
+from app.services import escalera
+from app.services.pey.client import PeyClient
+from app.services.pey.fake import FakePey
+from app.services.pey.webhook import Payment
+from app.services.whatsapp.fake import FakeWhatsApp
+from app.tests.test_cobros import build
+
+
+class StatusPey(FakePey):
+    """Fake whose get_charge reports a forced estado for push references."""
+
+    def __init__(self, estado=CobroEstado.ENVIADO):
+        super().__init__()
+        self.forced = estado
+
+    def get_charge(self, reference):
+        charge = super().get_charge(reference)
+        if charge.metodo == "codi_push":
+            return charge.model_copy(update={"estado": self.forced})
+        return charge
+
+
+@pytest.fixture
+def env():
+    get_settings.cache_clear()
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+    SQLModel.metadata.create_all(engine)
+    build(engine)
+    with Session(engine) as s:  # participant 1 accepted WhatsApp, 2 did not
+        s.get(db.ClienteT, 1).acepta_whatsapp = True
+        s.commit()
+    pey = StatusPey()
+
+    def override():
+        with Session(engine) as s:
+            yield s
+
+    app.dependency_overrides[cobros.get_session] = override
+    app.dependency_overrides[cobros.get_pey] = lambda: pey
+    escalera.forget_links()
+    yield engine, pey
+    app.dependency_overrides.clear()
+    get_settings.cache_clear()
+
+
+def send_pushes(engine, pey, age_s=0):
+    with Session(engine) as s:
+        from app.services import cobros as service
+
+        service.charge_session(s, 1, pey, None)
+        for c in s.exec(select(db.CobroT)):
+            c.enviado_en = datetime.now(UTC) - timedelta(seconds=age_s)
+            s.add(c)
+        s.commit()
+
+
+def cobros_of(engine, pid):
+    with Session(engine) as s:
+        return s.exec(
+            select(db.CobroT).where(db.CobroT.participante_id == pid).order_by(db.CobroT.id)
+        ).all()
+
+
+def test_expired_push_escalates_to_link(env):
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    wa = FakeWhatsApp()
+    with Session(engine) as s:
+        out = escalera.escalate(s, 1, 1, pey, wa)
+    old, new = cobros_of(engine, 1)
+    assert old.estado == "EXPIRADO"
+    assert new.estado == "ENVIADO" and new.metodo == "link"
+    assert new.reemplaza_a_cobro_id == old.id and new.monto == old.monto
+    assert out.link_url == f"https://fake.invalid/pay/{new.pey_referencia}"
+    assert wa.sent and wa.sent[0][0] == "+5215500000001" and out.link_url in wa.sent[0][1]
+    r = TestClient(app).get(f"/cobros/{new.id}/link")
+    assert r.status_code == 200 and r.json()["link_url"] == out.link_url
+
+
+def test_push_still_valid_is_not_escalated(env):
+    engine, pey = env
+    send_pushes(engine, pey, age_s=5)
+    with Session(engine) as s, pytest.raises(escalera.EscaleraRefused) as e:
+        escalera.escalate(s, 1, 1, pey, FakeWhatsApp())
+    assert e.value.status == 409
+    assert len(cobros_of(engine, 1)) == 1
+
+
+def test_not_enrolled_push_escalates_immediately(env):
+    engine, pey = env
+    send_pushes(engine, pey, age_s=1)
+    pey.forced = CobroEstado.RECHAZADO  # pey: phone not enrolled in CoDi
+    wa = FakeWhatsApp()
+    with Session(engine) as s:
+        out = escalera.escalate(s, 1, 2, pey, wa)
+    old, new = cobros_of(engine, 2)
+    assert old.estado == "ERROR" and new.metodo == "link" and new.estado == "ENVIADO"
+    assert wa.sent == []  # participant 2 never accepted WhatsApp: the page shows the link
+    assert out.link_url and out.sent_whatsapp is False
+
+
+def test_only_one_active_cobro_per_participant(env):
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    wa = FakeWhatsApp()
+    with Session(engine) as s:
+        first = escalera.escalate(s, 1, 1, pey, wa)
+    with Session(engine) as s:
+        again = escalera.escalate(s, 1, 1, pey, wa)
+    assert again.cobro.id == first.cobro.id and again.link_url == first.link_url
+    links = [c for c in cobros_of(engine, 1) if c.metodo == "link"]
+    assert len(links) == 1
+    assert len([c for c in cobros_of(engine, 1) if c.estado == "ENVIADO"]) == 1
+    assert len(wa.sent) == 1  # the retry did not message the customer twice
+    assert len([c for c in pey.charges.values() if c.metodo == "link"]) == 1
+
+
+def test_paid_push_is_never_replaced(env):
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    pey.forced = CobroEstado.PAGADO
+    with Session(engine) as s, pytest.raises(escalera.EscaleraRefused) as e:
+        escalera.escalate(s, 1, 1, pey, FakeWhatsApp())
+    assert e.value.status == 409 and len(cobros_of(engine, 1)) == 1
+
+
+def test_double_payment_records_overpayment(env):
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    with Session(engine) as s:
+        escalera.escalate(s, 1, 1, pey, FakeWhatsApp())
+    old, new = cobros_of(engine, 1)
+    pay_old = Payment(old.pey_referencia, old.monto)
+    pay_new = Payment(new.pey_referencia, new.monto)
+    with Session(engine) as s:  # the late push is paid first: it settles the live link cobro
+        assert escalera.apply_payment(s, 1, pay_old)
+        s.commit()
+    with Session(engine) as s:  # then the link is paid as well
+        events = escalera.apply_payment(s, 1, pay_new)
+        s.commit()
+    assert events and events[0][4]["alerta"] == "sobrepago"
+    with Session(engine) as s:
+        movs = s.exec(select(db.MovimientoT).where(db.MovimientoT.cobro_id == new.id)).all()
+        assert sorted(m.tipo for m in movs) == ["cobro_pagado", "sobrepago"]
+        assert next(m for m in movs if m.tipo == "sobrepago").monto == new.monto
+        assert s.get(db.CobroT, new.id).estado == "PAGADO"
+
+
+def test_link_charge_posts_payment_link_create():
+    seen = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen["path"], seen["body"] = request.url.path, request.read()
+        return httpx.Response(200, json={"id": "01LINK", "url": "https://pay.pey.mx/01LINK"})
+
+    client = PeyClient("k", transport=httpx.MockTransport(handler), success_url="https://x.test/ok")
+    from app.services.pey.port import ChargeRequest
+
+    charge = client.create_charge(
+        ChargeRequest(idempotency_key="k-link", amount_cents=10120, metodo="link")
+    )
+    assert seen["path"] == "/payment-link/create"
+    assert b'"amount":101.2' in seen["body"].replace(b" ", b"")
+    assert b'"clientReferenceId":"k-link"' in seen["body"].replace(b" ", b"")
+    assert charge.reference == "01LINK" and charge.link_url == "https://pay.pey.mx/01LINK"

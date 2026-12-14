@@ -32,7 +32,9 @@ class PeyClient:
         api_key: str,
         base_url: str = "",
         transport: httpx.BaseTransport | None = None,
+        success_url: str = "https://apunta-y-paga.invalid/pago",
     ):
+        self._success_url = success_url
         self._http = httpx.Client(
             base_url=base_url or DEFAULT_BASE_URL,
             headers={"Authorization": f"Bearer {api_key}"},
@@ -66,6 +68,19 @@ class PeyClient:
             )
             ref = data.get("transactionId")
             extra = {}
+        elif req.metodo == "link":
+            # Hosted checkout (CoDi + card + wallets). successUrl/backUrl must be HTTPS.
+            data = self._post(
+                "/payment-link/create",
+                {
+                    "amount": amount,
+                    "successUrl": self._success_url,
+                    "backUrl": self._success_url,
+                    "clientReferenceId": req.idempotency_key[:255],
+                },
+            )
+            ref = data.get("id")
+            extra = {"link_url": data.get("url")}
         elif req.metodo == "codi_qr":
             data = self._post("/codi/qr", {"amount": amount})
             ref = data.get("id")
