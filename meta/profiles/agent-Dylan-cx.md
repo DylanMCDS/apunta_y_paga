@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: stable
-Checkpoint: 1797287826
+Checkpoint: 1797288645
 
 ## Live summary
-- Done: APY-124 re-review approved at d94f73b and detached checkout removed
-- Decision: Approved after isolating adapter test from local dotenv symlink
-- Why: Changes cover rejected and removed guests and match task paths
-- Failing: Full Verify had one local-config adapter failure, isolated test passed; concurrency test emitted PytestUnhandledThreadExceptionWarning
-- Commands: uak brief APY-124 --for review, wt review APY-124, q uv run pytest -q app/tests/test_whatsapp_join.py app/tests/test_whatsapp.py app/tests/test_participantes.py, q uv run pytest -q app/tests/test_whatsapp.py::test_cloud_adapter_is_not_wired_when_env_vars_are_empty, uak review APY-124 --verdict approve
-- Next: Review batch complete; owner can merge
+- Done: Approved APY-057 at 11dd5a2 after reviewing the earlier rejection and verifying the handed-in commit
+- Decision: Approve the second hand-in
+- Why: Allocation and delayed PATCH findings resolved; exact Verify passed
+- Failing: Affected smoke reported PRODUCT_UNVERIFIED
+- Commands: npm --prefix web test -- src/features/asignacion; npm --prefix web run build; bash .uak/bin/design-lint; bash .uak/bin/smoke --affected
+- Next: Review batch complete; supervisor selects next unit
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -44,3 +44,4 @@ Checkpoint: 1797287826
 - 1797286037 | checkpoint | Dylan-cx | session stable; next: End this review session. Re-review only a new SHA when routed by the kit.
 - 1797286499 | checkpoint | Dylan-cx | session stable; next: End this review session; a new session can take the next eligible unit
 - 1797287826 | checkpoint | Dylan-cx | session stable; next: Review batch complete; owner can merge
+- 1797288645 | checkpoint | Dylan-cx | session stable; next: Review batch complete; supervisor selects next unit
