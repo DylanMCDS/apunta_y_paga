@@ -238,3 +238,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797239409 | APY-084 | start in worktree apy-084 | Why: fresh session per task
 - 1797241532 | APY-065 | drop-optional repair in _distinct | Why: reject #993
 - 1797241598 | APY-084 | need merge of origin/main into feat/apy-084 before building | Why: git merge denied in headless mode twice
+- 1797244130 | APY-049 | patch mesa.join from participantes.py | Why: mesa.py outside Paths, task in REVIEW
