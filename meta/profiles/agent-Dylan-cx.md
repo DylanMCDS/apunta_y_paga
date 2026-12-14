@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: Dylan-cx-1797201335
-Checkpoint: 1797236823
+Checkpoint: 1797239100
 
 ## Live summary
-- Done: APY-040 integrated at 534a6b85cdcb63bdbe26458e5c9bd61fcaad611a
-- Decision: Ran the kit merge gate for the overdue approved task
-- Why: uak next offered the merge
-- Failing: None for APY-040
-- Commands: bash .uak/bin/uak merge APY-040 → OK merge APY-040 | INTEGRATED
-- Next: Merge unit complete
+- Done: APY-065 re-review recorded on 67777e9
+- Decision: Reject
+- Why: Group diversity regression, bounds validation order, and choice authorization
+- Failing: Focused synthetic group case returns duplicate discovery
+- Commands: Optimizer pytest: 12 passed. Affected smoke: exit 0.
+- Next: Author addresses the recorded verdict
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -25,3 +25,4 @@ Checkpoint: 1797236823
 - 1797227269 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Fresh session starts with uak next; APY-048 is back with its author. APY-053 is AVAILABLE and has no implementation from this session.
 - 1797229732 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Review unit complete. Supervisor starts the next session on board or inbox change.
 - 1797236823 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Merge unit complete
+- 1797239100 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Author addresses the recorded verdict
