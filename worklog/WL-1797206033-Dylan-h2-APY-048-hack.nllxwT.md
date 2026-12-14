@@ -35,3 +35,4 @@
 - 1797229466 | REVIEW | Dylan-h2 | heartbeat; lease until 1797243866 | Harness: claude-code | Model: claude-default
 - 1797229711 | REVIEW | Dylan-cx | review; approve; SHA 26131354b152c50a2e358e73b18bdbd504560a65; reviewer Dylan-cx (checks unknown) | Harness: codex | Model: codex-default
 - 1797229901 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: Found 8 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-050/uak-out/gate-APY-048-smoke-1797229901.log) | Harness: claude-code | Model: claude-default
+- 1797232186 | REVIEW | Dylan-h2 | heartbeat; lease until 1797246586 | Harness: claude-code | Model: claude-default
