@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { api } from "../../lib/api";
-import { Button, Chip, SectionHeader, Surface } from "../../lib/ui";
+import { Button, Chip, Surface } from "../../lib/ui";
 import type { MesaAction, MesaCtx } from "../../lib/ui/slots";
 import { nombreDe, usePersonas } from "./estado";
 
@@ -48,9 +48,13 @@ function Participantes({ sesionId, participanteId }: MesaCtx) {
   return (
     <div className="flex flex-col gap-3" aria-label="Solicitudes para unirse">
       {pendientes.map((p) => (
-        <Surface key={p.id}>
-          <SectionHeader title={`${nombreDe(p)} quiere unirse a tu mesa`} aside={<Chip tone="warn">Pendiente</Chip>} />
-          <div className="mt-3 flex gap-2">
+        <Surface key={p.id} className="border-2 border-text">
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="text-xl leading-tight font-semibold">{`${nombreDe(p)} quiere unirse a tu mesa`}</h2>
+            <Chip tone="warn">Pendiente</Chip>
+          </div>
+          <p className="mt-2 text-sm text-text-2">Decide tú: ve lo que pida en tu cuenta.</p>
+          <div className="mt-4 grid grid-cols-2 gap-3">
             <Button variant="primary" disabled={enCurso === p.id} onClick={() => decidir(p.id, "aprobar")}>
               Aceptar
             </Button>
