@@ -51,3 +51,4 @@
 - 1797224789 | REVIEW | Dylan-cx2 | review; approve; SHA ceafd9559dced24d3de8d451c14a0dc1f2f8caa6; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
 - 1797224923 | REVIEW | Dylan-h2 | heartbeat; lease until 1797239323 | Harness: claude-code | Model: claude-default
 - 1797224951 | REVIEW | Dylan-h2 | merge rechazado; Shared resource/CI needs a human: uv.lock | Harness: claude-code | Model: claude-default
+- 1797227124 | REVIEW | Dylan-h2 | heartbeat; lease until 1797241524 | Harness: claude-code | Model: claude-default
