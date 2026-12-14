@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797288179
+Checkpoint: 1797288981
 
 ## Live summary
-- Done: Recorded APY-123 reject on 1db9a89da0cdfc2ad94e8663a2f316f4603f3950 and replied to author
-- Decision: Reviewed APY-123 first in response to its newer direct review request
-- Why: Timer eligibility, provider confirmation, concurrent settlement, sweep reconciliation, and link ownership criteria have blocking gaps
-- Failing: Verify exited 1 with six test_cobros failures
-- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-123; uak review APY-123; uak inbox --ack
-- Next: Fresh dedicated review session: run uak next; APY-057 and APY-084 were pending at inbox acknowledgment
+- Done: Re-reviewed APY-123 at 9327b52 and recorded reject; notified Dylan about criterion 4 and legacy assertion
+- Decision: Reject on unfulfilled ownership, provider confirmation, sweep reconciliation and failed Verify
+- Why: Acceptance and exact Verify remain unmet
+- Failing: Verify exit 1, six test_cobros failures; affected package smoke exit 0
+- Commands: rv.sh APY-123; bash .uak/bin/smoke --affected; uak review APY-123 --sha 9327b52
+- Next: Owner revises; Dylan resolves the legacy-test conflict from message #1451
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -45,3 +45,4 @@ Checkpoint: 1797288179
 - 1797284022 | checkpoint | Dylan-cx2 | session stable; next: APY-057 returns to its author. End the review session.
 - 1797286880 | checkpoint | Dylan-cx2 | session stable; next: Owner revises APY-084. This review session is complete.
 - 1797288179 | checkpoint | Dylan-cx2 | session stable; next: Fresh dedicated review session: run uak next; APY-057 and APY-084 were pending at inbox acknowledgment
+- 1797288981 | checkpoint | Dylan-cx2 | session stable; next: Owner revises; Dylan resolves the legacy-test conflict from message #1451
