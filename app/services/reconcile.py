@@ -21,7 +21,10 @@ def _aware(ts: datetime) -> datetime:
 
 
 def reconcile(
-    session: Session, pey: PeyPort, min_age_seconds: int = MIN_AGE_SECONDS
+    session: Session,
+    pey: PeyPort,
+    min_age_seconds: int = MIN_AGE_SECONDS,
+    scope_negocio_id: int | None = None,
 ) -> dict[str, int]:
     """Settle ENVIADO cobros older than N seconds from pey's own view. Commits per cobro."""
     cutoff = datetime.now(UTC) - timedelta(seconds=min_age_seconds)
@@ -32,6 +35,10 @@ def reconcile(
     ).all()
     result = {"revisados": 0, "pagados": 0, "expirados": 0}
     for cobro in cobros:
+        if scope_negocio_id is not None:
+            lugar_id = session.get(db.SesionT, cobro.sesion_id).lugar_id
+            if session.get(db.LugarT, lugar_id).negocio_id != scope_negocio_id:
+                continue
         if cobro.enviado_en is not None and _aware(cobro.enviado_en) > cutoff:
             continue
         try:

@@ -3,7 +3,7 @@ import logging
 from contextlib import asynccontextmanager
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlmodel import Session
 
 from app import db
@@ -60,7 +60,11 @@ router = APIRouter(lifespan=lifespan)
 
 @router.post("/internal/reconciliar")
 def reconciliar(
+    request: Request,
     session: Annotated[Session, Depends(get_session)],
     pey: Annotated[object, Depends(get_pey)],
 ) -> dict:
-    return service.reconcile(session, pey)
+    staff = getattr(request.state, "staff", None)
+    return service.reconcile(
+        session, pey, scope_negocio_id=staff.negocio_id if staff else None
+    )
