@@ -131,3 +131,19 @@ def test_resolver_refused_while_a_payment_is_in_flight(env):
     with Session(env) as s:
         assert list(s.exec(select(db.MovimientoT))) == []
         assert s.get(db.SesionT, 1).estado == "EN_DISPUTA"
+
+
+def test_llamar_requires_membership_of_the_session(env):
+    from app.services import mesa
+
+    app.dependency_overrides[alertas.get_staff] = lambda: None  # a customer, not staff
+    with Session(env) as s:
+        s.add(db.ClienteT(id=2, telefono_e164="+5215500000002", verificado_en=T0))
+        s.commit()
+    anon = TestClient(app).post("/sesiones/1/llamar", json={})
+    stranger = TestClient(app, cookies={"apy_cliente": mesa.sign_cookie(2)}).post("/sesiones/1/llamar", json={})
+    assert anon.status_code == 401 and stranger.status_code == 403
+    assert tipos(env) == []
+    member = TestClient(app, cookies={"apy_cliente": mesa.sign_cookie(1)}).post("/sesiones/1/llamar", json={})
+    assert member.status_code == 201
+    assert tipos(env) == ["llamar_mesero"]

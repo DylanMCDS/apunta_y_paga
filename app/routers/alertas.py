@@ -1,12 +1,13 @@
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Cookie, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlmodel import Session
 
 from app import db
 from app.routers.webhooks import get_session
 from app.services import alertas as service
+from app.services import mesa
 from app.services.alertas import AlertaRefused
 
 router = APIRouter()
@@ -58,7 +59,19 @@ def _out(alerta: db.AlertaT) -> dict:
 
 @router.post("/api/sesiones/{sesion_id}/llamar", status_code=201)
 @router.post("/sesiones/{sesion_id}/llamar", status_code=201)
-def llamar(sesion_id: int, body: LlamarBody, session: Db) -> dict:
+def llamar(
+    sesion_id: int,
+    body: LlamarBody,
+    session: Db,
+    staff: Staff,
+    apy_cliente: Annotated[str | None, Cookie()] = None,
+) -> dict:
+    if staff is None:  # a customer may only call the waiter for a session they joined
+        cliente_id = mesa.read_cookie(apy_cliente)
+        if cliente_id is None:
+            raise HTTPException(status_code=401, detail="entra a la mesa primero")
+        if mesa.participante_of(session, sesion_id, cliente_id) is None:
+            raise HTTPException(status_code=403, detail="No eres parte de esta mesa")
     try:
         return _out(service.llamar(session, sesion_id, body.motivo, service.now_utc()))
     except AlertaRefused as error:
