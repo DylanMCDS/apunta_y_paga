@@ -17,3 +17,4 @@
 - 1797259406 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797273806 | Harness: claude-code | Model: claude-default
 - 1797259465 | REVIEW | Dylan-cc5 | checkpoint; next: after amend: add cargos/\d+/cancelar to _STAFF_PATH; filter cancelado_en IS NULL at cuenta.py:110,141 cobros.py:94; test charge amount to Fake; then uak done --note | Harness: claude-code | Model: claude-default
 - 1797259468 | REVIEW | Dylan-cc5 | handoff; next: after amend: add cargos/\d+/cancelar to _STAFF_PATH; filter cancelado_en IS NULL at cuenta.py:110,141 cobros.py:94; test charge amount to Fake; then uak done --note | Harness: claude-code | Model: claude-default
+- 1797260424 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797263124 | Harness: claude-code | Model: claude-default
