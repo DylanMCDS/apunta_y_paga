@@ -21,3 +21,4 @@
 - 1797236719 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797239419 | Harness: claude-code | Model: claude-default
 - 1797236724 | CLAIMED | Dylan-h2 | handoff; next: merge origin/main; screenshots 1280/390; design-lint; design-critic once; uak done | Harness: claude-code | Model: claude-default
 - 1797236741 | AVAILABLE | Dylan-h2 | release; claim released by Dylan-h2; reason: -; summary kept | Harness: claude-code | Model: claude-default
+- 1797271988 | CLAIMED | Dylan-h2 | claim; next: merge origin/main; screenshots 1280/390; design-lint; design-critic once; uak done; lessons shown #2; ahead on APY-038's handed-in commit cc77bf7 | Harness: claude-code | Model: claude-default
