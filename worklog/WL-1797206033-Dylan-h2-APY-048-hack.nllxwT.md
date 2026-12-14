@@ -14,3 +14,4 @@
 - 1797206349 | CLAIMED | Dylan-h2 | checkpoint; next: write 4 tests in app/tests/test_privacidad.py, uak red APY-048, implement, then UI in web/src/features/mesa | Harness: claude-code | Model: claude-default
 - 1797207184 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797209884 | Harness: claude-code | Model: claude-default
 - 1797207338 | CLAIMED | Dylan-h2 | checkpoint; next: start server (.uak-shots/tools/serve.py), shots.py -> .uak-shots/APY-048, design-lint, design-critic, PR, uak done --to Dylan-cc | Harness: claude-code | Model: claude-default
+- 1797207478 | CLAIMED | Dylan-h2 | Paths extended: +app/routers/mesa.py#Verificar · why: Verificar model needs optional telefono/codigo and nickname for cookie re-entry | Harness: claude-code | Model: claude-default

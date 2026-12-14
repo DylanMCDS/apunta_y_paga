@@ -199,3 +199,21 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** login_with_valid_pin_sets_cookie, wrong_pin_is_rate_limited, staff_path_without_cookie_is_401_when_enabled, operador_cannot_refund, guard_off_when_flag_unset
 - **Verify:** `uv run pytest -q`
 - **Next step:** write the tests, `uak red APY-047`, then the service and the middleware.
+
+## APY-048 · Customer identity and privacy: nickname, recognized return, passkey, "Verificar por WhatsApp", ARCO delete, purge on close
+
+- **Type:** feature
+- **Priority:** P1
+- **Rubric / Spec:** C3 · Wave 2 · idea §6.1 (nickname, cookie/passkey, WhatsApp verify button, consent), §6.8 (purge), §16.4 (ARCO, retention)
+- **Suggested agent:** Dylan-cx2
+- **Estimate:** 4 h
+- **Depends on:** APY-035, APY-037
+- **Uses contract:** APY-046
+- **Paths:** app/routers/privacidad.py, app/services/privacidad.py, app/services/mesa.py#join, app/routers/mesa.py#verify_otp, app/tests/test_privacidad.py, web/src/features/mesa/, app/routers/mesa.py#Verificar
+- **Reads:** app/services/whatsapp/port.py
+- **Freeze-Allowed:** no
+- **Acceptance:** Recipe: flow · Hero: "Hola Ana, ya estás en la Mesa 4 ✅" for a returning customer. Join accepts an optional nickname shown to staff and table-mates; a remembered cookie or a WebAuthn passkey skips verification on later visits; a "Verificar por WhatsApp" button opens `wa.me` with the pre-written table code. `DELETE /clientes/yo` (ARCO, cookie) erases the number, nickname and history except tickets the business must keep, and says so. Closing a session purges participant–table links older than the session; history is kept only when `acepta_historial`. One task on purpose: the join form, its endpoint and the privacy rules are one customer flow.
+- **Tests:** returning_customer_is_recognized_without_otp, nickname_is_shown_on_map_payload, arco_delete_erases_personal_data, closing_session_purges_participation
+- **Verify:** `uv run pytest -q app/tests/test_privacidad.py app/tests/test_mesa.py && npm --prefix web test -- src/features/mesa && npm --prefix web run build`
+- **Next step:** write the tests, `uak red APY-048`, then the backend, then the join form.
+
