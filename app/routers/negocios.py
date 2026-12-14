@@ -9,6 +9,7 @@ from app import db
 from app.routers.staff_auth import get_session, require_staff
 from app.services.alertas import DEFAULTS as ALERTA_DEFAULTS
 from app.services.giros import plantilla_giro
+from app.services.negocios import TelefonoOcupado, crear_negocio
 from app.services.staff_auth import Principal
 
 router = APIRouter()
@@ -16,6 +17,28 @@ router = APIRouter()
 Owner = Annotated[Principal, Depends(require_staff("dueño"))]
 Database = Annotated[Session, Depends(get_session)]
 Minutos = Annotated[int, Field(strict=True, gt=0)]
+
+
+class AltaNegocio(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    nombre: str
+    giro: str
+    nombre_dueno: str
+    telefono: str
+    pin: str
+
+
+@router.post("/negocios", status_code=201)
+@router.post("/api/negocios", status_code=201, include_in_schema=False)
+def registrar_negocio(body: AltaNegocio, session: Database) -> dict[str, int]:
+    try:
+        negocio_id = crear_negocio(session, **body.model_dump())
+    except TelefonoOcupado as exc:
+        raise HTTPException(409, str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return {"negocio_id": negocio_id}
 
 
 class Preferencias(BaseModel):

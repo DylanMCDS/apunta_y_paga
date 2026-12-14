@@ -116,6 +116,34 @@ def test_preferences_reject_invalid_tip(preferencias_client):
     assert client.get(path).json() == before.json()
 
 
+def test_registration_creates_business_and_owner_without_session(preferencias_client):
+    client, engine = preferencias_client
+    registro = {
+        "nombre": "Negocio nuevo",
+        "giro": "restaurante",
+        "nombre_dueno": "Dueña nueva",
+        "telefono": f"000{2:07d}",
+        "pin": "2" * 4,
+    }
+
+    created = client.post("/negocios", json=registro)
+    assert created.status_code == 201
+    negocio_id = created.json()["negocio_id"]
+    assert created.json() == {"negocio_id": negocio_id}
+    assert "set-cookie" not in created.headers
+    assert client.get("/negocio/preferencias").status_code == 401
+    assert client.post("/api/negocios", json=registro).status_code == 409
+
+    with Session(engine) as session:
+        negocio = session.get(db.NegocioT, negocio_id)
+        dueno, = session.exec(select(db.PersonalT)).all()
+        assert len(session.exec(select(db.NegocioT)).all()) == 3
+        assert negocio.nombre == registro["nombre"]
+        assert dueno.negocio_id == negocio_id
+        assert dueno.rol == "dueño"
+        assert verify_pin(registro["pin"], dueno.pin_hash)
+
+
 def test_preferences_require_owner_and_patch_only_their_business(preferencias_client):
     client, engine = preferencias_client
     path = "/api/negocio/preferencias"
