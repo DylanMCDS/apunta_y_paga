@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { mesaTab } from "./mesaTab";
+import { mesaTab, partes } from "./mesaTab";
 
 const Tab = mesaTab.Component;
 const ctx = { sesionId: 7, participanteId: 2, total_cents: 30000, cobro: null };
@@ -55,8 +55,47 @@ test("lines_lock_when_cobrando", async () => {
 test("shows_own_running_amount", async () => {
   stub(cargos("ABIERTA", [1, 2]));
   render(<Tab {...ctx} />);
-  // Beto (me) shares the tacos with Ana: 20000 / 2 = $100.00; the drink is unassigned
+  // Beto (me) shares the tacos with Ana: 20000 / 2 = $100.00; the unassigned drink splits among
+  // everyone like the bill does: +$50.00 each
   const mine = await screen.findByTestId("mi-parte");
-  expect(mine).toHaveTextContent("$100.00");
-  expect(screen.getByTestId("parte-1")).toHaveTextContent("$100.00");
+  expect(mine).toHaveTextContent("$150.00");
+  expect(screen.getByTestId("parte-1")).toHaveTextContent("$150.00");
+});
+
+test("running_amount_matches_billing_allocation", () => {
+  const l = (id: number, subtotal_cents: number, asignado_a: number[]) => ({
+    id, nombre: "x", cantidad: 1, subtotal_cents, asignado_a,
+  });
+  // unassigned $100 line among two diners: $50 each
+  expect(partes([l(1, 10000, [])], [1, 2])).toEqual({ 1: 5000, 2: 5000 });
+  // 5 cents among three assignees: leftover goes to the first one only (3/1/1)
+  expect(partes([l(1, 5, [1, 2, 3])], [1, 2, 3])).toEqual({ 1: 3, 2: 1, 3: 1 });
+});
+
+test("late_patch_response_does_not_overwrite_newer_state", async () => {
+  let release: () => void = () => {};
+  const gate = new Promise<void>((r) => (release = r));
+  let estado = "ABIERTA";
+  vi.stubGlobal("fetch", async (_url: string, init?: RequestInit) => {
+    if (init?.method === "PATCH") {
+      await gate;
+      return Response.json({});
+    }
+    return Response.json(cargos(estado));
+  });
+  let fire: () => void = () => {};
+  vi.stubGlobal("WebSocket", class {
+    onopen: (() => void) | null = null;
+    onmessage: ((e: { data: string }) => void) | null = null;
+    onclose = null;
+    constructor() { fire = () => this.onmessage?.({ data: JSON.stringify({ type: "x" }) }); }
+    close() {}
+  });
+  render(<Tab {...ctx} />);
+  const toggle = await screen.findByRole("switch", { name: "Es mío: Tacos al pastor" });
+  fireEvent.click(toggle);
+  estado = "COBRANDO";
+  fire();
+  release();
+  await waitFor(() => expect(screen.getByRole("switch", { name: "Es mío: Tacos al pastor" })).toBeDisabled());
 });
