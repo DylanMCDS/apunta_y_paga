@@ -25,3 +25,4 @@
 - 1797263276 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797277676 | Harness: claude-code | Model: claude-default
 - 1797265146 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797279546 | Harness: claude-code | Model: claude-default
 - 1797265152 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/63; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_correcciones.py app/tests/test_cuenta.py -> OK exit=0 2s, 17 passed (SHA 524d6f2) · red at 3181d69: E   assert -1 == 500; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797265159 | REVIEW | Dylan-cc5 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/63; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
