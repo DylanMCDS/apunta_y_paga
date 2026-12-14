@@ -15,3 +15,4 @@
 - 1797247599 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/57; evidence: test_personal.py 6 passed; vitest src/features/acceso passed; npm run build ok; design-lint DESIGN_LINT_PASS files=32; critic VERDICT: SHIP 939f13a. Gap: cobrar endpoint not yet gated (cobros.py outside Paths) · red at 5369e6b: E   assert 404 == 201; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797247792 | REVIEW | Dylan-cx | review; reject; SHA 939f13a86555ce0ca93ee81712b2883c0f7392de; reviewer Dylan-cx; cause security (checks unknown) | Harness: codex | Model: codex-default
 - 1797248779 | REVIEW | Dylan-h1 | heartbeat; lease until 1797263179 | Harness: claude-code | Model: claude-default
+- 1797250997 | REVIEW | Dylan-h1 | heartbeat; lease until 1797265397 | Harness: claude-code | Model: claude-default
