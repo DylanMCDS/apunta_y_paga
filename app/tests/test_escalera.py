@@ -284,3 +284,24 @@ def test_replay_of_single_payment_records_nothing(env):
             s.commit()
     with Session(engine) as s:
         assert [m.tipo for m in s.exec(select(db.MovimientoT))] == ["push_reemplazado_por_link", "cobro_pagado"]
+
+
+def test_orphan_link_reference_is_kept_when_push_settles_mid_creation(env):
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    push = cobros_of(engine, 1)[0]
+
+    class PaidMidway(StatusPey):
+        def create_charge(self, req):
+            with Session(engine) as other:
+                assert escalera.apply_payment(other, 1, Payment(push.pey_referencia, push.monto))
+                other.commit()
+            return super().create_charge(req)
+
+    pey2 = PaidMidway()
+    pey2.charges, pey2.forced = pey.charges, pey.forced
+    with Session(engine) as s, pytest.raises(escalera.EscaleraRefused):
+        escalera.escalate(s, 1, 1, pey2, FakeWhatsApp())
+    with Session(engine) as s:
+        tipos = [m.tipo for m in s.exec(select(db.MovimientoT).where(db.MovimientoT.cobro_id == push.id))]
+    assert any(t.startswith("link_huerfano:") for t in tipos)

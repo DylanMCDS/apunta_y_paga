@@ -149,6 +149,13 @@ def escalate(
     )  # push_ref again: a late payment on the old push still finds its row
     if retired.rowcount != 1:
         session.rollback()
+        # pey has no cancel route: keep the orphan link's reference so it stays recoverable.
+        session.add(
+            db.MovimientoT(
+                cobro_id=push.id, tipo=f"link_huerfano:{charge.reference}", monto=push.monto, actor="pey"
+            )
+        )
+        session.commit()
         raise EscaleraRefused(409, "el cobro push se pagó mientras se generaba el link")
     session.refresh(push)
     cobro = db.CobroT(
@@ -253,6 +260,9 @@ def apply_payment(session: Session, negocio_id: int, payment: Payment) -> list[t
             return events
     if not any(c.estado == "PAGADO" for c in siblings):
         return None
+    session.exec(
+        update(db.CobroT).where(db.CobroT.id == cobro.id).values(estado=cobro.estado)
+    )  # row lock: concurrent deliveries of one payment serialize here before the dedupe check
     if _has(session, cobro.id, "sobrepago"):  # the same extra payment delivered again
         return None
     session.add(
