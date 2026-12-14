@@ -87,6 +87,38 @@ def _pagada_en(session: Session, sesion: db.SesionT) -> datetime | None:
     return _naive(ultimo)
 
 
+def _ultima_actividad(session: Session, sesion: db.SesionT) -> datetime | None:
+    """Latest sign of life: opening, bill request, an order or an alert."""
+    marcas = [_naive(sesion.abierta_en), _naive(sesion.cuenta_pedida_en)]
+    pedido = session.exec(
+        select(db.PedidoT.creado_en)
+        .where(db.PedidoT.sesion_id == sesion.id)
+        .order_by(db.PedidoT.creado_en.desc())  # type: ignore[attr-defined]
+    ).first()
+    alerta = session.exec(
+        select(db.AlertaT.creada_en)
+        .where(db.AlertaT.sesion_id == sesion.id)
+        .order_by(db.AlertaT.creada_en.desc())  # type: ignore[attr-defined]
+    ).first()
+    marcas += [_naive(pedido), _naive(alerta)]
+    validas = [m for m in marcas if m]
+    return max(validas) if validas else None
+
+
+def _hay_otros_participantes(session: Session, sesion: db.SesionT) -> bool:
+    """A join (pending or active) besides the host means someone is there: participants carry
+    no timestamp, so a recent join cannot be aged and the session is kept."""
+    filas = session.exec(
+        select(db.ParticipanteT).where(
+            db.ParticipanteT.sesion_id == sesion.id,
+            db.ParticipanteT.estado.in_(["pendiente", "activo"]),  # type: ignore[attr-defined]
+        )
+    ).all()
+    if sesion.anfitrion_cliente_id is None:
+        return len(filas) > 1
+    return any(p.cliente_id != sesion.anfitrion_cliente_id for p in filas)
+
+
 def barrer(session: Session, now: datetime | None = None) -> dict:
     """Job body: close PAGADA sessions after liberar_tras_min; discard idle empty ABIERTA ones."""
     now_n = _now(now)
@@ -116,12 +148,13 @@ def barrer(session: Session, now: datetime | None = None) -> dict:
             tras = _config(
                 session, lugar.negocio_id, "descartar_tras_min", DESCARTAR_TRAS_MIN
             )
-            desde = _naive(sesion.abierta_en)
+            desde = _ultima_actividad(session, sesion)
             hay_cargos = session.exec(
                 select(db.CargoT.id).where(db.CargoT.sesion_id == sesion.id)
             ).first()
             if (
                 hay_cargos is None
+                and not _hay_otros_participantes(session, sesion)
                 and desde
                 and now_n - desde >= timedelta(minutes=tras)
             ):

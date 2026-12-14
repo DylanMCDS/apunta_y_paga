@@ -142,3 +142,19 @@ def test_idle_empty_session_is_discarded(env):
     assert estado(env, 1) == "CERRADA"
     assert estado(env, 2) == "ABIERTA"
     assert estado(env, 3) == "ABIERTA"
+
+
+def test_idle_age_counts_recent_order_and_join(env):
+    sesion(env, "ABIERTA", abierta_hace=45, con_cargo=False)  # truly idle
+    sesion(env, "ABIERTA", abierta_hace=45, con_cargo=False, id=2)  # recent order
+    sesion(env, "ABIERTA", abierta_hace=45, con_cargo=False, id=3)  # a second joined
+    with Session(env) as s:
+        s.add(db.ClienteT(id=2, telefono_e164="+5215500000002", verificado_en=NOW))
+        s.add(db.PedidoT(sesion_id=2, creado_en=NOW - timedelta(minutes=5)))
+        s.add(db.ParticipanteT(sesion_id=3, cliente_id=2, estado="pendiente"))
+        s.commit()
+    with Session(env) as s:
+        r = service.barrer(s, now=NOW)
+    assert r["descartadas"] == [1]
+    assert estado(env, 2) == "ABIERTA"
+    assert estado(env, 3) == "ABIERTA"
