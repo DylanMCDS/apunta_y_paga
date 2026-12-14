@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797246854
+Checkpoint: 1797249126
 
 ## Live summary
-- Done: Approved APY-062 at 5f8272f. Exact Verify passed all 15 tests.
-- Decision: Accepted the documented soft token cap per Dylan decisions #996 and #1015.
-- Why: All changed paths are reserved by APY-062 and the re-review found no remaining blocker.
-- Failing: First Verify wrapper call stopped on stale review worktree; refreshed it and Verify then exited 0.
-- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-062; uv run pytest -q app/tests/test_ai_port.py
-- Next: Dedicated reviewer session complete.
+- Done: Recorded APY-084 reject at 5c78062; exact Verify passed 5 tests; scope and diff check passed.
+- Decision: Reject for file handling, scan schema, combo price validation, and failed-scan cleanup.
+- Why: The exact SHA has acceptance gaps on PDF/photo processing, draft extraction and validation, and temporary file handling.
+- Failing: Affected smoke exited 0 with PRODUCT_UNVERIFIED; blocking code findings are in the verdict.
+- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-084; bash .uak/bin/smoke --affected; git diff --check origin/main...HEAD
+- Next: Resume dedicated reviews only after the board or inbox changes; APY-049 and APY-075 were already in changes requested.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -25,3 +25,4 @@ Checkpoint: 1797246854
 - 1797235097 | checkpoint | Dylan-cx2 | session stable; next: Supervisor may start a fresh review session when a new review is ready.
 - 1797244190 | checkpoint | Dylan-cx2 | session stable; next: Next session takes the current eligible review. New offers arrived for APY-049 and APY-038.
 - 1797246854 | checkpoint | Dylan-cx2 | session stable; next: Dedicated reviewer session complete.
+- 1797249126 | checkpoint | Dylan-cx2 | session stable; next: Resume dedicated reviews only after the board or inbox changes; APY-049 and APY-075 were already in changes requested.
