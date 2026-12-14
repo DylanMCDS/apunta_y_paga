@@ -333,3 +333,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797287548 | APY-076 | blocked on backend scope: GET participantes + nombre in events | Why: findings need app/ files outside Paths
 - 1797287552 | APY-057 | critic once on 11dd5a2 | Why: prior FIX was mock artifacts
 - 1797287577 | APY-084 | MAX_TOTAL_PIXELS 40M, shared _RasterBudget across files | Why: reject 6 aggregate rasterization
+- 1797287666 | plan | Dylan/Dylan | tasks added: APY-131 | Why: backlog without PR (Plan-Channel: claims)

@@ -1769,3 +1769,18 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** ttl_is_clamped_to_1_365_days, android_uses_keyless_auth, ios_requests_short_lived_token
 - **Verify:** `dotnet test mobile/ar/Logic.Tests/Logic.Tests.csproj`
 - **Next step:** after APY-044 is integrated, claim, write the TTL and auth-selection tests, PR, hand in to a Claude reviewer.
+## APY-131 · Participant state for approval UI: authorized GET and nombre in events
+
+- **Type:** feature
+- **Priority:** P1
+- **Rubric / Spec:** backend split from APY-076 after reject #1425 (Dylan-cx): the approval UI cannot seed state on entry/reconnect because no authorized read exists; idea §6.3, §16.2
+- **Suggested agent:** Dylan-cc
+- **Estimate:** 1.5 h
+- **Depends on:** APY-049
+- **Uses contract:** None
+- **Paths:** app/routers/participantes.py, app/services/participantes.py, app/tests/test_participantes.py
+- **Freeze-Allowed:** no
+- **Acceptance:** `GET /sesiones/{id}/participantes` (and `/api/...`) returns, only to an authorized caller of that session (an active participant of it, including the host, or staff of its negocio; anyone else gets 403), the participants with `participante_id`, `nombre`, `estado`, `es_anfitrion` and `pendiente_desde` (persisted request time, epoch seconds, null when not pending), plus the caller's own `participante_id` and whether the caller is the host, so the UI can gate host controls. The `participante_pendiente`, `participante_aprobado`, `participante_rechazado`, `participante_removido` and `participante_unido` events include `detalle.nombre`. Existing approval endpoints keep their behavior.
+- **Tests:** participantes_get_lists_pending_with_name_and_persisted_time, participantes_get_denies_outsider, participantes_get_marks_host_and_caller, participante_events_include_nombre
+- **Verify:** `uv run pytest -q app/tests/test_participantes.py`
+- **Next step:** write the tests, `uak red APY-131`, then the GET and the event field.
