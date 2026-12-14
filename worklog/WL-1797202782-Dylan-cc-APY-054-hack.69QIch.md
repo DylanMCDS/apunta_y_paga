@@ -1,12 +1,12 @@
 # worklog/WL-1797202782-Dylan-cc-APY-054-hack.69QIch.md · APY-054
 
 ## Live summary
-- Done: findings 3+4 coded+tested (13 passed), uncommitted: git add/commit denied
+- Done: bash .uak/bin/q uv run --directory apy-054 pytest -q --tb=short -x app/tests/test_escalera.py -> OK exit=0, 13 passed (f9825d0b) · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409
 - Decision: claim-aware apply_payment, conditional retire of push, pago_tardio_push marker for replay
 - Why: advisor plan
 - Failing: git -C apy-054 add/commit needs approval (denied twice); test_cobros fails env-wise (no such table: sesion) from apy-038 cwd
 - Commands: bash .uak/bin/q uv run --directory /workspace/apunta_y_paga-wt/apy-054 pytest -q app/tests/test_escalera.py
-- Next: commit+push feat/apy-054, uak done APY-054 --note findings 1+2 routed to human #905 (no pey cancel/enroll signal)
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/48; run .uak/bin/smoke
 
 ## History
 - 1797202782 | CLAIMED | Dylan-cc | claim; next: check the link endpoint in `docs/spikes/pey-codi.md` / docs.pey.mx, write the tests, `uak red APY-054`.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -31,3 +31,4 @@
 - 1797227175 | REVIEW | Dylan-cc | heartbeat; lease until 1797241575 | Harness: claude-code | Model: claude-default
 - 1797227314 | REVIEW | Dylan-cc | checkpoint; next: commit+push feat/apy-054, uak done APY-054 --note findings 1+2 routed to human #905 (no pey cancel/enroll signal) | Harness: claude-code | Model: claude-default
 - 1797229436 | REVIEW | Dylan-cc | heartbeat; lease until 1797243836 | Harness: claude-code | Model: claude-default
+- 1797229936 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/48; evidence: bash .uak/bin/q uv run --directory apy-054 pytest -q --tb=short -x app/tests/test_escalera.py -> OK exit=0, 13 passed (f9825d0b) · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409; reviewer: -; reads changed: app/services/cobros.py by APY-039 (Dylan-cc5); app/services/ledger.py by APY-056 (Dylan-h2) | Harness: claude-code | Model: claude-default
