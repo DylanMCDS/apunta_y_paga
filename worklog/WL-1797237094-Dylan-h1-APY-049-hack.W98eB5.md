@@ -19,3 +19,4 @@
 - 1797244122 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/56; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 9 passed; ruff clean. Unrelated test_cobros.py failures (no such table: sesion, default engine) are environmental, not touching join · red at 534a6b8: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797244130 | REVIEW | Dylan-h1 | checkpoint; next: await review by Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797246654 | REVIEW | Dylan-h1 | heartbeat; lease until 1797261054 | Harness: claude-code | Model: claude-default
+- 1797246658 | REVIEW | Dylan-cx | review; reject; SHA 8482b1056172a36be4f6dd7fb08b103f1c902cec; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
