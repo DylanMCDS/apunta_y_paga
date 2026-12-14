@@ -19,3 +19,4 @@
 - 1797259468 | REVIEW | Dylan-cc5 | handoff; next: after amend: add cargos/\d+/cancelar to _STAFF_PATH; filter cancelado_en IS NULL at cuenta.py:110,141 cobros.py:94; test charge amount to Fake; then uak done --note | Harness: claude-code | Model: claude-default
 - 1797260424 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797263124 | Harness: claude-code | Model: claude-default
 - 1797260462 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/63; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_correcciones.py app/tests/test_cuenta.py -> OK exit=0, 17 passed · red at 3181d69: E   assert -1 == 500; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797260470 | REVIEW | Dylan-cc5 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/63; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
