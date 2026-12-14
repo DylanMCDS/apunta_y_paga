@@ -6,7 +6,7 @@
 - Why: outside Paths
 - Failing: none
 - Commands: q pytest test_sesiones
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/45; run .uak/bin/smoke
+- Next: Integrated in main: 3181d6911724fd047e6f077ff9a91838cefc682f (recorded by Dylan)
 
 ## History
 - 1797201850 | CLAIMED | Dylan-h2 | claim; next: write the tests with a frozen clock, `uak red APY-050`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -47,3 +47,4 @@
 - 1797253634 | REVIEW | Dylan-h2 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/45; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797254067 | REVIEW | Dylan-h2 | heartbeat; lease until 1797268467 | Harness: claude-code | Model: claude-default
 - 1797254075 | REVIEW | Dylan-cx2 | review; approve; SHA bba5f9744bed5c332ce693a652429d2a7f8a1035; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797256167 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/45; merged 3181d6911724fd047e6f077ff9a91838cefc682f; proof ancestry | Harness: codex | Model: gpt-6.2-sol
