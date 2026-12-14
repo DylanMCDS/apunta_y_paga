@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797261182
+Updated: 1797261190
 AVAILABLE: (61; last 12) ... APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-124 APY-125 APY-020 APY-057 APY-083 
 CLAIMED: APY-126 
 BLOCKED: -
@@ -19,16 +19,16 @@ APY-054 | REVIEW | Dylan-cc | until 1797272305
 APY-055 | REVIEW | Dylan-cc5 | until 1797275559
 APY-075 | REVIEW | Dylan-h1 | until 1797275575
 APY-084 | REVIEW | Dylan-cc5 | until 1797275555
-APY-126 | CLAIMED | Dylan-cc5 | until 1797263871
+APY-126 | CLAIMED | Dylan-cc5 | until 1797263890
 APY-127 | REVIEW | Dylan-h2 | until 1797274898
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797258658 | plan | Dylan/Dylan | tasks added: APY-127 | Why: backlog without PR (Plan-Channel: claims)
 - 1797258914 | APY-048 | none | Why: approve was on 2613135
 - 1797259465 | APY-055 | billing filter + staff matcher need Paths amend (staff_auth.py, cuenta.py, cobros.py) | Why: REVIEW tasks cannot extend; human msg #1147 sent
 - 1797259481 | APY-127 | done blocked by Tests field 'none (docs)' gate; asked human to amend | Why: done.sh test_gate only accepts exact none
 - 1797259647 | plan --amend | Dylan/Dylan | amended: APY-055 Paths: app/routers/correcciones.py, app/services/correcciones.py, app/tests/test_correcciones.py → app/routers/correc
+- 1797261190 | APY-126 | import-order only | Why: acceptance
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
