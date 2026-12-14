@@ -1,22 +1,22 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	213
-#sum	pace	ok	270
-#sum	board	ok	367
+#sum		fail	214
+#sum	pace	ok	273
+#sum	board	ok	370
 #sum	digest	ok	28
 #sum	dash	ok	12
-#sum	next	ok	194
-#sum	hook-next	ok	129
-#sum	hook-inbox	ok	721
-#sum	hook-pr-sync	ok	278
-#sum	hook-status	ok	212
-#sum	hook-heartbeat	ok	191
+#sum	next	ok	199
+#sum	hook-next	ok	133
+#sum	hook-inbox	ok	725
+#sum	hook-pr-sync	ok	282
+#sum	hook-status	ok	215
+#sum	hook-heartbeat	ok	192
 #sum	status	fail	9
 #sum	status	ok	408
 #sum	review	ok	145
 #sum	claim	ok	11
-#sum	inbox	ok	374
+#sum	inbox	ok	377
 #sum	msg	ok	140
-#sum	hook-away	ok	92
+#sum	hook-away	ok	93
 #sum	timeline	ok	84
 #sum	recall	ok	18
 #sum	done	ok	54
@@ -26,7 +26,7 @@
 #sum	done	fail	9
 #sum	extend	ok	1
 #sum	handoff	ok	48
-#sum	next	fail	39
+#sum	next	fail	41
 #sum	review	fail	17
 #sum	tokens	ok	12
 #sum	graph	ok	1
@@ -58,39 +58,6 @@
 #sum	inbox	fail	9
 #sum	plan	ok	2
 #sum	dash	fail	1
-1797250977	hook-away	-	0	-	2940	Dylan-cc5	claude-code
-1797250980	inbox	-	0	-	1140	Dylan-cx	cursor
-1797250980	board	-	0	-	1257	-	cursor
-1797250981	pace	-	0	-	36	Dylan-cc5	claude-code
-1797250981	next	-	1	-	383	Dylan-cc5	claude-code
-1797250982	next	-	0	-	6326	Dylan-cc	claude-code
-1797250982	board	-	0	-	1149	-	cursor
-1797250982	pace	-	0	-	29	Dylan-cx	codex
-1797250982	inbox	-	0	-	1117	Dylan-h1	cursor
-1797250982	hook-next	-	0	-	398	Dylan-cc5	claude-code
-1797250982	next	-	0	-	286	Dylan-cx	codex
-1797250982	hook-next	-	0	-	338	Dylan-cc	claude-code
-1797250983	board	-	0	-	1170	-	cursor
-1797250983	pace	-	0	-	33	Dylan-h1	claude-code
-1797250983	inbox	-	0	-	1169	Dylan-h2	cursor
-1797250983	next	-	1	-	353	Dylan-h1	claude-code
-1797250983	hook-inbox	-	0	-	1097	Dylan-cc5	claude-code
-1797250984	hook-inbox	-	0	-	1087	Dylan-cc	claude-code
-1797250984	hook-next	-	0	-	347	Dylan-h1	claude-code
-1797250984	hook-next	-	0	-	283	Dylan-cx	codex
-1797250985	next	-	0	-	312	Dylan-h1	claude-code
-1797250986	hook-inbox	-	0	-	1187	Dylan-h1	claude-code
-1797250986	hook-inbox	-	0	-	1124	Dylan-cx	codex
-1797250986	next	-	0	-	316	Dylan-cc	claude-code
-1797250987	next	-	0	-	237	Dylan-cx	codex
-1797250987	hook-pr-sync	APY-084	0	-	1575	Dylan-cc5	claude-code
-1797250987	hook-pr-sync	APY-049	0	-	1666	Dylan-h1	claude-code
-1797250987	hook-status	-	0	-	349	Dylan-cc5	claude-code
-1797250988	hook-pr-sync	APY-038	0	-	1513	Dylan-cc	claude-code
-1797250988	hook-status	-	0	-	345	Dylan-h1	claude-code
-1797250988	hook-pr-sync	APY-053	0	-	1105	Dylan-cx	codex
-1797250988	hook-heartbeat	APY-053	0	-	1204	Dylan-cx	codex
-1797250988	hook-status	-	0	-	315	Dylan-cc	claude-code
 1797250988	hook-inbox	-	0	-	1027	Dylan-cx	codex
 1797250989	review	APY-084	0	-	1125	Dylan-h1	claude-code
 1797250989	hook-status	-	0	-	1372	Dylan-cx	codex
@@ -5058,3 +5025,36 @@
 1797285354	inbox	-	0	-	1192	Dylan-cc5	cursor
 1797285355	inbox	-	0	-	1136	Dylan-h1	cursor
 1797285356	next	-	0	-	2344	Dylan-cc	claude-code
+1797285357	inbox	-	0	-	1117	Dylan-h2	cursor
+1797285357	hook-next	-	0	-	392	Dylan-cc	claude-code
+1797285358	board	-	0	-	1014	-	cursor
+1797285358	pace	-	0	-	33	Dylan-h2	claude-code
+1797285358	next	-	1	-	465	Dylan-h2	claude-code
+1797285358	hook-inbox	-	0	-	1231	Dylan-cc	claude-code
+1797285359	hook-next	-	0	-	413	Dylan-h2	claude-code
+1797285360	hook-inbox	-	0	-	1134	Dylan-h2	claude-code
+1797285362	status	APY-124	0	-	275	Dylan-cc	claude-code
+1797285363	hook-inbox	-	0	-	1106	Dylan-cc	claude-code
+1797285364	hook-pr-sync	APY-124	0	-	1827	Dylan-cc	claude-code
+1797285364	hook-status	-	0	-	344	Dylan-cc	claude-code
+1797285365	hook-inbox	-	0	-	1115	Dylan-h2	claude-code
+1797285365	hook-pr-sync	APY-057	0	-	1601	Dylan-h2	claude-code
+1797285365	hook-heartbeat	APY-124	0	-	3249	Dylan-cc	claude-code
+1797285365	hook-status	-	0	-	303	Dylan-h2	claude-code
+1797285365	hook-status	-	0	-	332	Dylan-cc	claude-code
+1797285367	hook-pr-sync	APY-064	0	-	1812	Dylan-h2	claude-code
+1797285369	inbox	-	0	-	4367	Dylan-cc	claude-code
+1797285370	status	APY-064	0	-	885	Dylan-cc	claude-code
+1797285373	hook-heartbeat	APY-057	0	-	10063	Dylan-h2	claude-code
+1797285376	hook-inbox	-	0	-	1228	Dylan-cc	claude-code
+1797285379	hook-away	-	0	-	2959	Dylan-cc	claude-code
+1797285387	hook-inbox	-	0	-	1213	Dylan-h2	claude-code
+1797285424	checkpoint	APY-057	0	-	3325	Dylan-h2	claude-code
+1797285427	handoff	APY-057	0	-	3218	Dylan-h2	claude-code
+1797285432	hook-inbox	-	0	-	1126	Dylan-h2	claude-code
+1797285477	pace	-	0	-	33	-	cursor
+1797285478	board	-	0	-	1156	-	cursor
+1797285479	inbox	-	0	-	1150	Dylan-cc5	cursor
+1797285481	inbox	-	0	-	1144	Dylan-h1	cursor
+1797285560	hook-inbox	-	0	-	1166	Dylan-cx2	codex
+1797285565	review	APY-064	0	-	4750	Dylan-cx2	codex
