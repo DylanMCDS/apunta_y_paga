@@ -391,3 +391,21 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `uv run pytest -q app/tests/test_notificaciones.py`
 - **Next step:** write the tests with the Fake port, `uak red APY-074`, then subscribe to the event.
 
+
+## APY-074 · Ticket by WhatsApp (or email), review request and pending-bill reminder
+
+- **Type:** feature
+- **Priority:** P1
+- **Rubric / Spec:** C4 · Wave 3 · `IDEA.md` §4 step 6 (ticket in WhatsApp); idea §6.8 (stars: 4–5 → Google review, 1–3 → private), §10 (opt-in, reminder; email as no-cost channel)
+- **Suggested agent:** Dylan-cx
+- **Estimate:** 3 h
+- **Depends on:** APY-046
+- **Uses contract:** None
+- **Paths:** app/services/notificaciones.py, app/routers/resenas.py, app/services/whatsapp/commands/resena.py, app/tests/test_notificaciones.py, app/db.py, app/services/ledger.py
+- **Reads:** app/services/ticket.py, app/services/ledger.py, app/services/realtime.py
+- **Freeze-Allowed:** no
+- **Acceptance:** On `cobro_pagado` for a customer with `acepta_whatsapp`, the ticket (their items, tip, total, CoDi reference, absolute ticket link) is sent once through the port (idempotent per cobro), or by email via `SMTP_URL` when configured and chosen; then a 1–5 star request; 4–5 replies the business Google review URL, 1–3 stores a private comment for the owner (`GET /negocio/resenas`). A customer with balance and no activity gets one reminder. No message without consent.
+- **Tests:** paid_cobro_sends_ticket_once, no_ticket_without_consent, high_rating_gets_review_link, low_rating_is_private_to_owner
+- **Verify:** `uv run pytest -q app/tests/test_notificaciones.py`
+- **Next step:** write the tests with the Fake port, `uak red APY-074`, then subscribe to the event.
+
