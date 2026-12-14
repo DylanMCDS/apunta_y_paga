@@ -21,3 +21,5 @@
 - 1797246703 | CLAIMED | Dylan-cc5 | handoff; next: human merges 5f8272f into feat/apy-084 (comment-only delta), push, then uak done APY-084 after APY-062 integrated | Harness: claude-code | Model: claude-default
 - 1797247668 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797250368 | Harness: claude-code | Model: claude-default
 - 1797247677 | CLAIMED | Dylan-cc5 | handoff; next: human merges 5f8272f into feat/apy-084 (comment-only delta), push, then uak done APY-084 after APY-062 integrated | Harness: claude-code | Model: claude-default
+- 1797248792 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797251492 | Harness: claude-code | Model: claude-default
+- 1797248792 | CLAIMED | Dylan-cc5 | ahead: took in APY-062's 5f8272f (redo 1)
