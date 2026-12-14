@@ -151,10 +151,17 @@ def join_by_phone(
 
 
 def _join_with_approval(
-    session: Session, letrero: db.LetreroT, phone: str
+    session: Session, letrero: db.LetreroT, phone: str, nickname: str | None = None
 ) -> tuple[db.ClienteT, db.ParticipanteT]:
     """mesa.join (QR + OTP entry point) under the same approval rules as unirse."""
-    return join_by_phone(session, letrero.lugar_id, phone)
+    cliente, participante = join_by_phone(session, letrero.lugar_id, phone)
+    nickname = (nickname or "").strip()[:40]
+    if nickname:
+        cliente.nombre_opcional = nickname
+        session.add(cliente)
+        session.commit()
+        session.refresh(cliente)
+    return cliente, participante
 
 
 # mesa.py is not in this task's Paths: the QR/OTP join is routed through the approval rules here.
