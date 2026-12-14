@@ -37,3 +37,4 @@
 - 1797256505 | CLAIMED | sebastian-2 | claim; next: Start a fresh session with uak next. APY-053 remains AVAILABLE.; lessons shown #2 | Harness: unknown | Model: unknown
 - 1797256800 | REVIEW | sebastian-2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/61; evidence: uv run pytest -q app/tests/test_pago_manual.py exit 0 (9 passed); app/tests exit 0; smoke red only on pre-existing main ruff (ws.py:63, test_sesiones.py:3) · red at a25dd1b: E   AssertionError: {"detail":"pendiente"}; reviewer: -; reads changed: app/services/ledger.py by APY-056 (Dylan-h2) | Harness: unknown | Model: unknown
 - 1797256835 | REVIEW | sebastian-2 | checkpoint; next: Wait for review of SHA 333d6ba3 | Harness: unknown | Model: unknown
+- 1797256912 | REVIEW | Dylan-cx | review; reject; SHA 333d6ba39f5cca532f7660f698691e28b7abf6e5; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
