@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797264847
+Updated: 1797264858
 AVAILABLE: (61; last 12) ... APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-124 APY-125 APY-020 APY-057 APY-083 APY-126 
 CLAIMED: APY-059 
 BLOCKED: -
@@ -17,18 +17,18 @@ APY-049 | REVIEW | Dylan-h1 | until 1797277644
 APY-051 | REVIEW | sebastian-1 | until 1797271424
 APY-054 | REVIEW | Dylan-cc | until 1797277195
 APY-055 | REVIEW | Dylan-cc5 | until 1797277676
-APY-059 | CLAIMED | Dylan-cx | until 1797266985
+APY-059 | CLAIMED | Dylan-cx | until 1797267558
 APY-075 | REVIEW | Dylan-h1 | until 1797279020
 APY-084 | REVIEW | Dylan-cc5 | until 1797277679
 APY-128 | REVIEW | Dylan-h2 | until 1797279040
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797263442 | APY-059 | Build and verify atomic business/owner persistence before exposing registration. | Why: New staff sessions reach the existing map route, which selects the 
 - 1797263527 | APY-059 | Use the existing staff phone normalization, a four-to-six digit PIN, and SQLite writer serialization for the duplicate check. Leave registration HTTP wirin
 - 1797264457 | plan | Dylan/Dylan | tasks added: APY-128 | Why: backlog without PR (Plan-Channel: claims)
 - 1797264477 | plan --amend | Dylan/Dylan | amended: APY-126 | Why: scope or criteria fixed before review
 - 1797264549 | extend APY-128 | Dylan-h2 | +app/services/reconcile.py | Why: reconcile() needs an optional negocio_id filter so the route can scope by staff principal
+- 1797264858 | APY-059 | Scope preferences to the signed owner cookie even with STAFF_AUTH disabled. Keep flat HTTP alert fields mapped to config_json.alertas, and serialize SQLite
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

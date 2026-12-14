@@ -279,3 +279,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797264457 | plan | Dylan/Dylan | tasks added: APY-128 | Why: backlog without PR (Plan-Channel: claims)
 - 1797264477 | plan --amend | Dylan/Dylan | amended: APY-126 | Why: scope or criteria fixed before review
 - 1797264549 | extend APY-128 | Dylan-h2 | +app/services/reconcile.py | Why: reconcile() needs an optional negocio_id filter so the route can scope by staff principal
+- 1797264858 | APY-059 | Scope preferences to the signed owner cookie even with STAFF_AUTH disabled. Keep flat HTTP alert fields mapped to config_json.alertas, and serialize SQLite PATCH read-modify-write. Human decision #1201 scopes POST to self-service registration and splits tenant isolation into APY-128. | Why: Preserve existing alert consumers and limit preferences to the authenticated business.
