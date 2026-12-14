@@ -1,12 +1,12 @@
 # worklog/WL-1797276029-Dylan-cc5-APY-125-hack.ErTP0P.md · APY-125
 
 ## Live summary
-- Done: PR70, 20 tests green
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_ai_claude_media.py app/tests/test_ai_port.py -> OK exit=0 20 passed, on merged origin/main 127ef74a (APY-084 integrated) · red at 3b46d1e: E   AssertionError: assert ('image' == 'image'
 - Decision: merge accf0c2 blocked by permission
 - Why: git merge in apy-125 worktree denied twice headless
 - Failing: none
 - Commands: git -C /workspace/apunta_y_paga-wt/apy-125 merge --no-edit accf0c2f3356b86927e7b489439643f65515e79e
-- Next: merge accf0c2, push, then when APY-084 INTEGRATED: uak done APY-125 --pr PR70 --to Dylan-cx2
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/70; run .uak/bin/smoke
 
 ## History
 - 1797276029 | CLAIMED | Dylan-cc5 | claim; next: after APY-084 is integrated, claim, write red tests with the Fake transport, replace the hardcoded media type, open the PR and hand in.; lessons shown #2; ahead on APY-084's handed-in commit 3b46d1e | Harness: claude-code | Model: claude-default
@@ -29,3 +29,4 @@
 - 1797288613 | CLAIMED | Dylan-cc5 | ahead: took in APY-084's accf0c2 (redo 2)
 - 1797290024 | CLAIMED | Dylan-cc5 | handoff; next: merge accf0c2, push, then when APY-084 INTEGRATED: uak done APY-125 --pr PR70 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797291155 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797293855 | Harness: claude-code | Model: claude-default
+- 1797291164 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/70; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_ai_claude_media.py app/tests/test_ai_port.py -> OK exit=0 20 passed, on merged origin/main 127ef74a (APY-084 integrated) · red at 3b46d1e: E   AssertionError: assert ('image' == 'image'; reviewer: - | Harness: claude-code | Model: claude-default
