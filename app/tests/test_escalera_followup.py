@@ -296,3 +296,45 @@ def test_post_link_requires_ownership_when_staff_auth_on(env, monkeypatch):  # n
     staff = staff_auth.sign_session(staff_auth.Principal(1, 1, "operador"), now=time.time())
     r = c.post(url, cookies={staff_auth.COOKIE: staff})
     assert r.status_code == 200 and r.json()["link_url"]
+
+
+def test_timer_does_not_link_error_or_rechazado_push(env):  # noqa: F811
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 60)
+    for estado in (CobroEstado.ERROR, CobroEstado.RECHAZADO):
+        pey.forced = estado
+        with Session(engine) as s:
+            assert escalera.escalate_due(s, pey, FakeWhatsApp()) == []
+        assert [c.metodo for c in cobros_of(engine, 1)] == ["codi_push"]
+
+
+def test_sweep_settles_orphan_link_with_business_key_only(env):  # noqa: F811
+    import pytest
+
+    from app.services.pey.webhook import Payment
+
+    engine, pey = env
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    push = cobros_of(engine, 1)[0]
+
+    class PaidMidway(StatusPey):
+        def create_charge(self, req):
+            with Session(engine) as other:
+                assert escalera.apply_payment(other, 1, Payment(push.pey_referencia, push.monto))
+                other.commit()
+            return super().create_charge(req)
+
+    biz = PaidMidway()  # the business-key client: the only one that knows the link
+    biz.charges, biz.forced = pey.charges, pey.forced
+    with Session(engine) as s, pytest.raises(escalera.EscaleraRefused):
+        escalera.escalate(s, 1, 1, biz, FakeWhatsApp())
+    with Session(engine) as s:
+        mark = next(m for m in s.exec(select(db.MovimientoT)) if m.tipo.startswith("link_huerfano:"))
+    ref = mark.tipo.split(":", 1)[1]
+    key = next(k for k, c in biz.charges.items() if c.reference == ref)
+    biz.charges[key] = biz.charges[key].model_copy(update={"estado": CobroEstado.PAGADO})
+    with Session(engine) as s:
+        barrido.barrer(s, StatusPey(), pey_for=lambda negocio_id: biz if negocio_id == 1 else None)
+    with Session(engine) as s:
+        movs = s.exec(select(db.MovimientoT).where(db.MovimientoT.tipo == "sobrepago")).all()
+    assert len(movs) == 1

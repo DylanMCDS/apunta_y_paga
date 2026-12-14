@@ -30,7 +30,7 @@ def _day_start(now: datetime) -> datetime:
     return local.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(UTC)
 
 
-def barrer(session: Session, pey: PeyPort, now: datetime | None = None) -> dict:
+def barrer(session: Session, pey: PeyPort, now: datetime | None = None, pey_for=None) -> dict:
     """Compare every cobro of the business day (and any still ENVIADO) with pey; fix via the ledger path.
 
     Idempotent: a fixed cobro leaves ENVIADO, so a second run finds nothing to change.
@@ -110,11 +110,11 @@ def barrer(session: Session, pey: PeyPort, now: datetime | None = None) -> dict:
         if late_link and not events:  # nothing new to record
             continue
         out["discrepancias"].append(diff)
-    _sweep_orphan_links(session, pey, out)
+    _sweep_orphan_links(session, pey, out, pey_for)
     return out
 
 
-def _sweep_orphan_links(session: Session, pey: PeyPort, out: dict) -> None:
+def _sweep_orphan_links(session: Session, pey: PeyPort, out: dict, pey_for=None) -> None:
     """A link created while its push settled has no cobro row, only a ledger marker: if pey says it
     was paid, apply_payment records the sobrepago (idempotent, so repeated sweeps add nothing)."""
     marks = session.exec(
@@ -122,17 +122,19 @@ def _sweep_orphan_links(session: Session, pey: PeyPort, out: dict) -> None:
     ).all()
     for mark in marks:
         ref = mark.tipo[len(escalera._ORPHAN) :]
+        cobro = session.get(db.CobroT, mark.cobro_id)
+        sesion = session.get(db.SesionT, cobro.sesion_id)
+        negocio_id = session.get(db.LugarT, sesion.lugar_id).negocio_id
+        # the link was created under the owning business's key: look it up with that key
+        client = (pey_for(negocio_id) if pey_for is not None else None) or pey
         try:
-            charge = pey.get_charge(ref)
+            charge = client.get_charge(ref)
         except Exception:  # noqa: BLE001 - pey down or unknown reference
             out["sin_respuesta"] += 1
             continue
         out["revisados"] += 1
         if charge.estado != CobroEstado.PAGADO:
             continue
-        cobro = session.get(db.CobroT, mark.cobro_id)
-        sesion = session.get(db.SesionT, cobro.sesion_id)
-        negocio_id = session.get(db.LugarT, sesion.lugar_id).negocio_id
         events = escalera.apply_payment(
             session, negocio_id, Payment(referencia=ref, amount_cents=charge.amount_cents)
         )
