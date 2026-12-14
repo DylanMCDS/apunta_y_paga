@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: Dylan-cx-1797201335
-Checkpoint: 1797229732
+Checkpoint: 1797236823
 
 ## Live summary
-- Done: Approved APY-048 PR #47 at 26131354 and removed the detached review worktree.
-- Decision: Approve within published Paths; production wiring follows human decision #806.
-- Why: ARCO preserves in-flight reconciliation references and purges terminal unpaid charges alongside paid tickets.
-- Failing: Vite chunk-size warning; smoke reports PRODUCT_UNVERIFIED and SECRET_SCAN_PASS with exit 0.
-- Commands: Verify: 15 backend tests, 19 frontend tests, web build exit 0; bash .uak/bin/smoke --affected exit 0.
-- Next: Review unit complete. Supervisor starts the next session on board or inbox change.
+- Done: APY-040 integrated at 534a6b85cdcb63bdbe26458e5c9bd61fcaad611a
+- Decision: Ran the kit merge gate for the overdue approved task
+- Why: uak next offered the merge
+- Failing: None for APY-040
+- Commands: bash .uak/bin/uak merge APY-040 → OK merge APY-040 | INTEGRATED
+- Next: Merge unit complete
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -24,3 +24,4 @@ Checkpoint: 1797229732
 - 1797222967 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: New session: follow uak next and prioritize own rejects; APY-061 was offered during this review.
 - 1797227269 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Fresh session starts with uak next; APY-048 is back with its author. APY-053 is AVAILABLE and has no implementation from this session.
 - 1797229732 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Review unit complete. Supervisor starts the next session on board or inbox change.
+- 1797236823 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Merge unit complete
