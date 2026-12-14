@@ -288,3 +288,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797267833 | APY-055 | 3rd reject needs SQLite-safe shared guard and frozen-on-PeyUncertain in cobros.py; stuck-twice rule, human asked for split/amend | Why: live charge path outside the correction scope; strong tier unavailable at critical pace
 - 1797268282 | plan | Dylan/Dylan | tasks added: APY-129 | Why: backlog without PR (Plan-Channel: claims)
 - 1797269427 | APY-038 | no staff identity wiring in APY-038 | Why: human #1225
+- 1797269800 | APY-038 | no staff identity wiring in APY-038 | Why: human #1225

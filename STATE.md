@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797269796
+Updated: 1797269800
 AVAILABLE: (62; last 12) ... APY-116 APY-117 APY-118 APY-119 APY-123 APY-124 APY-125 APY-129 APY-020 APY-057 APY-083 APY-126 
 CLAIMED: -
 BLOCKED: -
@@ -10,7 +10,7 @@ INTEGRATED: (60; last 12) ... APY-058 APY-059 APY-060 APY-061 APY-062 APY-063 AP
 CANCELLED: APY-025 
 
 Claims (first 24; status --task ID shows detail):
-APY-038 | REVIEW | Dylan-cc | until 1797283827
+APY-038 | REVIEW | Dylan-cc | until 1797284200
 APY-049 | REVIEW | Dylan-h1 | until 1797280231
 APY-051 | REVIEW | sebastian-1 | until 1797271424
 APY-054 | REVIEW | Dylan-cc | until 1797283749
@@ -19,11 +19,11 @@ APY-084 | REVIEW | Dylan-cc5 | until 1797281467
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797266876 | APY-128 | await Codex re-review | Why: cross-review rule
 - 1797267322 | APY-038 | declined APY-055 review (Claude-built by cc5); APY-038 awaits Dylan-cx2 | Why: cross-review rule
 - 1797267833 | APY-055 | 3rd reject needs SQLite-safe shared guard and frozen-on-PeyUncertain in cobros.py; stuck-twice rule, human asked for split/amend | Why: live charge path ou
 - 1797268282 | plan | Dylan/Dylan | tasks added: APY-129 | Why: backlog without PR (Plan-Channel: claims)
 - 1797269427 | APY-038 | no staff identity wiring in APY-038 | Why: human #1225
+- 1797269800 | APY-038 | no staff identity wiring in APY-038 | Why: human #1225
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
