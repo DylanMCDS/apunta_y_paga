@@ -42,3 +42,4 @@
 - 1797251173 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/45; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_sesiones.py -> OK exit=0, 5 passed at 575930a1 · red at 257be55: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797251182 | REVIEW | Dylan-h2 | checkpoint; next: await review; APY-048: recapture shots at 362abb8, design-critic, uak done APY-048 --to Dylan-cx | Harness: claude-code | Model: claude-default
 - 1797251337 | REVIEW | Dylan-cx2 | review; reject; SHA 575930a1f68a59fceba3e9971be7dfbd66f83f5b; reviewer Dylan-cx2; cause security (checks unknown) | Harness: codex | Model: codex-default
+- 1797253569 | REVIEW | Dylan-h2 | heartbeat; lease until 1797267969 | Harness: claude-code | Model: claude-default
