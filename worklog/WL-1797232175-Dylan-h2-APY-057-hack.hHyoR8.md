@@ -1,12 +1,12 @@
 # worklog/WL-1797232175-Dylan-h2-APY-057-hack.hHyoR8.md · APY-057
 
 ## Live summary
-- Done: UI built, tests green, pushed
-- Decision: release: blocked on APY-038 integrated + cargos GET
-- Why: done needs both; merge origin/main denied in headless
-- Failing: git merge origin/main denied x2
+- Done: UI+tests green earlier, reclaimed claim
+- Decision: wait for Paths amend adding app/routers/cargos_lectura.py
+- Why: uak extend refuses new files
+- Failing: extend CONFLICT: not a file of base
 - Commands: bash .uak/bin/q npm --prefix web test -- src/features/asignacion
-- Next: merge origin/main; screenshots 1280/390; design-lint; design-critic once; uak done
+- Next: after amend: git fetch origin && git merge --no-edit origin/main; add GET cargos router; screenshots 1280/390; design-lint; design-critic once; uak done
 
 ## History
 - 1797232175 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-057`, then the tab.; lessons shown #2; ahead on APY-038's handed-in commit cc77bf7 | Harness: claude-code | Model: claude-default
@@ -22,3 +22,4 @@
 - 1797236724 | CLAIMED | Dylan-h2 | handoff; next: merge origin/main; screenshots 1280/390; design-lint; design-critic once; uak done | Harness: claude-code | Model: claude-default
 - 1797236741 | AVAILABLE | Dylan-h2 | release; claim released by Dylan-h2; reason: -; summary kept | Harness: claude-code | Model: claude-default
 - 1797271988 | CLAIMED | Dylan-h2 | claim; next: merge origin/main; screenshots 1280/390; design-lint; design-critic once; uak done; lessons shown #2; ahead on APY-038's handed-in commit cc77bf7 | Harness: claude-code | Model: claude-default
+- 1797272002 | CLAIMED | Dylan-h2 | checkpoint; next: after amend: git fetch origin && git merge --no-edit origin/main; add GET cargos router; screenshots 1280/390; design-lint; design-critic once; uak done | Harness: claude-code | Model: claude-default
