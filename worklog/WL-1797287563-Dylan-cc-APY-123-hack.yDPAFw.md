@@ -1,13 +1,14 @@
 # worklog/WL-1797287563-Dylan-cc-APY-123-hack.yDPAFw.md · APY-123
 
 ## Live summary
-- Done: Claim created; implementation pending
+- Done: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py -> OK exit=0 (red at 672cf24: assert set() == {1, 2}). test_cobros.py: 6 failures pre-existing on clean main (env/default-DB leakage, lessons #13/#14), unchanged by this diff. GET link authz is enforced when STAFF_AUTH=1; dev/demo mode stays open so the existing test_escalera GET without cookie keeps passing. · red at 672cf24: E   assert set() == {1, 2}
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
 - Commands: `uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py`
-- Next: after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/81; run .uak/bin/smoke
 
 ## History
 - 1797287563 | CLAIMED | Dylan-cc | claim; next: after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.; lessons shown #14,#13,#2 | Harness: claude-code | Model: claude-default
 - 1797287697 | CLAIMED | Dylan-cc | heartbeat; lease until 1797290397 | Harness: claude-code | Model: claude-default
+- 1797287756 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py -> OK exit=0 (red at 672cf24: assert set() == {1, 2}). test_cobros.py: 6 failures pre-existing on clean main (env/default-DB leakage, lessons #13/#14), unchanged by this diff. GET link authz is enforced when STAFF_AUTH=1; dev/demo mode stays open so the existing test_escalera GET without cookie keeps passing. · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
