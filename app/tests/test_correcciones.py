@@ -159,3 +159,38 @@ def test_cancelled_cargo_excluded_from_billing_total(ctx):
 
 def test_cancel_path_is_staff_gated():
     assert staff_auth.is_staff_path("/api/cargos/7/cancelar")
+
+
+def test_charge_freezes_account_before_pey_is_called(ctx):
+    """A correction cannot slip between the share snapshot and the charges (race, round 2)."""
+    from datetime import UTC, datetime
+
+    from app.services import cobros
+    from app.services.pey.fake import FakePey
+
+    client, engine, ids = ctx
+    with Session(engine) as session:
+        cuenta = session.get(db.SesionT, ids["sesion"])
+        cuenta.estado = "CUENTA_PEDIDA"
+        cuenta.abierta_en = datetime.now(UTC)
+        cliente = db.ClienteT(telefono_e164="+520000000001", verificado_en=datetime.now(UTC))
+        session.add_all([cuenta, cliente])
+        session.commit()
+        session.add(db.ParticipanteT(sesion_id=cuenta.id, cliente_id=cliente.id))
+        session.commit()
+    seen = {}
+
+    class Spy(FakePey):
+        def create_charge(self, req):
+            r = client.post(
+                f"/cargos/{ids['pastor']}/cancelar", json={"cantidad": 1, "motivo": "tarde"}
+            )
+            seen["status"], seen["amount"] = r.status_code, req.amount_cents
+            return super().create_charge(req)
+
+    with Session(engine) as session:
+        cobros.charge_session(session, ids["sesion"], Spy(), None)
+    assert seen["status"] == 409
+    assert seen["amount"] == 3 * 1000 + 500
+    with Session(engine) as session:
+        assert session.get(db.CargoT, ids["pastor"]).cantidad == 3
