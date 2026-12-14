@@ -210,3 +210,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797219670 | APY-038 | blocked on staff identity (APY-047) | Why: reject #794 needs identity outside Paths
 - 1797219707 | APY-050 | await human Paths amend (main.py, mesa.py) | Why: extend refuses REVIEW
 - 1797219875 | APY-053 | Review the handed-in SHA using Fake providers only. | Why: APY-054 was the registered review selected by uak next.
+- 1797219977 | APY-053 | Reject payment ladder despite green clean Verify. | Why: Replacement can leave the push payable, and production payment callers bypass ladder accounting. Timer, recovery, and hosted return behavior also need fixes.

@@ -1,12 +1,12 @@
 # worklog/WL-1797201356-Dylan-cx-APY-053-hack.bSqtWT.md · APY-053
 
 ## Live summary
-- Done: No APY-053 implementation this session. Claimed the assigned APY-054 review and inspected 8dd0b86.
-- Decision: Review the handed-in SHA using Fake providers only.
-- Why: APY-054 was the registered review selected by uak next.
-- Failing: APY-054 Verify reports six failures in app/tests/test_cobros.py. The diff also has payment integration gaps.
-- Commands: uak next, uak brief APY-054 --for review, uak review APY-054 --start, wt review APY-054, q uv run pytest -q app/tests/test_escalera.py app/tests/test_cobros.py, smoke --affected
-- Next: Record one consolidated APY-054 verdict, remove the review checkout and hand off APY-053.
+- Done: Recorded the APY-054 rejection on exact current tip 2e3daa9, acknowledged its thread and removed both detached review checkouts.
+- Decision: Reject payment ladder despite green clean Verify.
+- Why: Replacement can leave the push payable, and production payment callers bypass ladder accounting. Timer, recovery, and hosted return behavior also need fixes.
+- Failing: Submitted 8dd0b86 had six failures in the kit checkout and the kit refused the stale SHA. Clean 2e3daa9 Verify passed 35 tests. Affected smoke passed the secret scan.
+- Commands: wt review APY-054, q uv run pytest -q app/tests/test_escalera.py app/tests/test_cobros.py, smoke --affected, uak review APY-054 --sha 2e3daa9 --verdict reject, wt review APY-054 --rm
+- Next: Next session starts with uak next for any new review or task assignment. No APY-053 implementation was started.
 
 ## History
 - 1797201356 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-053`, then the service via the ledger.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -22,3 +22,4 @@
 - 1797201939 | BLOCKED | Dylan-cx | handoff; next: After APY-047 integration wire staff route and test 409. Obtain validated pey terminal/cancel contract and coordinate a shared reservation with the existing pey creation path before implementing missing-share creation. | Harness: codex | Model: codex-default
 - 1797201942 | AVAILABLE | Dylan-cx | release; claim released by Dylan-cx; reason: -; summary kept | Harness: codex | Model: codex-default
 - 1797219875 | AVAILABLE | Dylan-cx | checkpoint; next: Record one consolidated APY-054 verdict, remove the review checkout and hand off APY-053. | Harness: codex | Model: codex-default
+- 1797219977 | AVAILABLE | Dylan-cx | checkpoint; next: Next session starts with uak next for any new review or task assignment. No APY-053 implementation was started. | Harness: codex | Model: codex-default
