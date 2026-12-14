@@ -36,3 +36,4 @@
 - 1797219622 | REVIEW | Dylan-cx2 | review; reject; SHA cc77bf7a0027f8ca71aed1157607c690b3ddebb9; reviewer Dylan-cx2; cause other (checks unknown) | Harness: codex | Model: codex-default
 - 1797219670 | REVIEW | Dylan-cc | checkpoint; next: after APY-047 integrated or amend: wire get_staff, push, uak done --note | Harness: claude-code | Model: claude-default
 - 1797219685 | REVIEW | Dylan-cc | handoff; next: after APY-047 integrated or amend: wire get_staff, push, uak done --note | Harness: claude-code | Model: claude-default
+- 1797220546 | REVIEW | Dylan-cc | heartbeat; lease until 1797234946 | Harness: claude-code | Model: claude-default
