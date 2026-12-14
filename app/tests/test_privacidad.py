@@ -94,3 +94,27 @@ def test_closing_session_purges_participation(client):
         assert s.exec(select(db.ParticipanteT)).all() == []
         kept = s.exec(select(db.ClienteNegocioT)).all()
         assert [(k.cliente_id, k.acepta_historial) for k in kept] == [(a.id, True)]
+
+
+def test_arco_unpaid_charge_is_not_a_retained_ticket(client):
+    http, engine = client
+    assert http.post("/api/auth/otp/verificar", json=body("Ana")).status_code == 200
+    with Session(engine) as s:
+        participante = s.exec(select(db.ParticipanteT)).one()
+        s.add(
+            db.CobroT(
+                sesion_id=participante.sesion_id,
+                participante_id=participante.id,
+                monto=5000,
+                metodo="codi_push",
+                estado="CREADO",
+                idempotency_key="k-open",
+            )
+        )
+        s.commit()
+    res = http.delete("/api/clientes/yo")
+    assert res.status_code == 200
+    assert res.json()["conservado"] == []
+    with Session(engine) as s:
+        assert s.exec(select(db.ParticipanteT)).all() == []
+        assert s.exec(select(db.CobroT)).all() == []

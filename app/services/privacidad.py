@@ -7,18 +7,29 @@ from sqlmodel import Session, select
 from app import db
 
 
+# charges whose money moved: the business must keep these tickets
+RETENIDOS = ("PAGADO", "DEVUELTO", "EN_DISPUTA")
+
+
 def _with_cobro(session: Session, participante_id: int) -> bool:
     return (
-        session.exec(select(db.CobroT.id).where(db.CobroT.participante_id == participante_id)).first()
+        session.exec(
+            select(db.CobroT.id).where(
+                db.CobroT.participante_id == participante_id, db.CobroT.estado.in_(RETENIDOS)  # type: ignore[attr-defined]
+            )
+        ).first()
         is not None
     )
 
 
 def _purge_participation(session: Session, participantes: list[db.ParticipanteT]) -> None:
-    """Delete participant links; those that own a charge are kept (the ticket the business must keep)."""
+    """Delete participant links; those that own a paid ticket are kept. Open or failed charges go with the link."""
     for participante in participantes:
-        if not _with_cobro(session, participante.id):
-            session.delete(participante)
+        if _with_cobro(session, participante.id):
+            continue
+        for cobro in session.exec(select(db.CobroT).where(db.CobroT.participante_id == participante.id)).all():
+            session.delete(cobro)
+        session.delete(participante)
 
 
 def cerrar_sesion(session: Session, sesion_id: int) -> None:

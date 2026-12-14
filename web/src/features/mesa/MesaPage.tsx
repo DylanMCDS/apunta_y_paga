@@ -203,7 +203,7 @@ function JoinForm({ token, lugar, onJoined }: { token: string; lugar: string; on
         <Button type="submit" variant="primary" disabled={busy || !consent || !telefono || !codigo}>
           Entrar a la mesa
         </Button>
-        <Button type="button" variant="ghost" disabled={busy} onClick={() => void enter({}, "No te reconocemos en este dispositivo: verifica tu número.")}>
+        <Button type="button" variant="ghost" disabled={busy} onClick={() => void enter({ consentimiento: consent }, "No te reconocemos aquí o falta tu consentimiento: acepta el aviso y verifica tu número.")}>
           Ya me verifiqué aquí antes
         </Button>
         <a className="text-center text-sm font-semibold underline" href={wa} target="_blank" rel="noreferrer">
