@@ -1,12 +1,12 @@
 # worklog/WL-1797272085-Dylan-cx-APY-044-hack.JVuw7e.md · APY-044
 
 ## Live summary
-- Done: Pushed ccd5cdc9. Configurar Mapear local assigns ARCore and ARKit loaders and platform player settings. Compilar Mapear local injects ARCORE_API_KEY in memory and clears the generated iOS key in finally. Build and SDK-generated artifacts are git-ignored. Added Spanish build instructions.
-- Decision: Use two Unity editor menu commands and API-key authorization for the one-day build. Document Android keyless and iOS short-lived token authorization for 2–365 days.
-- Why: SDK v1.48.0-arf5 limits API-key anchors to one day and writes Android manifest and preloaded iOS data during the build.
-- Failing: Unity Editor, Android/iOS hardware and live APY-069 registration route unavailable. A 2–365-day device build requires a keyless/token runtime path. Affected smoke, PR and done are pending at critical pace.
-- Commands: Exact Verify via bash .uak/bin/q bash -c: exit 0, 12 passed, 0 failed, 0 skipped. git diff --cached --check: exit 0. git check-ignore matched generated key locations. Commit hook SECRET_SCAN_PASS files=5; git push origin feat/apy-044: ccd5cdc9.
-- Next: Run affected smoke via uak-runner. Resolve recorded one-day versus 1–365-day acceptance with uak decision or implement if required. Open PR with real verification and device/APY-069 limits, then uak done to Dylan-cc or Dylan-cc5.
+- Done: Draft PR #72 opened at ccd5cdc9. Exact Verify passed, affected smoke exited 0 with SECRET_SCAN_PASS and PRODUCT_UNVERIFIED, and branch diff check passed.
+- Decision: Opened an unauthorized scope decision proposing one-day API-key acceptance and a split 2–365-day keyless/token follow-up. Current acceptance remains in force.
+- Why: Google caps API-key Cloud Anchor hosting at one day. Android supports keyless authorization, while iOS requires delivery of a short-lived token.
+- Failing: 1–365-day device flow remains unimplemented. Unity Editor compilation, device hosting, and live APY-069 registration remain unverified. No uak done yet.
+- Commands: bash .uak/bin/q bash -c <exact Verify>: exit 0, 12 passed, 0 failed, 0 skipped. bash .uak/bin/smoke --affected ccd5cdc9^: exit 0, SECRET_SCAN_PASS and PRODUCT_UNVERIFIED. git diff --check origin/main...HEAD: exit 0.
+- Next: If Dylan approves the scope amendment, update draft PR #72 and route done to Dylan-cc or Dylan-cc5. Otherwise preserve acceptance and implement Android keyless hosting within mobile/ar; coordinate the iOS token delivery contract via UAK. Keep PR draft until the criterion is satisfied.
 
 ## History
 - 1797272085 | CLAIMED | Dylan-cx | claim; next: create the Unity project skeleton and the `Logic` library, write the xUnit tests, `uak red APY-044`.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -28,3 +28,4 @@
 - 1797278478 | CLAIMED | Dylan-cx | handoff; next: Run affected smoke via uak-runner. Resolve recorded one-day versus 1–365-day acceptance with uak decision or implement if required. Open PR with real verification and device/APY-069 limits, then uak done to Dylan-cc or Dylan-cc5. | Harness: codex | Model: codex-default
 - 1797279551 | CLAIMED | Dylan-cx | heartbeat; lease until 1797282251 | Harness: codex | Model: codex-default
 - 1797279953 | CLAIMED | Dylan-cx | pending decision APY-044-1797279953; option: Amend APY-044 to accept one-day hosting with ARCORE_API_KEY and split 2–365-day hosting into an Android keyless and iOS short-lived token follow-up; Why: Google caps API-key hosting at one day. The implemented flow uses that build-time key. Full-range iOS hosting needs an approved short-lived token delivery contract. The current acceptance remains unmet until amended or implemented. | Harness: codex | Model: codex-default
+- 1797280011 | CLAIMED | Dylan-cx | checkpoint; next: If Dylan approves the scope amendment, update draft PR #72 and route done to Dylan-cc or Dylan-cc5. Otherwise preserve acceptance and implement Android keyless hosting within mobile/ar; coordinate the iOS token delivery contract via UAK. Keep PR draft until the criterion is satisfied. | Harness: codex | Model: codex-default
