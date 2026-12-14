@@ -171,7 +171,9 @@ def _announce_joined(sesion: db.SesionT, lugar: db.LugarT, participante: db.Part
     )
 
 
-def join(session: Session, letrero: db.LetreroT, phone: str) -> tuple[db.ClienteT, db.ParticipanteT]:
+def join(
+    session: Session, letrero: db.LetreroT, phone: str, nickname: str | None = None
+) -> tuple[db.ClienteT, db.ParticipanteT]:
     """Verify the phone, open or reuse the table session and add an active participant."""
     cliente = session.exec(
         select(db.ClienteT).where(db.ClienteT.telefono_e164 == phone)
@@ -179,6 +181,9 @@ def join(session: Session, letrero: db.LetreroT, phone: str) -> tuple[db.Cliente
     if cliente is None:
         cliente = db.ClienteT(telefono_e164=phone)
         session.add(cliente)
+    nickname = (nickname or "").strip()[:40]
+    if nickname:
+        cliente.nombre_opcional = nickname
     if cliente.verificado_en is None:
         cliente.verificado_en = datetime.now(UTC)
     sesion = open_sesion(session, letrero.lugar_id)
