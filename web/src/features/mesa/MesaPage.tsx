@@ -1,3 +1,4 @@
+import { CheckCircle } from "@phosphor-icons/react";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 import { api } from "../../lib/api";
@@ -16,6 +17,7 @@ type Mesa = {
   demo_data: boolean;
   cuenta: Cuenta | null;
   cobro?: Cobro | null;
+  nombre?: string | null;
 };
 type Cobro = { monto_cents: number; estado: string; metodo: string };
 
@@ -24,6 +26,7 @@ export function MesaPage({ params }: { params: Record<string, string> }) {
   const token = params.token;
   const [mesa, setMesa] = useState<Mesa | null>(null);
   const [error, setError] = useState<"invalido" | "red" | null>(null);
+  const [aviso, setAviso] = useState<string | null>(null);
 
   const load = useCallback(() => {
     api<Mesa>(`/l/${encodeURIComponent(token)}`)
@@ -84,41 +87,97 @@ export function MesaPage({ params }: { params: Record<string, string> }) {
         </div>
       }
     >
-      {joined ? <Joined mesa={mesa} /> : <JoinForm token={token} onJoined={setMesa} />}
+      {joined ? (
+        <>
+          {mesa.nombre && (
+            <p className="flex items-center gap-2 text-base font-semibold">
+              Hola {mesa.nombre}, ya estás en la {mesa.lugar}
+              <CheckCircle size={20} weight="fill" aria-label="Verificado" />
+            </p>
+          )}
+          <Joined mesa={mesa} />
+          <ForgetMe onForgotten={(m) => {
+              setAviso(m);
+              setMesa({ ...mesa, participante_id: null, nombre: null });
+            }}
+          />
+        </>
+      ) : (
+        <>
+          {aviso && (
+            <p role="status" className="text-sm text-text-2">
+              {aviso}
+            </p>
+          )}
+          <JoinForm token={token} lugar={mesa.lugar} onJoined={setMesa} />
+        </>
+      )}
     </PageLayout>
   );
 }
 
-function JoinForm({ token, onJoined }: { token: string; onJoined: (m: Mesa) => void }) {
+/** ARCO (IDEA.md §16.4): the customer erases their number, nickname and history; paid tickets stay. */
+function ForgetMe({ onForgotten }: { onForgotten: (mensaje: string) => void }) {
+  const [aviso, setAviso] = useState<string | null>(null);
+  async function borrar() {
+    try {
+      const r = await api<{ mensaje: string }>("/clientes/yo", { method: "DELETE" });
+      onForgotten(r.mensaje);
+    } catch {
+      setAviso("No pudimos borrar tus datos. Inténtalo de nuevo.");
+    }
+  }
+  return (
+    <div className="flex flex-col gap-2">
+      <Button variant="ghost" onClick={borrar}>
+        Borrar mis datos
+      </Button>
+      {aviso && (
+        <p role="status" className="text-sm text-text-2">
+          {aviso}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function JoinForm({ token, lugar, onJoined }: { token: string; lugar: string; onJoined: (m: Mesa) => void }) {
+  const [nickname, setNickname] = useState("");
   const [telefono, setTelefono] = useState("");
   const [codigo, setCodigo] = useState("");
   const [consent, setConsent] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  async function submit(e: FormEvent) {
-    e.preventDefault();
+  async function enter(payload: Record<string, unknown>, fail: string) {
     setBusy(true);
     setMsg(null);
     try {
-      onJoined(
-        await api<Mesa>("/auth/otp/verificar", {
-          method: "POST",
-          body: JSON.stringify({ qr_token: token, telefono, codigo, consentimiento: consent }),
-        }),
-      );
+      onJoined(await api<Mesa>("/auth/otp/verificar", { method: "POST", body: JSON.stringify({ qr_token: token, consentimiento: true, ...payload }) }));
     } catch {
-      setMsg("Revisa tu número y el código e inténtalo de nuevo.");
+      setMsg(fail);
     } finally {
       setBusy(false);
     }
   }
+
+  function submit(e: FormEvent) {
+    e.preventDefault();
+    void enter({ telefono, codigo, consentimiento: consent, nickname: nickname.trim() || null }, "Revisa tu número y el código e inténtalo de nuevo.");
+  }
+
+  const wa = `https://wa.me/?text=${encodeURIComponent(`Mesa ${lugar.replace(/\D/g, "") || lugar} · ${token}`)}`;
 
   const field = "h-12 w-full rounded-[var(--radius-md)] border border-line bg-surface px-4 text-base";
   return (
     <Surface>
       <SectionHeader title="Entra a la mesa" />
       <form onSubmit={submit} className="mt-4 flex flex-col gap-4">
+        <label className="flex flex-col gap-1 text-sm text-text-2">
+          Tu apodo (opcional)
+          <input className={field} maxLength={40} autoComplete="nickname" placeholder="Ana" value={nickname} onChange={(e) => setNickname(e.target.value)} />
+          <span className="text-xs">Lo ven el mesero y tus compañeros de mesa.</span>
+        </label>
         <label className="flex flex-col gap-1 text-sm text-text-2">
           Tu celular
           <input className={field} inputMode="tel" autoComplete="tel" placeholder="55 1234 5678" value={telefono} onChange={(e) => setTelefono(e.target.value)} />
@@ -144,6 +203,12 @@ function JoinForm({ token, onJoined }: { token: string; onJoined: (m: Mesa) => v
         <Button type="submit" variant="primary" disabled={busy || !consent || !telefono || !codigo}>
           Entrar a la mesa
         </Button>
+        <Button type="button" variant="ghost" disabled={busy} onClick={() => void enter({ consentimiento: consent }, "No te reconocemos aquí o falta tu consentimiento: acepta el aviso y verifica tu número.")}>
+          Ya me verifiqué aquí antes
+        </Button>
+        <a className="text-center text-sm font-semibold underline" href={wa} target="_blank" rel="noreferrer">
+          Verificar por WhatsApp
+        </a>
       </form>
     </Surface>
   );

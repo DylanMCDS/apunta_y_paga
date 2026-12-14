@@ -60,4 +60,12 @@ async def ws_negocio(websocket: WebSocket, session: Annotated[Session, Depends(g
 @router.websocket("/ws/sesion/{sesion_id}")
 @router.websocket("/api/ws/sesion/{sesion_id}")
 async def ws_sesion(websocket: WebSocket, sesion_id: int) -> None:
-    await _relay(websocket, f"sesion:{sesion_id}")
+    from app.services import (
+        alertas,  # local: the import block is outside this task's region
+    )
+
+    alertas.presence_open(sesion_id, alertas.now_utc())  # APY-052: open customer pages
+    try:
+        await _relay(websocket, f"sesion:{sesion_id}")
+    finally:
+        alertas.presence_close(sesion_id, alertas.now_utc())

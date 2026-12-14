@@ -1,0 +1,9 @@
+{
+  "¿Qué lleva el taco al pastor?": {
+    "respuesta": "El taco al pastor lleva carne de cerdo marinada, piña, cebolla y cilantro en tortilla de maíz."
+  },
+  "agrega dos tacos al pastor": {
+    "name": "agregar_item",
+    "input": {"platillo": "Taco al pastor", "cantidad": 2}
+  }
+}
