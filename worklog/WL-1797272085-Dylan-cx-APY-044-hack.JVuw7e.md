@@ -1,12 +1,12 @@
 # worklog/WL-1797272085-Dylan-cx-APY-044-hack.JVuw7e.md · APY-044
 
 ## Live summary
-- Done: Pushed be9cbe35. MapearLocal scene and runtime wire staff login, horizontal AR raycast, Cloud Anchor hosting and backend registration. A failed POST retains the same hosted ID and expiry in memory so staff can retry or sign in again. Exact Verify passes 12 tests.
-- Decision: Use HTTPS and the APY-069 staff cookie contract. One-day TTL in the API-key client. Keep XR platform/build setup and build-time key injection as the next criterion.
-- Why: Pinned ARCore Extensions v1.48.0-arf5 limits API-key TTL to one day. Runtime camera uses AR Foundation ARInputManager and legacy TrackedPoseDriver for touch-based mapping.
-- Failing: Android/iOS XR loaders and ARCORE_API_KEY build injection are still pending. Unity Editor, mobile hardware and live APY-069 route are unavailable here. No PR or done yet.
-- Commands: uak red APY-044: RED_OK on API-key TTL 30 vs 1; exact Verify via bash .uak/bin/q bash -c: exit 0, 12 passed; staged diff check and static GUID/package smoke pass; git push origin feat/apy-044: be9cbe35.
-- Next: Configure Android/iOS XR loaders, iOS support and platform player settings. Inject only build-time ARCORE_API_KEY via pinned ARCoreExtensionsProjectSettings API and prevent persistence to committed assets. Document keyless/token authorization for TTL longer than one day, run Verify and smoke, then ship with Unity/device and APY-069 limitations explicit. Route done to Dylan-cc or Dylan-cc5.
+- Done: Existing MapearLocal commit be9cbe35 pushed; verified pinned SDK fields, build callbacks, and iOS generated runtime config.
+- Decision: Use editor build wrapper and key-free platform settings.
+- Why: The pinned SDK reads singleton fields and generates a preloaded iOS asset and Android manifest; key injection must be scoped to BuildPlayer.
+- Failing: Unity Editor, device and APY-069 live route unavailable.
+- Commands: uak next; uak status --task APY-044; uak pace; inspected local pinned SDK source.
+- Next: Implement and verify Unity build configuration criterion, then hand off at critical pace.
 
 ## History
 - 1797272085 | CLAIMED | Dylan-cx | claim; next: create the Unity project skeleton and the `Logic` library, write the xUnit tests, `uak red APY-044`.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -23,3 +23,4 @@
 - 1797276106 | CLAIMED | Dylan-cx | checkpoint; next: Configure Android/iOS XR loaders, iOS support and platform player settings. Inject only build-time ARCORE_API_KEY via pinned ARCoreExtensionsProjectSettings API and prevent persistence to committed assets. Document keyless/token authorization for TTL longer than one day, run Verify and smoke, then ship with Unity/device and APY-069 limitations explicit. Route done to Dylan-cc or Dylan-cc5. | Harness: codex | Model: codex-default
 - 1797276118 | CLAIMED | Dylan-cx | handoff; next: Configure Android/iOS XR loaders, iOS support and platform player settings. Inject only build-time ARCORE_API_KEY via pinned ARCoreExtensionsProjectSettings API and prevent persistence to committed assets. Document keyless/token authorization for TTL longer than one day, run Verify and smoke, then ship with Unity/device and APY-069 limitations explicit. Route done to Dylan-cc or Dylan-cc5. | Harness: codex | Model: codex-default
 - 1797278173 | CLAIMED | Dylan-cx | heartbeat; lease until 1797280873 | Harness: codex | Model: codex-default
+- 1797278231 | CLAIMED | Dylan-cx | checkpoint; next: Implement and verify Unity build configuration criterion, then hand off at critical pace. | Harness: codex | Model: codex-default
