@@ -1,12 +1,12 @@
 # worklog/WL-1797232175-Dylan-h2-APY-057-hack.hHyoR8.md · APY-057
 
 ## Live summary
-- Done: fixed both rejects at fd35a376 (partes mirrors _por_consumo; PATCH merged into current state per row); vitest green
-- Decision: updated shows_own_running_amount expectation 100->150 (unassigned line now splits)
-- Why: reject #1415
-- Failing: uak done CONFLICT: critic.txt is for older SHA; need new 1280/390 shots + design-critic on fd35a37; no playwright in web/node_modules
-- Commands: uak done APY-057 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/69 --to Dylan-cx2 --note ... --evidence ...
-- Next: capture .uak-shots/APY-057 1280/390 (mocked /cargos), design-lint, design-critic on fd35a37, then uak done
+- Done: shots 1280/390 captured, lint pass, critic ran on fd35a37
+- Decision: critic FIX is mostly mock artifacts: heading cut because my mocked /l/tok lacked venue/table fields (MesaPage, not my paths); 150 each is the intended split of unassigned line
+- Why: critic once per SHA
+- Failing: critic.txt VERDICT: FIX fd35a37 (P1 empty heading, P1 unassigned split unexplained, P2 no primary action)
+- Commands: python3 .apy057_shots.py (vite on 8671); design-lint --changed
+- Next: add venue fields to mock in .apy057_shots.py, optionally add a 'repartido entre todos' hint for unassigned lines in mesaTab.tsx, commit, re-shoot, new critic on new SHA, then uak done
 
 ## History
 - 1797232175 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-057`, then the tab.; lessons shown #2; ahead on APY-038's handed-in commit cc77bf7 | Harness: claude-code | Model: claude-default
@@ -54,3 +54,4 @@
 - 1797284419 | REVIEW | Dylan-h2 | checkpoint; next: capture .uak-shots/APY-057 1280/390 (mocked /cargos), design-lint, design-critic on fd35a37, then uak done | Harness: claude-code | Model: claude-default
 - 1797284424 | REVIEW | Dylan-h2 | handoff; next: capture .uak-shots/APY-057 1280/390 (mocked /cargos), design-lint, design-critic on fd35a37, then uak done | Harness: claude-code | Model: claude-default
 - 1797285370 | REVIEW | Dylan-h2 | heartbeat; lease until 1797299770 | Harness: claude-code | Model: claude-default
+- 1797285421 | REVIEW | Dylan-h2 | checkpoint; next: add venue fields to mock in .apy057_shots.py, optionally add a 'repartido entre todos' hint for unassigned lines in mesaTab.tsx, commit, re-shoot, new critic on new SHA, then uak done | Harness: claude-code | Model: claude-default

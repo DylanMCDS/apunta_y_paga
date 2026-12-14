@@ -327,3 +327,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797282918 | deadline lease/APY-125/1797282897 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797282941 | APY-064 | 2nd reject: fix in-Paths findings popularidad.py:122,146,169 next; :74 needs timestamp outside Paths (asked human) | Why: pace critical, no strong model
 - 1797284419 | APY-057 | updated shows_own_running_amount expectation 100->150 (unassigned line now splits) | Why: reject #1415
+- 1797285421 | APY-057 | critic FIX is mostly mock artifacts: heading cut because my mocked /l/tok lacked venue/table fields (MesaPage, not my paths); 150 each is the intended split of unassigned line | Why: critic once per SHA
