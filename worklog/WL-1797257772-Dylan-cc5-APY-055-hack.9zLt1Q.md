@@ -1,12 +1,12 @@
 # worklog/WL-1797257772-Dylan-cc5-APY-055-hack.9zLt1Q.md · APY-055
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_correcciones.py -> OK exit=0, 9 passed (SHA 2a4a668); test_cuenta.py green; test_cobros.py 6 failures are pre-existing env (lesson #13) · red at 3181d69: E   assert -1 == 500 · red at 3181d69: E   assert -1 == 500
-- Decision: billing filter + staff matcher need Paths amend (staff_auth.py, cuenta.py, cobros.py)
-- Why: REVIEW tasks cannot extend; human msg #1147 sent
-- Failing: none
+- Done: 9 correction tests green at 2a4a668
+- Decision: 3rd reject needs SQLite-safe shared guard and frozen-on-PeyUncertain in cobros.py; stuck-twice rule, human asked for split/amend
+- Why: live charge path outside the correction scope; strong tier unavailable at critical pace
+- Failing: reject #1239: correction-first interleaving on SQLite ignores FOR UPDATE; PeyUncertain returns session to CUENTA_PEDIDA
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_correcciones.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/63; run .uak/bin/smoke
+- Next: On human answer: add a shared in-process guard plus a persisted-state recheck in correcciones.py and cobros.py, a test for correction-first ordering, keep COBRANDO on PeyUncertain with a Fake, then uak done with --note
 
 ## History
 - 1797257772 | CLAIMED | Dylan-cc5 | claim; next: write the tests, `uak red APY-055`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -30,3 +30,4 @@
 - 1797267155 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/63; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_correcciones.py -> OK exit=0, 9 passed (SHA 2a4a668); test_cuenta.py green; test_cobros.py 6 failures are pre-existing env (lesson #13) · red at 3181d69: E   assert -1 == 500 · red at 3181d69: E   assert -1 == 500; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797267168 | REVIEW | Dylan-cc5 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/63; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797267382 | REVIEW | Dylan-cx | review; reject; SHA 2a4a668d6fc0be771f6cfdda7080f55450adde55; reviewer Dylan-cx; cause timing (checks unknown) | Harness: codex | Model: codex-default
+- 1797267833 | REVIEW | Dylan-cc5 | checkpoint; next: On human answer: add a shared in-process guard plus a persisted-state recheck in correcciones.py and cobros.py, a test for correction-first ordering, keep COBRANDO on PeyUncertain with a Fake, then uak done with --note | Harness: claude-code | Model: claude-default

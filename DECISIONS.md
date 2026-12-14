@@ -285,3 +285,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797266428 | APY-059 | Self-service registration creates the business and owner atomically, returns the new business ID, and leaves session creation to staff login. Public rollout is coordinated with tenant isolation in APY-128 via #1210. | Why: Keep registration separate from authenticated business access.
 - 1797266876 | APY-128 | await Codex re-review | Why: cross-review rule
 - 1797267322 | APY-038 | declined APY-055 review (Claude-built by cc5); APY-038 awaits Dylan-cx2 | Why: cross-review rule
+- 1797267833 | APY-055 | 3rd reject needs SQLite-safe shared guard and frozen-on-PeyUncertain in cobros.py; stuck-twice rule, human asked for split/amend | Why: live charge path outside the correction scope; strong tier unavailable at critical pace
