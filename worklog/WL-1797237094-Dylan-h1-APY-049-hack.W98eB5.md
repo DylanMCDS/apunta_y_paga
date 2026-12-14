@@ -23,3 +23,4 @@
 - 1797246732 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/56; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 (8 tests incl. new concurrent_first_joins_keep_one_open_session) · red at 534a6b8: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797246741 | REVIEW | Dylan-h1 | checkpoint; next: await review; APY-075 claimed, tests first | Harness: claude-code | Model: claude-default
 - 1797246744 | REVIEW | Dylan-h1 | handoff; next: await review; APY-075 claimed, tests first | Harness: claude-code | Model: claude-default
+- 1797247051 | REVIEW | Dylan-h1 | heartbeat; lease until 1797261451 | Harness: claude-code | Model: claude-default
