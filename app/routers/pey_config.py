@@ -7,7 +7,7 @@ Role: with STAFF_AUTH on, the staff middleware sets `request.state.staff`; only 
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 from sqlmodel import Session
 
 from app import db
@@ -28,10 +28,17 @@ class PeyConfigIn(BaseModel):
     webhook_secret: str = Field(min_length=8, max_length=512)
 
 
-def _actor(request: Request) -> str:
-    staff = getattr(request.state, "staff", None)
-    if get_settings().staff_auth and getattr(staff, "rol", None) != "dueño":
+def current_staff(request: Request):
+    """The authenticated staff set by the staff middleware (APY-047); None when absent."""
+    return getattr(request.state, "staff", None)
+
+
+def _actor(staff, negocio_id: int) -> str:
+    """Fail closed in every configuration: only the dueño of THIS business passes."""
+    if staff is None or getattr(staff, "rol", None) != "dueño":
         raise HTTPException(status_code=403, detail="solo el dueño")
+    if getattr(staff, "negocio_id", None) != negocio_id:
+        raise HTTPException(status_code=403, detail="negocio ajeno")
     return str(getattr(staff, "id", None) or "dueño")
 
 
@@ -59,12 +66,17 @@ def _view(negocio: db.NegocioT) -> dict:
 
 
 @router.put("/negocio/pey")
-def put_pey(
-    body: PeyConfigIn,
+async def put_pey(
     request: Request,
     session: Annotated[Session, Depends(get_session)],
+    staff: Annotated[object, Depends(current_staff)],
 ) -> dict:
-    actor = _actor(request)
+    # Parsed by hand so a 422 never echoes the credential inputs back.
+    try:
+        body = PeyConfigIn.model_validate_json(await request.body())
+    except ValidationError:
+        raise HTTPException(status_code=422, detail="datos inválidos")
+    actor = _actor(staff, body.negocio_id)
     try:
         negocio = llaves.guardar(
             session, body.negocio_id, body.api_key, body.webhook_secret, actor
@@ -80,11 +92,11 @@ def put_pey(
 
 @router.get("/negocio/pey")
 def get_pey_config(
-    request: Request,
     session: Annotated[Session, Depends(get_session)],
+    staff: Annotated[object, Depends(current_staff)],
     negocio_id: int = 1,
 ) -> dict:
-    _actor(request)
+    _actor(staff, negocio_id)
     negocio = session.get(db.NegocioT, negocio_id)
     if negocio is None:
         raise HTTPException(status_code=404, detail="negocio no encontrado")

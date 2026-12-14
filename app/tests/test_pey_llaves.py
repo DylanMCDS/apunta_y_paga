@@ -5,6 +5,7 @@ import hashlib
 import hmac
 import json
 import time
+from types import SimpleNamespace
 
 import pytest
 from cryptography.fernet import Fernet
@@ -54,6 +55,9 @@ def env(monkeypatch):
 
     app.dependency_overrides[pey_config.get_session] = override
     app.dependency_overrides[webhooks.get_session] = override
+    app.dependency_overrides[pey_config.current_staff] = lambda: SimpleNamespace(
+        id=7, rol="dueño", negocio_id=1
+    )
     yield engine
     app.dependency_overrides.clear()
     get_settings.cache_clear()
@@ -107,6 +111,29 @@ def test_key_is_stored_encrypted_and_never_returned(env):
         assert row.webhook_secret_enc and BIZ_SECRET not in row.webhook_secret_enc
         assert llaves.decrypt(row.pey_key_enc) == BIZ_KEY
     assert BIZ_KEY not in TestClient(app).get("/negocio/pey?negocio_id=1").text
+
+
+def test_config_fails_closed_without_owner_of_that_business(env):
+    app.dependency_overrides[pey_config.current_staff] = lambda: None
+    assert put().status_code == 403
+    assert TestClient(app).get("/negocio/pey?negocio_id=1").status_code == 403
+    app.dependency_overrides[pey_config.current_staff] = lambda: SimpleNamespace(
+        id=8, rol="mesero", negocio_id=1
+    )
+    assert put().status_code == 403
+    app.dependency_overrides[pey_config.current_staff] = lambda: SimpleNamespace(
+        id=7, rol="dueño", negocio_id=1
+    )
+    assert put(negocio=2).status_code == 403
+    assert TestClient(app).get("/negocio/pey?negocio_id=2").status_code == 403
+
+
+def test_validation_error_does_not_echo_credentials(env):
+    r = TestClient(app).put(
+        "/negocio/pey", json={"negocio_id": 1, "api_key": "secret-xyz", "webhook_secret": "s"}
+    )
+    assert r.status_code == 422
+    assert "secret-xyz" not in r.text
 
 
 def test_charge_uses_business_key(env):
