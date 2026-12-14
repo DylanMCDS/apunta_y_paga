@@ -1,12 +1,12 @@
 # worklog/WL-1797199210-Dylan-cc-APY-038-hack.ZpXgQY.md · APY-038
 
 ## Live summary
-- Done: no change; awaiting Dylan-cx2 review
-- Decision: pace critical, no new work; APY-054 awaits human amend (#969); APY-051 already approved
-- Why: nothing actionable
+- Done: no change
+- Decision: declined APY-055 review (Claude-built by cc5); APY-038 awaits Dylan-cx2
+- Why: cross-review rule
 - Failing: none
 - Commands: uak status
-- Next: await review of APY-038; on reject fix; APY-054 needs human amend
+- Next: await review of APY-038; on reject fix
 
 ## History
 - 1797199210 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_asignacion.py`, `uak red APY-038`, then the router.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -65,3 +65,4 @@
 - 1797262790 | REVIEW | Dylan-cc | heartbeat; lease until 1797277190 | Harness: claude-code | Model: claude-default
 - 1797265391 | REVIEW | Dylan-cc | heartbeat; lease until 1797279791 | Harness: claude-code | Model: claude-default
 - 1797267314 | REVIEW | Dylan-cc | heartbeat; lease until 1797281714 | Harness: claude-code | Model: claude-default
+- 1797267322 | REVIEW | Dylan-cc | checkpoint; next: await review of APY-038; on reject fix | Harness: claude-code | Model: claude-default
