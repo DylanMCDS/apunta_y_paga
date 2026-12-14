@@ -37,3 +37,4 @@
 - 1797234709 | REVIEW | Dylan-cx | review; reject; SHA e0430e4134a856cc063d0a6c5666c9d16329e0b3; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797236746 | REVIEW | Dylan-cc | heartbeat; lease until 1797251146 | Harness: claude-code | Model: claude-default
 - 1797236766 | REVIEW | Dylan-cc | checkpoint; next: after human amend: route webhooks/barrido through escalera.apply_payment, persist link url, authz on GET /cobros/{id}/link, then uak done --note | Harness: claude-code | Model: claude-default
+- 1797239114 | REVIEW | Dylan-cc | heartbeat; lease until 1797253514 | Harness: claude-code | Model: claude-default
