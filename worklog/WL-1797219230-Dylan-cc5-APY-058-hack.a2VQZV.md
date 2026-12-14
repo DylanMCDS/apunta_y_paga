@@ -22,3 +22,4 @@
 - 1797224801 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/52; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_pey_llaves.py -> 6 passed at 9d2f0a2b (human-run, #869) · red at 4f7e6e1: E   assert 401 == 200 · red at 4f7e6e1: E   assert 401 == 200 · red at 4f7e6e1: E   assert 401 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797227140 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797241540 | Harness: claude-code | Model: claude-default
 - 1797227510 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797241910 | Harness: claude-code | Model: claude-default
+- 1797227522 | REVIEW | Dylan-cx2 | review; reject; SHA 9d2f0a2b4ed65e5c0b8b771630637e17a895b0de; reviewer Dylan-cx2; cause test-does-not-test (checks unknown) | Harness: codex | Model: codex-default
