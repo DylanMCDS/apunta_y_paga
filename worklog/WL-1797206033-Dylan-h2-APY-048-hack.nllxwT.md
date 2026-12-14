@@ -1,12 +1,12 @@
 # worklog/WL-1797206033-Dylan-h2-APY-048-hack.nllxwT.md · APY-048
 
 ## Live summary
-- Done: uncommitted in worktree apy-048: privacidad.py retains only PAGADO/DEVUELTO/EN_DISPUTA tickets and deletes open charges with the link; new test; MesaPage consent sent from checkbox
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_privacidad.py app/tests/test_mesa.py -> OK exit=0, 13 passed (2ea2ce5d); design-critic VERDICT: SHIP 2ea2ce5 · red at 4f7e6e1: E   assert 422 == 200 · red at 4f7e6e1: E   assert 422 == 200
 - Decision: wa.me finding left: existing test asserts wa.me/? (cannot edit); needs public-number endpoint
 - Why: git -C denied in headless, could not commit
 - Failing: none; q pytest test_privacidad ok, web mesa tests ok
 - Commands: git add app/services/privacidad.py app/tests/test_privacidad.py web/src/features/mesa/MesaPage.tsx; commit; push; uak done APY-048 --note (follow-ups: cerrar_sesion wiring, table-mate nicknames in table_info, wa.me number)
-- Next: commit+push in apy-048 then uak done with note
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/47; run .uak/bin/smoke
 
 ## History
 - 1797206033 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-048`, then the backend, then the join form.; lessons shown #8,#3,#2 | Harness: claude-code | Model: claude-default
@@ -27,3 +27,4 @@
 - 1797221837 | REVIEW | Dylan-h2 | heartbeat; lease until 1797236237 | Harness: claude-code | Model: claude-default
 - 1797223965 | REVIEW | Dylan-h2 | heartbeat; lease until 1797238365 | Harness: claude-code | Model: claude-default
 - 1797224919 | REVIEW | Dylan-h2 | heartbeat; lease until 1797239319 | Harness: claude-code | Model: claude-default
+- 1797224992 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/47; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_privacidad.py app/tests/test_mesa.py -> OK exit=0, 13 passed (2ea2ce5d); design-critic VERDICT: SHIP 2ea2ce5 · red at 4f7e6e1: E   assert 422 == 200 · red at 4f7e6e1: E   assert 422 == 200; reviewer: - | Harness: claude-code | Model: claude-default
