@@ -1,23 +1,23 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	209
+#sum		fail	210
 #sum	pace	ok	262
 #sum	board	ok	357
 #sum	digest	ok	27
 #sum	dash	ok	12
 #sum	next	ok	190
 #sum	hook-next	ok	126
-#sum	hook-inbox	ok	707
+#sum	hook-inbox	ok	708
 #sum	hook-pr-sync	ok	272
 #sum	hook-status	ok	209
 #sum	hook-heartbeat	ok	191
 #sum	status	fail	9
-#sum	status	ok	398
-#sum	review	ok	141
+#sum	status	ok	401
+#sum	review	ok	144
 #sum	claim	ok	11
 #sum	inbox	ok	363
-#sum	msg	ok	135
+#sum	msg	ok	136
 #sum	hook-away	ok	90
-#sum	timeline	ok	81
+#sum	timeline	ok	82
 #sum	recall	ok	17
 #sum	done	ok	53
 #sum	wait	fail	2
@@ -33,7 +33,7 @@
 #sum	release	ok	2
 #sum	extend	fail	17
 #sum	claim	fail	8
-#sum	bb	ok	34
+#sum	bb	ok	35
 #sum	map	ok	68
 #sum	handoff	fail	16
 #sum	merge	ok	12
@@ -58,16 +58,6 @@
 #sum	inbox	fail	9
 #sum	plan	ok	2
 #sum	dash	fail	1
-1797249280	review	APY-048	0	-	4081	Dylan-cx	codex
-1797249286	status	APY-048	0	-	1793	Dylan-cx	codex
-1797249286	status	APY-048	0	-	825	Dylan-cx	codex
-1797249289	timeline	APY-048	0	-	2165	Dylan-cx	codex
-1797249291	review	APY-048	0	-	2857	Dylan-cx	codex
-1797249299	hook-inbox	-	0	-	1082	Dylan-cx	codex
-1797249300	msg	-	0	-	2881	Dylan-cx	codex
-1797249304	bb	-	0	-	6699	Dylan-cx	codex
-1797249309	status	APY-049	0	-	1828	Dylan-cx	codex
-1797249312	review	APY-049	0	-	4352	Dylan-cx	codex
 1797249312	timeline	APY-049	0	-	2175	Dylan-cx	codex
 1797249315	status	APY-049	0	-	1682	Dylan-cx	codex
 1797249323	review	APY-049	0	-	3037	Dylan-cx	codex
@@ -5058,3 +5048,13 @@
 1797284067	pace	-	0	-	30	Dylan-cx	codex
 1797284067	inbox	-	0	-	1360	Dylan-h1	cursor
 1797284069	next	-	0	-	1657	Dylan-cx	codex
+1797284071	hook-next	-	0	-	270	Dylan-cx	codex
+1797284080	next	-	0	-	262	Dylan-cx	codex
+1797284082	hook-inbox	-	0	-	1320	Dylan-cx	codex
+1797284085	status	APY-083	0	-	954	Dylan-cx	codex
+1797284086	inbox	-	0	-	1320	Dylan-cx	codex
+1797284088	timeline	APY-083	0	-	2964	Dylan-cx	codex
+1797284101	review	APY-083	0	-	9511	Dylan-cx	codex
+1797284104	hook-inbox	-	0	-	1386	Dylan-cx	codex
+1797284104	status	APY-083	0	-	2303	Dylan-cx	codex
+1797284125	hook-inbox	-	0	-	1319	Dylan-cx	codex
