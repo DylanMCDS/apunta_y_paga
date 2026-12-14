@@ -1,16 +1,16 @@
 # Session checkpoint · Dylan-cx
 
 Agent: Dylan-cx
-Session: Dylan-cx-1797199529
-Checkpoint: 1797200676
+Session: Dylan-cx-1797201335
+Checkpoint: 1797217755
 
 ## Live summary
-- Done: Reviewed APY-039 at 6573fdaf and recorded the verdict
-- Decision: Rejected APY-039 for dropped fixed amounts outside the active table
-- Why: Preview and submit accepted 35000 fixed cents against 20240 due and charged the host the remainder
-- Failing: Both endpoints returned 200 instead of 422 for an out-of-table participant ID
-- Commands: Task Verify passed; smoke --affected secret scan passed, product unverified; direct in-memory API repro
-- Next: Fresh session: uak next offered APY-043; check its owner and exact SHA before starting
+- Done: APY-048 review completed on e6386e0c and detached checkout removed
+- Decision: Rejected with five findings in one UAK verdict
+- Why: Acceptance gaps cover close purge, nickname display, cookie re-entry and consent, WhatsApp routing, and ARCO retention
+- Failing: Verify and affected smoke passed. APY-043 lease acquired by Dylan-cx2.
+- Commands: uak review APY-048; wt review APY-048 --rm; uak inbox --task APY-048 --ack
+- Next: Start a fresh session for the next assigned unit
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -20,3 +20,4 @@ Checkpoint: 1797200676
 - 1796642867 | checkpoint | Dylan-cx | session stable; next: Ejecutar uak next al iniciar la próxima sesión. Revisar APY-017 si el kit la ofrece con SHA sincronizado. APY-010 está asignada a Dylan-cc5. Retomar el orden de selección cuando el ritmo lo permita.
 - 1796665232 | checkpoint | Dylan-cx | session stable; next: Run uak next as Dylan-cx in a fresh session; review a new APY-010 SHA if assigned
 - 1797200676 | checkpoint | Dylan-cx | session Dylan-cx-1797199529; next: Fresh session: uak next offered APY-043; check its owner and exact SHA before starting
+- 1797217755 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Start a fresh session for the next assigned unit
