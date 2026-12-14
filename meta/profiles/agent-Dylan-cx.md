@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: stable
-Checkpoint: 1797267920
+Checkpoint: 1797268433
 
 ## Live summary
-- Done: Approved APY-128 at 51b0f802; 5 tests passed
-- Decision: Verified in a separate detached checkout
-- Why: The existing review checkout had an earlier SHA and an untracked entry
-- Failing: None in Verify
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_tenant_isolation.py; uak review APY-128
-- Next: Fresh session follows the board event
+- Done: APY-038 rejected on 5069c19; exact Verify 15 passed; affected smoke passed; review checkout removed
+- Decision: Reject on staff acceptance criterion
+- Why: get_staff always returns None and the positive staff test overrides it
+- Failing: Valid staff identity is not used by the assignment route
+- Commands: uak review APY-038; q uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py; smoke --affected
+- Next: Fresh session starts with uak next
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -36,3 +36,4 @@ Checkpoint: 1797267920
 - 1797261198 | checkpoint | Dylan-cx | session stable; next: APY-055 owner addresses both findings. This review session is complete.
 - 1797262234 | checkpoint | Dylan-cx | session stable; next: Start next supervisor session from uak next
 - 1797267920 | checkpoint | Dylan-cx | session stable; next: Fresh session follows the board event
+- 1797268433 | checkpoint | Dylan-cx | session stable; next: Fresh session starts with uak next
