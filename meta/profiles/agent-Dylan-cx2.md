@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797267138
+Checkpoint: 1797272321
 
 ## Live summary
-- Done: Approved APY-075 at 2095bd54.
-- Decision: Both prior reject findings resolved and amended Paths respected.
-- Why: Prior-day requests keep 409 and protected cross-business requests return 403.
-- Failing: None in Verify or affected smoke.
-- Commands: rv.sh APY-075 and bash .uak/bin/smoke --affected exited 0. git diff --check exited 0.
-- Next: APY-075 waits for its owner. APY-128 at 51b0f802 is queued for a fresh reviewer session.
+- Done: Reviewed APY-054 at c3eb34e and recorded reject
+- Decision: Applied the reduced scope in #985 as reaffirmed by #1227
+- Why: Immediate fallback has no verified provider signal
+- Failing: Inherited dotenv symlink caused six test failures. Isolated Verify passed 47.
+- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-054, VERIFY_EXIT=0 on isolated run
+- Next: Review complete. APY-054 owner can provide provider evidence or seek a criteria amendment.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -34,3 +34,4 @@ Checkpoint: 1797267138
 - 1797265862 | checkpoint | Dylan-cx2 | session stable; next: Fresh session takes the next eligible review; APY-055 request is unread
 - 1797266765 | checkpoint | Dylan-cx2 | session stable; next: Fresh session handles the next eligible review.
 - 1797267138 | checkpoint | Dylan-cx2 | session stable; next: APY-075 waits for its owner. APY-128 at 51b0f802 is queued for a fresh reviewer session.
+- 1797272321 | checkpoint | Dylan-cx2 | session stable; next: Review complete. APY-054 owner can provide provider evidence or seek a criteria amendment.
