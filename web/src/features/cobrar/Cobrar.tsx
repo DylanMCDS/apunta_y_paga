@@ -226,7 +226,7 @@ export function Cobrar() {
                 <SectionHeader title="Cambiar división" size="sm" />
                 <div className="mt-3 flex flex-wrap gap-2">
                   {MODOS.map(({ modo, label }) => (
-                    <Button key={modo} size="sm" variant={previaMesa?.modo === modo ? "primary" : "secondary"} aria-pressed={previaMesa?.modo === modo} onClick={() => preview(modo)}>
+                    <Button key={modo} size="sm" className={previaMesa?.modo === modo ? "!border-2 !border-text" : undefined} aria-pressed={previaMesa?.modo === modo} onClick={() => preview(modo)}>
                       {label}
                     </Button>
                   ))}
