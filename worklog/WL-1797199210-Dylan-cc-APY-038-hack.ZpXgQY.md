@@ -1,12 +1,12 @@
 # worklog/WL-1797199210-Dylan-cc-APY-038-hack.ZpXgQY.md · APY-038
 
 ## Live summary
-- Done: no change
+- Done: uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py exit 0 (15 passed) on 5069c19c after merging main · red at cea7c13: E   assert 404 == 200
 - Decision: declined APY-055 review (Claude-built by cc5); APY-038 awaits Dylan-cx2
 - Why: cross-review rule
 - Failing: none
 - Commands: uak status
-- Next: await review of APY-038; on reject fix
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/37; run .uak/bin/smoke
 
 ## History
 - 1797199210 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_asignacion.py`, `uak red APY-038`, then the router.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -66,3 +66,4 @@
 - 1797265391 | REVIEW | Dylan-cc | heartbeat; lease until 1797279791 | Harness: claude-code | Model: claude-default
 - 1797267314 | REVIEW | Dylan-cc | heartbeat; lease until 1797281714 | Harness: claude-code | Model: claude-default
 - 1797267322 | REVIEW | Dylan-cc | checkpoint; next: await review of APY-038; on reject fix | Harness: claude-code | Model: claude-default
+- 1797267345 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/37; evidence: uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py exit 0 (15 passed) on 5069c19c after merging main · red at cea7c13: E   assert 404 == 200; reviewer: -; reads changed: app/db.py by APY-035 (Dylan-cc); app/services/cuenta.py by APY-039 (Dylan-cc5); app/services/mesa.py by APY-048 (Dylan-h2) | Harness: claude-code | Model: claude-default
