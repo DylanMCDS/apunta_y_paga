@@ -1,12 +1,12 @@
 # worklog/WL-1797272085-Dylan-cx-APY-044-hack.JVuw7e.md · APY-044
 
 ## Live summary
-- Done: Existing MapearLocal commit be9cbe35 pushed; verified pinned SDK fields, build callbacks, and iOS generated runtime config.
-- Decision: Use editor build wrapper and key-free platform settings.
-- Why: The pinned SDK reads singleton fields and generates a preloaded iOS asset and Android manifest; key injection must be scoped to BuildPlayer.
-- Failing: Unity Editor, device and APY-069 live route unavailable.
-- Commands: uak next; uak status --task APY-044; uak pace; inspected local pinned SDK source.
-- Next: Implement and verify Unity build configuration criterion, then hand off at critical pace.
+- Done: Pushed ccd5cdc9. Configurar Mapear local assigns ARCore and ARKit loaders and platform player settings. Compilar Mapear local injects ARCORE_API_KEY in memory and clears the generated iOS key in finally. Build and SDK-generated artifacts are git-ignored. Added Spanish build instructions.
+- Decision: Use two Unity editor menu commands and API-key authorization for the one-day build. Document Android keyless and iOS short-lived token authorization for 2–365 days.
+- Why: SDK v1.48.0-arf5 limits API-key anchors to one day and writes Android manifest and preloaded iOS data during the build.
+- Failing: Unity Editor, Android/iOS hardware and live APY-069 registration route unavailable. A 2–365-day device build requires a keyless/token runtime path. Affected smoke, PR and done are pending at critical pace.
+- Commands: Exact Verify via bash .uak/bin/q bash -c: exit 0, 12 passed, 0 failed, 0 skipped. git diff --cached --check: exit 0. git check-ignore matched generated key locations. Commit hook SECRET_SCAN_PASS files=5; git push origin feat/apy-044: ccd5cdc9.
+- Next: Run affected smoke via uak-runner. Resolve recorded one-day versus 1–365-day acceptance with uak decision or implement if required. Open PR with real verification and device/APY-069 limits, then uak done to Dylan-cc or Dylan-cc5.
 
 ## History
 - 1797272085 | CLAIMED | Dylan-cx | claim; next: create the Unity project skeleton and the `Logic` library, write the xUnit tests, `uak red APY-044`.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -24,3 +24,4 @@
 - 1797276118 | CLAIMED | Dylan-cx | handoff; next: Configure Android/iOS XR loaders, iOS support and platform player settings. Inject only build-time ARCORE_API_KEY via pinned ARCoreExtensionsProjectSettings API and prevent persistence to committed assets. Document keyless/token authorization for TTL longer than one day, run Verify and smoke, then ship with Unity/device and APY-069 limitations explicit. Route done to Dylan-cc or Dylan-cc5. | Harness: codex | Model: codex-default
 - 1797278173 | CLAIMED | Dylan-cx | heartbeat; lease until 1797280873 | Harness: codex | Model: codex-default
 - 1797278231 | CLAIMED | Dylan-cx | checkpoint; next: Implement and verify Unity build configuration criterion, then hand off at critical pace. | Harness: codex | Model: codex-default
+- 1797278457 | CLAIMED | Dylan-cx | checkpoint; next: Run affected smoke via uak-runner. Resolve recorded one-day versus 1–365-day acceptance with uak decision or implement if required. Open PR with real verification and device/APY-069 limits, then uak done to Dylan-cc or Dylan-cc5. | Harness: codex | Model: codex-default
