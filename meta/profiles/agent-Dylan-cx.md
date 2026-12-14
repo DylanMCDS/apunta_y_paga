@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: Dylan-cx-1797201335
-Checkpoint: 1797256924
+Checkpoint: 1797258646
 
 ## Live summary
-- Done: Reviewed APY-053 333d6ba and recorded reject; detached review checkout removed
-- Decision: One verdict with three blocking findings
-- Why: Pending pey request stays active; pey-last mixed payment leaves session partial; valid staff cookie fails under default settings
-- Failing: Affected smoke only verified kit checks and tracked secret scan
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_pago_manual.py (9 passed); bash .uak/bin/smoke --affected (exit 0)
-- Next: Fresh session follows uak next. APY-053 belongs to sebastian-2; APY-084 taken by Dylan-cx2
+- Done: APY-055 review of 09c8dc4 recorded as rejected with three findings
+- Decision: Reviewed APY-055 after Dylan-h2 started the APY-053 review
+- Why: APY-055 was available and cross-family eligible
+- Failing: Unsigned staff identity; cancelled rows included in billing; CUENTA_PEDIDA rejected before charging
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_correcciones.py (4 passed); bash .uak/bin/smoke --affected (passed)
+- Next: Review unit complete; author owns the corrections
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -31,3 +31,4 @@ Checkpoint: 1797256924
 - 1797247801 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Fresh session starts with uak next
 - 1797248871 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: On the next supervised launch, follow uak next; APY-046 requires human revalidation
 - 1797256924 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Fresh session follows uak next. APY-053 belongs to sebastian-2; APY-084 taken by Dylan-cx2
+- 1797258646 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Review unit complete; author owns the corrections
