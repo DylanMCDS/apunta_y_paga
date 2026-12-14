@@ -1,25 +1,25 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	172
+#sum		fail	173
 #sum	pace	ok	142
 #sum	board	ok	199
 #sum	digest	ok	19
 #sum	dash	ok	7
 #sum	next	ok	97
 #sum	hook-next	ok	63
-#sum	hook-inbox	ok	340
+#sum	hook-inbox	ok	342
 #sum	hook-pr-sync	ok	157
 #sum	hook-status	ok	105
-#sum	hook-heartbeat	ok	102
+#sum	hook-heartbeat	ok	103
 #sum	status	fail	5
 #sum	status	ok	200
 #sum	review	ok	78
 #sum	claim	ok	6
 #sum	inbox	ok	191
 #sum	msg	ok	69
-#sum	hook-away	ok	45
+#sum	hook-away	ok	47
 #sum	timeline	ok	38
 #sum	recall	ok	9
-#sum	done	ok	27
+#sum	done	ok	28
 #sum	wait	fail	2
 #sum	checkpoint	ok	29
 #sum	red	ok	5
@@ -53,12 +53,6 @@
 #sum	integrate	ok	2
 #sum	recall	fail	1
 #sum	land	fail	1
-1797229469	hook-heartbeat	APY-048	0	-	3047	Dylan-h2	claude-code
-1797229470	hook-inbox	-	0	-	1360	Dylan-h2	claude-code
-1797229472	hook-away	-	0	-	3000	Dylan-cc	claude-code
-1797229476	hook-away	-	0	-	5613	Dylan-h2	claude-code
-1797229481	done	APY-062	0	-	24573	Dylan-cc5	claude-code
-1797229483	hook-inbox	-	0	-	1072	Dylan-cc5	claude-code
 1797229486	integrate	APY-061	0	-	4998	Dylan	cursor
 1797229490	checkpoint	APY-062	0	-	6441	Dylan-cc5	claude-code
 1797229494	inbox	-	0	-	3821	Dylan-cc5	claude-code
@@ -5053,3 +5047,9 @@
 1797272217	hook-inbox	-	0	-	1125	Dylan-cx2	codex
 1797272220	status	APY-054	0	-	869	Dylan-cx2	codex
 1797272224	status	APY-123	0	-	1336	Dylan-cx2	codex
+1797272232	bb	-	0	-	3031	Dylan-cx2	codex
+1797272237	hook-inbox	-	0	-	1148	Dylan-cx2	codex
+1797272247	status	APY-054	0	-	1863	Dylan-cx2	codex
+1797272250	status	APY-054	0	-	1876	Dylan-cx2	codex
+1797272288	status	APY-054	0	-	1756	Dylan-cx2	codex
+1797272290	status	APY-054	0	-	1870	Dylan-cx2	codex
