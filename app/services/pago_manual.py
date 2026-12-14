@@ -40,8 +40,21 @@ def mark_paid(
     if sesion.estado not in ("COBRANDO", "PARCIAL"):
         raise PagoManualRefused(409, "la sesión no está cobrando")
 
+    otro_activo = session.exec(
+        select(db.CobroT.id).where(
+            db.CobroT.sesion_id == sesion.id,
+            db.CobroT.participante_id == cobro.participante_id,
+            db.CobroT.id != cobro_id,
+            db.CobroT.estado.in_(("CREADO", "ENVIADO", "PAGADO")),
+        )
+    ).first()
+    if otro_activo is not None:
+        # One active cobro per participant (idea §9.2): never pay a share twice.
+        raise PagoManualRefused(409, "el participante tiene otro cobro activo")
+
     now = datetime.now(UTC)
     pey_cancelado = None
+    reemplazar = cobro.estado in ("ENVIADO", "EXPIRADO", "RECHAZADO", "ERROR")
     if cobro.estado == "ENVIADO":
         # A pending pey request is cancelled; a late pey webhook finds it CANCELADO and is ignored.
         cancelled = session.exec(
@@ -52,6 +65,8 @@ def mark_paid(
         if cancelled.rowcount != 1:
             raise PagoManualRefused(409, "el cobro cambió")
         pey_cancelado = cobro_id
+    if reemplazar:
+        # The failed or cancelled pey cobro stays as history; the cash payment is a new row.
         cobro = db.CobroT(
             sesion_id=cobro.sesion_id,
             participante_id=cobro.participante_id,

@@ -167,6 +167,50 @@ def test_pending_pey_cobro_is_cancelled_and_cash_cobro_created(session):
 
 # --- HTTP: POST /cobros/{id}/marcar-pagado (staff only) ---
 
+
+def add_pey_cobro(session: Session, cobro_id: int, estado: str, person_id: int = 1):
+    session.add(
+        db.CobroT(
+            id=cobro_id,
+            sesion_id=1,
+            participante_id=person_id,
+            monto=1500,
+            propina=150,
+            metodo="codi_push",
+            estado=estado,
+            pey_referencia=f"pey-{cobro_id}",
+            idempotency_key=f"share-{cobro_id}",
+        )
+    )
+    session.commit()
+    return cobro_id
+
+
+def test_expired_pey_cobro_is_replaced_by_cash(session):
+    add_pey_cobro(session, 1, "EXPIRADO")
+
+    cobro = pay(session, 1)
+
+    assert session.get(db.CobroT, 1).estado == "EXPIRADO"
+    assert (cobro.estado, cobro.metodo, cobro.reemplaza_a_cobro_id) == (
+        "PAGADO",
+        "efectivo",
+        1,
+    )
+    assert session.exec(select(db.MovimientoT)).one().cobro_id == cobro.id
+
+
+def test_participant_with_other_active_cobro_is_refused(session):
+    add_pey_cobro(session, 1, "EXPIRADO")
+    add_pey_cobro(session, 2, "ENVIADO")  # a reissued QR for the same person
+
+    with pytest.raises(ValueError, match="otro cobro activo"):
+        pay(session, 1)
+
+    assert session.get(db.CobroT, 2).estado == "ENVIADO"
+    assert session.exec(select(db.MovimientoT)).all() == []
+
+
 @pytest.fixture
 def http():
     engine = create_engine(
