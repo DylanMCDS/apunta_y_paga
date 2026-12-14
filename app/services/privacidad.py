@@ -11,7 +11,12 @@ from app import db
 RETENIDOS = ("PAGADO", "DEVUELTO", "EN_DISPUTA")
 
 
+# a sent charge is still in flight: pey may confirm it, so its reference must survive until settled
+EN_VUELO = ("ENVIADO",)
+
+
 def _with_cobro(session: Session, participante_id: int) -> bool:
+    """True when the participant owns a paid ticket (what the owner reports as kept)."""
     return (
         session.exec(
             select(db.CobroT.id).where(
@@ -23,13 +28,17 @@ def _with_cobro(session: Session, participante_id: int) -> bool:
 
 
 def _purge_participation(session: Session, participantes: list[db.ParticipanteT]) -> None:
-    """Delete participant links; those that own a paid ticket are kept. Open or failed charges go with the link."""
+    """Purge per charge: paid tickets and in-flight charges stay; the rest goes. The link stays while a charge does."""
+    keep = RETENIDOS + EN_VUELO
     for participante in participantes:
-        if _with_cobro(session, participante.id):
-            continue
+        quedan = False
         for cobro in session.exec(select(db.CobroT).where(db.CobroT.participante_id == participante.id)).all():
-            session.delete(cobro)
-        session.delete(participante)
+            if cobro.estado in keep:
+                quedan = True
+            else:
+                session.delete(cobro)
+        if not quedan:
+            session.delete(participante)
 
 
 def cerrar_sesion(session: Session, sesion_id: int) -> None:

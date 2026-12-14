@@ -118,3 +118,43 @@ def test_arco_unpaid_charge_is_not_a_retained_ticket(client):
     with Session(engine) as s:
         assert s.exec(select(db.ParticipanteT)).all() == []
         assert s.exec(select(db.CobroT)).all() == []
+
+
+def _cobro(participante, estado, key, ref=None):
+    return db.CobroT(
+        sesion_id=participante.sesion_id,
+        participante_id=participante.id,
+        monto=5000,
+        metodo="codi_push",
+        estado=estado,
+        pey_referencia=ref,
+        idempotency_key=key,
+    )
+
+
+def test_arco_keeps_pending_charge_for_reconciliation(client):
+    http, engine = client
+    assert http.post("/api/auth/otp/verificar", json=body("Ana")).status_code == 200
+    with Session(engine) as s:
+        participante = s.exec(select(db.ParticipanteT)).one()
+        s.add(_cobro(participante, "ENVIADO", "k-pend", ref="tx-pend"))
+        s.commit()
+    assert http.delete("/api/clientes/yo").status_code == 200
+    with Session(engine) as s:
+        cobro = s.exec(select(db.CobroT)).one()
+        assert cobro.estado == "ENVIADO" and cobro.pey_referencia == "tx-pend"
+        assert s.exec(select(db.ClienteT)).one().nombre_opcional is None
+
+
+def test_arco_purges_unpaid_charges_even_next_to_a_paid_one(client):
+    http, engine = client
+    assert http.post("/api/auth/otp/verificar", json=body("Ana")).status_code == 200
+    with Session(engine) as s:
+        participante = s.exec(select(db.ParticipanteT)).one()
+        s.add(_cobro(participante, "PAGADO", "k-paid", ref="tx-paid"))
+        s.add(_cobro(participante, "EXPIRADO", "k-exp", ref="tx-exp"))
+        s.commit()
+    res = http.delete("/api/clientes/yo")
+    assert res.json()["conservado"] == ["tickets"]
+    with Session(engine) as s:
+        assert [c.estado for c in s.exec(select(db.CobroT)).all()] == ["PAGADO"]
