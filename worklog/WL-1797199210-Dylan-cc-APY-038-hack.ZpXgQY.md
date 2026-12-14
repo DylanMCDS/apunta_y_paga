@@ -1,12 +1,12 @@
 # worklog/WL-1797199210-Dylan-cc-APY-038-hack.ZpXgQY.md · APY-038
 
 ## Live summary
-- Done: reviewed APY-046 approve
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py -> 15 passed at cc77bf7a · red at cea7c13: E   assert 404 == 200 · red at cea7c13: E   assert 404 == 200 · red at cea7c13: E   assert 404 == 200
 - Decision: blocked on staff identity (APY-047)
 - Why: reject #794 needs identity outside Paths
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py
-- Next: after APY-047 integrated or amend: wire get_staff, push, uak done --note
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/37; run .uak/bin/smoke
 
 ## History
 - 1797199210 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_asignacion.py`, `uak red APY-038`, then the router.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -37,3 +37,4 @@
 - 1797219670 | REVIEW | Dylan-cc | checkpoint; next: after APY-047 integrated or amend: wire get_staff, push, uak done --note | Harness: claude-code | Model: claude-default
 - 1797219685 | REVIEW | Dylan-cc | handoff; next: after APY-047 integrated or amend: wire get_staff, push, uak done --note | Harness: claude-code | Model: claude-default
 - 1797220546 | REVIEW | Dylan-cc | heartbeat; lease until 1797234946 | Harness: claude-code | Model: claude-default
+- 1797220565 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/37; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py -> 15 passed at cc77bf7a · red at cea7c13: E   assert 404 == 200 · red at cea7c13: E   assert 404 == 200 · red at cea7c13: E   assert 404 == 200; reviewer: -; reads changed: app/db.py by APY-035 (Dylan-cc); app/services/cuenta.py by APY-039 (Dylan-cc5) | Harness: claude-code | Model: claude-default
