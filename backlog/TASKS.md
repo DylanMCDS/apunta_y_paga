@@ -1636,3 +1636,15 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** none (config-only change; verify with git check-ignore)
 - **Verify:** `git check-ignore -q apunta.db && git diff --name-only origin/main...HEAD | grep -qx .gitignore`
 - **Next step:** add `*.db` to .gitignore, run the Verify, commit, push, open the PR and hand in with `uak done APY-121 --pr URL --evidence ... --no-ui "only .gitignore"`.
+
+## APY-122 · Fix red smoke on main: rename unused 'fake' to '_fake' in app/tests/test_mi_parte.py:75-138 (ruff RUF059/F841 x6) (follow-up of APY-056)
+
+- **Type:** follow-up
+- **Priority:** P1
+- **Depends on:** APY-056
+- **Follow-up of:** APY-056
+- **Paths:** app/routers/mi_parte.py, app/services/mi_parte.py, app/tests/test_mi_parte.py, app/services/ledger.py
+- **Freeze-Allowed:** no
+- **Acceptance:**
+  - Fix red smoke on main: rename unused 'fake' to '_fake' in app/tests/test_mi_parte.py:75-138 (ruff RUF059/F841 x6)
+- **Verify:** `uv run pytest -q app/tests/test_mi_parte.py`

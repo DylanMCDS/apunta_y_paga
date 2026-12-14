@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797219131
+Updated: 1797219153
 AVAILABLE: (70; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 APY-053 
 CLAIMED: -
 BLOCKED: -
@@ -25,11 +25,11 @@ APY-063 | REVIEW | Dylan-h1 | until 1797232237
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797218090 | APY-062 | httpx Messages API, no SDK dep; STT adapter not implemented | Why: no new dependency outside Paths
 - 1797218406 | allow | FerVarg24 | freeze exception: APY-046 | Why: ....
 - 1797218576 | APY-040 | split change preview only | Why: router/cuenta outside Paths
 - 1797218600 | extend APY-046 | fer-2 | +app/tests/test_whatsapp.py#set_env | Why: PUBLIC_BASE_URL for the join test; human allowed (msg #752)
 - 1797218743 | APY-046 | smoke red is pre-existing ruff F841 in test_mi_parte.py (main), left alone: outside Paths | Why: scope
+- 1797219153 | APY-122 | follow-up of APY-056 by Dylan: Fix red smoke on main: rename unused 'fake' to '_fake' in app/tests/test_mi_parte.py:75-138 (ruff RUF059/F841 x6) | Why: sam
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
