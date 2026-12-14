@@ -22,3 +22,4 @@
 - 1797279301 | CLAIMED | Dylan-cc5 | checkpoint; next: when APY-084 INTEGRATED: merge origin/main, push, uak done APY-125 --pr PR70 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797279896 | CLAIMED | Dylan-cc5 | ahead: APY-084 handed in again at ce90313 after a reject; APY-125 stands on 3b46d1e: to take in
 - 1797280197 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797282897 | Harness: claude-code | Model: claude-default
+- 1797280487 | CLAIMED | Dylan-cc5 | ahead: APY-084 handed in again at f229897 after a reject; APY-125 stands on 3b46d1e: to take in
