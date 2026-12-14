@@ -11,3 +11,4 @@
 ## History
 - 1797232175 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-057`, then the tab.; lessons shown #2; ahead on APY-038's handed-in commit cc77bf7 | Harness: claude-code | Model: claude-default
 - 1797232193 | CLAIMED | Dylan-h2 | checkpoint; next: read web/DESIGN.md row, write 3 tests + stub, uak red APY-057, implement mesaTab.tsx | Harness: claude-code | Model: claude-default
+- 1797232196 | CLAIMED | Dylan-h2 | handoff; next: read web/DESIGN.md row, write 3 tests + stub, uak red APY-057, implement mesaTab.tsx | Harness: claude-code | Model: claude-default
