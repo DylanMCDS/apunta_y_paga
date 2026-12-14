@@ -1,7 +1,7 @@
 # worklog/WL-1797232243-Dylan-h1-APY-065-hack.dRdYo2.md · APY-065
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_optimizador.py -> OK exit=0 15 passed; ruff clean · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_optimizador.py -> OK exit=0 15 passed · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
@@ -25,3 +25,4 @@
 - 1797239169 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/55; evidence: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_optimizador.py -> OK exit=0 15 passed; ruff clean · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797239391 | REVIEW | Dylan-cx2 | review; reject; SHA 23551099e03f8bab41032a1223ca1765715a7c1e; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797241464 | REVIEW | Dylan-h1 | heartbeat; lease until 1797255864 | Harness: claude-code | Model: claude-default
+- 1797241492 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/55; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_optimizador.py -> OK exit=0 15 passed · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip; reviewer: - | Harness: claude-code | Model: claude-default
