@@ -11,7 +11,7 @@ import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import AliasChoices, BaseModel, ConfigDict, Field
 from sqlalchemy import JSON, Column
 from sqlmodel import Field as SField
 from sqlmodel import Session, SQLModel
@@ -22,6 +22,15 @@ STORAGE = Path(tempfile.gettempdir()) / "apy_escaneos"
 MAX_FILES = 10
 MAX_BYTES = 8 * 1024 * 1024
 ALLOWED_TYPES = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "application/pdf": ".pdf"}
+# The vision port (ai/claude.py) labels every image image/jpeg, so only real JPEG goes through until it
+# learns media types (PNG/WEBP/PDF would be mislabeled). Content is checked by signature, not by declared MIME.
+VISION_TYPES = {"image/jpeg"}
+_SIGNATURES = {
+    "image/jpeg": lambda b: b.startswith(b"\xff\xd8\xff"),
+    "image/png": lambda b: b.startswith(b"\x89PNG\r\n\x1a\n"),
+    "image/webp": lambda b: b[:4] == b"RIFF" and b[8:12] == b"WEBP",
+    "application/pdf": lambda b: b.startswith(b"%PDF-"),
+}
 MIN_PRICE_CENTS = 500  # $5
 MAX_PRICE_CENTS = 500_000  # $5,000
 
@@ -44,6 +53,9 @@ class VModificador(BaseModel):
     precio_extra_cents: int = 0
 
 
+Region = str | list[int] | None  # idea §8.1 gives a [x1, y1, x2, y2] box; a text zone is also accepted
+
+
 class VProducto(BaseModel):
     nombre: str
     descripcion: str | None = None
@@ -54,11 +66,13 @@ class VProducto(BaseModel):
     horario_desde: str | None = None
     horario_hasta: str | None = None
     pagina: int | None = None
-    region: str | None = None
+    region: Region = None
+    confianza: float | None = None
 
 
 class VSeccion(BaseModel):
     nombre: str
+    nota: str | None = None
     productos: list[VProducto] = Field(default_factory=list)
 
 
@@ -68,11 +82,23 @@ class VCombo(BaseModel):
     incluye: list[str] = Field(default_factory=list)
 
 
+class VModDetectado(BaseModel):
+    nombre: str
+    precio_extra_cents: int = 0
+    aplica_a: list[str] = Field(default_factory=list)
+
+
+class VHorario(BaseModel):
+    seccion: str
+    desde: str | None = None
+    hasta: str | None = None
+
+
 class VDuda(BaseModel):
-    motivo: str
+    motivo: str = Field(validation_alias=AliasChoices("motivo", "texto"))
     producto: str | None = None
     pagina: int | None = None
-    region: str | None = None
+    region: Region = None
 
 
 class VisionMenu(BaseModel):
@@ -81,6 +107,8 @@ class VisionMenu(BaseModel):
     model_config = ConfigDict(extra="ignore")
     secciones: list[VSeccion] = Field(default_factory=list)
     combos: list[VCombo] = Field(default_factory=list)
+    modificadores_detectados: list[VModDetectado] = Field(default_factory=list)
+    horarios: list[VHorario] = Field(default_factory=list)
     dudas: list[VDuda] = Field(default_factory=list)
 
 
@@ -123,6 +151,11 @@ def _decode(archivos: list[dict]) -> list[tuple[str, bytes, str]]:
             raise EscaneoRefused(422, "Archivo vacío")
         if len(data) > MAX_BYTES:
             raise EscaneoRefused(413, f"Cada archivo debe pesar menos de {MAX_BYTES // (1024 * 1024)} MB")
+        tipo = a["tipo"]
+        if not _SIGNATURES[tipo](data):
+            raise EscaneoRefused(422, "El archivo no es una foto o PDF válido")
+        if tipo not in VISION_TYPES:
+            raise EscaneoRefused(422, "Por ahora el lector acepta solo fotos JPG del menú")
         out.append((a.get("nombre", "menu"), data, ext))
     return out
 
@@ -214,6 +247,12 @@ def _checks(menu: VisionMenu) -> list[dict]:
             for v in p.variantes:
                 if v.precio_cents is not None and not MIN_PRICE_CENTS <= v.precio_cents <= MAX_PRICE_CENTS:
                     dudas.append(_duda(f"Precio de variante «{v.nombre}» fuera de rango", **where))
+    for c in menu.combos:
+        where = {"producto": c.nombre}
+        if c.precio_cents is None:
+            dudas.append(_duda("Falta el precio del combo o no se lee", **where))
+        elif not MIN_PRICE_CENTS <= c.precio_cents <= MAX_PRICE_CENTS:
+            dudas.append(_duda(f"Precio de combo fuera de rango: {c.precio_cents / 100:.2f} MXN", **where))
     return dudas
 
 
@@ -230,6 +269,8 @@ def _merge(menus: list[VisionMenu]) -> VisionMenu:
     for m in menus:
         merged.secciones += m.secciones
         merged.combos += m.combos
+        merged.modificadores_detectados += m.modificadores_detectados
+        merged.horarios += m.horarios
         merged.dudas += m.dudas
     return merged
 
@@ -241,17 +282,25 @@ def crear_escaneo(session: Session, ai, principal, archivos: list[dict]) -> Esca
     session.add(escaneo)
     session.commit()
     session.refresh(escaneo)
-    _store(escaneo.id, files)
+
+    def fail(status: int, public: str, why: str) -> EscaneoRefused:
+        descartar_archivos(escaneo.id)
+        escaneo.estado, escaneo.error = "FALLIDO", why
+        session.add(escaneo)
+        session.commit()
+        return EscaneoRefused(status, f"{public} (escaneo {escaneo.id})")
+
+    try:
+        _store(escaneo.id, files)
+    except OSError as e:
+        raise fail(500, "No pudimos guardar las fotos; intenta de nuevo", f"almacenamiento: {type(e).__name__}") from e
     try:
         menus = [
             ai.structured(PROMPT, VisionMenu, session_id=f"escaneo-{escaneo.id}", image=data).value
             for _, data, _ in files
         ]
     except AIError as e:
-        escaneo.estado, escaneo.error = "FALLIDO", str(e)
-        session.add(escaneo)
-        session.commit()
-        raise EscaneoRefused(502, "No pudimos leer el menú; intenta con otra foto") from e
+        raise fail(502, "No pudimos leer el menú; intenta con otra foto", str(e)) from e
     menu = _merge(menus)
     escaneo.dudas = _checks(menu)
     escaneo.borrador = _borrador(menu)

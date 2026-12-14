@@ -157,3 +157,70 @@ def test_allergens_are_never_inferred(api):
     assert sug["etiquetas"]["estado"] == "por_confirmar"
     assert not any("alerg" in k for k in sug)
     assert "lácteo" not in str(data["borrador"]) and "gluten" not in str(data["borrador"])
+
+
+def test_idea_example_keeps_notes_confidence_modifiers_schedules(api):
+    r = run(
+        api,
+        {
+            "secciones": [
+                {"nombre": "Tacos", "nota": "Incluyen cebolla", "productos": [prod("Gringa", 4500, confianza=0.91, region=[120, 340, 260, 380])]}
+            ],
+            "modificadores_detectados": [{"nombre": "Extra queso", "precio_extra_cents": 1000, "aplica_a": ["Gringa"]}],
+            "horarios": [{"seccion": "Desayunos", "hasta": "12:00"}],
+            "combos": [],
+            "dudas": [{"texto": "Precio ilegible en 'Campechano'", "pagina": 1, "region": [120, 340, 260, 380]}],
+        },
+    )
+    assert r.status_code == 201
+    data = r.json()
+    sec = data["borrador"]["secciones"][0]
+    assert sec["nota"] == "Incluyen cebolla" and sec["productos"][0]["confianza"] == 0.91
+    assert data["borrador"]["modificadores_detectados"][0]["aplica_a"] == ["Gringa"]
+    assert data["borrador"]["horarios"][0]["hasta"] == "12:00"
+    assert data["dudas"][0]["region"] == [120, 340, 260, 380] and "Campechano" in data["dudas"][0]["motivo"]
+
+
+def test_combo_without_or_bad_price_becomes_duda(api):
+    r = run(
+        api,
+        scan(combos=[{"nombre": "Combo A", "precio_cents": None, "incluye": []}, {"nombre": "Combo B", "precio_cents": 1, "incluye": []}]),
+    )
+    dudas = r.json()["dudas"]
+    assert any(d["producto"] == "Combo A" and "precio" in d["motivo"].lower() for d in dudas)
+    assert any(d["producto"] == "Combo B" and "rango" in d["motivo"].lower() for d in dudas)
+
+
+def test_content_must_match_declared_type(api):
+    client = api[0]
+    fake_png = {"archivos": [{"nombre": "a.png", "tipo": "image/png", "contenido_b64": b64(b"not a png at all")}]}
+    assert client.post("/menu/escaneos", json=fake_png).status_code == 422
+    html = {"archivos": [{"nombre": "a.jpg", "tipo": "image/jpeg", "contenido_b64": b64(b"<html>x</html>")}]}
+    assert client.post("/menu/escaneos", json=html).status_code == 422
+    real_png = {"archivos": [{"nombre": "a.png", "tipo": "image/png", "contenido_b64": b64(b"\x89PNG\r\n\x1a\nxx")}]}
+    assert client.post("/menu/escaneos", json=real_png).status_code == 422  # vision port only labels JPEG
+
+
+def test_failures_are_terminal_and_clean_up(api, monkeypatch):
+    client, engine, state, _ = api
+    root = Path(escaneo.service.STORAGE)
+
+    class Boom:
+        def structured(self, *a, **k):
+            raise escaneo.service.AIError("down")
+
+    state["fake"] = Boom()
+    r = client.post("/menu/escaneos", json=body("a.jpg"))
+    assert r.status_code == 502 and "escaneo " in r.json()["detail"]
+    assert not root.exists() or not list(root.iterdir())
+    with Session(engine) as s:
+        assert [e.estado for e in s.exec(select(escaneo.EscaneoT)).all()] == ["FALLIDO"]
+
+    def no_write(*a, **k):
+        raise OSError("disk full")
+
+    monkeypatch.setattr(escaneo.service, "_store", no_write)
+    r = client.post("/menu/escaneos", json=body("b.jpg"))
+    assert r.status_code == 500
+    with Session(engine) as s:
+        assert {e.estado for e in s.exec(select(escaneo.EscaneoT)).all()} == {"FALLIDO"}
