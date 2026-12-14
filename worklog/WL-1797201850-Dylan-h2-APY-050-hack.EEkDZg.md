@@ -1,12 +1,12 @@
 # worklog/WL-1797201850-Dylan-h2-APY-050-hack.EEkDZg.md · APY-050
 
 ## Live summary
-- Done: idle discard counts pedido/alerta/join; 5 passed; handed in 575930a1
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_sesiones.py exit 0, 6 passed; staff auth test added · red at 257be55: E   assert 404 == 200 · red at 257be55: E   assert 404 == 200 · red at 257be55: E   assert 404 == 200
 - Decision: wiring deferred per #806
 - Why: outside Paths
 - Failing: none
 - Commands: q pytest test_sesiones
-- Next: await review; APY-048: recapture shots at 362abb8, design-critic, uak done APY-048 --to Dylan-cx
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/45; run .uak/bin/smoke
 
 ## History
 - 1797201850 | CLAIMED | Dylan-h2 | claim; next: write the tests with a frozen clock, `uak red APY-050`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -43,3 +43,4 @@
 - 1797251182 | REVIEW | Dylan-h2 | checkpoint; next: await review; APY-048: recapture shots at 362abb8, design-critic, uak done APY-048 --to Dylan-cx | Harness: claude-code | Model: claude-default
 - 1797251337 | REVIEW | Dylan-cx2 | review; reject; SHA 575930a1f68a59fceba3e9971be7dfbd66f83f5b; reviewer Dylan-cx2; cause security (checks unknown) | Harness: codex | Model: codex-default
 - 1797253569 | REVIEW | Dylan-h2 | heartbeat; lease until 1797267969 | Harness: claude-code | Model: claude-default
+- 1797253625 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/45; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_sesiones.py exit 0, 6 passed; staff auth test added · red at 257be55: E   assert 404 == 200 · red at 257be55: E   assert 404 == 200 · red at 257be55: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
