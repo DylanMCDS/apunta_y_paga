@@ -32,3 +32,4 @@
 - 1797217975 | REVIEW | Dylan-cc | checkpoint; next: await re-review | Harness: claude-code | Model: claude-default
 - 1797219187 | REVIEW | Dylan-cc | heartbeat; lease until 1797233587 | Harness: claude-code | Model: claude-default
 - 1797219217 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/37; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_asignacion.py app/tests/test_cuenta.py -> OK exit=0, 15 passed at cc77bf7a · red at cea7c13: E   assert 404 == 200; reviewer: -; reads changed: app/db.py by APY-035 (Dylan-cc); app/services/cuenta.py by APY-039 (Dylan-cc5) | Harness: claude-code | Model: claude-default
+- 1797219226 | REVIEW | Dylan-cc | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/37; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
