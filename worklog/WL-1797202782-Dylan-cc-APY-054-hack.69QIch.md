@@ -6,7 +6,7 @@
 - Why: within held symbol
 - Failing: test_cobros demo/503 tests fail in get_pey (unrelated to diff)
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_escalera.py
-- Next: await review of PR 48
+- Next: Integrated in main: 3d03c2b42d1260ffaa78eb5ad111fcfdf4a84273 (recorded by Dylan)
 
 ## History
 - 1797202782 | CLAIMED | Dylan-cc | claim; next: check the link endpoint in `docs/spikes/pey-codi.md` / docs.pey.mx, write the tests, `uak red APY-054`.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -70,3 +70,4 @@
 - 1797280546 | REVIEW | Dylan-cc | heartbeat; lease until 1797294946 | Harness: claude-code | Model: claude-default
 - 1797282871 | REVIEW | Dylan-cc | heartbeat; lease until 1797297271 | Harness: claude-code | Model: claude-default
 - 1797283137 | REVIEW | Dylan-cx | review; approve; SHA fe7ac6d48f32733e0e2dc87bad449a6fe7b7d3f3; reviewer Dylan-cx (checks unknown) | Harness: codex | Model: codex-default
+- 1797283818 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/48; merged 3d03c2b42d1260ffaa78eb5ad111fcfdf4a84273; proof ancestry | Harness: codex | Model: gpt-6.2-sol
