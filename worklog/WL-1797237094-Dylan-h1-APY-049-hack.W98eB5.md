@@ -6,7 +6,7 @@
 - Why: headless cannot cd/git -C/npm into other worktree
 - Failing: denied: git -C /workspace/apunta_y_paga-wt/apy-075 add ...; npm --prefix .../apy-075/web test
 - Commands: uv run --directory /workspace/apunta_y_paga-wt/apy-075 pytest -q app/tests/test_personal.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/56; run .uak/bin/smoke
+- Next: Integrated in main: 8dab6f1f3c167abc649ad1080c936a395bfc644d (recorded by Dylan)
 
 ## History
 - 1797237094 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-049`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -54,3 +54,4 @@
 - 1797276008 | REVIEW | Dylan-h1 | heartbeat; lease until 1797290408 | Harness: claude-code | Model: claude-default
 - 1797278006 | REVIEW | Dylan-h1 | heartbeat; lease until 1797292406 | Harness: claude-code | Model: claude-default
 - 1797278125 | REVIEW | Dylan-cx2 | review; approve; SHA 05c9023d570eec58faef33b1d4618a616b05396e; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797279323 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/56; merged 8dab6f1f3c167abc649ad1080c936a395bfc644d; proof ancestry | Harness: codex | Model: gpt-6.2-sol
