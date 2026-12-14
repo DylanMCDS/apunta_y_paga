@@ -1,4 +1,4 @@
-"""ClaudeAI over the Messages API. Reads only ANTHROPIC_API_KEY (STT lives elsewhere)."""
+"""ClaudeAI over the Messages API. Reads only ANTHROPIC_API_KEY; STT is an injected adapter (see stt.py)."""
 
 import base64
 
@@ -14,6 +14,7 @@ from app.services.ai.port import (
     Tool,
     ToolCall,
 )
+from app.services.ai.stt import STT
 
 _URL = "https://api.anthropic.com/v1/messages"
 
@@ -21,12 +22,14 @@ _URL = "https://api.anthropic.com/v1/messages"
 class ClaudeAI:
     demo_data = False
 
-    def __init__(self, api_key: str, stt_provider: str = "", client: httpx.Client | None = None):
+    def __init__(self, api_key: str, stt: STT | None = None, client: httpx.Client | None = None):
         self._key = api_key
-        self._stt_provider = stt_provider
+        self._stt = stt
         self._client = client or httpx.Client(timeout=30)
 
-    def _post(self, model: str, content: list, tools: list[dict], force: str | None = None) -> list[dict]:
+    def _post(
+        self, model: str, content: list, tools: list[dict], force: str | None = None
+    ) -> tuple[list[dict], int]:
         body: dict = {
             "model": model,
             "max_tokens": 1024,
@@ -44,7 +47,9 @@ class ClaudeAI:
             r.raise_for_status()
         except httpx.HTTPError as e:
             raise AIError(f"IA no disponible: {type(e).__name__}") from e
-        return r.json().get("content", [])
+        data = r.json()
+        usage = data.get("usage", {})
+        return data.get("content", []), usage.get("input_tokens", 0) + usage.get("output_tokens", 0)
 
     def structured(self, prompt, schema, *, session_id, image=None):
         content: list = [{"type": "text", "text": prompt}]
@@ -56,18 +61,20 @@ class ClaudeAI:
                 0, {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": data}}
             )
         tool = {"name": "responder", "description": "Responde con este esquema", "input_schema": schema.model_json_schema()}
-        blocks = self._post(model, content, [tool], force="responder")
+        blocks, tokens = self._post(model, content, [tool], force="responder")
         raw = next((b["input"] for b in blocks if b.get("type") == "tool_use"), None)
         try:
-            return AIResult(schema.model_validate(raw), demo_data=False)
+            return AIResult(schema.model_validate(raw), demo_data=False, tokens=tokens)
         except ValidationError as e:
             raise AISchemaError(f"respuesta de IA fuera de esquema: {e.error_count()} errores") from e
 
     def tool_call(self, prompt, tools: list[Tool], *, session_id):
         specs = [{"name": t.name, "description": t.description, "input_schema": t.schema or {"type": "object"}} for t in tools]
-        blocks = self._post(CHAT_MODEL, [{"type": "text", "text": prompt}], specs)
-        return AIResult([ToolCall(b["name"], b["input"]) for b in blocks if b.get("type") == "tool_use"])
+        blocks, tokens = self._post(CHAT_MODEL, [{"type": "text", "text": prompt}], specs)
+        calls = [ToolCall(b["name"], b["input"]) for b in blocks if b.get("type") == "tool_use"]
+        return AIResult(calls, tokens=tokens)
 
     def transcribe(self, audio, *, session_id):
-        # Server STT is a separate provider (STT_PROVIDER / STT_API_KEY); no adapter is verified yet.
-        raise AINotConfigured("STT no configurado: falta un proveedor de transcripción")
+        if self._stt is None:
+            raise AINotConfigured("STT no configurado: falta STT_PROVIDER/STT_API_KEY")
+        return AIResult(self._stt.transcribe(audio))

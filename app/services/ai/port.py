@@ -28,6 +28,7 @@ class AISessionCapExceeded(AIError):
 class AIResult:
     value: Any
     demo_data: bool = False
+    tokens: int = 0
 
 
 @dataclass(frozen=True)

@@ -66,3 +66,70 @@ def test_repeated_question_is_cached_and_not_counted():
     ai.structured("q", Plato, session_id="a")
     ai.structured("q", Plato, session_id="a")
     assert inner.calls == 1
+
+
+class RespuestaMenu(BaseModel):
+    respuesta: str
+
+
+class FakeSTT:
+    def __init__(self):
+        self.heard: list[bytes] = []
+
+    def transcribe(self, audio: bytes) -> str:
+        self.heard.append(audio)
+        return "dos tacos al pastor"
+
+
+def test_configured_stt_provider_receives_the_audio():
+    stt = FakeSTT()
+    ai = ClaudeAI("k", stt=stt)
+    out = ai.transcribe(b"audio", session_id="s")
+    assert out.value == "dos tacos al pastor" and out.demo_data is False
+    assert stt.heard == [b"audio"]
+    with pytest.raises(AINotConfigured, match="STT no configurado"):
+        ClaudeAI("k").transcribe(b"audio", session_id="s")
+
+
+def test_get_ai_builds_the_stt_adapter_from_settings():
+    ai = get_ai(_settings(anthropic_api_key="k", stt_provider="openai", stt_api_key="s"))
+    assert ai.inner._stt is not None
+    assert get_ai(_settings(anthropic_api_key="k")).inner._stt is None
+
+
+def test_session_token_cap_is_enforced():
+    inner = FakeAI({"q": {"nombre": "Taco", "precio_centavos": 100}}, tokens_per_call=60)
+    ai = GuardedAI(inner, max_messages=50, max_tokens=100)
+    ai.structured("q1", Plato, session_id="a")
+    ai.structured("q2", Plato, session_id="a")  # 120 spent now
+    with pytest.raises(AISessionCapExceeded, match="tokens"):
+        ai.structured("q3", Plato, session_id="a")
+    ai.structured("q3", Plato, session_id="b")  # other session unaffected
+
+
+def test_claude_reports_token_usage_from_the_response():
+    import httpx
+
+    def handler(request):
+        return httpx.Response(
+            200,
+            json={
+                "content": [{"type": "tool_use", "name": "responder", "input": {"respuesta": "x"}}],
+                "usage": {"input_tokens": 30, "output_tokens": 12},
+            },
+        )
+
+    ai = ClaudeAI("k", client=httpx.Client(transport=httpx.MockTransport(handler)))
+    out = ai.structured("hola", RespuestaMenu, session_id="s")
+    assert out.value.respuesta == "x" and out.tokens == 42
+
+
+def test_demo_factory_replays_a_recorded_menu_query():
+    from app.services.ai import Tool
+
+    ai = get_ai(_settings(demo_mode=True))
+    out = ai.structured("¿Qué lleva el taco al pastor?", RespuestaMenu, session_id="s")
+    assert out.demo_data is True
+    assert "piña" in out.value.respuesta
+    calls = ai.tool_call("agrega dos tacos al pastor", [Tool("agregar_item", "Agrega")], session_id="s")
+    assert calls.value[0].name == "agregar_item" and calls.value[0].input["cantidad"] == 2

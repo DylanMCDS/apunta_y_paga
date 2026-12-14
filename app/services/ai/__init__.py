@@ -17,6 +17,7 @@ from app.services.ai.port import (
     Tool,
     ToolCall,
 )
+from app.services.ai.stt import build_stt
 
 __all__ = [
     "AIError", "AINotConfigured", "AIPort", "AIResult", "AISchemaError", "AISessionCapExceeded",
@@ -24,16 +25,24 @@ __all__ = [
 ]
 
 DEFAULT_MAX_MESSAGES = 30
+DEFAULT_MAX_TOKENS = 40_000
 _CACHE_SIZE = 256
 
 
 class GuardedAI:
     """Per-session message cap plus a response cache for repeated text questions."""
 
-    def __init__(self, inner: AIPort, max_messages: int = DEFAULT_MAX_MESSAGES):
+    def __init__(
+        self,
+        inner: AIPort,
+        max_messages: int = DEFAULT_MAX_MESSAGES,
+        max_tokens: int = DEFAULT_MAX_TOKENS,
+    ):
         self.inner = inner
         self.max_messages = max_messages
+        self.max_tokens = max_tokens
         self._used: dict[str, int] = defaultdict(int)
+        self._tokens: dict[str, int] = defaultdict(int)
         self._cache: OrderedDict[str, AIResult] = OrderedDict()
 
     @property
@@ -43,7 +52,13 @@ class GuardedAI:
     def _spend(self, session_id: str) -> None:
         if self._used[session_id] >= self.max_messages:
             raise AISessionCapExceeded("Límite de mensajes de IA alcanzado en esta sesión")
+        if self._tokens[session_id] >= self.max_tokens:
+            raise AISessionCapExceeded("Límite de tokens de IA alcanzado en esta sesión")
         self._used[session_id] += 1
+
+    def _record(self, session_id: str, result: AIResult) -> AIResult:
+        self._tokens[session_id] += result.tokens
+        return result
 
     def structured(self, prompt, schema, *, session_id, image=None):
         # Only text questions are cached; images are one-off.
@@ -54,7 +69,7 @@ class GuardedAI:
                 self._cache.move_to_end(key)
                 return self._cache[key]
         self._spend(session_id)
-        result = self.inner.structured(prompt, schema, session_id=session_id, image=image)
+        result = self._record(session_id, self.inner.structured(prompt, schema, session_id=session_id, image=image))
         if key is not None:
             self._cache[key] = result
             if len(self._cache) > _CACHE_SIZE:
@@ -63,16 +78,17 @@ class GuardedAI:
 
     def tool_call(self, prompt, tools, *, session_id):
         self._spend(session_id)
-        return self.inner.tool_call(prompt, tools, session_id=session_id)
+        return self._record(session_id, self.inner.tool_call(prompt, tools, session_id=session_id))
 
     def transcribe(self, audio, *, session_id):
         self._spend(session_id)
-        return self.inner.transcribe(audio, session_id=session_id)
+        return self._record(session_id, self.inner.transcribe(audio, session_id=session_id))
 
 
 def get_ai(settings: Settings) -> GuardedAI:
     if settings.anthropic_api_key:
-        return GuardedAI(ClaudeAI(settings.anthropic_api_key, settings.stt_provider))
+        stt = build_stt(settings.stt_provider, settings.stt_api_key)
+        return GuardedAI(ClaudeAI(settings.anthropic_api_key, stt=stt))
     if settings.demo_mode:
-        return GuardedAI(FakeAI())
+        return GuardedAI(FakeAI.from_recordings())
     raise AINotConfigured("IA no configurada: falta ANTHROPIC_API_KEY")
