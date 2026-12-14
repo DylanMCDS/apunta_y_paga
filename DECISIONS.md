@@ -304,3 +304,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797276074 | APY-125 | unrecognised signature keeps legacy image/jpeg because existing test_ai_port passes image=b'test' and cannot be edited | Why: acceptance says existing port tests keep passing
 - 1797276086 | APY-057 | wait for APY-038 INTEGRATED (Dylan #1301) | Why: uak done CONFLICT until then
 - 1797276106 | APY-044 | Use HTTPS and the APY-069 staff cookie contract. One-day TTL in the API-key client. Keep XR platform/build setup and build-time key injection as the next criterion. | Why: Pinned ARCore Extensions v1.48.0-arf5 limits API-key TTL to one day. Runtime camera uses AR Foundation ARInputManager and legacy TrackedPoseDriver for touch-based mapping.
+- 1797277961 | APY-125 | keep claim, wait for APY-084 INTEGRATED | Why: uak done refuses until APY-084 merged
