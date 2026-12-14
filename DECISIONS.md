@@ -219,3 +219,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797221603 | APY-053 | Reject APY-058 on security and acceptance criteria. | Why: Credential configuration requires tenant-bound owner authorization and redacted validation errors. Live charges still use the global key.
 - 1797222568 | APY-063 | catalog price-save wiring needs split: no catalog update endpoint in app/ | Why: outside Paths, nothing to hook
 - 1797224004 | APY-058 | cobros.py wiring still needs Paths amend | Why: git -C commit denied headless
+- 1797224578 | APY-047 | wait for review | Why: argon2id fix pushed

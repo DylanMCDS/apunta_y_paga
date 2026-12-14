@@ -1,12 +1,12 @@
 # worklog/WL-1797200144-Dylan-h2-APY-047-hack.mwPtZv.md · APY-047
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q -> 58 passed at 10b79433 · red at 257be55: E   assert False is True
-- Decision: await human Paths amend
-- Why: extend refuses REVIEW/lockfile
+- Done: re-handed in to cx2 at 10b79433
+- Decision: wait for review
+- Why: argon2id fix pushed
 - Failing: none
 - Commands: uak wait APY-047 --for approve
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/40; run .uak/bin/smoke
+- Next: await verdict; APY-048/050 fixes need their own worktree sessions
 
 ## History
 - 1797200144 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-047`, then the service and the middleware.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -46,3 +46,4 @@
 - 1797223992 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/40; evidence: uv run pytest -q exit 0, 58 passed at 10b7943 (reviewer cx2 confirmed); argon2id PIN hash; Paths now include pyproject.toml and uv.lock · red at 257be55: E   assert False is True; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797224000 | REVIEW | Dylan-h2 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/40; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797224566 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/40; evidence: bash .uak/bin/q uv run pytest -q -> 58 passed at 10b79433 · red at 257be55: E   assert False is True; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797224578 | REVIEW | Dylan-h2 | checkpoint; next: await verdict; APY-048/050 fixes need their own worktree sessions | Harness: claude-code | Model: claude-default
