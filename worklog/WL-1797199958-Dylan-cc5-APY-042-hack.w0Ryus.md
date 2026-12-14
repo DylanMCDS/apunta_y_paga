@@ -34,3 +34,4 @@
 - 1797224820 | REVIEW | Dylan-cc5 | checkpoint; next: fix APY-062 from a cwd of apy-062 per #880; merge origin/main into apy-042 and rerun test_barrido (ledger.py changed upstream) | Harness: claude-code | Model: claude-default
 - 1797227137 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797241537 | Harness: claude-code | Model: claude-default
 - 1797227157 | REVIEW | Dylan-cc5 | checkpoint; next: await review; APY-062 fix #880 needs a session with cwd apy-062 | Harness: claude-code | Model: claude-default
+- 1797227160 | REVIEW | Dylan-cc5 | handoff; next: await review; APY-062 fix #880 needs a session with cwd apy-062 | Harness: claude-code | Model: claude-default
