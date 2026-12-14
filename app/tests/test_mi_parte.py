@@ -72,7 +72,7 @@ def settle(engine, cobro_id):
 
 
 def test_mi_parte_charges_own_share(env):
-    engine, fake = env
+    engine, _fake = env
     r = pay_for(1)
     assert r.status_code == 200
     with Session(engine) as s:
@@ -89,7 +89,7 @@ def test_mi_parte_charges_own_share(env):
 
 
 def test_mi_parte_before_bill_uses_equal_share(env):
-    engine, fake = env
+    engine, _fake = env
     with Session(engine) as s:
         s.get(db.SesionT, 1).estado = "ABIERTA"
         s.commit()
@@ -102,7 +102,7 @@ def test_mi_parte_before_bill_uses_equal_share(env):
 
 
 def test_paying_for_other_participant_covers_their_share(env):
-    engine, fake = env
+    engine, _fake = env
     r = pay_for(1, {"por_participante_id": 2})
     assert r.status_code == 200
     with Session(engine) as s:
@@ -112,7 +112,7 @@ def test_paying_for_other_participant_covers_their_share(env):
 
 
 def test_paid_participant_becomes_inactivo(env):
-    engine, fake = env
+    engine, _fake = env
     settle(engine, pay_for(1).json()["cobro"]["id"])
     with Session(engine) as s:
         assert s.get(db.ParticipanteT, 1).estado == "inactivo"
@@ -120,7 +120,7 @@ def test_paid_participant_becomes_inactivo(env):
 
 
 def test_session_is_parcial_until_all_paid(env):
-    engine, fake = env
+    engine, _fake = env
     settle(engine, pay_for(1).json()["cobro"]["id"])
     with Session(engine) as s:
         assert s.get(db.SesionT, 1).estado == "PARCIAL"
@@ -135,7 +135,7 @@ def test_session_is_parcial_until_all_paid(env):
 
 
 def test_zero_share_participant_does_not_keep_paid_bill_parcial(env):
-    engine, fake = env
+    engine, _fake = env
     with Session(engine) as s:
         sesion = s.get(db.SesionT, 1)
         sesion.modo_division = "por_consumo"
