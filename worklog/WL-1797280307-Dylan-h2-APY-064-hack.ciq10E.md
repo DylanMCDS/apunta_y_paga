@@ -24,3 +24,4 @@
 - 1797282944 | REVIEW | Dylan-h2 | handoff; next: semana excludes future hour; cold ranking uses build_menu order+visibility; transactional upsert for snapshot; then uak done APY-064 --note | Harness: claude-code | Model: claude-default
 - 1797283221 | REVIEW | Dylan-h2 | heartbeat; lease until 1797297621 | Harness: claude-code | Model: claude-default
 - 1797283993 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/74; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_popularidad.py: OK exit=0 at 95ec6cf5 (16 tests) · red at 8dab6f1: FAILED app/tests/test_popularidad.py::test_one_sale_today_does_not_earn_top_label; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797284351 | REVIEW | Dylan-h2 | heartbeat; lease until 1797298751 | Harness: claude-code | Model: claude-default
