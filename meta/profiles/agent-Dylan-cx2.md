@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797262612
+Checkpoint: 1797265062
 
 ## Live summary
-- Done: Recorded APY-127 reject on 66b3510 after source, scope and Verify checks
-- Decision: Returned to author for Terms corrections
-- Why: B3 assigns validation to the wrong party, asks about settled requirements, and B2 omits mandatory provider conditions
-- Failing: rv.sh read a stale worktree marker. Task checkpoint is owner-only.
-- Commands: q test -s docs/spikes/pey-model-b.md exit 0 on 66b3510
-- Next: Author revises APY-127. APY-049 remains queued for a later review session.
+- Done: APY-048 review recorded for 362abb8f
+- Decision: Approve
+- Why: Exact Verify passed and changes since previous approval are within Paths
+- Failing: None
+- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-048 → SHA 362abb8f, VERIFY_EXIT=0
+- Next: Fresh reviewer session for pending offers APY-075 and APY-128
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -30,3 +30,4 @@ Checkpoint: 1797262612
 - 1797254095 | checkpoint | Dylan-cx2 | session stable; next: APY-050 verdict recorded; dedicated reviewer resumes in a fresh session
 - 1797258873 | checkpoint | Dylan-cx2 | session stable; next: Review again only after a new hand-in or take a newly assigned eligible review in the next session
 - 1797262612 | checkpoint | Dylan-cx2 | session stable; next: Author revises APY-127. APY-049 remains queued for a later review session.
+- 1797265062 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session for pending offers APY-075 and APY-128
