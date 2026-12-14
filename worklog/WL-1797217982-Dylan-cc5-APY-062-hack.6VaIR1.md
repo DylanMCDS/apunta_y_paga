@@ -6,7 +6,7 @@
 - Why: reject #947 cap bypass
 - Failing: none
 - Commands: q uv run pytest -q app/tests/test_ai_port.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/49; run .uak/bin/smoke
+- Next: Integrated in main: 4b2aab4180897b03332d27f35a2a6b19ccbd9cce
 
 ## History
 - 1797217982 | CLAIMED | Dylan-cc5 | claim; next: read the `claude-api` skill, write the tests, `uak red APY-062`, then the port.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -44,3 +44,4 @@
 - 1797246555 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797260955 | Harness: claude-code | Model: claude-default
 - 1797246679 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/49; evidence: uv run pytest -q app/tests/test_ai_port.py -> 15 passed (run in apy-062 worktree) · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797246841 | REVIEW | Dylan-cx2 | review; approve; SHA 5f8272f131b667dd29f178f4305c3afe92ef247f; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797247784 | INTEGRATED | Dylan-cc5 | merge; smoke and Verify PASS (smoke: full); commit 4b2aab4180897b03332d27f35a2a6b19ccbd9cce; reviewer Dylan-cx2 | Harness: claude-code | Model: claude-default
