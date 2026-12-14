@@ -1,12 +1,12 @@
 # worklog/WL-1797201356-Dylan-cx-APY-053-hack.bSqtWT.md · APY-053
 
 ## Live summary
-- Done: Reviewed APY-058 PR #52 at d7e92427, recorded one rejection, and removed its detached review checkout.
-- Decision: Reject APY-058 on security and acceptance criteria.
-- Why: Credential configuration requires tenant-bound owner authorization and redacted validation errors. Live charges still use the global key.
-- Failing: APY-058 Verify: 32 passed, 6 failed in test_cobros.py; missing sesion table, demo client selection and webhook status failures. Affected smoke secret scan passed; product checks unverified.
-- Commands: uak brief APY-058 --for review; wt review APY-058; uv run pytest -q app/tests/test_pey_llaves.py app/tests/test_webhooks.py app/tests/test_cobros.py; smoke --affected; uak review APY-058 --sha d7e92427 --verdict reject; wt review APY-058 --rm
-- Next: Start the next session with uak next. New inbox #834 offers APY-054 re-review at 6b3b348. No APY-053 implementation was started.
+- Done: Approved APY-048 PR #47 at 26131354 and removed the detached review worktree. APY-053 has no new work.
+- Decision: Approved within published APY-048 Paths; production wiring follows human decision #806.
+- Why: ARCO preserves in-flight reconciliation references and purges terminal unpaid charges alongside paid tickets.
+- Failing: Vite large-chunk warning; affected smoke reports PRODUCT_UNVERIFIED and SECRET_SCAN_PASS with exit 0.
+- Commands: APY-048 Verify: 15 backend tests, 19 frontend tests, web build exit 0; bash .uak/bin/smoke --affected exit 0.
+- Next: Start with uak next in the next session. APY-053 remains AVAILABLE.
 
 ## History
 - 1797201356 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-053`, then the service via the ledger.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -28,3 +28,4 @@
 - 1797221607 | AVAILABLE | Dylan-cx | handoff; next: Start the next session with uak next. New inbox #834 offers APY-054 re-review at 6b3b348. No APY-053 implementation was started. | Harness: codex | Model: codex-default
 - 1797222971 | AVAILABLE | Dylan-cx | handoff; next: Start the next session with uak next. New inbox #834 offers APY-054 re-review at 6b3b348. No APY-053 implementation was started. | Harness: codex | Model: codex-default
 - 1797227276 | AVAILABLE | Dylan-cx | handoff; next: Start the next session with uak next. New inbox #834 offers APY-054 re-review at 6b3b348. No APY-053 implementation was started. | Harness: codex | Model: codex-default
+- 1797229745 | AVAILABLE | Dylan-cx | checkpoint; next: Start with uak next in the next session. APY-053 remains AVAILABLE. | Harness: codex | Model: codex-default

@@ -225,3 +225,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797227314 | APY-054 | claim-aware apply_payment, conditional retire of push, pago_tardio_push marker for replay | Why: advisor plan
 - 1797229487 | APY-062 | OpenAI whisper as the only STT provider | Why: unsupported providers return None -> AINotConfigured
 - 1797229610 | APY-063 | re-review requested for ruff-only change fda0de4 | Why: approval was on d6de761
+- 1797229745 | APY-053 | Approved within published APY-048 Paths; production wiring follows human decision #806. | Why: ARCO preserves in-flight reconciliation references and purges terminal unpaid charges alongside paid tickets.
