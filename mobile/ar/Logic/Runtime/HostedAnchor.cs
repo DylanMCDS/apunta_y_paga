@@ -19,5 +19,7 @@ namespace ApuntaYPaga.Ar
         public string LugarId { get; }
 
         public static int ClampTtlDays(int days) => Math.Clamp(days, 1, 365);
+
+        public static int GetHostingTtlDays(int days, bool usesApiKey) => usesApiKey ? 1 : ClampTtlDays(days);
     }
 }

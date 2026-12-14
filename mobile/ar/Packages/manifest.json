@@ -5,6 +5,7 @@
     "com.unity.xr.arfoundation": "5.1.6",
     "com.unity.xr.arcore": "5.1.6",
     "com.unity.xr.arkit": "5.1.6",
+    "com.unity.xr.legacyinputhelpers": "2.1.10",
     "com.unity.xr.management": "4.4.0",
     "com.unity.modules.androidjni": "1.0.0",
     "com.unity.modules.imgui": "1.0.0",

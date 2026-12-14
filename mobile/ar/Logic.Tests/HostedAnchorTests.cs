@@ -45,6 +45,15 @@ public sealed class HostedAnchorTests
         Assert.Equal(expectedDays, HostedAnchor.ClampTtlDays(requestedDays));
     }
 
+    [Theory]
+    [InlineData(30, true, 1)]
+    [InlineData(30, false, 30)]
+    [InlineData(400, false, 365)]
+    public void hosting_ttl_respects_arcore_authorization(int requestedDays, bool usesApiKey, int expectedDays)
+    {
+        Assert.Equal(expectedDays, HostedAnchor.GetHostingTtlDays(requestedDays, usesApiKey));
+    }
+
     private sealed class RecordingBackend : HttpMessageHandler
     {
         public HttpMethod Method { get; private set; }
