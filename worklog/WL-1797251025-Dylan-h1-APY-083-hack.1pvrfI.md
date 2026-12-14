@@ -15,3 +15,4 @@
 - 1797283364 | CLAIMED | fer-1 | heartbeat; lease until 1797286064 | Harness: claude-code | Model: claude-sonnet-5-5
 - 1797283580 | REVIEW | fer-1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/80; evidence: npm --prefix web test: 105 passed (3 new: se_acabo_toggle_posts_availability, price_edit_shows_history, allergens_saved_only_as_declared); web build OK; design-lint PASS; critic SHIP 47c20bb; red at 63a7abf · red at 63a7abf: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-sonnet-5-5
 - 1797283959 | REVIEW | fer-1 | heartbeat; lease until 1797298359 | Harness: claude-code | Model: claude-sonnet-5-5
+- 1797284356 | REVIEW | Dylan-cx | review; reject; SHA 47c20bbdedf9db369f3d9f1c78aff7f9f6a9ef43; reviewer Dylan-cx; cause other (checks unknown) | Harness: codex | Model: codex-default
