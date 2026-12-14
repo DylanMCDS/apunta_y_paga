@@ -82,6 +82,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797205943	pace	-	0	-	40	-	cursor
 1797205944	board	-	0	-	1049	-	cursor
 1797205945	digest	-	0	-	1328	-	cursor
@@ -3820,3 +3821,24 @@
 1797247042	inbox	-	0	-	1469	Dylan-h2	cursor
 1797247042	next	-	0	-	1627	Dylan-cx	codex
 1797247044	next	-	0	-	1955	Dylan-h1	claude-code
+1797247044	hook-next	-	0	-	232	Dylan-cx	codex
+1797247044	hook-next	-	0	-	285	Dylan-h1	claude-code
+1797247046	hook-inbox	-	0	-	1179	Dylan-cx	codex
+1797247046	hook-inbox	-	0	-	1184	Dylan-h1	claude-code
+1797247048	status	APY-075	0	-	872	Dylan-h1	claude-code
+1797247049	hook-inbox	-	0	-	1255	Dylan-h1	claude-code
+1797247049	hook-pr-sync	APY-075	0	-	1847	Dylan-h1	claude-code
+1797247050	hook-status	-	0	-	286	Dylan-h1	claude-code
+1797247051	hook-heartbeat	APY-075	0	-	3142	Dylan-h1	claude-code
+1797247051	hook-status	-	0	-	280	Dylan-h1	claude-code
+1797247052	hook-pr-sync	APY-049	0	-	1754	Dylan-h1	claude-code
+1797247054	hook-heartbeat	APY-049	0	-	3081	Dylan-h1	claude-code
+1797247063	next	-	0	-	1499	Dylan-cx	codex
+1797247064	hook-pr-sync	APY-053	0	-	1095	Dylan-cx	codex
+1797247065	hook-inbox	-	0	-	1087	Dylan-cx	codex
+1797247066	hook-status	-	0	-	1414	Dylan-cx	codex
+1797247070	status	APY-049	0	-	953	Dylan-cx	codex
+1797247074	timeline	APY-049	0	-	3283	Dylan-cx	codex
+1797247084	review	APY-049	0	-	4816	Dylan-cx	codex
+1797247086	hook-inbox	-	0	-	1089	Dylan-cx	codex
+1797247088	status	APY-049	0	-	1935	Dylan-cx	codex
