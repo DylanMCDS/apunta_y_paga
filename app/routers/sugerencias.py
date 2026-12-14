@@ -17,7 +17,7 @@ class PresupuestoIn(BaseModel):
     negocio_id: int
     presupuesto: int = Field(gt=0, description="centavos")
     moneda: str = "MXN"
-    personas: int | list[int] = Field(default=1)
+    personas: int | list[int] = Field(default=1, description="1..20 or distinct ids")
     propina_pct: int = Field(default=0, ge=0, le=100)
     ya_pedido: int = Field(default=0, ge=0)
     preferencias: list[str] = []
@@ -29,6 +29,8 @@ class PresupuestoIn(BaseModel):
 class ElegirIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     tipo: str
+    negocio_id: int
+    sesion_id: int | None = None
 
 
 def _refuse(exc: OptimizadorError) -> HTTPException:
@@ -48,7 +50,8 @@ def presupuesto(body: PresupuestoIn, session: Db) -> dict:
 @router.post("/sugerencias/{log_id}/elegir")
 def elegir(log_id: int, body: ElegirIn, session: Db) -> dict:
     try:
-        log = optimizador.elegir(session, log_id, body.tipo)
+        log = optimizador.elegir(
+            session, log_id, body.tipo, negocio_id=body.negocio_id, sesion_id=body.sesion_id)
     except OptimizadorError as exc:
         raise _refuse(exc) from exc
     return {"log_id": log.id, "elegida": log.elegida}

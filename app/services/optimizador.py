@@ -62,9 +62,20 @@ def _presupuesto_pesos(negocio: db.NegocioT, presupuesto: int, moneda: str) -> t
     return pesos, f"Convertimos {moneda} a pesos con el tipo de cambio del negocio ({rate} MXN por {moneda})"
 
 
-def _rol(producto: db.ProductoT) -> str:
+MAX_PERSONAS = 20
+# giro rules: bars/cafeterias build the "main" from drinks, so there is no separate drink slot
+_GIROS_BEBIDA = {"bar", "cantina", "cafeteria", "cafetería", "cafe", "café"}
+
+
+def _bebida_es_principal(giro: str) -> bool:
+    return (giro or "").strip().lower() in _GIROS_BEBIDA
+
+
+def _rol(producto: db.ProductoT, giro: str = "") -> str:
     tipo = producto.tipo.lower()
-    return "bebida" if tipo == "bebida" else "postre" if tipo == "postre" else "principal"
+    if tipo == "bebida":
+        return "principal" if _bebida_es_principal(giro) else "bebida"
+    return "postre" if tipo == "postre" else "principal"
 
 
 def _item(producto: db.ProductoT, rol: str, persona: int) -> dict:
@@ -114,10 +125,16 @@ def _build(kind: str, slots: list[tuple[int, str]], cands: dict[str, list], keys
             continue
         mains = [i for i, (_, r) in enumerate(slots) if r == "principal"]
         i = max(mains, key=lambda i: chosen[i].precio_base)
-        cheapest = min(cands["principal"], key=lambda p: p.precio_base)
-        if chosen[i].precio_base <= cheapest.precio_base:
-            return None
-        chosen[i] = cheapest
+        rest = total() - chosen[i].precio_base
+        fit = [p for p in cands["principal"] if p.precio_base < chosen[i].precio_base
+               and rest + p.precio_base <= budget]
+        pool = [p for p in fit if allowed(i, p)] or fit  # keep diversity: prefer unbanned mains
+        if not pool:
+            cheapest = min(cands["principal"], key=lambda p: p.precio_base)
+            if chosen[i].precio_base <= cheapest.precio_base:
+                return None
+            pool = [cheapest]
+        chosen[i] = max(pool, key=score)
     for _ in range(4):  # local search: improve any slot (or fill an empty optional) within budget
         improved = False
         for i, (_, rol) in enumerate(slots):
@@ -134,6 +151,14 @@ def _build(kind: str, slots: list[tuple[int, str]], cands: dict[str, list], keys
     return [_item(p, slots[i][1], slots[i][0]) for i, p in enumerate(chosen) if p]
 
 
+def _sesion_es_del_negocio(session: Session, negocio_id: int, sesion_id: int) -> bool:
+    row = session.exec(
+        select(db.SesionT.id).join(db.LugarT, db.LugarT.id == db.SesionT.lugar_id)
+        .where(db.SesionT.id == sesion_id, db.LugarT.negocio_id == negocio_id)
+    ).first()
+    return row is not None
+
+
 def optimizar(session: Session, negocio_id: int, *, presupuesto: int, personas: int | list[int] = 1,
               propina_pct: int = 0, ya_pedido: int = 0, preferencias: list[str] | None = None,
               bebida: bool = True, postre: bool = False, moneda: str = "MXN",
@@ -142,9 +167,13 @@ def optimizar(session: Session, negocio_id: int, *, presupuesto: int, personas: 
     if negocio is None:
         raise OptimizadorError(404, "Negocio no encontrado")
     now = now or datetime.now(UTC)
-    personas = list(range(1, personas + 1)) if isinstance(personas, int) else list(personas)
-    if not personas:
-        raise OptimizadorError(422, "Indica cuántas personas son")
+    if isinstance(personas, int):
+        personas = list(range(1, personas + 1))
+    personas = list(personas)
+    if not personas or len(personas) > MAX_PERSONAS or len(set(personas)) != len(personas):
+        raise OptimizadorError(422, f"Indica de 1 a {MAX_PERSONAS} personas distintas")
+    if sesion_id is not None and not _sesion_es_del_negocio(session, negocio_id, sesion_id):
+        raise OptimizadorError(404, "Sesión no encontrada")
     pesos, nota = _presupuesto_pesos(negocio, presupuesto, moneda)
     budget = pesos * 100 // (100 + propina_pct) - ya_pedido
     prefs = [t.strip().lower() for t in (preferencias or [])]
@@ -158,7 +187,7 @@ def optimizar(session: Session, negocio_id: int, *, presupuesto: int, personas: 
     ]
     cands = {"principal": [], "bebida": [], "postre": []}
     for p in vivos:
-        cands[_rol(p)].append(p)
+        cands[_rol(p, negocio.giro)].append(p)
     keys = _keys(vivos, _popularidad(session, negocio_id), now, prefs)
 
     slots = [(pid, "principal") for pid in personas]
@@ -205,8 +234,12 @@ def optimizar(session: Session, negocio_id: int, *, presupuesto: int, personas: 
     }
 
 
-def elegir(session: Session, log_id: int, tipo: str) -> SugerenciaLogT:
+def elegir(session: Session, log_id: int, tipo: str, *, negocio_id: int | None = None,
+           sesion_id: int | None = None) -> SugerenciaLogT:
     log = session.get(SugerenciaLogT, log_id)
+    if log is not None and ((negocio_id is not None and log.negocio_id != negocio_id)
+                            or (log.sesion_id is not None and log.sesion_id != sesion_id)):
+        log = None  # not the initiating context: look like a miss
     if log is None:
         raise OptimizadorError(404, "Sugerencia no encontrada")
     if tipo not in {o["tipo"] for o in log.opciones}:

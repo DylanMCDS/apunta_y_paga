@@ -122,3 +122,36 @@ def test_fast_with_sixty_products_and_logs_choice(fogon):
     optimizador.elegir(session, out["log_id"], "rinde_mas")
     session.refresh(log)
     assert log.elegida == "rinde_mas"
+
+
+def test_repair_prefers_unbanned_main_and_keeps_options(fogon):
+    session, negocio_id = fogon
+    for p in session.exec(select(db.ProductoT).where(db.ProductoT.negocio_id == negocio_id)).all():
+        p.disponible = False
+        session.add(p)
+    session.add_all(
+        db.ProductoT(negocio_id=negocio_id, nombre=f"M{i}", tipo="comida", precio_base=pr,
+                     destacado_casa=i == 4, nuevo_hasta=NOW.replace(year=2027) if i in (2, 3) else None)
+        for i, pr in ((1, 10000), (2, 11000), (3, 12000), (4, 30000))
+    )
+    session.commit()
+    out = run(fogon, presupuesto=13000, personas=1, bebida=False)
+    assert len(out["opciones"]) == 3
+    for op in out["opciones"]:
+        assert op["total"] <= out["presupuesto_util"]
+
+
+def test_duplicate_or_oversized_groups_are_refused(fogon):
+    for personas in ([11, 11], list(range(1, 40)), 0):
+        with pytest.raises(optimizador.OptimizadorError):
+            run(fogon, personas=personas)
+
+
+def test_log_and_choice_are_bound_to_business_and_session(fogon):
+    session, negocio_id = fogon
+    with pytest.raises(optimizador.OptimizadorError):
+        run(fogon, sesion_id=999999)
+    out = run(fogon)
+    with pytest.raises(optimizador.OptimizadorError):
+        optimizador.elegir(session, out["log_id"], "rinde_mas", negocio_id=negocio_id + 1)
+    optimizador.elegir(session, out["log_id"], "rinde_mas", negocio_id=negocio_id)
