@@ -1738,3 +1738,18 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** negocio_uses_staff_business_not_first, staff_of_a_cannot_read_b, reconcile_scoped_to_staff_business, guard_off_when_flag_unset_unchanged
 - **Verify:** `uv run pytest -q app/tests/test_tenant_isolation.py`
 - **Next step:** claim, write red tests with two fake businesses, scope both routers by the staff principal, PR, hand in to a Codex reviewer.
+## APY-129 · Charge/correction race guard on SQLite and frozen account on PeyUncertain
+
+- **Type:** fix
+- **Priority:** P1
+- **Rubric / Spec:** split from APY-055 reject #1239 (human Dylan, #1242): SQLite ignores FOR UPDATE, so a correction paused after its state check can interleave with charging (correcciones.py:31, cobros.py:94); PeyUncertain for the only payer returns the session to CUENTA_PEDIDA and allows corrections (cobros.py:142,183). Live charge path (APY-029/031 territory)
+- **Suggested agent:** Dylan-h1
+- **Estimate:** 2 h
+- **Depends on:** APY-055
+- **Uses contract:** None
+- **Paths:** app/services/cobros.py, app/services/correcciones.py, app/tests/test_cobro_correccion_guard.py
+- **Freeze-Allowed:** no
+- **Acceptance:** one shared guard (works on SQLite, e.g. an atomic conditional state update or a per-session lock row) serializes corrections and charging in both orders: a correction can never commit after charging has read the cargos, and charging never submits a stale amount. A PeyUncertain outcome keeps the account frozen (no corrections) until reconciliation resolves it. Existing cobros and correcciones tests stay green.
+- **Tests:** correction_first_blocks_charge_stale_amount, charge_first_refuses_late_correction, pey_uncertain_keeps_account_frozen, fake_receives_current_amount
+- **Verify:** `uv run pytest -q app/tests/test_cobro_correccion_guard.py app/tests/test_correcciones.py`
+- **Next step:** after APY-055 is integrated, claim, write the interleaving tests with the Fake, add the guard, PR, hand in to a Codex reviewer.
