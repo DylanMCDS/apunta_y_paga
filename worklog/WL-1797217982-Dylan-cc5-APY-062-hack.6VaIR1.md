@@ -1,12 +1,12 @@
 # worklog/WL-1797217982-Dylan-cc5-APY-062-hack.6VaIR1.md · APY-062
 
 ## Live summary
-- Done: AI port + tests green, PR 49 in REVIEW routed to Dylan-cx2
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_ai_port.py -> OK exit=0 11 passed on d3ce8de; ruff check clean · red at 4f7e6e1: E   AssertionError: assert '' == 'claude-haiku-5-5' · red at 4f7e6e1: E   AssertionError: assert '' == 'claude-haiku-5-5' · red at 4f7e6e1: E   AssertionError: assert '' == 'claude-haiku-5-5' · red at 4f7e6e1: E   AssertionError: assert '' == 'claude-haiku-5-5'
 - Decision: httpx Messages API, no SDK dep; STT adapter not implemented
 - Why: no new dependency outside Paths
 - Failing: none
 - Commands: q uv run pytest -q app/tests/test_ai_port.py
-- Next: await review; fix rejects
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/49; run .uak/bin/smoke
 
 ## History
 - 1797217982 | CLAIMED | Dylan-cc5 | claim; next: read the `claude-api` skill, write the tests, `uak red APY-062`, then the port.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -19,3 +19,4 @@
 - 1797224771 | REVIEW | Dylan-cx2 | review; reject; SHA 7e1fad930a65dee01808fedae148e863b4bdfa7a; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797227505 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797241905 | Harness: claude-code | Model: claude-default
 - 1797229417 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797243817 | Harness: claude-code | Model: claude-default
+- 1797229477 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/49; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_ai_port.py -> OK exit=0 11 passed on d3ce8de; ruff check clean · red at 4f7e6e1: E   AssertionError: assert '' == 'claude-haiku-5-5' · red at 4f7e6e1: E   AssertionError: assert '' == 'claude-haiku-5-5' · red at 4f7e6e1: E   AssertionError: assert '' == 'claude-haiku-5-5' · red at 4f7e6e1: E   AssertionError: assert '' == 'claude-haiku-5-5'; reviewer: - | Harness: claude-code | Model: claude-default
