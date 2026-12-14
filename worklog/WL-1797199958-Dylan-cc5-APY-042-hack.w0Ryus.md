@@ -6,7 +6,7 @@
 - Why: outside Paths
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_barrido.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/39; run .uak/bin/smoke
+- Next: Integrated in main: e389eb1a8718e84a9f022a7c8e6950d4232ff240 (recorded by Dylan)
 
 ## History
 - 1797199958 | CLAIMED | Dylan-cc5 | claim; next: write the tests with the Fake pey, `uak red APY-042`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -39,3 +39,4 @@
 - 1797227447 | REVIEW | Dylan-cx2 | review; approve; SHA 4aafdf88b38abc438229684ff0d319d4dea4eba9; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
 - 1797227508 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797241908 | Harness: claude-code | Model: claude-default
 - 1797229439 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797243839 | Harness: claude-code | Model: claude-default
+- 1797229527 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/39; merged e389eb1a8718e84a9f022a7c8e6950d4232ff240; proof ancestry | Harness: codex | Model: gpt-6.2-sol
