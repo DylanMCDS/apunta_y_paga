@@ -1,12 +1,12 @@
 # worklog/WL-1797287563-Dylan-cc-APY-123-hack.yDPAFw.md · APY-123
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py -> OK exit=0 at 9327b52 · red at 672cf24: E   assert set() == {1, 2}
-- Decision: Own branch and worktree
-- Why: Parallel work without touching the main checkout
-- Failing: No validation run yet
-- Commands: `uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py`
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/81; run .uak/bin/smoke
+- Done: reject 1db9a89 fixed in 9327b52, handed in
+- Decision: escalate_due confirmed_only; orphan kept as movimiento found by apply_payment
+- Why: keep APY-054 integrated tests green
+- Failing: STAFF_AUTH-off authz vs test_escalera.py:93; test_cobros env leakage
+- Commands: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py
+- Next: await cx2 re-review
 
 ## History
 - 1797287563 | CLAIMED | Dylan-cc | claim; next: after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.; lessons shown #14,#13,#2 | Harness: claude-code | Model: claude-default
@@ -16,3 +16,4 @@
 - 1797288159 | REVIEW | Dylan-cx2 | review; reject; SHA 1db9a89da0cdfc2ad94e8663a2f316f4603f3950; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797288609 | REVIEW | Dylan-cc | heartbeat; lease until 1797303009 | Harness: claude-code | Model: claude-default
 - 1797288700 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py -> OK exit=0 at 9327b52 · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797288709 | REVIEW | Dylan-cc | checkpoint; next: await cx2 re-review | Harness: claude-code | Model: claude-default
