@@ -189,6 +189,18 @@ def test_group_repair_keeps_a_distinct_feasible_assignment_per_option(fogon):
     assert all(o["total"] <= out["presupuesto_util"] for o in out["opciones"])
 
 
+def test_repair_can_drop_an_optional_drink_to_keep_three_options(fogon):
+    session, negocio_id = fogon
+    mains = _only_mains(session, negocio_id, (10000, 14000), featured=(1,))
+    session.add(db.ProductoT(negocio_id=negocio_id, nombre="Agua", tipo="bebida", precio_base=5000))
+    session.commit()
+    out = run(fogon, presupuesto=15000, personas=1, bebida=True)
+    sigs = {frozenset((c["producto_id"], c["asignado_a"][0]) for c in o["cargos"]) for o in out["opciones"]}
+    assert len(out["opciones"]) == 3 and len(sigs) == 3
+    assert all(o["total"] <= out["presupuesto_util"] for o in out["opciones"])
+    assert mains  # fixture products exist
+
+
 def test_scalar_group_size_is_bounded_before_allocation(fogon):
     for personas in (optimizador.MAX_PERSONAS + 1, 10**9, -3):
         with pytest.raises(optimizador.OptimizadorError):

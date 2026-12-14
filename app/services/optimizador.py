@@ -160,6 +160,12 @@ def _distinct(cargos: list, cands: dict, keys: dict, kind: str, budget: int, see
     total = sum(c["precio_unitario"] for c in cargos)
     best, best_gain = None, float("-inf")
     for idx, c in enumerate(cargos):
+        if c["rol"] != "principal":  # optional drink/dessert: dropping it may free room for a distinct option
+            new = cargos[:idx] + cargos[idx + 1:]
+            if frozenset((x["producto_id"], x["asignado_a"][0]) for x in new) not in seen:
+                gain = -keys[c["producto_id"]][kind] - 1.0  # least preferred: only when no swap fits
+                if gain > best_gain:
+                    best, best_gain = new, gain
         for p in cands[c["rol"]]:
             if p.id == c["producto_id"] or total - c["precio_unitario"] + p.precio_base > budget:
                 continue
