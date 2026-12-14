@@ -1,12 +1,12 @@
 # worklog/WL-1797199530-Dylan-cx-APY-041-hack.DfLlS6.md · APY-041
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_letreros_v2.py app/tests/test_letreros.py: exit 0, 9 passed (rotation and old-link 404, two faces, conditional Wi-Fi QR, owner/encargado and business isolation). bash .uak/bin/smoke --affected: exit 0, secret scan passed, PRODUCT_UNVERIFIED in package-only mode. · red at bdf6b23: E   AssertionError: assert 503 == 401
-- Decision: Use APY-047 MANAGERS and update fixtures under Dylan's test allowance.
-- Why: Use canonical roles and confine sign tokens and Wi-Fi details to their business.
-- Failing: None in Verify. Smoke uses package-only and reports PRODUCT_UNVERIFIED.
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_letreros_v2.py app/tests/test_letreros.py: 9 passed; bash .uak/bin/smoke --affected: exit 0, secret scan passed.
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/59; run .uak/bin/smoke
+- Done: PR #59 at 4b86d1e9 handed in to Dylan-cc; task is in REVIEW.
+- Decision: Use APY-047 MANAGERS for both routes and scope PDF selection to the signed-in business.
+- Why: Printable signs include active table tokens and optional Wi-Fi credentials.
+- Failing: None in Verify. Affected smoke was package-only and reports PRODUCT_UNVERIFIED.
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_letreros_v2.py app/tests/test_letreros.py: 9 passed; bash .uak/bin/smoke --affected: exit 0; uak done APY-041: REVIEW.
+- Next: If review requests changes, address them in a fresh session.
 
 ## History
 - 1797199530 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-041`, then extend the PDF.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -23,3 +23,4 @@
 - 1797253644 | CLAIMED | Dylan-cx | checkpoint; next: Review Verify output, run affected smoke, then commit, push and hand in to Claude. | Harness: codex | Model: codex-default
 - 1797253684 | CLAIMED | Dylan-cx | checkpoint; next: Open PR, hand in to Dylan-cc, then close session. | Harness: codex | Model: codex-default
 - 1797253705 | REVIEW | Dylan-cx | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/59; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_letreros_v2.py app/tests/test_letreros.py: exit 0, 9 passed (rotation and old-link 404, two faces, conditional Wi-Fi QR, owner/encargado and business isolation). bash .uak/bin/smoke --affected: exit 0, secret scan passed, PRODUCT_UNVERIFIED in package-only mode. · red at bdf6b23: E   AssertionError: assert 503 == 401; reviewer: -; reads changed: app/db.py by APY-035 (Dylan-cc) | Harness: codex | Model: codex-default
+- 1797253717 | REVIEW | Dylan-cx | checkpoint; next: If review requests changes, address them in a fresh session. | Harness: codex | Model: codex-default

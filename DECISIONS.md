@@ -253,3 +253,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797253573 | APY-045 | pey statements marked unverified, web read denied; recommend keep model A | Why: no invented facts
 - 1797253644 | APY-041 | Use APY-047 owner and manager roles for both sign operations. | Why: Printed signs contain active tokens and optional Wi-Fi credentials.
 - 1797253684 | APY-041 | Use APY-047 MANAGERS and update fixtures under Dylan's test allowance. | Why: Use canonical roles and confine sign tokens and Wi-Fi details to their business.
+- 1797253717 | APY-041 | Use APY-047 MANAGERS for both routes and scope PDF selection to the signed-in business. | Why: Printable signs include active table tokens and optional Wi-Fi credentials.
