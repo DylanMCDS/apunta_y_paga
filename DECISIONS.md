@@ -208,3 +208,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797219322 | APY-061 | staff_id dependency is the identity seam, no auth wiring (human #784) | Why: reject #764 minus auth
 - 1797219404 | APY-058 | llaves.get_pey added; cobros.py wiring not done | Why: cobros.py outside Paths
 - 1797219670 | APY-038 | blocked on staff identity (APY-047) | Why: reject #794 needs identity outside Paths
+- 1797219707 | APY-050 | await human Paths amend (main.py, mesa.py) | Why: extend refuses REVIEW

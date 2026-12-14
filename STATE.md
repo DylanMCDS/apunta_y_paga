@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797219704
+Updated: 1797219707
 AVAILABLE: (70; last 12) ... APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-122 APY-020 APY-041 APY-053 
 CLAIMED: -
 BLOCKED: -
@@ -17,7 +17,7 @@ APY-043 | REVIEW | Dylan-h1 | until 1797233583
 APY-046 | REVIEW | fer-2 | until 1797233143
 APY-047 | REVIEW | Dylan-h2 | until 1797233590
 APY-048 | REVIEW | Dylan-h2 | until 1797233599
-APY-050 | REVIEW | Dylan-h2 | until 1797233601
+APY-050 | REVIEW | Dylan-h2 | until 1797234107
 APY-054 | REVIEW | Dylan-cc | until 1797232361
 APY-058 | REVIEW | Dylan-cc5 | until 1797233807
 APY-061 | REVIEW | Dylan-h1 | until 1797233722
@@ -26,11 +26,11 @@ APY-063 | REVIEW | Dylan-h1 | until 1797232237
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797218743 | APY-046 | smoke red is pre-existing ruff F841 in test_mi_parte.py (main), left alone: outside Paths | Why: scope
 - 1797219153 | APY-122 | follow-up of APY-056 by Dylan: Fix red smoke on main: rename unused 'fake' to '_fake' in app/tests/test_mi_parte.py:75-138 (ruff RUF059/F841 x6) | Why: sam
 - 1797219322 | APY-061 | staff_id dependency is the identity seam, no auth wiring (human #784) | Why: reject #764 minus auth
 - 1797219404 | APY-058 | llaves.get_pey added; cobros.py wiring not done | Why: cobros.py outside Paths
 - 1797219670 | APY-038 | blocked on staff identity (APY-047) | Why: reject #794 needs identity outside Paths
+- 1797219707 | APY-050 | await human Paths amend (main.py, mesa.py) | Why: extend refuses REVIEW
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
