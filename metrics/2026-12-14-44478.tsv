@@ -1,5 +1,6 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1796759731	status	-	0	-	2970000	sebastian-2	claude-code
 1796750606	inbox	-	0	-	67000	sebastian-2	claude-code
 1796750703	status	APY-032	0	-	67000	sebastian-2	claude-code
@@ -46,3 +47,23 @@
 1797257042	red	APY-051	0	-	15000	sebastian-1	claude-code
 1797257008	done	APY-051	0	-	13000	sebastian-1	claude-code
 1797257024	checkpoint	APY-051	0	-	6000	sebastian-1	claude-code
+1797257624	inbox	-	0	-	3000	sebastian-1	claude-code
+1797257627	inbox	-	0	-	4000	sebastian-2	claude-code
+1797258002	board	-	0	-	2000	sebastian-1	claude-code
+1797257635	status	APY-053	0	-	7000	sebastian-2	claude-code
+1797258002	inbox	-	2	invalid-option	0	sebastian-2	claude-code
+1797257645	inbox	-	0	-	4000	sebastian-2	claude-code
+1797258002	map	-	0	-	1000	sebastian-2	claude-code
+1797257737	done	APY-053	0	-	15000	sebastian-2	claude-code
+1797257766	status	APY-055	0	-	6000	sebastian-1	claude-code
+1797257776	status	APY-055	0	-	6000	sebastian-1	claude-code
+1797257782	claim	APY-055	3	already-claimed	5000	sebastian-1	claude-code
+1797258002	graph	-	0	-	3000	sebastian-1	claude-code
+1797257795	status	APY-060	0	-	4000	sebastian-1	claude-code
+1797257801	status	APY-060	0	-	5000	sebastian-1	claude-code
+1797257816	claim	APY-060	0	-	16000	sebastian-1	claude-code
+1797257824	inbox	-	0	-	5000	sebastian-1	claude-code
+1797257872	status	APY-060	0	-	16000	sebastian-1	claude-code
+1797258002	red	APY-060	0	-	24000	sebastian-1	claude-code
+1797257979	done	APY-060	0	-	24000	sebastian-1	claude-code
+1797257985	checkpoint	APY-060	0	-	6000	sebastian-1	claude-code
