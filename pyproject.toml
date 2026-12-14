@@ -10,6 +10,7 @@ dependencies = [
     "httpx>=0.29.0",
     "opencv-contrib-python-headless>=5.1.0.95",
     "pydantic-settings>=2.16.4",
+    "pypdfium2>=5.15.2",
     "qrcode>=8.2",
     "redis>=8.2.0",
     "reportlab>=5.1.3",
