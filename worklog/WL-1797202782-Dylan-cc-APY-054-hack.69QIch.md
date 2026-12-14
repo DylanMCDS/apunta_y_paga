@@ -38,3 +38,4 @@
 - 1797236746 | REVIEW | Dylan-cc | heartbeat; lease until 1797251146 | Harness: claude-code | Model: claude-default
 - 1797236766 | REVIEW | Dylan-cc | checkpoint; next: after human amend: route webhooks/barrido through escalera.apply_payment, persist link url, authz on GET /cobros/{id}/link, then uak done --note | Harness: claude-code | Model: claude-default
 - 1797239114 | REVIEW | Dylan-cc | heartbeat; lease until 1797253514 | Harness: claude-code | Model: claude-default
+- 1797239149 | REVIEW | Dylan-cc | heartbeat; lease until 1797253549 | Harness: claude-code | Model: claude-default
