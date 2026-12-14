@@ -1,12 +1,12 @@
 # worklog/WL-1797239397-Dylan-cc5-APY-084-hack.Iis804.md · APY-084
 
 ## Live summary
-- Done: tests+impl green at 8f34689e pushed: uv run pytest -q app/tests/test_escaneo.py 5 passed; 7 unrelated env failures in test_cobros/test_whatsapp
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escaneo.py -> OK exit=0, 5 passed at 5c78062f (APY-062 integrated in main 4b2aab41, merged into branch) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log)
 - Decision: base64 JSON upload (no python-multipart dep); sync processing; table EscaneoT in services/escaneo
 - Why: pyproject not in Paths
 - Failing: git merge origin/feat/apy-062 and git merge 5f8272f: This command requires approval (headless)
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_escaneo.py
-- Next: human merges 5f8272f into feat/apy-084 (comment-only delta), push, then uak done APY-084 after APY-062 integrated
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/58; run .uak/bin/smoke
 
 ## History
 - 1797239397 | CLAIMED | Dylan-cc5 | claim; next: record one Fake response from the El Fogón menu, write the tests, `uak red APY-084`.; lessons shown #2; ahead on APY-062's handed-in commit eabcbda | Harness: claude-code | Model: claude-default
@@ -23,3 +23,4 @@
 - 1797247677 | CLAIMED | Dylan-cc5 | handoff; next: human merges 5f8272f into feat/apy-084 (comment-only delta), push, then uak done APY-084 after APY-062 integrated | Harness: claude-code | Model: claude-default
 - 1797248792 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797251492 | Harness: claude-code | Model: claude-default
 - 1797248792 | CLAIMED | Dylan-cc5 | ahead: took in APY-062's 5f8272f (redo 1)
+- 1797248807 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/58; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escaneo.py -> OK exit=0, 5 passed at 5c78062f (APY-062 integrated in main 4b2aab41, merged into branch) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-default
