@@ -21,6 +21,7 @@ export function Cobrar() {
   const [selected, setSelected] = useState<number | null>(null);
   const [frame, setFrame] = useState<DetectionFrame | null>(null);
   const [charges, setCharges] = useState<Partial<Record<number, ChargeStatus>>>({});
+  const [panel, setPanel] = useState<"division" | "uno" | null>(null);
   const sending = useRef(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const detection = frame ? resolveDetection(frame, map?.mesas ?? []) : null;
@@ -160,6 +161,16 @@ export function Cobrar() {
         <div className="space-y-3">
           <fieldset disabled={!canCharge || Object.values(charges).includes("pending")}>
             <ChargeCard mesa={table.nombre} partes={chargeParts(table)} total_cents={chargeSummary(table).total_cents} nota={chargeSummary(table).nota} onCobrar={chargeTable} />
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <Button onClick={() => setPanel("division")}>Cambiar división</Button>
+              <Button onClick={() => setPanel("uno")}>Cobrar a uno</Button>
+            </div>
+            {panel === "division" && ["Partes iguales", "Por consumo", "Yo pago todo", "Monto libre"].map((label) => (
+              <Button key={label}>{label}</Button>
+            ))}
+            {panel === "uno" && table.participantes.map((person) => (
+              <Button key={person.nombre} onClick={chargeTable}>{`Cobrar a ${person.nombre}`}</Button>
+            ))}
           </fieldset>
           {chargeStatus && <p role="status" className="text-text-2">{chargeMessage[chargeStatus]}</p>}
         </div>
