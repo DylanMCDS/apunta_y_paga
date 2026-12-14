@@ -4,7 +4,7 @@ from sqlmodel import Session, select
 
 from app import db
 from app.services import ledger
-from app.services.money import split
+from app.services.money import split, split_libre
 from app.services.states import transition_sesion
 
 
@@ -35,15 +35,67 @@ def _por_consumo(cargos: list, propina_pct: int, keys: list[str]) -> dict[str, i
     return {k: base[k] + floors[k] for k in keys}
 
 
-def shares(cargos: list, propina_pct: int, keys: list[str], *, por_consumo: bool) -> dict[str, int]:
-    """Per-person amounts; cobros uses the same function so the bill and the charge match."""
-    if por_consumo:
+def parse_modo(modo: str) -> tuple[str, int | None, dict[str, int]]:
+    """modo_division is stored as text: "uno_paga:7" or "monto_libre:2=5000,3=3000"."""
+    nombre, _, resto = modo.partition(":")
+    if nombre == "uno_paga":
+        return nombre, int(resto) if resto.isdigit() else None, {}
+    if nombre == "monto_libre":
+        montos = {k: int(v) for k, v in (p.split("=") for p in resto.split(",") if p)}
+        return nombre, None, montos
+    return nombre, None, {}
+
+
+def shares(
+    cargos: list, propina_pct: int, keys: list[str], *, por_consumo: bool = False, modo: str | None = None
+) -> dict[str, int]:
+    """Per-person amounts; cobros uses the same function so the bill and the charge match.
+
+    `modo` is the stored modo_division: partes_iguales, por_consumo, "uno_paga:ID" or "monto_libre:ID=CENTS,...".
+    Raises ValueError for an impossible uno_paga / monto_libre.
+    """
+    nombre, pagador, montos = parse_modo(modo or ("por_consumo" if por_consumo else "partes_iguales"))
+    if nombre == "por_consumo":
         return _por_consumo(cargos, propina_pct, keys)
     total = sum(c.cantidad * c.precio_unitario_congelado for c in cargos)
+    if nombre == "uno_paga":
+        if pagador is None or str(pagador) not in keys:
+            raise ValueError("quien paga debe estar en la mesa")
+        return split_libre(total, propina_pct, keys, keys[0], {str(pagador): total + (total * propina_pct + 50) // 100})
+    if nombre == "monto_libre":
+        # someone who left the table after the bill was asked no longer holds a fixed amount: the host covers it
+        return split_libre(total, propina_pct, keys, keys[0], {k: v for k, v in montos.items() if k in keys})
     return split(total, propina_pct, keys, keys[0])
 
 
-def previa(session: Session, sesion_id: int, propina_pct: int, modo: str = "partes_iguales") -> dict:
+def modo_texto(modo: str, pagador_id: int | None, montos: dict[str, int] | None) -> str:
+    """The text we store in modo_division for the chosen mode (and what shares() reads back)."""
+    if modo == "uno_paga":
+        return f"uno_paga:{pagador_id}" if pagador_id is not None else "uno_paga"
+    if modo == "monto_libre":
+        return "monto_libre:" + ",".join(f"{k}={v}" for k, v in sorted((montos or {}).items()))
+    return "por_consumo" if modo == "por_consumo" else "partes_iguales"
+
+
+def _partes(cargos: list, propina_pct: int, keys: list[str], texto: str) -> dict[str, int]:
+    nombre, _, montos = parse_modo(texto)
+    if nombre == "monto_libre" and (fuera := sorted(set(montos) - set(keys))):
+        # request time only: a typed amount for someone not at the table must not shift to the host
+        raise CuentaRefused(422, f"participante no activo en la mesa: {', '.join(fuera)}")
+    try:
+        return shares(cargos, propina_pct, keys, modo=texto)
+    except ValueError as e:
+        raise CuentaRefused(422, str(e))
+
+
+def previa(
+    session: Session,
+    sesion_id: int,
+    propina_pct: int,
+    modo: str = "partes_iguales",
+    pagador_id: int | None = None,
+    montos: dict[str, int] | None = None,
+) -> dict:
     """Read-only: the amounts pedir_cuenta would give, without moving the session."""
     sesion = session.get(db.SesionT, sesion_id)
     if sesion is None:
@@ -58,11 +110,18 @@ def previa(session: Session, sesion_id: int, propina_pct: int, modo: str = "part
     cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id)))
     total = sum(c.cantidad * c.precio_unitario_congelado for c in cargos)
     keys = [str(i) for i in ids]
-    partes = shares(cargos, propina_pct, keys, por_consumo=modo == "por_consumo") if keys else {}
+    partes = _partes(cargos, propina_pct, keys, modo_texto(modo, pagador_id, montos)) if keys else {}
     return {"total": total, "propina": sum(partes.values()) - total if partes else 0, "partes": partes}
 
 
-def pedir_cuenta(session: Session, sesion_id: int, propina_pct: int, modo: str = "partes_iguales") -> dict:
+def pedir_cuenta(
+    session: Session,
+    sesion_id: int,
+    propina_pct: int,
+    modo: str = "partes_iguales",
+    pagador_id: int | None = None,
+    montos: dict[str, int] | None = None,
+) -> dict:
     sesion = session.get(db.SesionT, sesion_id)
     if sesion is None:
         raise CuentaRefused(404, "sesión no encontrada")
@@ -82,10 +141,11 @@ def pedir_cuenta(session: Session, sesion_id: int, propina_pct: int, modo: str =
     cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id)))
     total = sum(c.cantidad * c.precio_unitario_congelado for c in cargos)
     keys = [str(i) for i in ids]
-    partes = shares(cargos, propina_pct, keys, por_consumo=modo == "por_consumo")
+    texto = modo_texto(modo, pagador_id, montos)
+    partes = _partes(cargos, propina_pct, keys, texto)
     sesion.estado = transition_sesion(sesion.estado, "CUENTA_PEDIDA")
     sesion.propina_pct = propina_pct
-    sesion.modo_division = "por_consumo" if modo == "por_consumo" else "partes_iguales"
+    sesion.modo_division = texto
     session.add(sesion)
     session.commit()
     ledger.publish_all(

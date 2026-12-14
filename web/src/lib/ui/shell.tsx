@@ -1,6 +1,7 @@
 import { Camera, MapTrifold, Moon, Sun } from "@phosphor-icons/react";
 import type { ReactNode } from "react";
 
+import { navEntries } from "./slots";
 import { useTema } from "./theme";
 
 const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -113,7 +114,7 @@ function BottomBar({ current, items }: { current: string; items: NavItem[] }) {
 /** Every feature renders inside this shell; a view never builds its own header or nav. */
 export function AppShell({
   current,
-  items = OWNER_NAV,
+  items = [...OWNER_NAV, ...navEntries], // features add owner entries as nav.ts files (slots.ts)
   aside,
   children,
 }: {
