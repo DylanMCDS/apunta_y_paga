@@ -1,7 +1,7 @@
 # worklog/WL-1797257772-Dylan-cc5-APY-055-hack.9zLt1Q.md · APY-055
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_correcciones.py app/tests/test_cuenta.py -> OK exit=0, 17 passed · red at 3181d69: E   assert -1 == 500
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_correcciones.py app/tests/test_cuenta.py -> OK exit=0 2s, 17 passed (SHA 524d6f2) · red at 3181d69: E   assert -1 == 500
 - Decision: billing filter + staff matcher need Paths amend (staff_auth.py, cuenta.py, cobros.py)
 - Why: REVIEW tasks cannot extend; human msg #1147 sent
 - Failing: none
@@ -24,3 +24,4 @@
 - 1797261166 | REVIEW | Dylan-cx | review; reject; SHA 524d6f2a00424b1b9ce4498e51533034004fdd82; reviewer Dylan-cx; cause timing (checks unknown) | Harness: codex | Model: codex-default
 - 1797263276 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797277676 | Harness: claude-code | Model: claude-default
 - 1797265146 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797279546 | Harness: claude-code | Model: claude-default
+- 1797265152 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/63; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_correcciones.py app/tests/test_cuenta.py -> OK exit=0 2s, 17 passed (SHA 524d6f2) · red at 3181d69: E   assert -1 == 500; reviewer: - | Harness: claude-code | Model: claude-default
