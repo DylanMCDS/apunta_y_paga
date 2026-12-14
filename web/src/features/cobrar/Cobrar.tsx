@@ -1,19 +1,42 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 
 import { api } from "../../lib/api";
-import { Button, ChargeCard, Chip, DemoBadge, PageHeader, PageLayout, SectionHeader, Surface, VenueMap } from "../../lib/ui";
+import { Button, ChargeCard, Chip, DemoBadge, PageHeader, PageLayout, SectionHeader, Surface, VenueMap, pesos } from "../../lib/ui";
 import { chargeParts, chargeSummary, sampleMap, type BusinessMap } from "./businessMap";
 import { watchFrames } from "./camera";
 import { markerPolygon, resolveDetection, type DetectionFrame } from "./detection";
 
-type ChargeStatus = "pending" | "sent" | "partial" | "error";
+type ChargeStatus = "pending" | "sent" | "partial" | "error" | "busy";
+
+// 409: the server lock says someone else is charging this table (api() drops the holder's name).
+const BUSY = "Otra persona del equipo está cobrando esta mesa. Intenta en un momento.";
 
 const chargeMessage: Record<ChargeStatus, string> = {
   pending: "Enviando cobros…",
   sent: "Cobros enviados.",
   partial: "Algunos cobros no se pudieron enviar. Puedes volver a intentarlo.",
   error: "No se pudo confirmar el envío de los cobros. Puedes volver a intentarlo.",
+  busy: BUSY,
 };
+
+function oneMessage(nombre: string, status: ChargeStatus): string {
+  if (status === "pending") return `Enviando cobro a ${nombre}…`;
+  if (status === "sent") return `Cobro enviado a ${nombre}.`;
+  if (status === "busy") return BUSY;
+  return `No se pudo enviar el cobro a ${nombre}. Puedes volver a intentarlo.`;
+}
+
+type Modo = "partes_iguales" | "por_consumo" | "uno_paga" | "monto_libre";
+
+const MODOS: { modo: Modo; label: string }[] = [
+  { modo: "partes_iguales", label: "Partes iguales" },
+  { modo: "por_consumo", label: "Por consumo" },
+  { modo: "uno_paga", label: "Yo pago todo" },
+  { modo: "monto_libre", label: "Monto libre" },
+];
+
+type Opciones = { sesion: number; vista: "division" | "uno" };
+type Previa = { sesion: number; modo: Modo; partes?: Record<string, number>; error?: boolean };
 
 export function Cobrar() {
   const [map, setMap] = useState<BusinessMap | null>(null);
@@ -21,28 +44,58 @@ export function Cobrar() {
   const [selected, setSelected] = useState<number | null>(null);
   const [frame, setFrame] = useState<DetectionFrame | null>(null);
   const [charges, setCharges] = useState<Partial<Record<number, ChargeStatus>>>({});
-  const [panel, setPanel] = useState<"division" | "uno" | null>(null);
+  const [singles, setSingles] = useState<Partial<Record<number, { nombre: string; status: ChargeStatus }>>>({});
+  const [opciones, setOpciones] = useState<Opciones | null>(null);
+  const [previa, setPrevia] = useState<Previa | null>(null);
   const sending = useRef(false);
   const videoRef = useRef<HTMLVideoElement>(null);
   const detection = frame ? resolveDetection(frame, map?.mesas ?? []) : null;
   const table = fallback ? map?.mesas.find((mesa) => mesa.lugar_id === selected) : detection?.mesa;
   const sessionId = table?.sesion_id;
   const chargeStatus = sessionId == null ? undefined : charges[sessionId];
+  const single = sessionId == null ? undefined : singles[sessionId];
+  const vista = opciones && opciones.sesion === sessionId ? opciones.vista : null;
+  const previaMesa = previa && previa.sesion === sessionId ? previa : null;
   const canCharge = !map?.demo_data && sessionId != null &&
     (table?.estado === "cuenta" || table?.estado === "cobrando") && chargeStatus !== "sent";
+  const status = single ? oneMessage(single.nombre, single.status) : chargeStatus && chargeMessage[chargeStatus];
 
-  async function chargeTable() {
+  /** All active people, or one (`participante_ids=[id]`). Charging one never locks the rest of the table. */
+  async function charge(one?: { id: number; nombre: string }) {
     if (!canCharge || sending.current) return;
     sending.current = true;
-    setCharges((current) => ({ ...current, [sessionId]: "pending" }));
+    const mark = (next: ChargeStatus) => one
+      ? setSingles((current) => ({ ...current, [sessionId]: { nombre: one.nombre, status: next } }))
+      : setCharges((current) => ({ ...current, [sessionId]: next }));
+    if (!one) setSingles((current) => ({ ...current, [sessionId]: undefined }));
+    mark("pending");
     try {
-      const result = await api<{ fallidos: number[] }>(`/sesiones/${sessionId}/cobrar`, { method: "POST" });
-      setCharges((current) => ({ ...current, [sessionId]: result.fallidos.length ? "partial" : "sent" }));
-    } catch {
-      setCharges((current) => ({ ...current, [sessionId]: "error" }));
+      const result = await api<{ fallidos: number[] }>(`/sesiones/${sessionId}/cobrar`, one
+        ? { method: "POST", body: JSON.stringify({ participante_ids: [one.id] }) }
+        : { method: "POST" });
+      mark(result.fallidos.length ? "partial" : "sent");
+    } catch (error) {
+      mark(error instanceof Error && error.message.startsWith("409") ? "busy" : "error");
     } finally {
       sending.current = false;
     }
+  }
+
+  /** "Cambiar división": the split modes of the bill (APY-013/APY-039), previewed with the server's amounts. */
+  async function preview(modo: Modo) {
+    if (sessionId == null) return;
+    setPrevia({ sesion: sessionId, modo });
+    try {
+      const cuenta = await api<{ partes: Record<string, number> }>(`/sesiones/${sessionId}/cuenta?modo=${modo}`);
+      setPrevia((current) => current?.sesion === sessionId && current.modo === modo ? { ...current, partes: cuenta.partes } : current);
+    } catch {
+      setPrevia((current) => current?.sesion === sessionId && current.modo === modo ? { ...current, error: true } : current);
+    }
+  }
+
+  function toggle(next: Opciones["vista"]) {
+    if (sessionId == null) return;
+    setOpciones(vista === next ? null : { sesion: sessionId, vista: next });
   }
 
   const onFrame = useEffectEvent((result: DetectionFrame) => {
@@ -159,20 +212,57 @@ export function Cobrar() {
       )}
       panel={table?.participantes.length ? (
         <div className="space-y-3">
-          <fieldset disabled={!canCharge || Object.values(charges).includes("pending")}>
-            <ChargeCard mesa={table.nombre} partes={chargeParts(table)} total_cents={chargeSummary(table).total_cents} nota={chargeSummary(table).nota} onCobrar={chargeTable} />
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <Button onClick={() => setPanel("division")}>Cambiar división</Button>
-              <Button onClick={() => setPanel("uno")}>Cobrar a uno</Button>
+          <fieldset
+            className="space-y-3"
+            disabled={!canCharge || Object.values(charges).includes("pending") || Object.values(singles).some((one) => one?.status === "pending")}
+          >
+            <ChargeCard mesa={table.nombre} partes={chargeParts(table)} total_cents={chargeSummary(table).total_cents} nota={chargeSummary(table).nota} onCobrar={() => charge()} />
+            <div className="grid grid-cols-2 gap-2">
+              <Button size="sm" aria-expanded={vista === "division"} onClick={() => toggle("division")}>Cambiar división</Button>
+              <Button size="sm" aria-expanded={vista === "uno"} onClick={() => toggle("uno")}>Cobrar a uno</Button>
             </div>
-            {panel === "division" && ["Partes iguales", "Por consumo", "Yo pago todo", "Monto libre"].map((label) => (
-              <Button key={label}>{label}</Button>
-            ))}
-            {panel === "uno" && table.participantes.map((person) => (
-              <Button key={person.nombre} onClick={chargeTable}>{`Cobrar a ${person.nombre}`}</Button>
-            ))}
+            {vista === "division" && (
+              <Surface size="sm">
+                <SectionHeader title="Cambiar división" size="sm" />
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {MODOS.map(({ modo, label }) => (
+                    <Button key={modo} size="sm" variant={previaMesa?.modo === modo ? "primary" : "secondary"} aria-pressed={previaMesa?.modo === modo} onClick={() => preview(modo)}>
+                      {label}
+                    </Button>
+                  ))}
+                </div>
+                {previaMesa?.partes && (
+                  <ul className="mt-3 divide-y divide-line border-y border-line text-sm">
+                    {table.participantes.map((person) => (
+                      <li key={person.nombre} className="flex justify-between py-2">
+                        <span>{person.nombre}</span>
+                        <span className="tnum">{pesos(previaMesa.partes?.[String(person.participante_id)] ?? 0)}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {previaMesa?.error && <p className="mt-3 text-sm text-text-2">No se pudo calcular esta división.</p>}
+                <p className="mt-3 text-xs text-text-2">Vista previa. El cobro usa la división que eligió la mesa.</p>
+              </Surface>
+            )}
+            {vista === "uno" && (
+              <Surface size="sm">
+                <SectionHeader title="Cobrar a uno" size="sm" />
+                <div className="mt-3 grid gap-2">
+                  {chargeParts(table).map((parte, index) => {
+                    const id = table.participantes[index].participante_id;
+                    return parte.estado === "pagado" || id == null ? null : (
+                      <Button key={parte.nombre} size="sm" className="justify-between" onClick={() => charge({ id, nombre: parte.nombre })}>
+                        <span>{`Cobrar a ${parte.nombre}`}</span>
+                        <span className="tnum">{pesos(parte.monto_cents)}</span>
+                      </Button>
+                    );
+                  })}
+                </div>
+              </Surface>
+            )}
           </fieldset>
-          {chargeStatus && <p role="status" className="text-text-2">{chargeMessage[chargeStatus]}</p>}
+          {status && <p role="status" className="text-text-2">{status}</p>}
         </div>
       ) : (
         <Surface>
