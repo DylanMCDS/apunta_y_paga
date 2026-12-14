@@ -6,7 +6,7 @@
 - Why: Printable signs include active table tokens and optional Wi-Fi credentials.
 - Failing: None in Verify. Affected smoke was package-only and reports PRODUCT_UNVERIFIED.
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_letreros_v2.py app/tests/test_letreros.py: 9 passed; bash .uak/bin/smoke --affected: exit 0; uak done APY-041: REVIEW.
-- Next: Humano: Process interrupted; needs revalidation
+- Next: Integrated in main: eeac138d3a958b9fe1563d41aa4ddb2c7b49c549 (recorded by Dylan)
 
 ## History
 - 1797199530 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-041`, then extend the PDF.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -27,3 +27,4 @@
 - 1797253720 | REVIEW | Dylan-cx | handoff; next: If review requests changes, address them in a fresh session. | Harness: codex | Model: codex-default
 - 1797254104 | REVIEW | Dylan-h1 | review; approve; SHA 4b86d1e9844eb07fdafb55ac5e82c0904ad16168; reviewer Dylan-h1 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797254214 | REVIEW | Dylan-cx | merge rechazado; Process interrupted; needs revalidation | Harness: codex | Model: codex-default
+- 1797256162 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/59; merged eeac138d3a958b9fe1563d41aa4ddb2c7b49c549; proof ancestry | Harness: codex | Model: gpt-6.2-sol
