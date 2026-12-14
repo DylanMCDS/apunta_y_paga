@@ -1,12 +1,12 @@
 # worklog/WL-1797201890-Dylan-h1-APY-063-hack.7Iwygm.md · APY-063
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_pedidos.py -> 12 passed at d6de761; fda0de4 is import-order only · red at 257be55: E   assert 404 == 201
-- Decision: catalog price-save wiring needs split: no catalog update endpoint in app/
-- Why: outside Paths, nothing to hook
+- Done: merged origin/main, test_pedidos 12 passed, pushed 1427267
+- Decision: re-review requested for ruff-only change fda0de4
+- Why: approval was on d6de761
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_pedidos.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/46; run .uak/bin/smoke
+- Next: uak merge APY-063 once approve on current SHA
 
 ## History
 - 1797201890 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-063`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -30,3 +30,4 @@
 - 1797224597 | REVIEW | Dylan-cx2 | review; approve; SHA d6de7618aebe93f3c4ab3465b33e410f787403ba; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
 - 1797229580 | REVIEW | Dylan-h1 | heartbeat; lease until 1797243980 | Harness: claude-code | Model: claude-default
 - 1797229592 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/46; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_pedidos.py -> 12 passed at d6de761; fda0de4 is import-order only · red at 257be55: E   assert 404 == 201; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797229610 | REVIEW | Dylan-h1 | checkpoint; next: uak merge APY-063 once approve on current SHA | Harness: claude-code | Model: claude-default
