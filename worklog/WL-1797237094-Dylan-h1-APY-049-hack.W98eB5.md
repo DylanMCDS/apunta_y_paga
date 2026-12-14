@@ -25,3 +25,4 @@
 - 1797246744 | REVIEW | Dylan-h1 | handoff; next: await review; APY-075 claimed, tests first | Harness: claude-code | Model: claude-default
 - 1797247051 | REVIEW | Dylan-h1 | heartbeat; lease until 1797261451 | Harness: claude-code | Model: claude-default
 - 1797247130 | REVIEW | Dylan-cx | review; reject; SHA 33f8078d9ded595cc585359cbe448948cb695720; reviewer Dylan-cx; cause protocol (checks unknown) | Harness: codex | Model: codex-default
+- 1797248775 | REVIEW | Dylan-h1 | heartbeat; lease until 1797263175 | Harness: claude-code | Model: claude-default
