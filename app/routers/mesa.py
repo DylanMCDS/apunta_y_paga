@@ -6,7 +6,6 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from sqlmodel import Session
 
-from app import db
 from app.routers.webhooks import get_session
 from app.services import mesa
 
@@ -57,12 +56,14 @@ def verify_otp(
     session: Annotated[Session, Depends(get_session)],
     apy_cliente: Annotated[str | None, Cookie()] = None,
 ) -> dict:
+    from app.db import ClienteT  # local: keeps the change inside verify_otp
+
     letrero = mesa.active_letrero(session, body.qr_token)
     if letrero is None:
         raise HTTPException(status_code=404, detail="Letrero no válido")
     if not body.consentimiento:
         raise HTTPException(status_code=400, detail="Acepta el aviso de privacidad")
-    known = session.get(db.ClienteT, mesa.read_cookie(apy_cliente) or 0)
+    known = session.get(ClienteT, mesa.read_cookie(apy_cliente) or 0)
     if known is not None and known.verificado_en is not None and body.codigo is None:
         phone = known.telefono_e164  # returning customer: the signed cookie skips the OTP
     else:
