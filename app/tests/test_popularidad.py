@@ -130,3 +130,81 @@ def test_endpoint_returns_ranking_and_recomputes_aggregates(env, monkeypatch):
     with Session(env) as s:
         assert s.query(db.CargoT).count() == 1
         assert s.query(service.VentaAgregadaT).count() >= 1
+
+
+def test_report_denies_other_business_principal(env, monkeypatch):
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(router, "ahora", lambda: NOW)
+
+    def override():
+        with Session(env) as s:
+            yield s
+
+    app.dependency_overrides[router.get_session] = override
+    app.dependency_overrides[router.current_staff] = lambda: SimpleNamespace(negocio_id=2, rol="dueño", personal_id=9)
+    try:
+        client = TestClient(app)
+        assert client.get("/reportes/popularidad", params={"negocio_id": 1}).status_code == 403
+        app.dependency_overrides[router.current_staff] = lambda: SimpleNamespace(negocio_id=1, rol="dueño", personal_id=9)
+        assert client.get("/reportes/popularidad", params={"negocio_id": 1}).status_code == 200
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_periodic_refresh_updates_aggregates_without_a_get(env):
+    with Session(env) as s:
+        service.refrescar_todos(s, NOW)
+        assert s.query(service.VentaAgregadaT).count() == 0
+    sell(env, 1, 2, local(0, 10))
+    with Session(env) as s:
+        service.refrescar_todos(s, NOW + timedelta(minutes=5))
+        assert s.query(service.VentaAgregadaT).count() == 1
+        assert s.get(service.PopularidadT, (1, 1)).hoy == 2
+
+
+def test_charge_after_midnight_counts_on_its_own_day(env):
+    with Session(env) as s:
+        sesion = db.SesionT(lugar_id=1, abierta_en=local(1, 23))  # opened yesterday 23:00
+        s.add(sesion)
+        s.commit()
+        pedido = db.PedidoT(sesion_id=sesion.id, creado_en=local(0, 1))  # ordered today 01:00
+        s.add(pedido)
+        s.commit()
+        s.add(db.CargoT(sesion_id=sesion.id, producto_id=1, cantidad=2, precio_unitario_congelado=1000, pedido_id=pedido.id))
+        s.commit()
+    r = ranking(env)[1]
+    assert (r["hoy"], r["ayer"]) == (2, 0)
+
+
+def test_today_ignores_buckets_after_the_current_hour(env):
+    sell(env, 1, 3, local(0, 10))
+    sell(env, 1, 9, local(0, 21))  # later today than the 15:00 cutoff
+    assert ranking(env)[1]["hoy"] == 3
+
+
+def test_cold_menu_follows_section_order(env):
+    with Session(env) as s:
+        s.add(db.SeccionMenuT(id=1, negocio_id=1, nombre="Bebidas", orden=2))
+        s.add(db.SeccionMenuT(id=2, negocio_id=1, nombre="Tacos", orden=1))
+        for pid, sec in ((1, 1), (2, 2)):
+            p = s.get(db.ProductoT, pid)
+            p.seccion_id = sec
+            s.add(p)
+        s.commit()
+    with Session(env) as s:
+        orden = [x["producto_id"] for x in service.popularidad(s, 1, NOW)]
+    assert orden == [3, 2, 1]  # featured first, then section "Bebidas"(2) holds product 1, "Tacos"(1) product 2
+
+
+def test_unavailable_product_leaves_the_snapshot(env):
+    ranking(env)
+    with Session(env) as s:
+        p = s.get(db.ProductoT, 2)
+        p.disponible = False
+        s.add(p)
+        s.commit()
+    ranking(env)
+    with Session(env) as s:
+        assert s.get(service.PopularidadT, (1, 2)) is None
+        assert s.get(service.PopularidadT, (1, 1)) is not None

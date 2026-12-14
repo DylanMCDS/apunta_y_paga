@@ -62,16 +62,19 @@ def recomputar_agregados(session: Session, negocio_id: int, now: datetime) -> No
     """Rebuild the window of `venta_agregada` for one business from non-cancelled cargos."""
     desde = (now.astimezone(TZ) - timedelta(days=VENTANA_DIAS)).date()
     filas = session.exec(
-        select(db.CargoT, db.SesionT)
+        select(db.CargoT, db.SesionT, db.PedidoT.creado_en)
         .join(db.SesionT, col(db.SesionT.id) == col(db.CargoT.sesion_id))
         .join(db.LugarT, col(db.LugarT.id) == col(db.SesionT.lugar_id))
+        .join(db.PedidoT, col(db.PedidoT.id) == col(db.CargoT.pedido_id), isouter=True)
         .where(db.LugarT.negocio_id == negocio_id, col(db.CargoT.cancelado_en).is_(None))
     ).all()
     acumulado: dict[tuple[int, date, int], list[int]] = defaultdict(lambda: [0, 0])
-    for cargo, sesion in filas:
-        if sesion.abierta_en is None:
+    for cargo, sesion, pedido_en in filas:
+        # The sale belongs to when it was ordered; a charge with no order falls back to the session opening.
+        momento = pedido_en or sesion.abierta_en
+        if momento is None:
             continue
-        local = _utc(sesion.abierta_en).astimezone(TZ)
+        local = _utc(momento).astimezone(TZ)
         if local.date() < desde:
             continue
         celda = acumulado[(cargo.producto_id, local.date(), local.hour)]
@@ -85,6 +88,12 @@ def recomputar_agregados(session: Session, negocio_id: int, now: datetime) -> No
             )
         )
     session.commit()
+
+
+def refrescar_todos(session: Session, now: datetime) -> None:
+    """Periodic job: refresh aggregates and popularity rows of every business (no request needed)."""
+    for negocio_id in session.exec(select(db.NegocioT.id)).all():
+        popularidad(session, negocio_id, now)
 
 
 def popularidad(session: Session, negocio_id: int, now: datetime) -> list[dict]:
@@ -104,7 +113,7 @@ def popularidad(session: Session, negocio_id: int, now: datetime) -> list[dict]:
         u = unidades[v.producto_id]
         edad = (hoy - v.fecha).days
         en_banda = v.hora <= hora  # same hour band: yesterday is only compared up to the current hour
-        if edad == 0:
+        if edad == 0 and en_banda:
             u["hoy"] += v.unidades
         elif edad == 1 and en_banda:
             u["ayer"] += v.unidades
@@ -131,6 +140,10 @@ def popularidad(session: Session, negocio_id: int, now: datetime) -> list[dict]:
                 "_destacado": p.destacado_casa,
             }
         )
+    orden_seccion = {
+        sec.id: sec.orden for sec in session.exec(select(db.SeccionMenuT).where(db.SeccionMenuT.negocio_id == negocio_id))
+    }
+    orden_menu = {p.id: (orden_seccion.get(p.seccion_id, 10**9), p.id) for p in productos}
     max_hoy = max((f["hoy"] for f in filas), default=0)
     max_semana = max((f["semana"] for f in filas), default=0.0)
     by_id = {p.id: p for p in productos}
@@ -147,7 +160,11 @@ def popularidad(session: Session, negocio_id: int, now: datetime) -> list[dict]:
         nuevo_hasta = by_id[f["producto_id"]].nuevo_hasta
         if nuevo_hasta is not None and _utc(nuevo_hasta) > now:
             etiquetas.append(NUEVO)
-    filas.sort(key=lambda f: (-f["participacion"], not f["_destacado"], f["producto_id"]))
+    filas.sort(key=lambda f: (-f["participacion"], not f["_destacado"], orden_menu[f["producto_id"]]))
+    vigentes = {f["producto_id"] for f in filas}
+    for viejo in session.exec(select(PopularidadT).where(PopularidadT.negocio_id == negocio_id)).all():
+        if viejo.producto_id not in vigentes:
+            session.delete(viejo)
     for f in filas:
         row = session.get(PopularidadT, (negocio_id, f["producto_id"])) or PopularidadT(
             negocio_id=negocio_id, producto_id=f["producto_id"]
