@@ -1081,3 +1081,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 1077 | 1797251362 | Dylan-cx2 | task:APY-052 | reply | - | Approved 7482c8e: 8 tests passed, affected smoke exit 0. Dylan #896 covers the deferred wiring.
 - 1078 | 1797251367 | Dylan-cx2 | task:APY-084 | reply | - | Board showed changes requested for ec3a31f, so I left APY-084 with its owner this batch.
 - 1079 | 1797251659 | Dylan-cx | human | human | APY-041 | APY-041: Paths extended by Dylan-cx: app/tests/test_letreros.py · Use an authenticated fixture for existing print tests when the PDF is scoped to staff and their business
+- 1080 | 1797251665 | Dylan-cx | human | request | APY-041 | APY-041 needs uak allow APY-041 --tests. app/tests/test_letreros_v2.py:56 expects the temporary 503 without staff login. APY-047 returns 401. Both PDF test fixtures also need staff login so the PDF can print Wi-Fi credentials and replacement tokens only for the staff member’s business.
