@@ -23,13 +23,31 @@ class SessionLocks:
 
     def acquire(self, key: str, holder: str) -> str | None:
         """A token when the lock is taken for `holder`, None while someone else holds it."""
-        return uuid.uuid4().hex
+        with self._mutex:
+            if self._live(key):
+                return None
+            token = uuid.uuid4().hex
+            self._held[key] = (token, holder, self.clock() + self.ttl_s)
+            return token
 
     def holder(self, key: str) -> str | None:
-        return None
+        with self._mutex:
+            held = self._live(key)
+            return held[1] if held else None
 
     def release(self, key: str, token: str) -> None:
-        pass
+        """Only the token that took the lock frees it: an expired holder never frees the next one."""
+        with self._mutex:
+            held = self._held.get(key)
+            if held and held[0] == token:
+                del self._held[key]
+
+    def _live(self, key: str) -> tuple[str, str, float] | None:
+        held = self._held.get(key)
+        if held and held[2] <= self.clock():
+            del self._held[key]
+            return None
+        return held
 
     def reset(self) -> None:
         with self._mutex:

@@ -20,7 +20,7 @@ def cobrar(body=None):
 
 
 def test_concurrent_cobrar_returns_409_with_holder(env):  # noqa: F811
-    engine, fake = env
+    _engine, fake = env
     token = locks.cobros.acquire(locks.sesion_key(1), "Paco")
     assert token
 
