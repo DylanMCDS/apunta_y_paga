@@ -5,6 +5,9 @@ person, a dessert per person only when asked. Three options with forced diversit
 rinde_mas, descubrimiento. When B cannot cover the cheapest mains it returns those, flagged.
 """
 
+import hashlib
+import hmac
+import secrets
 from datetime import UTC, datetime
 
 from sqlalchemy import func
@@ -33,6 +36,7 @@ class SugerenciaLogT(SQLModel, table=True):
     entrada: dict = Field(default_factory=dict, sa_column=Column(JSON))
     opciones: list = Field(default_factory=list, sa_column=Column(JSON))
     elegida: str | None = None
+    token_hash: str | None = None  # sha256 of the capability returned to the caller who started the log
 
 
 def _aware(value: datetime) -> datetime:
@@ -151,6 +155,23 @@ def _build(kind: str, slots: list[tuple[int, str]], cands: dict[str, list], keys
     return [_item(p, slots[i][1], slots[i][0]) for i, p in enumerate(chosen) if p]
 
 
+def _distinct(cargos: list, cands: dict, keys: dict, kind: str, budget: int, seen: set) -> list | None:
+    """Best single-slot swap that fits the budget and gives an assignment not offered yet."""
+    total = sum(c["precio_unitario"] for c in cargos)
+    best, best_gain = None, float("-inf")
+    for idx, c in enumerate(cargos):
+        for p in cands[c["rol"]]:
+            if p.id == c["producto_id"] or total - c["precio_unitario"] + p.precio_base > budget:
+                continue
+            new = cargos[:idx] + [_item(p, c["rol"], c["asignado_a"][0])] + cargos[idx + 1:]
+            if frozenset((x["producto_id"], x["asignado_a"][0]) for x in new) in seen:
+                continue
+            gain = keys[p.id][kind] - keys[c["producto_id"]][kind]
+            if gain > best_gain:
+                best, best_gain = new, gain
+    return best
+
+
 def _sesion_es_del_negocio(session: Session, negocio_id: int, sesion_id: int) -> bool:
     row = session.exec(
         select(db.SesionT.id).join(db.LugarT, db.LugarT.id == db.SesionT.lugar_id)
@@ -168,6 +189,8 @@ def optimizar(session: Session, negocio_id: int, *, presupuesto: int, personas: 
         raise OptimizadorError(404, "Negocio no encontrado")
     now = now or datetime.now(UTC)
     if isinstance(personas, int):
+        if not 1 <= personas <= MAX_PERSONAS:  # validate before allocating the list
+            raise OptimizadorError(422, f"Indica de 1 a {MAX_PERSONAS} personas distintas")
         personas = list(range(1, personas + 1))
     personas = list(personas)
     if not personas or len(personas) > MAX_PERSONAS or len(set(personas)) != len(personas):
@@ -206,6 +229,9 @@ def optimizar(session: Session, negocio_id: int, *, presupuesto: int, personas: 
                 insuficiente = True
                 break
             sig = frozenset((c["producto_id"], c["asignado_a"][0]) for c in cargos)
+            if sig in seen:
+                cargos = _distinct(cargos, cands, keys, kind, budget, seen) or cargos
+                sig = frozenset((c["producto_id"], c["asignado_a"][0]) for c in cargos)
             if sig not in seen:
                 seen.add(sig)
                 total = sum(c["precio_unitario"] for c in cargos)
@@ -221,17 +247,31 @@ def optimizar(session: Session, negocio_id: int, *, presupuesto: int, personas: 
             total = sum(c["precio_unitario"] for c in cargos)
             opciones = [{"tipo": "mas_barato", "cargos": cargos, "total": total, "sobrante": budget - total}]
 
+    token = secrets.token_urlsafe(16)
     log = SugerenciaLogT(
-        negocio_id=negocio_id, sesion_id=sesion_id, opciones=opciones,
+        negocio_id=negocio_id, sesion_id=sesion_id, opciones=opciones, token_hash=_hash(token),
         entrada={"presupuesto": presupuesto, "moneda": moneda, "personas": personas,
                  "propina_pct": propina_pct, "ya_pedido": ya_pedido, "preferencias": prefs},
     )
     session.add(log)
     session.commit()
     return {
-        "log_id": log.id, "presupuesto_util": budget, "insuficiente": insuficiente,
+        "log_id": log.id, "token": token, "presupuesto_util": budget, "insuficiente": insuficiente,
         "nota_moneda": nota, "opciones": opciones,
     }
+
+
+def _hash(token: str) -> str:
+    return hashlib.sha256(token.encode()).hexdigest()
+
+
+def elegir_con_token(session: Session, log_id: int, tipo: str, token: str | None) -> SugerenciaLogT:
+    """Public write path: the capability returned by optimizar() proves the caller started this log."""
+    log = session.get(SugerenciaLogT, log_id)
+    if log is None or not token or not log.token_hash or not hmac.compare_digest(
+            log.token_hash, _hash(token)):
+        raise OptimizadorError(404, "Sugerencia no encontrada")
+    return elegir(session, log_id, tipo, negocio_id=log.negocio_id, sesion_id=log.sesion_id)
 
 
 def elegir(session: Session, log_id: int, tipo: str, *, negocio_id: int | None = None,

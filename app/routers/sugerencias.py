@@ -29,8 +29,7 @@ class PresupuestoIn(BaseModel):
 class ElegirIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     tipo: str
-    negocio_id: int
-    sesion_id: int | None = None
+    token: str  # returned by /sugerencias/presupuesto: proves this caller started the suggestion
 
 
 def _refuse(exc: OptimizadorError) -> HTTPException:
@@ -50,8 +49,7 @@ def presupuesto(body: PresupuestoIn, session: Db) -> dict:
 @router.post("/sugerencias/{log_id}/elegir")
 def elegir(log_id: int, body: ElegirIn, session: Db) -> dict:
     try:
-        log = optimizador.elegir(
-            session, log_id, body.tipo, negocio_id=body.negocio_id, sesion_id=body.sesion_id)
+        log = optimizador.elegir_con_token(session, log_id, body.tipo, body.token)
     except OptimizadorError as exc:
         raise _refuse(exc) from exc
     return {"log_id": log.id, "elegida": log.elegida}

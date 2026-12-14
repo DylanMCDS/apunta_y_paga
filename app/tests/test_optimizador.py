@@ -155,3 +155,55 @@ def test_log_and_choice_are_bound_to_business_and_session(fogon):
     with pytest.raises(optimizador.OptimizadorError):
         optimizador.elegir(session, out["log_id"], "rinde_mas", negocio_id=negocio_id + 1)
     optimizador.elegir(session, out["log_id"], "rinde_mas", negocio_id=negocio_id)
+
+
+def _only_mains(session, negocio_id, prices, featured=(), new=()):
+    for p in session.exec(select(db.ProductoT).where(db.ProductoT.negocio_id == negocio_id)).all():
+        p.disponible = False
+        session.add(p)
+    mains = [
+        db.ProductoT(negocio_id=negocio_id, nombre=f"M{i}", tipo="comida", precio_base=pr,
+                     destacado_casa=i in featured, nuevo_hasta=NOW.replace(year=2027) if i in new else None)
+        for i, pr in enumerate(prices, 1)
+    ]
+    session.add_all(mains)
+    session.commit()
+    return mains
+
+
+def test_group_repair_keeps_a_distinct_feasible_assignment_per_option(fogon):
+    session, negocio_id = fogon
+    mains = _only_mains(session, negocio_id, (10000, 10500, 15000, 30000), featured=(1, 4), new=(4,))
+    lugar = session.exec(select(db.LugarT).where(db.LugarT.negocio_id == negocio_id)).first()
+    sesion = db.SesionT(lugar_id=lugar.id, abierta_en=NOW)
+    session.add(sesion)
+    session.commit()
+    for producto, n in ((mains[0], 9), (mains[1], 10)):
+        session.add(db.CargoT(sesion_id=sesion.id, producto_id=producto.id, cantidad=n,
+                              precio_unitario_congelado=producto.precio_base))
+    session.commit()
+    out = run(fogon, presupuesto=24500, personas=2, bebida=False)
+    sigs = {frozenset((c["producto_id"], c["asignado_a"][0]) for c in o["cargos"]) for o in out["opciones"]}
+    assert len(out["opciones"]) == 3 and len(sigs) == 3
+    assert {o["tipo"] for o in out["opciones"]} == {"mas_pedido", "rinde_mas", "descubrimiento"}
+    assert all(o["total"] <= out["presupuesto_util"] for o in out["opciones"])
+
+
+def test_scalar_group_size_is_bounded_before_allocation(fogon):
+    for personas in (optimizador.MAX_PERSONAS + 1, 10**9, -3):
+        with pytest.raises(optimizador.OptimizadorError):
+            run(fogon, personas=personas)
+
+
+def test_choice_needs_the_capability_returned_with_the_suggestion(fogon):
+    session, _ = fogon
+    out = run(fogon)
+    log = session.get(optimizador.SugerenciaLogT, out["log_id"])
+    for bad in (None, "", "adivinado"):
+        with pytest.raises(optimizador.OptimizadorError):
+            optimizador.elegir_con_token(session, out["log_id"], "rinde_mas", bad)
+        session.refresh(log)
+        assert log.elegida is None
+    optimizador.elegir_con_token(session, out["log_id"], "rinde_mas", out["token"])
+    session.refresh(log)
+    assert log.elegida == "rinde_mas"
