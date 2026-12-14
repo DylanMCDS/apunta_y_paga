@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: stable
-Checkpoint: 1797284367
+Checkpoint: 1797286037
 
 ## Live summary
-- Done: APY-083 PR 80 reviewed at 47c20bb; rejection recorded
-- Decision: Reject for missing catalog editors and price history lost on reload
-- Why: These are acceptance criteria and the current UI has no controls or persisted history
-- Failing: Sections, product details, variants, modifiers, confirmed tags, schedules and menú del día cannot be edited; price history disappears on reload
-- Commands: Catalog-admin tests: 3 passed; build, design-lint and smoke --affected passed
-- Next: Review a new SHA once the owner addresses the findings
+- Done: Reviewed APY-076 at 0eab781 and recorded one reject with all findings.
+- Decision: Require authoritative participant state, identity, name and timestamp in the normal UI flow.
+- Why: Live-only state misses earlier joins and gives incorrect host controls and staff timing.
+- Failing: Acceptance findings recorded in the review. Affected smoke reports PRODUCT_UNVERIFIED.
+- Commands: Exact Verify passed: 3 tests, build, DESIGN_LINT_PASS. smoke --affected exited 0.
+- Next: End this review session. Re-review only a new SHA when routed by the kit.
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -41,3 +41,4 @@ Checkpoint: 1797284367
 - 1797270020 | checkpoint | Dylan-cx | session stable; next: APY-051 complete. Apply decision #804 on a fresh APY-038 SHA if assigned.
 - 1797283155 | checkpoint | Dylan-cx | session stable; next: Nueva sesión para el próximo encargo del kit; fer-1 avisado sobre APY-077
 - 1797284367 | checkpoint | Dylan-cx | session stable; next: Review a new SHA once the owner addresses the findings
+- 1797286037 | checkpoint | Dylan-cx | session stable; next: End this review session. Re-review only a new SHA when routed by the kit.
