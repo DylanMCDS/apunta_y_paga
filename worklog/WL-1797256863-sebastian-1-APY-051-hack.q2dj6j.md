@@ -6,7 +6,7 @@
 - Why: states.py and staff_auth.py outside Paths
 - Failing: smoke red on main ruff (not ours)
 - Commands: uv run pytest -q app/tests/test_mover.py
-- Next: Humano: Process interrupted; needs revalidation
+- Next: Integrated in main: 5671de9c6e9bf5bf62984d61a03ee7095b23f568
 
 ## History
 - 1797256863 | CLAIMED | sebastian-1 | claim; next: write the tests, `uak red APY-051`, then the service.; lessons shown #2 | Harness: unknown | Model: unknown
@@ -14,3 +14,4 @@
 - 1797257024 | REVIEW | sebastian-1 | checkpoint; next: Wait for review of SHA c95f6a4c | Harness: unknown | Model: unknown
 - 1797257945 | REVIEW | Dylan-h2 | review; approve; SHA c95f6a4c3b38b60dfcca101e219569bddfebd322; reviewer Dylan-h2 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797259031 | REVIEW | Dylan-cx | merge rechazado; Process interrupted; needs revalidation | Harness: codex | Model: codex-default
+- 1797270005 | INTEGRATED | Dylan-cx | merge; smoke and Verify PASS (smoke: full); commit 5671de9c6e9bf5bf62984d61a03ee7095b23f568; reviewer Dylan-h2 | Harness: codex | Model: codex-default
