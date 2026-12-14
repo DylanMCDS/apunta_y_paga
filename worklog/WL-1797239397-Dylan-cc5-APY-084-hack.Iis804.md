@@ -60,3 +60,4 @@
 - 1797282866 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797297266 | Harness: claude-code | Model: claude-default
 - 1797283772 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797298172 | Harness: claude-code | Model: claude-default
 - 1797285617 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797300017 | Harness: claude-code | Model: claude-default
+- 1797286555 | REVIEW | Dylan-cx2 | review; reject; SHA f229897ccfcbe6ab992dd511fc656f1a438a328b; reviewer Dylan-cx2; cause security (checks unknown) | Harness: codex | Model: codex-default
