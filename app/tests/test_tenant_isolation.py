@@ -150,6 +150,31 @@ def test_reconcile_scoped_to_staff_business(env):
     assert estado(env, 2) == "ENVIADO"  # business B was not touched by A's staff
 
 
+def test_reconcile_ignores_orphan_cobro_of_other_scope(env):
+    with Session(env) as s:
+        s.add(
+            db.CobroT(
+                id=3,
+                sesion_id=999,  # no such sesion: must never be dereferenced
+                participante_id=1,
+                monto=100,
+                metodo="codi_push",
+                estado="ENVIADO",
+                pey_referencia="orphan-ref",
+                idempotency_key="k-3",
+                enviado_en=datetime.now(UTC),
+            )
+        )
+        s.commit()
+
+    response = login(DUENO_A).post("/internal/reconciliar")
+
+    assert response.status_code == 200
+    assert response.json()["pagados"] == 1
+    assert estado(env, 1) == "PAGADO"
+    assert estado(env, 3) == "ENVIADO"
+
+
 def test_guard_off_when_flag_unset_unchanged(env_off):
     http = TestClient(app)
 

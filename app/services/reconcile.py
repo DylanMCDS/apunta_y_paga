@@ -28,17 +28,18 @@ def reconcile(
 ) -> dict[str, int]:
     """Settle ENVIADO cobros older than N seconds from pey's own view. Commits per cobro."""
     cutoff = datetime.now(UTC) - timedelta(seconds=min_age_seconds)
-    cobros = session.exec(
-        select(db.CobroT).where(
-            db.CobroT.estado == "ENVIADO", db.CobroT.pey_referencia.is_not(None)
+    stmt = select(db.CobroT).where(
+        db.CobroT.estado == "ENVIADO", db.CobroT.pey_referencia.is_not(None)
+    )
+    if scope_negocio_id is not None:
+        stmt = (
+            stmt.join(db.SesionT, db.SesionT.id == db.CobroT.sesion_id)
+            .join(db.LugarT, db.LugarT.id == db.SesionT.lugar_id)
+            .where(db.LugarT.negocio_id == scope_negocio_id)
         )
-    ).all()
+    cobros = session.exec(stmt).all()
     result = {"revisados": 0, "pagados": 0, "expirados": 0}
     for cobro in cobros:
-        if scope_negocio_id is not None:
-            lugar_id = session.get(db.SesionT, cobro.sesion_id).lugar_id
-            if session.get(db.LugarT, lugar_id).negocio_id != scope_negocio_id:
-                continue
         if cobro.enviado_en is not None and _aware(cobro.enviado_en) > cutoff:
             continue
         try:
