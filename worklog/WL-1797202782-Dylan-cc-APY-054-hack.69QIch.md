@@ -1,12 +1,12 @@
 # worklog/WL-1797202782-Dylan-cc-APY-054-hack.69QIch.md · APY-054
 
 ## Live summary
-- Done: bash .uak/bin/q uv run --directory apy-054 pytest -q --tb=short -x app/tests/test_escalera.py -> OK exit=0, 13 passed (f9825d0b) · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409
-- Decision: claim-aware apply_payment, conditional retire of push, pago_tardio_push marker for replay
-- Why: advisor plan
-- Failing: git -C apy-054 add/commit needs approval (denied twice); test_cobros fails env-wise (no such table: sesion) from apy-038 cwd
-- Commands: bash .uak/bin/q uv run --directory /workspace/apunta_y_paga-wt/apy-054 pytest -q app/tests/test_escalera.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/48; run .uak/bin/smoke
+- Done: read reject #957; extend refused (task in REVIEW)
+- Decision: ask human amend, do not hand in unchanged
+- Why: remaining findings need webhooks.py, barrido.py, db.py column, staff_auth outside Paths
+- Failing: uak extend: CONFLICT APY-054 is REVIEW
+- Commands: bash .uak/bin/uak msg human (sent #969)
+- Next: after human amend: route webhooks/barrido through escalera.apply_payment, persist link url, authz on GET /cobros/{id}/link, then uak done --note
 
 ## History
 - 1797202782 | CLAIMED | Dylan-cc | claim; next: check the link endpoint in `docs/spikes/pey-codi.md` / docs.pey.mx, write the tests, `uak red APY-054`.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -36,3 +36,4 @@
 - 1797234598 | REVIEW | Dylan-cc | heartbeat; lease until 1797248998 | Harness: claude-code | Model: claude-default
 - 1797234709 | REVIEW | Dylan-cx | review; reject; SHA e0430e4134a856cc063d0a6c5666c9d16329e0b3; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797236746 | REVIEW | Dylan-cc | heartbeat; lease until 1797251146 | Harness: claude-code | Model: claude-default
+- 1797236766 | REVIEW | Dylan-cc | checkpoint; next: after human amend: route webhooks/barrido through escalera.apply_payment, persist link url, authz on GET /cobros/{id}/link, then uak done --note | Harness: claude-code | Model: claude-default

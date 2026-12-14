@@ -233,3 +233,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797234738 | APY-053 | Human decision #921 defers timeout/cancellation/non-enrollment; clarified in task reply #959. | Why: Production settlement bypasses the ladder, a concurrent push settlement can orphan the provider link, and the GET lacks durable retrieval and authorization.
 - 1797235085 | APY-057 | merge origin/main denied twice in headless; APY-038 still REVIEW (4 rejects), cargos GET absent | Why: done depends on APY-038 integrated + GET cargos
 - 1797236716 | APY-057 | release: blocked on APY-038 integrated + cargos GET | Why: done needs both; merge origin/main denied in headless
+- 1797236766 | APY-054 | ask human amend, do not hand in unchanged | Why: remaining findings need webhooks.py, barrido.py, db.py column, staff_auth outside Paths
