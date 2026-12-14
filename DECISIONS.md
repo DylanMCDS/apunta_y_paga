@@ -249,3 +249,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797251182 | APY-050 | wiring deferred per #806 | Why: outside Paths
 - 1797251659 | extend APY-041 | Dylan-cx | +app/tests/test_letreros.py | Why: Use an authenticated fixture for existing print tests when the PDF is scoped to staff and their business
 - 1797251715 | APY-041 | Use APY-047 manager guard and principal business ID on sign routes. | Why: PDFs contain Wi-Fi credentials and active replacement tokens.
+- 1797253486 | allow | Dylan | test change: APY-041 | Why: APY-047 staff auth returns 401 instead of the temporary 503; PDF fixtures need staff login (msg #1080)
