@@ -38,10 +38,10 @@ test("alert_appears_live_and_can_be_attended", async () => {
   expect(screen.queryByText(/llama al mesero/)).not.toBeInTheDocument();
   expect(vibrate).not.toHaveBeenCalled();
 
-  const f2 = mockFetch({ "GET /api/alertas": [ALERTA], "POST /api/alertas/3/atender": { ...ALERTA, atendida_en: "x" } });
+  const f2 = mockFetch({ "GET /api/negocio/mapa": { mesas: [{ nombre: "Mesa 4", sesion_id: 7 }] }, "GET /api/alertas": [ALERTA],"POST /api/alertas/3/atender": { ...ALERTA, atendida_en: "x" } });
   await act(async () => vi.advanceTimersByTimeAsync(5000)); // next poll brings the call
   vi.useRealTimers();
-  expect(await screen.findByText(/Mesa 7 llama al mesero/)).toBeInTheDocument();
+  expect(await screen.findByText(/Mesa 4 llama al mesero/)).toBeInTheDocument();
   expect(vibrate).toHaveBeenCalled();
   fireEvent.click(screen.getByRole("button", { name: "Atender" }));
   await waitFor(() => expect(posts(f2)).toHaveLength(1));

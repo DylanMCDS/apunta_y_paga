@@ -23,9 +23,17 @@ const POLL_MS = 5000;
 export function AlertasPanel(_props: { mesa: unknown }) {
   const [alertas, setAlertas] = useState<Alerta[]>([]);
   const [fallo, setFallo] = useState(false);
+  const [nombres, setNombres] = useState<Record<number, string>>({});
   const conocidas = useRef<Set<number> | null>(null);
 
   const cargar = useCallback(() => {
+    api<{ mesas?: { nombre: string; sesion_id: number | null }[] }>("/negocio/mapa")
+      .then((m) => {
+        const nombres: Record<number, string> = {};
+        for (const x of m.mesas ?? []) if (x.sesion_id != null) nombres[x.sesion_id] = x.nombre;
+        setNombres(nombres);
+      })
+      .catch(() => {});
     api<Alerta[]>("/alertas")
       .then((lista) => {
         const a = Array.isArray(lista) ? lista : [];
@@ -67,7 +75,7 @@ export function AlertasPanel(_props: { mesa: unknown }) {
           <li key={a.id} className="flex items-center justify-between gap-3">
             <span className="flex items-center gap-2 text-sm">
               <BellRinging size={20} aria-hidden />
-              Mesa {a.sesion_id} {TEXTO[a.tipo] ?? a.tipo}
+              {nombres[a.sesion_id] ?? `Cuenta ${a.sesion_id}`} {TEXTO[a.tipo] ?? a.tipo}
             </span>
             <Button size="sm" onClick={() => atender(a.id)}>
               Atender
