@@ -274,3 +274,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797262775 | APY-059 | Mostrador has no fixed place. Hotel defaults to Camastro and exposes Habitación as an alternative. Budget scope is group, individual or turn. | Why: Aligned with product spec section 11. Critical pace limits this session to the template criterion.
 - 1797263254 | APY-126 | release as already fixed upstream | Why: ruff I001 gone on main; 0 commits ahead
 - 1797263371 | APY-075 | server gate only when staff cookie present; window.prompt for PIN | Why: Dylan amended Paths to include cobros.py and Cobrar.tsx
+- 1797263442 | APY-059 | Build and verify atomic business/owner persistence before exposing registration. | Why: New staff sessions reach the existing map route, which selects the first business, and the internal reconcile route, which has no tenant argument.
