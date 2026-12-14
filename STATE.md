@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797282913
+Updated: 1797282918
 AVAILABLE: (52; last 12) ... APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-129 APY-130 APY-020 APY-083 APY-126 
 CLAIMED: APY-077 APY-079 APY-125 
 BLOCKED: -
@@ -25,11 +25,11 @@ APY-125 | CLAIMED | Dylan-cc5 | until 1797282897 (EXPIRED: release --expired --r
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797280813 | APY-078 | MiParte fetches /cuenta lazily (picker open) because Mesa.test/privacidad fix the fetch sequence; amount shown in bank-app hero after POST | Why: existing 
 - 1797280892 | deadline decision/APY-044-1797279953/1797280853 | BLOCKED_OTHER_TASK | Option: Amend APY-044 to accept one-day hosting with ARCORE_API_KEY and split 2–365-day host
 - 1797281459 | extend APY-074 | fer-2 | +app/db.py | Why: tablas ticket enviado y reseña
 - 1797281469 | extend APY-074 | fer-2 | +app/services/ledger.py | Why: hook cobro_pagado
 - 1797281854 | APY-044 | Integrate the approved one-day API-key scope; APY-130 owns 2–365-day hosting. | Why: Dylan-h1 approved b9742c9; GitHub and claims independently confirm i
+- 1797282918 | deadline lease/APY-125/1797282897 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

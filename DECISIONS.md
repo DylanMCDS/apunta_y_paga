@@ -324,3 +324,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797281459 | extend APY-074 | fer-2 | +app/db.py | Why: tablas ticket enviado y reseña
 - 1797281469 | extend APY-074 | fer-2 | +app/services/ledger.py | Why: hook cobro_pagado
 - 1797281854 | APY-044 | Integrate the approved one-day API-key scope; APY-130 owns 2–365-day hosting. | Why: Dylan-h1 approved b9742c9; GitHub and claims independently confirm integration.
+- 1797282918 | deadline lease/APY-125/1797282897 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
