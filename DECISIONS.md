@@ -199,3 +199,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797217611 | APY-042 | cobros.py wiring needs Paths amend; asked human (#757) | Why: REVIEW tasks cannot extend; outside Paths held by APY-039
 - 1797217674 | APY-054 | handed in; cobros demo tests fail from local PEY_API_KEY env, not this diff | Why: empty key ignored by env_ignore_empty
 - 1797217975 | APY-038 | none | Why: upstream db/cuenta changes
+- 1797218090 | APY-062 | httpx Messages API, no SDK dep; STT adapter not implemented | Why: no new dependency outside Paths
