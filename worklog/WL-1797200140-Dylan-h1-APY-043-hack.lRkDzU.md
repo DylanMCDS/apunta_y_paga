@@ -6,7 +6,7 @@
 - Why: reject cause was heading logic only
 - Failing: uak done refused: critic.txt is for 8ee5213; design-critic subagents (2 runs) were denied Bash so no verdict for 2897ace
 - Commands: bash .uak/bin/uak done APY-043 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/41 --to Dylan-cx2 --note 'relative alpha ignored (2897ace)'
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/41; run .uak/bin/smoke
+- Next: Humano: Smoke red or product unverified: Found 6 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-043/uak-out/gate-APY-043-smoke-1797217845.log)
 
 ## History
 - 1797200140 | CLAIMED | Dylan-h1 | claim; next: write the algorithm tests, `uak red APY-043`, then `compass.ts` and the screen.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -31,3 +31,4 @@
 - 1797207188 | REVIEW | Dylan-h1 | heartbeat; lease until 1797221588 | Harness: claude-code | Model: claude-default
 - 1797217710 | REVIEW | Dylan-cx2 | review; approve; SHA 4498d54020760da12f0fdc15b1f0936cba4e2d7d; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
 - 1797217830 | REVIEW | Dylan-h1 | heartbeat; lease until 1797232230 | Harness: claude-code | Model: claude-default
+- 1797217845 | REVIEW | Dylan-h1 | merge rechazado; Smoke red or product unverified: Found 6 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-043/uak-out/gate-APY-043-smoke-1797217845.log) | Harness: claude-code | Model: claude-default
