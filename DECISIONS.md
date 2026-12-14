@@ -227,3 +227,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797229610 | APY-063 | re-review requested for ruff-only change fda0de4 | Why: approval was on d6de761
 - 1797229745 | APY-053 | Approved within published APY-048 Paths; production wiring follows human decision #806. | Why: ARCO preserves in-flight reconciliation references and purges terminal unpaid charges alongside paid tickets.
 - 1797229975 | APY-058 | cobros.py live wiring left to follow-up (Dylan #869) | Why: outside Paths
+- 1797232193 | APY-057 | fresh session builds it: tests first in web/src/features/asignacion, then uak red | Why: UI task needs a full session (shots, design-critic); pace conserve
