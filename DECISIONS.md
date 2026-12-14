@@ -189,3 +189,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797203777 | APY-047 | await human Paths amend | Why: extend refuses REVIEW/lockfile
 - 1797206349 | APY-048 | extend join() with nickname, add privacidad router/service (DELETE /clientes/yo, purge on close) | Why: Paths limit edits to mesa.py#join and mesa.py#verify_otp
 - 1797207176 | deadline lease/APY-054/1797206408 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1797207338 | APY-048 | re-entry via verificar with no phone/code + signed cookie; button 'Ya me verifiqué aquí antes'; wa.me/?text without number | Why: no silent auto-join to keep existing tests call counts
