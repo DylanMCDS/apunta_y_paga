@@ -235,3 +235,21 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `uv run pytest -q app/tests/test_whatsapp_bot.py app/tests/test_whatsapp.py`
 - **Next step:** write the tests with the Fake, `uak red APY-046`, then the dispatcher.
 
+
+## APY-041 · Sign extras: revoke and regenerate a token, two-sided tent card, Wi-Fi QR hook
+
+- **Type:** feature
+- **Priority:** P2
+- **Rubric / Spec:** C5 · Wave 1 · idea §6.0.5 (tent card, instructions), §6.2 (Wi-Fi QR), §7.2 (two faces), §12.2 (revocable tokens), §17 (lost sign)
+- **Suggested agent:** Dylan-cx
+- **Estimate:** 3 h
+- **Depends on:** APY-019
+- **Uses contract:** None
+- **Paths:** app/services/letreros.py, app/routers/letreros.py, app/tests/test_letreros_v2.py, app/tests/test_letreros.py
+- **Reads:** app/db.py
+- **Freeze-Allowed:** no
+- **Acceptance:** `POST /negocio/letreros/{qr_token}/revocar` sets `revocado_en` and creates a new unguessable token (≥128 bits) for the same lugar; the old token answers 404 on `/l/`. The PDF prints a two-sided tent card (face A and B, same or two marker IDs mapped to the same lugar), business name, table number, instructions ("Escanea para ver tu cuenta en vivo y pagar desde tu banco. Sin apps.") and, when the negocio `config_json.wifi` has ssid/password, a standard `WIFI:T:WPA;S:..;P:..;;` QR.
+- **Tests:** revoke_issues_new_token_and_kills_old, tent_card_has_two_faces, wifi_qr_printed_only_when_configured
+- **Verify:** `uv run pytest -q app/tests/test_letreros_v2.py app/tests/test_letreros.py`
+- **Next step:** write the tests, `uak red APY-041`, then extend the PDF.
+
