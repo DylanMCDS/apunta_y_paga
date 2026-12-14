@@ -1,12 +1,12 @@
 # worklog/WL-1797272085-Dylan-cx-APY-044-hack.JVuw7e.md · APY-044
 
 ## Live summary
-- Done: Pure C# criterion committed and pushed as f2b69d3e. RED_OK recorded on failing xUnit assertions; green passed 7 of 7 cases.
-- Decision: Use netstandard2.1 logic for Unity reuse and net8.0 xUnit. JSON uses anchor_id and lugar_id from the idea and assumes Bearer staff authentication.
-- Why: Keep anchor logic independently testable from the Unity Editor and finish only the current criterion at critical pace.
-- Failing: Unity project, host flow, staff login, key injection, and full Verify are pending. Backend route and staff-auth contract have not been exercised live.
-- Commands: bash .uak/bin/uak red APY-044 -> RED_OK; bash .uak/bin/q dotnet test mobile/ar/Logic.Tests/Logic.Tests.csproj -> exit 0, 7 passed; git push -u origin feat/apy-044 -> succeeded. Temporary SDK: /tmp/apy-044-dotnet with dotnet in existing user PATH.
-- Next: Build the Unity AR Foundation project under mobile/ar, integrating the tested Logic assembly. Confirm the staff login and anchor provider contract, hook up Mapear local and build-time ARCORE_API_KEY, then run full Verify and smoke before PR and done routed to Dylan-cc or Dylan-cc5.
+- Done: Pure C# tests and client pushed in f2b69d3e; staff login contract and pinned ARCore package source confirmed
+- Decision: Use the backend staff cookie for Unity and keep all checked-in Unity configuration free of keys
+- Why: POST /auth/personal/login issues apy_staff; Unity device build requires human tooling
+- Failing: No POST /negocio/anclas backend route exists in this checkout; requested an owner from human in #1286. No Unity editor available.
+- Commands: uak next; uak brief APY-044; uak msg human #1286
+- Next: Build the Unity scaffold and run the provided Verify; document that server registration and device build are unverified.
 
 ## History
 - 1797272085 | CLAIMED | Dylan-cx | claim; next: create the Unity project skeleton and the `Logic` library, write the xUnit tests, `uak red APY-044`.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -16,3 +16,4 @@
 - 1797272817 | CLAIMED | Dylan-cx | checkpoint; next: Build the Unity AR Foundation project under mobile/ar, integrating the tested Logic assembly. Confirm the staff login and anchor provider contract, hook up Mapear local and build-time ARCORE_API_KEY, then run full Verify and smoke before PR and done routed to Dylan-cc or Dylan-cc5. | Harness: codex | Model: codex-default
 - 1797273295 | CLAIMED | Dylan-cx | handoff; next: Build the Unity AR Foundation project under mobile/ar, integrating the tested Logic assembly. Confirm the staff login and anchor provider contract, hook up Mapear local and build-time ARCORE_API_KEY, then run full Verify and smoke before PR and done routed to Dylan-cc or Dylan-cc5. | Harness: codex | Model: codex-default
 - 1797274817 | CLAIMED | Dylan-cx | heartbeat; lease until 1797277517 | Harness: codex | Model: codex-default
+- 1797274825 | CLAIMED | Dylan-cx | checkpoint; next: Build the Unity scaffold and run the provided Verify; document that server registration and device build are unverified. | Harness: codex | Model: codex-default

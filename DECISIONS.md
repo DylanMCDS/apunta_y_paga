@@ -299,3 +299,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797273134 | APY-057 | done blocked until APY-038 integrated | Why: uak done CONFLICT: APY-038 is REVIEW
 - 1797274724 | APY-054 | followed human #1263 | Why: within held symbol
 - 1797274792 | APY-057 | still blocked: APY-038 in REVIEW (round 6) | Why: uak done CONFLICT until 038 integrated
+- 1797274825 | APY-044 | Use the backend staff cookie for Unity and keep all checked-in Unity configuration free of keys | Why: POST /auth/personal/login issues apy_staff; Unity device build requires human tooling
