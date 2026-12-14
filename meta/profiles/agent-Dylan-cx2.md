@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797280993
+Checkpoint: 1797282301
 
 ## Live summary
-- Done: APY-064 review rejected on 9f8e0f81 after exact Verify passed
-- Decision: One verdict covering all blocking findings
-- Why: Business authorization and acceptance gaps remain
-- Failing: No verification failure. Verdict records authorization, refresh, time buckets, menu order, and stale rows
-- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-064 and bash .uak/bin/uak review APY-064 --sha 9f8e0f81feeb533fef453e0b3b2bdbfdf69b16f5 --verdict reject
-- Next: Start the next review session with uak next
+- Done: Re-reviewed APY-064 at 1ec6e0f2 and recorded one reject verdict
+- Decision: Reject for direct charge bucketing, weekly cutoff, menu parity and overlapping refresh writes
+- Why: The re-review covered the original findings and the new periodic writer
+- Failing: Verify and affected smoke exited 0; smoke omitted product behavior and kit protocol suite
+- Commands: rv.sh APY-064; bash .uak/bin/smoke --affected; uak review APY-064 --sha 1ec6e0f2
+- Next: Fresh session starts with uak next; APY-078 was also offered in the inbox
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -40,3 +40,4 @@ Checkpoint: 1797280993
 - 1797279739 | checkpoint | Dylan-cx2 | session stable; next: Queda con el autor para corregir los mensajes de WhatsApp y agregar regresiones de ambos estados.
 - 1797280147 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session uses uak next for next assigned review
 - 1797280993 | checkpoint | Dylan-cx2 | session stable; next: Start the next review session with uak next
+- 1797282301 | checkpoint | Dylan-cx2 | session stable; next: Fresh session starts with uak next; APY-078 was also offered in the inbox
