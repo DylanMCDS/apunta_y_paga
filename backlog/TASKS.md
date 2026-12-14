@@ -1799,3 +1799,18 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** host_lists_participants_with_state, non_member_gets_403, participante_event_includes_nombre
 - **Verify:** `uv run pytest -q app/tests/test_participantes.py`
 - **Next step:** claim, write the 3 tests, implement, PR, hand in to a Codex reviewer; then APY-076 (Dylan-h1) consumes it.
+## APY-133 · test_cobros.py red on main: 6 demo/no-key failures
+
+- **Type:** fix
+- **Priority:** P1
+- **Rubric / Spec:** main 877d65e6: uv run pytest -q app/tests/test_cobros.py fails 6 (no_demo_no_key_still_503 gets 404, demo fake tests) even with pey env unset (#1478, human Dylan); blocks APY-123 Verify
+- **Suggested agent:** Dylan-cc5
+- **Estimate:** 1 h
+- **Depends on:** none
+- **Paths:** app/tests/test_cobros.py, app/routers/cobros.py
+- **Reads:** app/services/cobros.py
+- **Freeze-Allowed:** no
+- **Acceptance:** first find whether the failures come from the test env (local .env / settings leakage) or a route regression; fix the cause with no behavior change to production paths; all of app/tests/test_cobros.py green on a clean worktree with no pey env vars.
+- **Tests:** existing app/tests/test_cobros.py passes
+- **Verify:** `uv run pytest -q app/tests/test_cobros.py`
+- **Next step:** reproduce on a clean worktree, bisect with git log, fix, PR, hand in to a Codex reviewer (Claude cross-account if Codex is out).
