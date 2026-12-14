@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: Dylan-cx-1797201335
-Checkpoint: 1797222967
+Checkpoint: 1797227269
 
 ## Live summary
-- Done: Reviewed APY-052 at 9d8596af; verdict reject recorded in kit. APY-053 untouched.
-- Decision: Single review batch centered on registered APY-052 review
-- Why: Acceptance requires normal-route alerts and consistent dispute settlement
-- Failing: Staff endpoints unbound, scanner depends on staff GET, normal bill timestamp and activity absent, settlement races
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_alertas.py: 6 passed; bash .uak/bin/smoke --affected: exit 0; git diff --check: exit 0
-- Next: New session: follow uak next and prioritize own rejects; APY-061 was offered during this review.
+- Done: Re-reviewed APY-048 PR #47 at 2ea2ce5d, recorded rejection, and removed the detached review checkout.
+- Decision: Reject on charge reconciliation and retention inside published Paths. Apply human decision #801 to external wiring.
+- Why: ARCO can delete an ENVIADO charge and prevent later settlement. Mixed paid and terminal-unpaid charges are both retained.
+- Failing: Verify green after npm ci: 13 backend and 19 frontend tests passed, build succeeded. Affected smoke exited 0 and showed secret scan only.
+- Commands: uak brief APY-048 --for review; uak review APY-048 --start; wt review APY-048; pytest, npm test, npm build, smoke --affected; uak review APY-048 --sha 2ea2ce5d --verdict reject; wt review APY-048 --rm
+- Next: Fresh session starts with uak next; APY-048 is back with its author. APY-053 is AVAILABLE and has no implementation from this session.
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -22,3 +22,4 @@ Checkpoint: 1797222967
 - 1797200676 | checkpoint | Dylan-cx | session Dylan-cx-1797199529; next: Fresh session: uak next offered APY-043; check its owner and exact SHA before starting
 - 1797217755 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Start a fresh session for the next assigned unit
 - 1797222967 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: New session: follow uak next and prioritize own rejects; APY-061 was offered during this review.
+- 1797227269 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Fresh session starts with uak next; APY-048 is back with its author. APY-053 is AVAILABLE and has no implementation from this session.
