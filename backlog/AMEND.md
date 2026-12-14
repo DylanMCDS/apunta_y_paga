@@ -253,3 +253,36 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Verify:** `uv run pytest -q app/tests/test_letreros_v2.py app/tests/test_letreros.py`
 - **Next step:** write the tests, `uak red APY-041`, then extend the PDF.
 
+## APY-055 · Charge corrections before payment (cancel or edit a cargo, audited)
+
+- **Type:** feature
+- **Priority:** P2
+- **Rubric / Spec:** C3 · Wave 2 · idea §8.2 ("cancela un pastor" → correction with author), §17 (cargo equivocado), §16.2
+- **Suggested agent:** Dylan-cx2
+- **Estimate:** 2 h
+- **Depends on:** APY-035
+- **Uses contract:** APY-047
+- **Paths:** app/routers/correcciones.py, app/services/correcciones.py, app/tests/test_correcciones.py, app/services/staff_auth.py, app/services/cuenta.py, app/services/cobros.py
+- **Reads:** app/services/cargos.py, app/services/auditoria.py
+- **Freeze-Allowed:** no
+- **Acceptance:** `POST /cargos/{id}/cancelar` `{cantidad, motivo}` (staff) sets `cancelado_en`/`motivo_cancelacion` or reduces quantity, writes `auditoria` with the staff name and republishes `cuenta_actualizada`; refused once the session is COBRANDO (after that it is a refund or an `ajuste`, APY-080). Cancelled cargos never count in totals or splits.
+- **Tests:** cancel_cargo_removes_it_from_total, partial_cancel_reduces_quantity, cancel_is_audited_with_staff, cancel_refused_while_cobrando
+- **Verify:** `uv run pytest -q app/tests/test_correcciones.py`
+- **Next step:** write the tests, `uak red APY-055`, then the service.
+
+
+## APY-127 · Model B spike doc: apply the Codex cross-review (pey Terms §5.4, no pooled account)
+
+- **Type:** docs
+- **Priority:** P2
+- **Rubric / Spec:** follow-up of APY-045 (merged PR #60 at d9cbe29 before the Codex cross-review landed; #1133, review 6332407491): pey Terms §5.4 prohibit a pooled account for merchant distributions and describe the direct-to-merchant path
+- **Suggested agent:** Dylan-h2
+- **Estimate:** 20 min
+- **Depends on:** APY-045
+- **Uses contract:** None
+- **Paths:** docs/spikes/pey-model-b.md
+- **Freeze-Allowed:** yes
+- **Acceptance:** the doc reflects pey Terms §5.4 (no pooled account for merchant distributions; direct-to-merchant path) with the URL read on the day, removes or corrects any claim that contradicts it, and updates the questions for pey and the decision for Dylan accordingly. No invented facts. Reviewed by a Codex agent.
+- **Tests:** none
+- **Verify:** `test -s docs/spikes/pey-model-b.md`
+- **Next step:** read the review on PR #60, claim, edit the doc, open the PR and hand in to Dylan-cx2.

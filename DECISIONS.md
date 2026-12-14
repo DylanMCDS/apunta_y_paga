@@ -268,3 +268,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797258914 | APY-048 | none | Why: approve was on 2613135
 - 1797259465 | APY-055 | billing filter + staff matcher need Paths amend (staff_auth.py, cuenta.py, cobros.py) | Why: REVIEW tasks cannot extend; human msg #1147 sent
 - 1797259481 | APY-127 | done blocked by Tests field 'none (docs)' gate; asked human to amend | Why: done.sh test_gate only accepts exact none
+- 1797259647 | plan --amend | Dylan/Dylan | amended: APY-055 Paths: app/routers/correcciones.py, app/services/correcciones.py, app/tests/test_correcciones.py → app/routers/correcciones.py, app/services/correcciones.py, app/tests/test_correcciones.py, app/services/staff_auth.py, app/services/cuenta.py, app/services/cobros.py; APY-127 | Why: scope or criteria fixed before review
