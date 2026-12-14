@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "com.apuntaypaga.ar.logic": "file:../Logic/Runtime",
+    "com.google.ar.core.arfoundation.extensions": "https://github.com/google-ar/arcore-unity-extensions.git#v1.48.0-arf5",
+    "com.unity.xr.arfoundation": "5.1.6",
+    "com.unity.xr.arcore": "5.1.6",
+    "com.unity.xr.arkit": "5.1.6",
+    "com.unity.xr.management": "4.4.0",
+    "com.unity.modules.androidjni": "1.0.0",
+    "com.unity.modules.imgui": "1.0.0",
+    "com.unity.modules.jsonserialize": "1.0.0"
+  }
+}

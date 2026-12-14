@@ -31,22 +31,26 @@ namespace ApuntaYPaga.Ar
                 ["anchor_id"] = anchor.AnchorId,
                 ["lugar_id"] = anchor.LugarId,
             };
+            using var request = CreatePost("/negocio/anclas", payload);
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", staffToken);
+
+            using var response = await httpClient.SendAsync(request, cancellationToken).ConfigureAwait(false);
+            response.EnsureSuccessStatusCode();
+        }
+
+        internal static HttpRequestMessage CreatePost(string path, Dictionary<string, string> payload)
+        {
             var serializer = new DataContractJsonSerializer(
                 typeof(Dictionary<string, string>),
                 new DataContractJsonSerializerSettings { UseSimpleDictionaryFormat = true });
             using var body = new MemoryStream();
             serializer.WriteObject(body, payload);
-            body.Position = 0;
-
-            using var request = new HttpRequestMessage(HttpMethod.Post, "/negocio/anclas")
+            var request = new HttpRequestMessage(HttpMethod.Post, path)
             {
-                Content = new StreamContent(body),
+                Content = new ByteArrayContent(body.ToArray()),
             };
-            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", staffToken);
             request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
-
-            using var response = await httpClient.SendAsync(request, cancellationToken).ConfigureAwait(false);
-            response.EnsureSuccessStatusCode();
+            return request;
         }
     }
 }
