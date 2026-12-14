@@ -224,3 +224,32 @@ def test_failures_are_terminal_and_clean_up(api, monkeypatch):
     assert r.status_code == 500
     with Session(engine) as s:
         assert {e.estado for e in s.exec(select(escaneo.EscaneoT)).all()} == {"FALLIDO"}
+
+
+def _real_image(fmt):
+    import io
+
+    from PIL import Image
+
+    buf = io.BytesIO()
+    Image.new("RGB", (8, 8), "white").save(buf, fmt)
+    return buf.getvalue()
+
+
+def _post(client, nombre, tipo, data):
+    return client.post("/menu/escaneos", json={"archivos": [{"nombre": nombre, "tipo": tipo, "contenido_b64": b64(data)}]})
+
+
+def test_png_and_webp_photos_reach_revision_as_jpeg(api):
+    client = api[0]
+    for nombre, tipo, fmt in (("a.png", "image/png", "PNG"), ("a.webp", "image/webp", "WEBP")):
+        r = _post(client, nombre, tipo, _real_image(fmt))
+        assert r.status_code == 201 and r.json()["estado"] == "EN_REVISION", r.text
+
+
+def test_pdf_with_page_image_reaches_revision(api):
+    client = api[0]
+    pdf = b"%PDF-1.4\n1 0 obj\n<< /Filter /DCTDecode >>\nstream\n" + _real_image("JPEG") + b"\nendstream\nendobj\n%%EOF"
+    r = _post(client, "menu.pdf", "application/pdf", pdf)
+    assert r.status_code == 201 and r.json()["estado"] == "EN_REVISION", r.text
+    assert _post(client, "x.pdf", "application/pdf", b"%PDF-1.4\nno images").status_code == 422

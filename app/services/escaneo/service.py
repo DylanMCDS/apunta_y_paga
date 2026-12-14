@@ -5,6 +5,8 @@ and allergens are never suggested (only the owner declares them)."""
 
 import base64
 import binascii
+import io
+import re
 import shutil
 import tempfile
 import unicodedata
@@ -22,9 +24,8 @@ STORAGE = Path(tempfile.gettempdir()) / "apy_escaneos"
 MAX_FILES = 10
 MAX_BYTES = 8 * 1024 * 1024
 ALLOWED_TYPES = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp", "application/pdf": ".pdf"}
-# The vision port (ai/claude.py) labels every image image/jpeg, so only real JPEG goes through until it
-# learns media types (PNG/WEBP/PDF would be mislabeled). Content is checked by signature, not by declared MIME.
-VISION_TYPES = {"image/jpeg"}
+# The vision port (ai/claude.py) labels every image image/jpeg, so PNG/WEBP/PDF are normalized to JPEG pages
+# here before they reach it. Content is checked by signature, not by declared MIME.
 _SIGNATURES = {
     "image/jpeg": lambda b: b.startswith(b"\xff\xd8\xff"),
     "image/png": lambda b: b.startswith(b"\x89PNG\r\n\x1a\n"),
@@ -154,10 +155,34 @@ def _decode(archivos: list[dict]) -> list[tuple[str, bytes, str]]:
         tipo = a["tipo"]
         if not _SIGNATURES[tipo](data):
             raise EscaneoRefused(422, "El archivo no es una foto o PDF válido")
-        if tipo not in VISION_TYPES:
-            raise EscaneoRefused(422, "Por ahora el lector acepta solo fotos JPG del menú")
-        out.append((a.get("nombre", "menu"), data, ext))
+        for page in _to_jpeg_pages(tipo, data):
+            out.append((a.get("nombre", "menu"), page, ".jpg"))
+    if len(out) > MAX_FILES:
+        raise EscaneoRefused(422, f"Máximo {MAX_FILES} páginas por escaneo")
     return out
+
+
+_PDF_STREAM = re.compile(rb"stream\r?\n(.*?)\r?\nendstream", re.S)
+
+
+def _to_jpeg_pages(tipo: str, data: bytes) -> list[bytes]:
+    """The vision port takes JPEG: PNG/WEBP are re-encoded, a PDF yields its embedded page images."""
+    if tipo == "image/jpeg":
+        return [data]
+    if tipo == "application/pdf":
+        pages = [m for m in _PDF_STREAM.findall(data) if m.startswith(b"\xff\xd8\xff")]
+        if not pages:
+            raise EscaneoRefused(422, "No pude leer imágenes de este PDF; sube fotos JPG, PNG o WEBP del menú")
+        return pages
+    try:
+        from PIL import Image
+
+        with Image.open(io.BytesIO(data)) as im:
+            buf = io.BytesIO()
+            im.convert("RGB").save(buf, "JPEG", quality=90)
+    except Exception:
+        raise EscaneoRefused(422, "La imagen está dañada o no se puede leer") from None
+    return [buf.getvalue()]
 
 
 def _dir(escaneo_id: int) -> Path:
