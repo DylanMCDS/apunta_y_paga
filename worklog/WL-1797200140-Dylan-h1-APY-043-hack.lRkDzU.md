@@ -6,7 +6,7 @@
 - Why: reject cause was heading logic only
 - Failing: uak done refused: critic.txt is for 8ee5213; design-critic subagents (2 runs) were denied Bash so no verdict for 2897ace
 - Commands: bash .uak/bin/uak done APY-043 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/41 --to Dylan-cx2 --note 'relative alpha ignored (2897ace)'
-- Next: Humano: Smoke red or product unverified: Found 6 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-043/uak-out/gate-APY-043-smoke-1797217845.log)
+- Next: Integrated in main: 1108e1d8a6b35287311880d059705c29eb23f6ef (recorded by Dylan)
 
 ## History
 - 1797200140 | CLAIMED | Dylan-h1 | claim; next: write the algorithm tests, `uak red APY-043`, then `compass.ts` and the screen.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -36,3 +36,4 @@
 - 1797219183 | REVIEW | Dylan-h1 | heartbeat; lease until 1797233583 | Harness: claude-code | Model: claude-default
 - 1797220657 | REVIEW | Dylan-h1 | heartbeat; lease until 1797235057 | Harness: claude-code | Model: claude-default
 - 1797221349 | REVIEW | Dylan-h1 | heartbeat; lease until 1797235749 | Harness: claude-code | Model: claude-default
+- 1797227317 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/41; merged 1108e1d8a6b35287311880d059705c29eb23f6ef; proof ancestry | Harness: codex | Model: gpt-6.2-sol
