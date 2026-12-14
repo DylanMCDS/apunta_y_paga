@@ -109,6 +109,8 @@ def process_inbound(session: Session, payload: dict) -> list[tuple[str, str]]:
         link = public_link(f"/l/{letrero.qr_token}")
         if participante.estado == "pendiente":
             text = "Listo: avisamos al anfitrión para que te acepte en la mesa."
+        elif participante.estado in ("rechazado", "removido"):
+            text = "El anfitrión no te aceptó en esta mesa."
         else:
             text = "¡Bienvenido! Ya estás en la mesa."
         replies.append((phone, f"{text} Abre tu cuenta aquí: {link}" if link else text))

@@ -61,3 +61,20 @@ def test_whatsapp_join_uses_join_by_phone(session, monkeypatch):
     monkeypatch.setattr(participantes, "join_by_phone", spy)
     port.process_inbound(session, payload("tok-mesa4", HOST))
     assert calls == [(4, "+" + HOST)]
+
+
+@pytest.mark.parametrize("estado", ["rechazado", "removido"])
+def test_whatsapp_rejoin_after_reject_or_remove_is_not_welcomed(session, estado):
+    port.process_inbound(session, payload("tok-mesa4", HOST))
+    port.process_inbound(session, payload("tok-mesa4", GUEST))
+    guest = session.exec(
+        select(db.ParticipanteT)
+        .join(db.ClienteT, db.ClienteT.id == db.ParticipanteT.cliente_id)
+        .where(db.ClienteT.telefono_e164 == "+" + GUEST)
+    ).one()
+    guest.estado = estado
+    session.add(guest)
+    session.commit()
+    ((_, text),) = port.process_inbound(session, payload("tok-mesa4", GUEST))
+    assert "Ya estás en la mesa" not in text
+    assert estados(session)["+" + GUEST] == estado
