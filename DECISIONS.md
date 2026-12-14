@@ -326,3 +326,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797281854 | APY-044 | Integrate the approved one-day API-key scope; APY-130 owns 2–365-day hosting. | Why: Dylan-h1 approved b9742c9; GitHub and claims independently confirm integration.
 - 1797282918 | deadline lease/APY-125/1797282897 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797282941 | APY-064 | 2nd reject: fix in-Paths findings popularidad.py:122,146,169 next; :74 needs timestamp outside Paths (asked human) | Why: pace critical, no strong model
+- 1797284419 | APY-057 | updated shows_own_running_amount expectation 100->150 (unassigned line now splits) | Why: reject #1415

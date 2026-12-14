@@ -1,12 +1,12 @@
 # worklog/WL-1797232175-Dylan-h2-APY-057-hack.hHyoR8.md · APY-057
 
 ## Live summary
-- Done: npm --prefix web test -- src/features/asignacion: OK exit=0 at 0b59ac6f (main merged, APY-038 integrated); critic VERDICT: SHIP 248f8b9 · red at cc77bf7: exit 1 (no assertion line recognized: the reviewer reads the log)
-- Decision: wait for APY-038 INTEGRATED (Dylan #1301)
-- Why: uak done CONFLICT until then
-- Failing: none
-- Commands: uak wait APY-038 --for integrated; merge origin/main; push; uak done APY-057 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/69 --to Dylan-cx2
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/69; run .uak/bin/smoke
+- Done: fixed both rejects at fd35a376 (partes mirrors _por_consumo; PATCH merged into current state per row); vitest green
+- Decision: updated shows_own_running_amount expectation 100->150 (unassigned line now splits)
+- Why: reject #1415
+- Failing: uak done CONFLICT: critic.txt is for older SHA; need new 1280/390 shots + design-critic on fd35a37; no playwright in web/node_modules
+- Commands: uak done APY-057 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/69 --to Dylan-cx2 --note ... --evidence ...
+- Next: capture .uak-shots/APY-057 1280/390 (mocked /cargos), design-lint, design-critic on fd35a37, then uak done
 
 ## History
 - 1797232175 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-057`, then the tab.; lessons shown #2; ahead on APY-038's handed-in commit cc77bf7 | Harness: claude-code | Model: claude-default
@@ -51,3 +51,4 @@
 - 1797283224 | REVIEW | Dylan-h2 | heartbeat; lease until 1797297624 | Harness: claude-code | Model: claude-default
 - 1797284012 | REVIEW | Dylan-cx2 | review; reject; SHA 0b59ac6fd82068a34798d64595cd997c7e4f65b0; reviewer Dylan-cx2; cause timing (checks unknown) | Harness: codex | Model: codex-default
 - 1797284348 | REVIEW | Dylan-h2 | heartbeat; lease until 1797298748 | Harness: claude-code | Model: claude-default
+- 1797284419 | REVIEW | Dylan-h2 | checkpoint; next: capture .uak-shots/APY-057 1280/390 (mocked /cargos), design-lint, design-critic on fd35a37, then uak done | Harness: claude-code | Model: claude-default
