@@ -12,3 +12,4 @@
 - 1797237094 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-049`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
 - 1797239058 | CLAIMED | Dylan-h1 | heartbeat; lease until 1797241758 | Harness: claude-code | Model: claude-default
 - 1797239075 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/56; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 7 passed; ruff clean; red at 534a6b8: assert 404 == 200 · red at 534a6b8: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797239082 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/56; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
