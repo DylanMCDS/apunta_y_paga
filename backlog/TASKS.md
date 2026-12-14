@@ -1753,3 +1753,19 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** correction_first_blocks_charge_stale_amount, charge_first_refuses_late_correction, pey_uncertain_keeps_account_frozen, fake_receives_current_amount
 - **Verify:** `uv run pytest -q app/tests/test_cobro_correccion_guard.py app/tests/test_correcciones.py`
 - **Next step:** after APY-055 is integrated, claim, write the interleaving tests with the Fake, add the guard, PR, hand in to a Codex reviewer.
+## APY-130 · Long-lived Cloud Anchor hosting (2–365 days): Android keyless and iOS short-lived token
+
+- **Type:** feature
+- **Priority:** P2
+- **Rubric / Spec:** split from APY-044 (#1337, human Dylan): persistent anchors with TTL 2–365 days need keyless auth on Android and a short-lived token delivered to iOS; idea §7.3, §12.1
+- **Suggested agent:** Dylan-cx
+- **Estimate:** 3 h
+- **Depends on:** APY-044, APY-069
+- **Uses contract:** APY-069
+- **Paths:** mobile/ar/
+- **Reads:** app/schemas/__init__.py
+- **Freeze-Allowed:** no
+- **Acceptance:** Android hosts Cloud Anchors with keyless (Google Play services) auth and TTL clamped to 1–365 days; iOS hosts with a short-lived token obtained from a documented backend token-delivery contract (proposed in the PR via UAK, not implemented on the backend here). Logic and TTL clamping covered by xUnit tests in mobile/ar/Logic.Tests/ without the editor; nothing secret committed.
+- **Tests:** ttl_is_clamped_to_1_365_days, android_uses_keyless_auth, ios_requests_short_lived_token
+- **Verify:** `dotnet test mobile/ar/Logic.Tests/Logic.Tests.csproj`
+- **Next step:** after APY-044 is integrated, claim, write the TTL and auth-selection tests, PR, hand in to a Claude reviewer.

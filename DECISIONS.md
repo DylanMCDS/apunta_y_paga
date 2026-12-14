@@ -313,3 +313,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797280011 | APY-044 | Opened an unauthorized scope decision proposing one-day API-key acceptance and a split 2–365-day keyless/token follow-up. Current acceptance remains in force. | Why: Google caps API-key Cloud Anchor hosting at one day. Android supports keyless authorization, while iOS requires delivery of a short-lived token.
 - 1797280020 | APY-076 | state from ws events only (no list endpoint exists) | Why: Paths limited to web participantes; backend has no GET participants/own estado
 - 1797280255 | plan --amend | Dylan/Dylan | amended: APY-044 | Why: scope or criteria fixed before review
+- 1797280259 | plan | Dylan/Dylan | tasks added: APY-130 | Why: backlog without PR (Plan-Channel: claims)
