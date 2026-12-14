@@ -1,12 +1,12 @@
 # worklog/WL-1797280307-Dylan-h2-APY-064-hack.ciq10E.md · APY-064
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_popularidad.py -> OK exit=0 (13 tests) at 1ec6e0f2 · red at 8dab6f1: FAILED app/tests/test_popularidad.py::test_one_sale_today_does_not_earn_top_label · red at 8dab6f1: FAILED app/tests/test_popularidad.py::test_one_sale_today_does_not_earn_top_label
-- Decision: tables defined in service module (db.py not in Paths); uniform prior; Mexico City tz
-- Why: Paths limit
+- Done: none this session
+- Decision: 2nd reject: fix in-Paths findings popularidad.py:122,146,169 next; :74 needs timestamp outside Paths (asked human)
+- Why: pace critical, no strong model
 - Failing: none
-- Commands: uv run pytest -q app/tests/test_popularidad.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/74; run .uak/bin/smoke
+- Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_popularidad.py
+- Next: semana excludes future hour; cold ranking uses build_menu order+visibility; transactional upsert for snapshot; then uak done APY-064 --note
 
 ## History
 - 1797280307 | CLAIMED | Dylan-h2 | claim; next: write the tests with a frozen clock, `uak red APY-064`, then the aggregates.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -20,3 +20,4 @@
 - 1797281692 | REVIEW | Dylan-h2 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/74; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797282237 | REVIEW | Dylan-h2 | heartbeat; lease until 1797296637 | Harness: claude-code | Model: claude-default
 - 1797282283 | REVIEW | Dylan-cx2 | review; reject; SHA 1ec6e0f2a60f9a15674adb6c585e74790604c0d6; reviewer Dylan-cx2; cause timing (checks unknown) | Harness: codex | Model: codex-default
+- 1797282941 | REVIEW | Dylan-h2 | checkpoint; next: semana excludes future hour; cold ranking uses build_menu order+visibility; transactional upsert for snapshot; then uak done APY-064 --note | Harness: claude-code | Model: claude-default
