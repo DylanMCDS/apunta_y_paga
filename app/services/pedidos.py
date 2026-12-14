@@ -7,6 +7,7 @@ never auto-accept), `pedidos_max_por_minuto` (default 5), `duplicado_ventana_min
 
 from datetime import UTC, datetime, timedelta
 
+from sqlalchemy import update
 from sqlmodel import Session, select
 
 from app import db
@@ -61,23 +62,58 @@ def _products(session: Session, negocio_id: int, items: list[dict]) -> dict[int,
     return productos
 
 
+def _validate_options(session: Session, items: list[dict]) -> dict[tuple, int]:
+    """Variant and modifiers must belong to the item's product; returns unit prices by item key."""
+    precios: dict[tuple, int] = {}
+    for item in items:
+        producto = session.get(db.ProductoT, item["producto_id"])
+        precios[_key(item)] = _unit_price(session, producto, item.get("variante_id"), item.get("modificadores") or [])
+    return precios
+
+
+def _key(item) -> tuple:
+    return (
+        item["producto_id"],
+        item.get("variante_id") or 0,
+        tuple(sorted(item.get("modificadores") or [])),
+    )
+
+
+def _unit_price(session: Session, producto: db.ProductoT, variante_id, modificadores) -> int:
+    precio = producto.precio_base
+    if variante_id is not None:
+        variante = session.get(db.VarianteT, variante_id)
+        if variante is None or variante.producto_id != producto.id:
+            raise PedidoRefused(422, "La variante no pertenece al producto")
+        if variante.precio_cents is not None:
+            precio = variante.precio_cents
+    for modificador_id in modificadores:
+        modificador = session.get(db.ModificadorT, modificador_id)
+        if modificador is None or modificador.producto_id != producto.id:
+            raise PedidoRefused(422, "El modificador no pertenece al producto")
+        precio += modificador.precio_extra_cents
+    return precio
+
+
 def total_cents(session: Session, pedido: db.PedidoT) -> int:
     """Backend-computed: current prices for open orders, frozen cargos once accepted."""
     if pedido.estado in _ACEPTADOS:
         cargos = session.exec(select(db.CargoT).where(db.CargoT.pedido_id == pedido.id)).all()
         return sum(c.cantidad * c.precio_unitario_congelado for c in cargos)
     items = session.exec(select(db.PedidoItemT).where(db.PedidoItemT.pedido_id == pedido.id)).all()
-    precios = {
-        p.id: p.precio_base
-        for p in session.exec(
-            select(db.ProductoT).where(db.ProductoT.id.in_({i.producto_id for i in items}))
-        )
-    }
-    return sum(i.cantidad * precios.get(i.producto_id, 0) for i in items)
+    return sum(i.cantidad * _item_price(session, i) for i in items)
 
 
-def _fingerprint(items: list[dict]) -> list[list[int]]:
-    return sorted([i["producto_id"], i["cantidad"]] for i in items)
+def _item_price(session: Session, item: db.PedidoItemT) -> int:
+    producto = session.get(db.ProductoT, item.producto_id)
+    return _unit_price(session, producto, item.variante_id, item.modificadores or [])
+
+
+def _fingerprint(items: list[dict]) -> list[list]:
+    return sorted(
+        [i["producto_id"], i.get("variante_id") or 0, sorted(i.get("modificadores") or []), i["cantidad"]]
+        for i in items
+    )
 
 
 def _requires_manual(session: Session, negocio: db.NegocioT, cuenta, total: int, productos) -> bool:
@@ -109,8 +145,8 @@ def crear(
         raise PedidoRefused(409, "La sesión ya no admite pedidos")
     config = negocio.config_json or {}
     es_staff = personal_id is not None
-    if es_staff:
-        staff_negocio(session, personal_id)
+    if es_staff and staff_negocio(session, personal_id).negocio_id != negocio.id:
+        raise PedidoRefused(403, "Solo el personal puede hacer esto")
     participante = None
     if participante_id is not None:
         participante = session.get(db.ParticipanteT, participante_id)
@@ -134,6 +170,7 @@ def crear(
             raise PedidoRefused(429, "Demasiados pedidos seguidos; espera un momento")
 
     productos = _products(session, negocio.id, items)
+    _validate_options(session, items)
     huella = _fingerprint(items)
     duplicado = False
     if es_staff:
@@ -187,12 +224,13 @@ def crear(
             "posible_duplicado": duplicado,
         },
     )
-    total = sum(i["cantidad"] * productos[i["producto_id"]].precio_base for i in items)
-    # Staff who typed the order accept it themselves, unless it looks like a repeated chat order.
-    if es_staff:
-        auto = not duplicado
-    else:
-        auto = not _requires_manual(session, negocio, cuenta, total, productos)
+    total = sum(
+        i["cantidad"]
+        * _unit_price(session, productos[i["producto_id"]], i.get("variante_id"), i.get("modificadores") or [])
+        for i in items
+    )
+    # Same acceptance rules for everyone; a possible duplicate always waits for a person.
+    auto = not duplicado and not _requires_manual(session, negocio, cuenta, total, productos)
     session.flush()
     if auto:
         _aceptar(session, pedido, negocio.id, "sistema" if not es_staff else f"personal:{personal_id}")
@@ -202,21 +240,23 @@ def crear(
 
 
 def _aceptar(session: Session, pedido: db.PedidoT, negocio_id: int, actor: str) -> None:
-    pedido.estado = transition_pedido(pedido.estado, "ACEPTADO")
+    anterior = pedido.estado
+    destino = transition_pedido(anterior, "ACEPTADO")
+    # Compare-and-set so two concurrent accepts create one cargo set.
+    claimed = session.exec(
+        update(db.PedidoT).where(db.PedidoT.id == pedido.id, db.PedidoT.estado == anterior).values(estado=destino)
+    )
+    if claimed.rowcount != 1:
+        raise PedidoRefused(409, "El pedido ya fue procesado")
+    pedido.estado = destino
     items = session.exec(select(db.PedidoItemT).where(db.PedidoItemT.pedido_id == pedido.id)).all()
-    precios = {
-        p.id: p.precio_base
-        for p in session.exec(
-            select(db.ProductoT).where(db.ProductoT.id.in_({i.producto_id for i in items}))
-        )
-    }
     for item in items:
         session.add(
             db.CargoT(
                 sesion_id=pedido.sesion_id,
                 producto_id=item.producto_id,
                 cantidad=item.cantidad,
-                precio_unitario_congelado=precios[item.producto_id],
+                precio_unitario_congelado=_item_price(session, item),
                 asignado_a=[pedido.participante_id] if pedido.participante_id else [],
                 pedido_id=pedido.id,
                 variante_id=item.variante_id,
@@ -266,6 +306,7 @@ def cambiar_estado(session: Session, pedido_id: int, personal_id: int | None, ac
 def modificar(session: Session, pedido_id: int, personal_id: int | None, items: list[dict]) -> db.PedidoT:
     pedido, negocio, actor = _load(session, pedido_id, personal_id)
     _products(session, negocio.id, items)
+    _validate_options(session, items)
     try:
         pedido.estado = transition_pedido(pedido.estado, "MODIFICADO")
     except InvalidTransition as error:

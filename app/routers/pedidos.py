@@ -135,3 +135,24 @@ def modificar_pedido(
     )
     _notify(pedido)
     return _out(session, pedido)
+
+
+@router.post("/pedidos/recalcular")
+def recalcular_pedidos(
+    session: Annotated[Session, Depends(get_session)],
+    personal_id: PersonalHeader = None,
+) -> list[dict]:
+    """Call after a catalog price change: open orders are re-priced and each customer is told."""
+    personal = _guard(lambda: service.staff_negocio(session, personal_id))
+    avisados = []
+    for sesion_id, pedido_id, total in service.recalcular_pendientes(session, personal.negocio_id):
+        event = WsEvent(
+            tipo="cuenta.actualizada",
+            topic=f"sesion:{sesion_id}",
+            sesion_id=sesion_id,
+            estado="ABIERTA",
+            detalle={"pedido_id": pedido_id, "total_cents": total, "motivo": "precio_cambiado"},
+        )
+        from_thread.run_sync(realtime.publish, event.topic, event.model_dump(mode="json"))
+        avisados.append({"pedido_id": pedido_id, "sesion_id": sesion_id, "total_cents": total})
+    return avisados

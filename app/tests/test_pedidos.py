@@ -123,3 +123,89 @@ def test_order_rate_limit_applies(ctx):
     assert crear(client, ids, p["Taco al pastor"]).status_code == 201
     assert crear(client, ids, p["Taco al pastor"], cantidad=2).status_code == 201
     assert crear(client, ids, p["Taco al pastor"], cantidad=3).status_code == 429
+
+
+def _variante_y_extra(engine, producto_id, otro_producto_id):
+    with Session(engine) as session:
+        variante = db.VarianteT(producto_id=producto_id, nombre="Grande", precio_cents=3500)
+        extra = db.ModificadorT(producto_id=producto_id, nombre="Queso", precio_extra_cents=500)
+        ajena = db.VarianteT(producto_id=otro_producto_id, nombre="Ajena", precio_cents=1)
+        session.add_all([variante, extra, ajena])
+        session.commit()
+        return variante.id, extra.id, ajena.id
+
+
+def _item(producto, **extra):
+    return {"producto_id": producto, "cantidad": 1, **extra}
+
+
+def test_staff_first_order_needs_manual_acceptance(ctx):
+    client, _, ids, p = ctx
+    r = crear(client, ids, p["Taco al pastor"], origen="personal", es_staff=True)
+    assert r.json()["estado"] == "PENDIENTE"
+
+
+def test_confirmation_product_needs_manual_acceptance_for_staff_too(ctx):
+    client, engine, ids, p = ctx
+    primero = crear(client, ids, p["Taco al pastor"]).json()
+    client.post(f"/pedidos/{primero['id']}/aceptar", headers=staff(ids))
+    with Session(engine) as session:
+        prod = session.get(db.ProductoT, p["Taco al pastor"])
+        prod.requiere_confirmacion = True
+        session.add(prod)
+        session.commit()
+    assert crear(client, ids, p["Taco al pastor"]).json()["estado"] == "PENDIENTE"
+    r = crear(client, ids, p["Taco al pastor"], origen="personal", es_staff=True)
+    assert r.json()["estado"] == "PENDIENTE"
+
+
+def test_variant_and_modifier_prices_are_used_and_frozen(ctx):
+    client, engine, ids, p = ctx
+    otro = next(v for k, v in p.items() if v != p["Taco al pastor"])
+    variante, extra, ajena = _variante_y_extra(engine, p["Taco al pastor"], otro)
+    body = {
+        "origen": "chat",
+        "participante_id": ids["participante"],
+        "items": [_item(p["Taco al pastor"], variante_id=variante, modificadores=[extra])],
+    }
+    r = client.post(f"/sesiones/{ids['sesion']}/pedidos", json=body)
+    assert r.json()["total_cents"] == 4000
+    client.post(f"/pedidos/{r.json()['id']}/aceptar", headers=staff(ids))
+    with Session(engine) as session:
+        assert session.exec(select(db.CargoT)).one().precio_unitario_congelado == 4000
+    body["items"] = [_item(p["Taco al pastor"], variante_id=ajena)]
+    assert client.post(f"/sesiones/{ids['sesion']}/pedidos", json=body).status_code == 422
+    body["items"] = [_item(p["Taco al pastor"], modificadores=[999])]
+    assert client.post(f"/sesiones/{ids['sesion']}/pedidos", json=body).status_code == 422
+
+
+def test_duplicate_compares_variants(ctx):
+    client, engine, ids, p = ctx
+    otro = next(v for k, v in p.items() if v != p["Taco al pastor"])
+    variante, _, _ = _variante_y_extra(engine, p["Taco al pastor"], otro)
+    crear(client, ids, p["Taco al pastor"])
+    body = {"origen": "personal", "items": [_item(p["Taco al pastor"], variante_id=variante)]}
+    r = client.post(f"/sesiones/{ids['sesion']}/pedidos", json=body, headers=staff(ids))
+    assert r.json()["posible_duplicado"] is False
+
+
+def test_accept_twice_creates_one_cargo_set(ctx):
+    client, engine, ids, p = ctx
+    r = crear(client, ids, p["Taco al pastor"]).json()
+    assert client.post(f"/pedidos/{r['id']}/aceptar", headers=staff(ids)).status_code == 200
+    assert client.post(f"/pedidos/{r['id']}/aceptar", headers=staff(ids)).status_code == 409
+    with Session(engine) as session:
+        assert len(session.exec(select(db.CargoT)).all()) == 1
+
+
+def test_price_change_recalculates_pending_and_notifies(ctx):
+    client, engine, ids, p = ctx
+    r = crear(client, ids, p["Taco al pastor"], cantidad=2).json()
+    with Session(engine) as session:
+        prod = session.get(db.ProductoT, p["Taco al pastor"])
+        prod.precio_base = 3000
+        session.add(prod)
+        session.commit()
+    assert client.post("/pedidos/recalcular").status_code == 403
+    out = client.post("/pedidos/recalcular", headers=staff(ids)).json()
+    assert out == [{"pedido_id": r["id"], "sesion_id": ids["sesion"], "total_cents": 6000}]
