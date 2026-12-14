@@ -24,3 +24,4 @@
 - 1797219201 | REVIEW | Dylan-h2 | heartbeat; lease until 1797233601 | Harness: claude-code | Model: claude-default
 - 1797219707 | REVIEW | Dylan-h2 | checkpoint; next: after amend: wire barrer job, close-on-scan, idle age by last join, staff auth on liberar | Harness: claude-code | Model: claude-default
 - 1797220702 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/45; evidence: no code change since 2b01e6a; uv run pytest -q app/tests/test_sesiones.py: 4 passed (reviewer-confirmed) · red at 257be55: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797221841 | REVIEW | Dylan-h2 | heartbeat; lease until 1797236241 | Harness: claude-code | Model: claude-default
