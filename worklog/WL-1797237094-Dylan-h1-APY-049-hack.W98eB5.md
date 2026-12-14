@@ -1,12 +1,12 @@
 # worklog/WL-1797237094-Dylan-h1-APY-049-hack.W98eB5.md · APY-049
 
 ## Live summary
-- Done: APY-049 re-handed in with note citing APY-124
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 at 33f8078d · red at 534a6b8: E   assert 404 == 200
 - Decision: APY-075 fixes (401 routes, DB revalidation) edited uncommitted in apy-075 worktree; pytest 6 passed
 - Why: headless cannot cd/git -C/npm into other worktree
 - Failing: denied: git -C /workspace/apunta_y_paga-wt/apy-075 add ...; npm --prefix .../apy-075/web test
 - Commands: uv run --directory /workspace/apunta_y_paga-wt/apy-075 pytest -q app/tests/test_personal.py
-- Next: In apy-075 worktree: vitest, commit, push, uak done APY-075; cobros PIN gate needs Paths amend (msg #1054)
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/56; run .uak/bin/smoke
 
 ## History
 - 1797237094 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-049`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -38,3 +38,4 @@
 - 1797256252 | REVIEW | Dylan-h1 | heartbeat; lease until 1797270652 | Harness: claude-code | Model: claude-default
 - 1797258028 | REVIEW | Dylan-h1 | heartbeat; lease until 1797272428 | Harness: claude-code | Model: claude-default
 - 1797258032 | REVIEW | Dylan-h1 | handoff; next: In apy-075 worktree: vitest, commit, push, uak done APY-075; cobros PIN gate needs Paths amend (msg #1054) | Harness: claude-code | Model: claude-default
+- 1797258043 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/56; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 at 33f8078d · red at 534a6b8: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
