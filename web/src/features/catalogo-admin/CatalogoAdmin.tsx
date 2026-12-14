@@ -145,7 +145,7 @@ export function CatalogoAdmin() {
                   <div className="flex flex-wrap gap-2">
                     <Button
                       size="sm"
-                      variant={p.disponible ? "secondary" : "primary"}
+                      variant="secondary"
                       aria-label={`${p.disponible ? "Se acabó" : "Volver a ofrecer"}: ${p.nombre}`}
                       onClick={() => alternar(p)}
                     >
