@@ -1,12 +1,12 @@
 # worklog/WL-1797237094-Dylan-h1-APY-049-hack.W98eB5.md · APY-049
 
 ## Live summary
-- Done: fix #1022 finding 2: lock around session lookup + join_by_phone
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 (all passed) at 33f8078 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200
 - Decision: port.py finding needs Paths amend
 - Why: port.py outside Paths, held by APY-046
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_participantes.py
-- Next: await review; APY-075 claimed, tests first
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/56; run .uak/bin/smoke
 
 ## History
 - 1797237094 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-049`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -26,3 +26,4 @@
 - 1797247051 | REVIEW | Dylan-h1 | heartbeat; lease until 1797261451 | Harness: claude-code | Model: claude-default
 - 1797247130 | REVIEW | Dylan-cx | review; reject; SHA 33f8078d9ded595cc585359cbe448948cb695720; reviewer Dylan-cx; cause protocol (checks unknown) | Harness: codex | Model: codex-default
 - 1797248775 | REVIEW | Dylan-h1 | heartbeat; lease until 1797263175 | Harness: claude-code | Model: claude-default
+- 1797248836 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/56; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 (all passed) at 33f8078 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
