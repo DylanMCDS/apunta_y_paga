@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: stable
-Checkpoint: 1797268433
+Checkpoint: 1797268810
 
 ## Live summary
-- Done: APY-038 rejected on 5069c19; exact Verify 15 passed; affected smoke passed; review checkout removed
-- Decision: Reject on staff acceptance criterion
-- Why: get_staff always returns None and the positive staff test overrides it
-- Failing: Valid staff identity is not used by the assignment route
-- Commands: uak review APY-038; q uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py; smoke --affected
-- Next: Fresh session starts with uak next
+- Done: Merged APY-046 at 14d6af49a3250009262e467a87a764ec9fb1df54
+- Decision: Revalidate the oldest approved task through the kit
+- Why: The APY-046 approval had exceeded the sprint merge lease
+- Failing: None
+- Commands: bash .uak/bin/uak merge APY-046: OK merge APY-046 | INTEGRATED | review Dylan-cc | atomic claims+main
+- Next: Fresh session checks the board before acting on APY-051
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -37,3 +37,4 @@ Checkpoint: 1797268433
 - 1797262234 | checkpoint | Dylan-cx | session stable; next: Start next supervisor session from uak next
 - 1797267920 | checkpoint | Dylan-cx | session stable; next: Fresh session follows the board event
 - 1797268433 | checkpoint | Dylan-cx | session stable; next: Fresh session starts with uak next
+- 1797268810 | checkpoint | Dylan-cx | session stable; next: Fresh session checks the board before acting on APY-051
