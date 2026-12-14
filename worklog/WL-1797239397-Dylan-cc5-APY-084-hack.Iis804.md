@@ -1,7 +1,7 @@
 # worklog/WL-1797239397-Dylan-cc5-APY-084-hack.Iis804.md · APY-084
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escaneo.py -> OK exit=0, 11 passed at 68786e5c · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log)
+- Done: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_escaneo.py -> OK exit=0, 12 passed at 3b46d1e · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log)
 - Decision: base64 JSON upload (no python-multipart dep); sync processing; table EscaneoT in services/escaneo
 - Why: pyproject not in Paths
 - Failing: git merge origin/feat/apy-062 and git merge 5f8272f: This command requires approval (headless)
@@ -37,3 +37,4 @@
 - 1797256919 | REVIEW | Dylan-cx2 | review; reject; SHA 68786e5cb3419151de1803b16b76add7133490a9; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797257760 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797272160 | Harness: claude-code | Model: claude-default
 - 1797257790 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797272190 | Harness: claude-code | Model: claude-default
+- 1797258570 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/58; evidence: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_escaneo.py -> OK exit=0, 12 passed at 3b46d1e · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-default
