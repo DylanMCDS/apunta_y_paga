@@ -200,12 +200,21 @@ def test_charge_over_threshold_needs_pin_confirmation(client):
         overrides.pop(cobros_router.get_pey, None)
 
 
-def _seed_cobro(engine, *, negocio_id=1, with_participant=True):
+def _seed_cobro(
+    engine, *, negocio_id=1, with_participant=True, protegido=False, abierta_en=None
+):
     from datetime import UTC, datetime
 
     with Session(engine) as s:
         if s.get(db.NegocioT, 2) is None:
-            s.add(db.NegocioT(id=2, nombre="Otro", giro="café", config_json={}))
+            s.add(
+                db.NegocioT(
+                    id=2,
+                    nombre="Otro",
+                    giro="café",
+                    config_json={"pin_sobre_monto": 100000} if protegido else {},
+                )
+            )
             s.flush()
         s.add(db.LugarT(id=1, negocio_id=negocio_id, nombre="M1", plano_x=0, plano_y=0))
         s.add(db.ClienteT(id=1, telefono_e164="+525500000099", verificado_en=datetime.now(UTC)))
@@ -215,7 +224,7 @@ def _seed_cobro(engine, *, negocio_id=1, with_participant=True):
             )
         )
         s.flush()
-        s.add(db.SesionT(id=1, lugar_id=1, estado="CUENTA_PEDIDA", abierta_en=datetime.now(UTC)))
+        s.add(db.SesionT(id=1, lugar_id=1, estado="CUENTA_PEDIDA", abierta_en=abierta_en or datetime.now(UTC)))
         s.flush()
         if with_participant:
             s.add(db.ParticipanteT(id=1, sesion_id=1, cliente_id=1))
@@ -271,3 +280,20 @@ def test_session_without_participants_keeps_422(client, cobro_overrides):
     _seed_cobro(client.engine, with_participant=False)
     login(client, telefono=OPERADOR)
     assert client.post("/sesiones/1/cobrar").status_code == 422
+
+
+def test_cross_business_charge_is_403(client, cobro_overrides):
+    _seed_cobro(client.engine, negocio_id=2, protegido=True)
+    login(client, telefono=OPERADOR)  # staff of business 1, session of protected business 2
+    r = client.post("/sesiones/1/cobrar")
+    assert r.status_code == 403
+    assert "otro negocio" in r.text
+
+
+def test_prior_day_session_keeps_409_without_staff_cookie(client, cobro_overrides, monkeypatch):
+    from datetime import UTC, datetime, timedelta
+
+    monkeypatch.setenv("STAFF_AUTH", "0")
+    get_settings.cache_clear()
+    _seed_cobro(client.engine, abierta_en=datetime.now(UTC) - timedelta(days=2))
+    assert client.post("/sesiones/1/cobrar").status_code == 409

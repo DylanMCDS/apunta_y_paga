@@ -1,3 +1,4 @@
+from datetime import UTC, datetime
 from functools import lru_cache
 from typing import Annotated
 
@@ -57,6 +58,10 @@ def _require_pin(request: Request, session: Session, sesion_id: int, ids: list[i
     sesion = session.get(db.SesionT, sesion_id)
     if sesion is None or sesion.estado not in ("CUENTA_PEDIDA", "COBRANDO"):
         return
+    if sesion.abierta_en is None or service._local_day(sesion.abierta_en) != service._local_day(
+        datetime.now(UTC)
+    ):
+        return  # the service refuses it with its own 409
     lugar = session.get(db.LugarT, sesion.lugar_id)
     negocio = session.get(db.NegocioT, lugar.negocio_id) if lugar else None
     if negocio is None or personal.pin_threshold(negocio) is None:
