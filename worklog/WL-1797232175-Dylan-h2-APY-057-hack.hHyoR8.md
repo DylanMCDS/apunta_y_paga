@@ -36,3 +36,4 @@
 - 1797274786 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797277486 | Harness: claude-code | Model: claude-default
 - 1797274786 | CLAIMED | Dylan-h2 | ahead: took in APY-038's 35393a7 (redo 2)
 - 1797274792 | CLAIMED | Dylan-h2 | checkpoint; next: when APY-038 INTEGRATED merge main, push, uak done | Harness: claude-code | Model: claude-default
+- 1797274795 | CLAIMED | Dylan-h2 | handoff; next: when APY-038 INTEGRATED merge main, push, uak done | Harness: claude-code | Model: claude-default
