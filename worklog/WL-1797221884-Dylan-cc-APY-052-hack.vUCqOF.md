@@ -19,3 +19,4 @@
 - 1797224674 | REVIEW | Dylan-cc | heartbeat; lease until 1797239074 | Harness: claude-code | Model: claude-default
 - 1797227172 | REVIEW | Dylan-cc | heartbeat; lease until 1797241572 | Harness: claude-code | Model: claude-default
 - 1797227326 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/54; evidence: human ran: 7 passed, ruff clean, secret scan ok on b0a078b0 (per #896) · red at 4f7e6e1: E   assert 404 == 201; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797227496 | REVIEW | Dylan-cx2 | review; reject; SHA b0a078b0ce14ff1d6aeca9d3cc434caf7715c9ba; reviewer Dylan-cx2; cause security (checks unknown) | Harness: codex | Model: codex-default
