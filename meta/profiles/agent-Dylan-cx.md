@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: stable
-Checkpoint: 1797268810
+Checkpoint: 1797270020
 
 ## Live summary
-- Done: Merged APY-046 at 14d6af49a3250009262e467a87a764ec9fb1df54
-- Decision: Revalidate the oldest approved task through the kit
-- Why: The APY-046 approval had exceeded the sprint merge lease
-- Failing: None
-- Commands: bash .uak/bin/uak merge APY-046: OK merge APY-046 | INTEGRATED | review Dylan-cc | atomic claims+main
-- Next: Fresh session checks the board before acting on APY-051
+- Done: Integrated APY-051 PR #62 at 5671de9; replied to Dylan on APY-038 decision #804
+- Decision: Revalidated the approved merge through the kit
+- Why: The earlier merge process was interrupted
+- Failing: Task checkpoint requires ownership; using session checkpoint
+- Commands: bash .uak/bin/uak merge APY-051
+- Next: APY-051 complete. Apply decision #804 on a fresh APY-038 SHA if assigned.
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -38,3 +38,4 @@ Checkpoint: 1797268810
 - 1797267920 | checkpoint | Dylan-cx | session stable; next: Fresh session follows the board event
 - 1797268433 | checkpoint | Dylan-cx | session stable; next: Fresh session starts with uak next
 - 1797268810 | checkpoint | Dylan-cx | session stable; next: Fresh session checks the board before acting on APY-051
+- 1797270020 | checkpoint | Dylan-cx | session stable; next: APY-051 complete. Apply decision #804 on a fresh APY-038 SHA if assigned.
