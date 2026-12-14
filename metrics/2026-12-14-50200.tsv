@@ -1,31 +1,31 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	224
-#sum	pace	ok	296
-#sum	board	ok	405
+#sum		fail	225
+#sum	pace	ok	298
+#sum	board	ok	407
 #sum	digest	ok	29
 #sum	dash	ok	13
-#sum	next	ok	216
-#sum	hook-next	ok	144
-#sum	hook-inbox	ok	798
-#sum	hook-pr-sync	ok	304
+#sum	next	ok	218
+#sum	hook-next	ok	145
+#sum	hook-inbox	ok	805
+#sum	hook-pr-sync	ok	305
 #sum	hook-status	ok	238
 #sum	hook-heartbeat	ok	210
 #sum	status	fail	9
 #sum	status	ok	444
-#sum	review	ok	159
+#sum	review	ok	160
 #sum	claim	ok	14
-#sum	inbox	ok	411
-#sum	msg	ok	158
-#sum	hook-away	ok	101
+#sum	inbox	ok	414
+#sum	msg	ok	159
+#sum	hook-away	ok	102
 #sum	timeline	ok	93
 #sum	recall	ok	21
 #sum	done	ok	61
 #sum	wait	fail	2
-#sum	checkpoint	ok	70
+#sum	checkpoint	ok	71
 #sum	red	ok	13
 #sum	done	fail	12
 #sum	extend	ok	2
-#sum	handoff	ok	51
+#sum	handoff	ok	52
 #sum	next	fail	46
 #sum	review	fail	18
 #sum	tokens	ok	12
@@ -33,9 +33,9 @@
 #sum	release	ok	3
 #sum	extend	fail	18
 #sum	claim	fail	11
-#sum	bb	ok	40
+#sum	bb	ok	41
 #sum	map	ok	79
-#sum	handoff	fail	16
+#sum	handoff	fail	17
 #sum	merge	ok	13
 #sum	msgs	fail	1
 #sum	board	fail	2
@@ -61,31 +61,6 @@
 #sum	decisions	fail	1
 #sum	allow	fail	2
 #sum	allow	ok	1
-1797254086	hook-inbox	-	0	-	1430	Dylan-h1	claude-code
-1797254089	msg	-	0	-	3475	Dylan-cx2	codex
-1797254096	inbox	-	0	-	1297	Dylan-cx2	codex
-1797254098	checkpoint	-	0	-	3171	Dylan-cx2	codex
-1797254103	bb	-	0	-	8392	Dylan-cx2	codex
-1797254105	hook-inbox	-	0	-	1266	Dylan-cx2	codex
-1797254107	handoff	APY-050	3	not-owner	1398	Dylan-cx2	codex
-1797254109	review	APY-041	0	-	15687	Dylan-h1	claude-code
-1797254111	hook-inbox	-	0	-	1389	Dylan-h1	claude-code
-1797254112	hook-inbox	-	0	-	1408	Dylan-cx2	codex
-1797254115	handoff	APY-049	0	-	4037	Dylan-h1	claude-code
-1797254119	inbox	-	0	-	4665	Dylan-cx2	codex
-1797254122	hook-inbox	-	0	-	1421	Dylan-h1	claude-code
-1797254125	hook-away	-	0	-	3114	Dylan-h1	claude-code
-1797254172	pace	-	0	-	31	-	cursor
-1797254173	board	-	0	-	1603	-	cursor
-1797254175	inbox	-	0	-	1145	Dylan-cx	cursor
-1797254176	board	-	0	-	1228	-	cursor
-1797254176	pace	-	0	-	31	Dylan-cx	codex
-1797254178	next	-	0	-	1788	Dylan-cx	codex
-1797254180	hook-next	-	0	-	306	Dylan-cx	codex
-1797254182	hook-inbox	-	0	-	1305	Dylan-cx	codex
-1797254187	next	-	0	-	309	Dylan-cx	codex
-1797254188	hook-inbox	-	0	-	1447	Dylan-cx	codex
-1797254189	hook-pr-sync	APY-041	0	-	1970	Dylan-cx	codex
 1797254189	hook-status	-	0	-	315	Dylan-cx	codex
 1797254198	msg	-	0	-	3328	Dylan-cx	codex
 1797254205	inbox	-	0	-	4486	Dylan-cx	codex
@@ -5061,3 +5036,28 @@
 1797288069	board	-	0	-	1127	-	cursor
 1797288070	pace	-	0	-	37	Dylan-cx2	codex
 1797288072	next	-	0	-	3414	Dylan-cc5	claude-code
+1797288072	hook-next	-	0	-	371	Dylan-cc5	claude-code
+1797288074	hook-inbox	-	0	-	1134	Dylan-cc5	claude-code
+1797288074	next	-	0	-	4816	Dylan-cx2	codex
+1797288077	hook-next	-	0	-	306	Dylan-cx2	codex
+1797288078	status	APY-084	0	-	746	Dylan-cc5	claude-code
+1797288078	hook-inbox	-	0	-	1124	Dylan-cx2	codex
+1797288079	next	-	0	-	238	Dylan-cx2	codex
+1797288079	hook-inbox	-	0	-	1093	Dylan-cc5	claude-code
+1797288079	hook-pr-sync	APY-084	0	-	1658	Dylan-cc5	claude-code
+1797288080	hook-status	-	0	-	327	Dylan-cc5	claude-code
+1797288080	status	APY-125	0	-	237	Dylan-cc5	claude-code
+1797288081	status	APY-123	0	-	502	Dylan-cx2	codex
+1797288083	timeline	APY-123	0	-	2207	Dylan-cx2	codex
+1797288088	msg	-	0	-	2975	Dylan-cc5	claude-code
+1797288091	checkpoint	APY-125	0	-	3156	Dylan-cc5	claude-code
+1797288095	hook-inbox	-	0	-	1190	Dylan-cc5	claude-code
+1797288097	review	APY-123	0	-	11193	Dylan-cx2	codex
+1797288100	inbox	-	0	-	4034	Dylan-cc5	claude-code
+1797288102	hook-inbox	-	0	-	1099	Dylan-cc5	claude-code
+1797288104	hook-inbox	-	0	-	1141	Dylan-cx2	codex
+1797288105	hook-away	-	0	-	3144	Dylan-cc5	claude-code
+1797288106	status	APY-123	0	-	549	Dylan-cx2	codex
+1797288107	status	APY-123	0	-	1729	Dylan-cx2	codex
+1797288108	status	APY-123	0	-	518	Dylan-cx2	codex
+1797288127	hook-inbox	-	0	-	1195	Dylan-cx2	codex
