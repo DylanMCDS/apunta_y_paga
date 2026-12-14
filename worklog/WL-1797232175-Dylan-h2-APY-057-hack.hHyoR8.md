@@ -1,12 +1,12 @@
 # worklog/WL-1797232175-Dylan-h2-APY-057-hack.hHyoR8.md · APY-057
 
 ## Live summary
-- Done: shots 1280/390 captured, lint pass, critic ran on fd35a37
-- Decision: critic FIX is mostly mock artifacts: heading cut because my mocked /l/tok lacked venue/table fields (MesaPage, not my paths); 150 each is the intended split of unassigned line
-- Why: critic once per SHA
-- Failing: critic.txt VERDICT: FIX fd35a37 (P1 empty heading, P1 unassigned split unexplained, P2 no primary action)
-- Commands: python3 .apy057_shots.py (vite on 8671); design-lint --changed
-- Next: add venue fields to mock in .apy057_shots.py, optionally add a 'repartido entre todos' hint for unassigned lines in mesaTab.tsx, commit, re-shoot, new critic on new SHA, then uak done
+- Done: mock venue fields, hint 'se reparte entre todos', shots, lint pass at 11dd5a2
+- Decision: critic once on 11dd5a2
+- Why: prior FIX was mock artifacts
+- Failing: none
+- Commands: python3 .apy057_shots.py; design-lint --changed
+- Next: if SHIP: uak done APY-057 --pr .../pull/69 --to Dylan-cx2
 
 ## History
 - 1797232175 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-057`, then the tab.; lessons shown #2; ahead on APY-038's handed-in commit cc77bf7 | Harness: claude-code | Model: claude-default
@@ -57,3 +57,4 @@
 - 1797285421 | REVIEW | Dylan-h2 | checkpoint; next: add venue fields to mock in .apy057_shots.py, optionally add a 'repartido entre todos' hint for unassigned lines in mesaTab.tsx, commit, re-shoot, new critic on new SHA, then uak done | Harness: claude-code | Model: claude-default
 - 1797285424 | REVIEW | Dylan-h2 | handoff; next: add venue fields to mock in .apy057_shots.py, optionally add a 'repartido entre todos' hint for unassigned lines in mesaTab.tsx, commit, re-shoot, new critic on new SHA, then uak done | Harness: claude-code | Model: claude-default
 - 1797287528 | REVIEW | Dylan-h2 | heartbeat; lease until 1797301928 | Harness: claude-code | Model: claude-default
+- 1797287552 | REVIEW | Dylan-h2 | checkpoint; next: if SHIP: uak done APY-057 --pr .../pull/69 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
