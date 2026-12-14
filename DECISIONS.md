@@ -198,3 +198,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797212922 | deadline lease/APY-046/1797212367 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797217611 | APY-042 | cobros.py wiring needs Paths amend; asked human (#757) | Why: REVIEW tasks cannot extend; outside Paths held by APY-039
 - 1797217674 | APY-054 | handed in; cobros demo tests fail from local PEY_API_KEY env, not this diff | Why: empty key ignored by env_ignore_empty
+- 1797217975 | APY-038 | none | Why: upstream db/cuenta changes

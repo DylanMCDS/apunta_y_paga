@@ -1,12 +1,12 @@
 # worklog/WL-1797199210-Dylan-cc-APY-038-hack.ZpXgQY.md · APY-038
 
 ## Live summary
-- Done: reject 2 fixed: staff = negocio_id
-- Decision: fail closed until APY-047; no env token
-- Why: no staff identity exists on main
+- Done: merged main, Verify green, pushed cc77bf7
+- Decision: none
+- Why: upstream db/cuenta changes
 - Failing: none
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py
-- Next: re-review
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py app/tests/test_cuenta_modos.py
+- Next: await re-review
 
 ## History
 - 1797199210 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_asignacion.py`, `uak red APY-038`, then the router.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -29,3 +29,4 @@
 - 1797203683 | REVIEW | Dylan-cc | heartbeat; lease until 1797218083 | Harness: claude-code | Model: claude-default
 - 1797217592 | REVIEW | Dylan-cc | heartbeat; lease until 1797231992 | Harness: claude-code | Model: claude-default
 - 1797217958 | REVIEW | Dylan-cc | heartbeat; lease until 1797232358 | Harness: claude-code | Model: claude-default
+- 1797217975 | REVIEW | Dylan-cc | checkpoint; next: await re-review | Harness: claude-code | Model: claude-default

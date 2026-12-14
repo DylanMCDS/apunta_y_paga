@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797217961
+Updated: 1797217975
 AVAILABLE: (71; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 APY-053 
 CLAIMED: APY-040 APY-046 
 BLOCKED: -
@@ -10,7 +10,7 @@ INTEGRATED: (38; last 12) ... APY-029 APY-030 APY-031 APY-032 APY-033 APY-034 AP
 CANCELLED: APY-025 
 
 Claims (first 24; status --task ID shows detail):
-APY-038 | REVIEW | Dylan-cc | until 1797232358
+APY-038 | REVIEW | Dylan-cc | until 1797232375
 APY-040 | CLAIMED | fer-1 | until 1797212452 (EXPIRED: release --expired --read-summary TOKEN)
 APY-042 | REVIEW | Dylan-cc5 | until 1797232016
 APY-043 | REVIEW | Dylan-h1 | until 1797232282
@@ -24,11 +24,11 @@ APY-063 | REVIEW | Dylan-h1 | until 1797232237
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797210737 | deadline decision/APY-040-1797209552/1797210452 | REVERSIBLE_AND_LOG | Option: Cambiar división reopens the split modes as a preview (GET /sesiones/{id}/cuenta?modo
 - 1797212922 | deadline lease/APY-040/1797212452 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797212922 | deadline lease/APY-046/1797212367 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797217611 | APY-042 | cobros.py wiring needs Paths amend; asked human (#757) | Why: REVIEW tasks cannot extend; outside Paths held by APY-039
 - 1797217674 | APY-054 | handed in; cobros demo tests fail from local PEY_API_KEY env, not this diff | Why: empty key ignored by env_ignore_empty
+- 1797217975 | APY-038 | none | Why: upstream db/cuenta changes
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
