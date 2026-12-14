@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797272321
+Checkpoint: 1797277141
 
 ## Live summary
-- Done: Reviewed APY-054 at c3eb34e and recorded reject
-- Decision: Applied the reduced scope in #985 as reaffirmed by #1227
-- Why: Immediate fallback has no verified provider signal
-- Failing: Inherited dotenv symlink caused six test failures. Isolated Verify passed 47.
-- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-054, VERIFY_EXIT=0 on isolated run
-- Next: Review complete. APY-054 owner can provide provider evidence or seek a criteria amendment.
+- Done: Approved APY-038 at 35393a75
+- Decision: Applied Dylan decision #804
+- Why: Staff-session binding is assigned to follow-up work; this endpoint fails closed
+- Failing: None
+- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-038: 15 passed, exit 0; uak review: OK
+- Next: Dedicated reviewer: process the next eligible review in a fresh session
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -35,3 +35,4 @@ Checkpoint: 1797272321
 - 1797266765 | checkpoint | Dylan-cx2 | session stable; next: Fresh session handles the next eligible review.
 - 1797267138 | checkpoint | Dylan-cx2 | session stable; next: APY-075 waits for its owner. APY-128 at 51b0f802 is queued for a fresh reviewer session.
 - 1797272321 | checkpoint | Dylan-cx2 | session stable; next: Review complete. APY-054 owner can provide provider evidence or seek a criteria amendment.
+- 1797277141 | checkpoint | Dylan-cx2 | session stable; next: Dedicated reviewer: process the next eligible review in a fresh session
