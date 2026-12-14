@@ -133,3 +133,37 @@ def test_demo_factory_replays_a_recorded_menu_query():
     assert "piña" in out.value.respuesta
     calls = ai.tool_call("agrega dos tacos al pastor", [Tool("agregar_item", "Agrega")], session_id="s")
     assert calls.value[0].name == "agregar_item" and calls.value[0].input["cantidad"] == 2
+
+
+def test_billed_schema_failure_counts_against_the_token_cap():
+    import httpx
+
+    sent = []
+
+    def handler(request):
+        sent.append(1)
+        return httpx.Response(
+            200,
+            json={
+                "content": [{"type": "tool_use", "name": "responder", "input": {"nope": 1}}],
+                "usage": {"input_tokens": 90, "output_tokens": 30},
+            },
+        )
+
+    claude = ClaudeAI("k", client=httpx.Client(transport=httpx.MockTransport(handler)))
+    ai = GuardedAI(claude, max_messages=50, max_tokens=100)
+    with pytest.raises(AISchemaError):
+        ai.structured("q1", RespuestaMenu, session_id="s")  # 120 billed, invalid
+    with pytest.raises(AISessionCapExceeded, match="tokens"):
+        ai.structured("q2", RespuestaMenu, session_id="s")
+    assert len(sent) == 1  # the second request never reached Claude
+
+
+def test_fake_schema_failure_also_counts_against_the_token_cap():
+    inner = FakeAI({"q1": {"mal": 1}}, tokens_per_call=120)
+    ai = GuardedAI(inner, max_messages=50, max_tokens=100)
+    with pytest.raises(AISchemaError):
+        ai.structured("q1", Plato, session_id="s")
+    with pytest.raises(AISessionCapExceeded, match="tokens"):
+        ai.structured("q2", Plato, session_id="s")
+    assert inner.calls == 1

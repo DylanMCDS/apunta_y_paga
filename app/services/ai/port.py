@@ -17,7 +17,13 @@ class AINotConfigured(AIError):
 
 
 class AISchemaError(AIError):
-    """The model answered, but not in the shape the schema demands."""
+    """The model answered, but not in the shape the schema demands.
+
+    `tokens` is what that (billed) answer cost, so the session cap still counts it."""
+
+    def __init__(self, message: str, tokens: int = 0):
+        super().__init__(message)
+        self.tokens = tokens
 
 
 class AISessionCapExceeded(AIError):

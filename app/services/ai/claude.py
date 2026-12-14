@@ -66,7 +66,7 @@ class ClaudeAI:
         try:
             return AIResult(schema.model_validate(raw), demo_data=False, tokens=tokens)
         except ValidationError as e:
-            raise AISchemaError(f"respuesta de IA fuera de esquema: {e.error_count()} errores") from e
+            raise AISchemaError(f"respuesta de IA fuera de esquema: {e.error_count()} errores", tokens=tokens) from e
 
     def tool_call(self, prompt, tools: list[Tool], *, session_id):
         specs = [{"name": t.name, "description": t.description, "input_schema": t.schema or {"type": "object"}} for t in tools]

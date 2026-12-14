@@ -69,7 +69,12 @@ class GuardedAI:
                 self._cache.move_to_end(key)
                 return self._cache[key]
         self._spend(session_id)
-        result = self._record(session_id, self.inner.structured(prompt, schema, session_id=session_id, image=image))
+        try:
+            inner = self.inner.structured(prompt, schema, session_id=session_id, image=image)
+        except AISchemaError as e:  # billed answer: it still counts against the cap
+            self._tokens[session_id] += e.tokens
+            raise
+        result = self._record(session_id, inner)
         if key is not None:
             self._cache[key] = result
             if len(self._cache) > _CACHE_SIZE:

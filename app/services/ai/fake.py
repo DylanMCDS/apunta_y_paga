@@ -45,7 +45,7 @@ class FakeAI:
         try:
             return AIResult(schema.model_validate(raw), demo_data=True, tokens=self.tokens_per_call)
         except ValidationError as e:
-            raise AISchemaError(f"respuesta de IA fuera de esquema: {e.error_count()} errores") from e
+            raise AISchemaError(f"respuesta de IA fuera de esquema: {e.error_count()} errores", tokens=self.tokens_per_call) from e
 
     def tool_call(self, prompt, tools: list[Tool], *, session_id):
         self.calls += 1
