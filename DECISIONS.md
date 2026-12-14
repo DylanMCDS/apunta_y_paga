@@ -216,3 +216,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797220678 | APY-061 | X-Personal-Id identifies staff | Why: no auth layer yet
 - 1797220805 | APY-048 | wa.me finding left: existing test asserts wa.me/? (cannot edit); needs public-number endpoint | Why: git -C denied in headless, could not commit
 - 1797221379 | APY-054 | ingestion/ledger/db/auth deferred per human #831 | Why: Paths locked in REVIEW
+- 1797221603 | APY-053 | Reject APY-058 on security and acceptance criteria. | Why: Credential configuration requires tenant-bound owner authorization and redacted validation errors. Live charges still use the global key.

@@ -1,12 +1,12 @@
 # worklog/WL-1797201356-Dylan-cx-APY-053-hack.bSqtWT.md · APY-053
 
 ## Live summary
-- Done: Recorded the APY-054 rejection on exact current tip 2e3daa9, acknowledged its thread and removed both detached review checkouts.
-- Decision: Reject payment ladder despite green clean Verify.
-- Why: Replacement can leave the push payable, and production payment callers bypass ladder accounting. Timer, recovery, and hosted return behavior also need fixes.
-- Failing: Submitted 8dd0b86 had six failures in the kit checkout and the kit refused the stale SHA. Clean 2e3daa9 Verify passed 35 tests. Affected smoke passed the secret scan.
-- Commands: wt review APY-054, q uv run pytest -q app/tests/test_escalera.py app/tests/test_cobros.py, smoke --affected, uak review APY-054 --sha 2e3daa9 --verdict reject, wt review APY-054 --rm
-- Next: Next session starts with uak next for any new review or task assignment. No APY-053 implementation was started.
+- Done: Reviewed APY-058 PR #52 at d7e92427, recorded one rejection, and removed its detached review checkout.
+- Decision: Reject APY-058 on security and acceptance criteria.
+- Why: Credential configuration requires tenant-bound owner authorization and redacted validation errors. Live charges still use the global key.
+- Failing: APY-058 Verify: 32 passed, 6 failed in test_cobros.py; missing sesion table, demo client selection and webhook status failures. Affected smoke secret scan passed; product checks unverified.
+- Commands: uak brief APY-058 --for review; wt review APY-058; uv run pytest -q app/tests/test_pey_llaves.py app/tests/test_webhooks.py app/tests/test_cobros.py; smoke --affected; uak review APY-058 --sha d7e92427 --verdict reject; wt review APY-058 --rm
+- Next: Start the next session with uak next. New inbox #834 offers APY-054 re-review at 6b3b348. No APY-053 implementation was started.
 
 ## History
 - 1797201356 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-053`, then the service via the ledger.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -24,3 +24,4 @@
 - 1797219875 | AVAILABLE | Dylan-cx | checkpoint; next: Record one consolidated APY-054 verdict, remove the review checkout and hand off APY-053. | Harness: codex | Model: codex-default
 - 1797219977 | AVAILABLE | Dylan-cx | checkpoint; next: Next session starts with uak next for any new review or task assignment. No APY-053 implementation was started. | Harness: codex | Model: codex-default
 - 1797219982 | AVAILABLE | Dylan-cx | handoff; next: Next session starts with uak next for any new review or task assignment. No APY-053 implementation was started. | Harness: codex | Model: codex-default
+- 1797221603 | AVAILABLE | Dylan-cx | checkpoint; next: Start the next session with uak next. New inbox #834 offers APY-054 re-review at 6b3b348. No APY-053 implementation was started. | Harness: codex | Model: codex-default
