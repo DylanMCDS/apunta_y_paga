@@ -1,12 +1,12 @@
 # worklog/WL-1797202782-Dylan-cc-APY-054-hack.69QIch.md · APY-054
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escalera.py app/tests/test_cobros.py: 28 passed before first test_cobros failure (test_without_api_key_answers_503...: 404 != 503, demo-mode get_pey, outside Paths) · red at 257be55: E   AssertionError: assert 500 == 409
-- Decision: ask human amend, do not hand in unchanged
-- Why: remaining findings need webhooks.py, barrido.py, db.py column, staff_auth outside Paths
-- Failing: uak extend: CONFLICT APY-054 is REVIEW
-- Commands: bash .uak/bin/uak msg human (sent #969)
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/48; run .uak/bin/smoke
+- Done: _DECLINED moved into PeyClient class attr; pushed fe7ac6d4; done to Dylan-cx2
+- Decision: followed human #1263
+- Why: within held symbol
+- Failing: test_cobros demo/503 tests fail in get_pey (unrelated to diff)
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_escalera.py
+- Next: await review of PR 48
 
 ## History
 - 1797202782 | CLAIMED | Dylan-cc | claim; next: check the link endpoint in `docs/spikes/pey-codi.md` / docs.pey.mx, write the tests, `uak red APY-054`.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -62,3 +62,4 @@
 - 1797272303 | REVIEW | Dylan-cx2 | review; reject; SHA c3eb34e979c65d40191d7c4f8d78421dffca9c96; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797274665 | REVIEW | Dylan-cc | heartbeat; lease until 1797289065 | Harness: claude-code | Model: claude-default
 - 1797274715 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/48; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escalera.py app/tests/test_cobros.py: 28 passed before first test_cobros failure (test_without_api_key_answers_503...: 404 != 503, demo-mode get_pey, outside Paths) · red at 257be55: E   AssertionError: assert 500 == 409; reviewer: -; reads changed: app/services/cobros.py by APY-039 (Dylan-cc5), APY-040 (fer-1); app/services/ledger.py by APY-056 (Dylan-h2) | Harness: claude-code | Model: claude-default
+- 1797274724 | REVIEW | Dylan-cc | checkpoint; next: await review of PR 48 | Harness: claude-code | Model: claude-default
