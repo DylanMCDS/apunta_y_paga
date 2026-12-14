@@ -1784,3 +1784,18 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** participantes_get_lists_pending_with_name_and_persisted_time, participantes_get_denies_outsider, participantes_get_marks_host_and_caller, participante_events_include_nombre
 - **Verify:** `uv run pytest -q app/tests/test_participantes.py`
 - **Next step:** write the tests, `uak red APY-131`, then the GET and the event field.
+## APY-132 · Participants list endpoint and joiner name in participante_* events
+
+- **Type:** feature
+- **Priority:** P1
+- **Rubric / Spec:** split from APY-076 reject #1425 (#1430, human Dylan): the approval UI needs a seed/reconnect list and the joiner's name; backend outside APY-076 Paths
+- **Suggested agent:** Dylan-cc5
+- **Estimate:** 1 h
+- **Depends on:** none
+- **Paths:** app/routers/participantes.py, app/services/participantes.py, app/tests/test_participantes.py
+- **Reads:** app/db.py
+- **Freeze-Allowed:** no
+- **Acceptance:** GET /sesiones/{id}/participantes returns, for an authorized host or staff of that session only, each participant's nombre, estado, es_host flag and pendiente_desde (no phone or other personal data); participante_* realtime events include nombre. Unauthorized callers get 403. Existing participant flows unchanged.
+- **Tests:** host_lists_participants_with_state, non_member_gets_403, participante_event_includes_nombre
+- **Verify:** `uv run pytest -q app/tests/test_participantes.py`
+- **Next step:** claim, write the 3 tests, implement, PR, hand in to a Codex reviewer; then APY-076 (Dylan-h1) consumes it.
