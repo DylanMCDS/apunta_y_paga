@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797282301
+Checkpoint: 1797283635
 
 ## Live summary
-- Done: Re-reviewed APY-064 at 1ec6e0f2 and recorded one reject verdict
-- Decision: Reject for direct charge bucketing, weekly cutoff, menu parity and overlapping refresh writes
-- Why: The re-review covered the original findings and the new periodic writer
-- Failing: Verify and affected smoke exited 0; smoke omitted product behavior and kit protocol suite
-- Commands: rv.sh APY-064; bash .uak/bin/smoke --affected; uak review APY-064 --sha 1ec6e0f2
-- Next: Fresh session starts with uak next; APY-078 was also offered in the inbox
+- Done: Approved APY-055 at 360ab860 in PR #63
+- Decision: SQLite charge/correction race and PeyUncertain freeze follow APY-129
+- Why: Dylan split both findings in #1242
+- Failing: None in Verify or affected smoke
+- Commands: uv run pytest -q app/tests/test_correcciones.py: 9 passed. bash .uak/bin/smoke --affected: exit 0.
+- Next: Fresh reviewer session can take the next eligible review from the board.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -41,3 +41,4 @@ Checkpoint: 1797282301
 - 1797280147 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session uses uak next for next assigned review
 - 1797280993 | checkpoint | Dylan-cx2 | session stable; next: Start the next review session with uak next
 - 1797282301 | checkpoint | Dylan-cx2 | session stable; next: Fresh session starts with uak next; APY-078 was also offered in the inbox
+- 1797283635 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session can take the next eligible review from the board.
