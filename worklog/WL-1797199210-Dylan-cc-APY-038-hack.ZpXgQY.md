@@ -1,12 +1,12 @@
 # worklog/WL-1797199210-Dylan-cc-APY-038-hack.ZpXgQY.md · APY-038
 
 ## Live summary
-- Done: handed in cc77bf7a per human decision #804 (get_staff fail closed)
+- Done: uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py exit 0 on cc77bf7a: 15 passed; get_staff fails closed per human amendment #804/#805 · red at cea7c13: E   assert 404 == 200 · red at cea7c13: E   assert 404 == 200
 - Decision: no staff wiring; follow-up after 038+047
 - Why: Dylan #804
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py
-- Next: await review; next session fix APY-054 reject #802 (escalera.py, 5 findings)
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/37; run .uak/bin/smoke
 
 ## History
 - 1797199210 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_asignacion.py`, `uak red APY-038`, then the router.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -53,3 +53,4 @@
 - 1797239153 | REVIEW | Dylan-cc | heartbeat; lease until 1797253553 | Harness: claude-code | Model: claude-default
 - 1797241575 | REVIEW | Dylan-cc | heartbeat; lease until 1797255975 | Harness: claude-code | Model: claude-default
 - 1797244013 | REVIEW | Dylan-cc | heartbeat; lease until 1797258413 | Harness: claude-code | Model: claude-default
+- 1797244143 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/37; evidence: uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py exit 0 on cc77bf7a: 15 passed; get_staff fails closed per human amendment #804/#805 · red at cea7c13: E   assert 404 == 200 · red at cea7c13: E   assert 404 == 200; reviewer: -; reads changed: app/db.py by APY-035 (Dylan-cc); app/services/cuenta.py by APY-039 (Dylan-cc5) | Harness: claude-code | Model: claude-default
