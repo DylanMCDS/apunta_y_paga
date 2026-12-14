@@ -283,3 +283,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797265223 | APY-059 | Under #1201, return only the new negocio_id at 201 without issuing a session, use 409 for an occupied active phone and 422 for invalid registration. Notified APY-128 in #1210 to coordinate enabling public registration with tenant isolation. | Why: Use the existing staff login identity and keep self-service registration separate from authenticated business access.
 - 1797266154 | APY-128 | wait for Codex review | Why: cross-review rule
 - 1797266428 | APY-059 | Self-service registration creates the business and owner atomically, returns the new business ID, and leaves session creation to staff login. Public rollout is coordinated with tenant isolation in APY-128 via #1210. | Why: Keep registration separate from authenticated business access.
+- 1797266876 | APY-128 | await Codex re-review | Why: cross-review rule
