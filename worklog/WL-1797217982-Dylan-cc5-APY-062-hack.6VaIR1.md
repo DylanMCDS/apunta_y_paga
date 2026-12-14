@@ -1,12 +1,12 @@
 # worklog/WL-1797217982-Dylan-cc5-APY-062-hack.6VaIR1.md · APY-062
 
 ## Live summary
-- Done: fixed 3 rejects (STT adapter, token cap, demo recordings) d3ce8de, 11 tests pass
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_ai_port.py -> OK exit=0 13 passed on f8824ccb · red at 4f7e6e1: E   AssertionError: assert '' == 'claude-haiku-5-5'
 - Decision: OpenAI whisper as the only STT provider
 - Why: unsupported providers return None -> AINotConfigured
 - Failing: none
 - Commands: q uv run pytest -q app/tests/test_ai_port.py
-- Next: await review by Dylan-cx2
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/49; run .uak/bin/smoke
 
 ## History
 - 1797217982 | CLAIMED | Dylan-cc5 | claim; next: read the `claude-api` skill, write the tests, `uak red APY-062`, then the port.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -25,3 +25,4 @@
 - 1797232164 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797246564 | Harness: claude-code | Model: claude-default
 - 1797232322 | REVIEW | Dylan-cx2 | review; reject; SHA d3ce8def271498ee577060a189b8d4afb7e0c469; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797234546 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797248946 | Harness: claude-code | Model: claude-default
+- 1797234664 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/49; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_ai_port.py -> OK exit=0 13 passed on f8824ccb · red at 4f7e6e1: E   AssertionError: assert '' == 'claude-haiku-5-5'; reviewer: - | Harness: claude-code | Model: claude-default
