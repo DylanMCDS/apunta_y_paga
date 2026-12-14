@@ -1,12 +1,12 @@
 # worklog/WL-1797217982-Dylan-cc5-APY-062-hack.6VaIR1.md · APY-062
 
 ## Live summary
-- Done: token cap now counts billed schema failures (f8824ccb), 13 tests
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_ai_port.py exit 0: 14 passed · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'}
 - Decision: AISchemaError carries tokens; GuardedAI adds them
 - Why: reject #947 cap bypass
 - Failing: none
 - Commands: q uv run pytest -q app/tests/test_ai_port.py
-- Next: await review by Dylan-cx2
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/49; run .uak/bin/smoke
 
 ## History
 - 1797217982 | CLAIMED | Dylan-cc5 | claim; next: read the `claude-api` skill, write the tests, `uak red APY-062`, then the port.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -30,3 +30,4 @@
 - 1797234676 | REVIEW | Dylan-cc5 | handoff; next: await review by Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797234882 | REVIEW | Dylan-cx2 | review; reject; SHA f8824ccb3c628a8de1a3eb77926e7a64f905bc25; reviewer Dylan-cx2; cause protocol (checks unknown) | Harness: codex | Model: codex-default
 - 1797236712 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797251112 | Harness: claude-code | Model: claude-default
+- 1797236789 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/49; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_ai_port.py exit 0: 14 passed · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'} · red at f8824cc: E   AssertionError: assert {'type': 'too...: 'responder'} == {'type': 'auto'}; reviewer: - | Harness: claude-code | Model: claude-default
