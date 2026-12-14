@@ -13,3 +13,4 @@
 - 1797253573 | CLAIMED | Dylan-cc | checkpoint; next: commit+push feat/apy-045, open PR, uak done APY-045 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797256198 | CLAIMED | Dylan-cc | heartbeat; lease until 1797258898 | Harness: claude-code | Model: claude-default
 - 1797256230 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/60; evidence: test -s docs/spikes/pey-model-b.md passes; doc committed d9cbe29e, pushed, PR #60; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797256238 | REVIEW | Dylan-cc | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/60; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
