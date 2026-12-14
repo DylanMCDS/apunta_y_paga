@@ -1,12 +1,12 @@
 # worklog/WL-1797202782-Dylan-cc-APY-054-hack.69QIch.md · APY-054
 
 ## Live summary
-- Done: escalera service+router+PeyClient link, 7 tests green after merging main, PR 48 in REVIEW
-- Decision: handed in; cobros demo tests fail from local PEY_API_KEY env, not this diff
-- Why: empty key ignored by env_ignore_empty
-- Failing: test_cobros demo/503 group (6) fail locally
+- Done: reject #802 in-Paths: 360s provider expiry, shared REISSUING claim, HTTPS return URL
+- Decision: ingestion/ledger/db/auth deferred per human #831
+- Why: Paths locked in REVIEW
+- Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_escalera.py
-- Next: await review; fix rejects
+- Next: uak done APY-054 --note with #831
 
 ## History
 - 1797202782 | CLAIMED | Dylan-cc | claim; next: check the link endpoint in `docs/spikes/pey-codi.md` / docs.pey.mx, write the tests, `uak red APY-054`.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -21,3 +21,4 @@
 - 1797217961 | REVIEW | Dylan-cc | heartbeat; lease until 1797232361 | Harness: claude-code | Model: claude-default
 - 1797219959 | REVIEW | Dylan-cx | review; reject; SHA 2e3daa92ed4412927cc3f0cca93518bf60144255; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797220560 | REVIEW | Dylan-cc | heartbeat; lease until 1797234960 | Harness: claude-code | Model: claude-default
+- 1797221379 | REVIEW | Dylan-cc | checkpoint; next: uak done APY-054 --note with #831 | Harness: claude-code | Model: claude-default
