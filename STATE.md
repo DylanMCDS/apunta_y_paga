@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797266416
+Updated: 1797266428
 AVAILABLE: (61; last 12) ... APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-124 APY-125 APY-020 APY-057 APY-083 APY-126 
 CLAIMED: -
 BLOCKED: -
@@ -16,18 +16,18 @@ APY-049 | REVIEW | Dylan-h1 | until 1797280231
 APY-051 | REVIEW | sebastian-1 | until 1797271424
 APY-054 | REVIEW | Dylan-cc | until 1797279794
 APY-055 | REVIEW | Dylan-cc5 | until 1797279559
-APY-059 | REVIEW | Dylan-cx | until 1797280816
+APY-059 | REVIEW | Dylan-cx | until 1797280828
 APY-075 | REVIEW | Dylan-h1 | until 1797280228
 APY-084 | REVIEW | Dylan-cc5 | until 1797279550
 APY-128 | REVIEW | Dylan-h2 | until 1797280559
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797264477 | plan --amend | Dylan/Dylan | amended: APY-126 | Why: scope or criteria fixed before review
 - 1797264549 | extend APY-128 | Dylan-h2 | +app/services/reconcile.py | Why: reconcile() needs an optional negocio_id filter so the route can scope by staff principal
 - 1797264858 | APY-059 | Scope preferences to the signed owner cookie even with STAFF_AUTH disabled. Keep flat HTTP alert fields mapped to config_json.alertas, and serialize SQLite
 - 1797265223 | APY-059 | Under #1201, return only the new negocio_id at 201 without issuing a session, use 409 for an occupied active phone and 422 for invalid registration. Notifi
 - 1797266154 | APY-128 | wait for Codex review | Why: cross-review rule
+- 1797266428 | APY-059 | Self-service registration creates the business and owner atomically, returns the new business ID, and leaves session creation to staff login. Public rollou
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
