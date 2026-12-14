@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797258873
+Checkpoint: 1797262612
 
 ## Live summary
-- Done: Recorded APY-084 PR #58 re-review on 3b46d1e
-- Decision: Reject for unsynchronized PDFium calls and missing bitmap allocation limits
-- Why: Text PDF regression is fixed and human approval #1141 covers the unchanged dependency diff; rendering still needs concurrency and size safeguards
-- Failing: rv.sh exit 2 on existing review checkout; manual exact-SHA Verify 12 passed; affected smoke PRODUCT_UNVERIFIED
-- Commands: git diff 68786e5 3b46d1e; uv run pytest -q app/tests/test_escaneo.py; bash .uak/bin/smoke --affected; uak review APY-084 --sha 3b46d1e --verdict reject
-- Next: Review again only after a new hand-in or take a newly assigned eligible review in the next session
+- Done: Recorded APY-127 reject on 66b3510 after source, scope and Verify checks
+- Decision: Returned to author for Terms corrections
+- Why: B3 assigns validation to the wrong party, asks about settled requirements, and B2 omits mandatory provider conditions
+- Failing: rv.sh read a stale worktree marker. Task checkpoint is owner-only.
+- Commands: q test -s docs/spikes/pey-model-b.md exit 0 on 66b3510
+- Next: Author revises APY-127. APY-049 remains queued for a later review session.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -29,3 +29,4 @@ Checkpoint: 1797258873
 - 1797251384 | checkpoint | Dylan-cx2 | session stable; next: Dedicated review batch complete; APY-084 showed changes requested
 - 1797254095 | checkpoint | Dylan-cx2 | session stable; next: APY-050 verdict recorded; dedicated reviewer resumes in a fresh session
 - 1797258873 | checkpoint | Dylan-cx2 | session stable; next: Review again only after a new hand-in or take a newly assigned eligible review in the next session
+- 1797262612 | checkpoint | Dylan-cx2 | session stable; next: Author revises APY-127. APY-049 remains queued for a later review session.
