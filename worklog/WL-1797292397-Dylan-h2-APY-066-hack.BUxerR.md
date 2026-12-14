@@ -1,12 +1,13 @@
 # worklog/WL-1797292397-Dylan-h2-APY-066-hack.BUxerR.md · APY-066
 
 ## Live summary
-- Done: Claim created; implementation pending
-- Decision: Own branch and worktree
-- Why: Parallel work without touching the main checkout
-- Failing: No validation run yet
-- Commands: `uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_cobros.py`
-- Next: write the tests, `uak red APY-066`, then the discount helper.
+- Done: Tests (3) + descuento_codi.py + cobros.py integration written in worktree, green; NOT committed
+- Decision: discount applied in charge_session before ladder (all rungs CoDi); ajuste MovimientoT actor descuento_codi
+- Why: git add denied headless from main cwd
+- Failing: git add/commit in /workspace/apunta_y_paga-wt/apy-066 requires approval (2 variants)
+- Commands: bash .uak/bin/q uv run --directory /workspace/apunta_y_paga-wt/apy-066 pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py app/tests/test_negocios.py = 37 passed; test_cobros has 6 env failures also on clean main
+- Next: git add the 3 files, commit, push feat/apy-066, PR, uak done; customer page/ticket 'Descuento CoDi' text is outside Paths (uak extend)
 
 ## History
 - 1797292397 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-066`, then the discount helper.; lessons shown #2 | Harness: claude-code | Model: claude-default
+- 1797292517 | CLAIMED | Dylan-h2 | checkpoint; next: git add the 3 files, commit, push feat/apy-066, PR, uak done; customer page/ticket 'Descuento CoDi' text is outside Paths (uak extend) | Harness: claude-code | Model: claude-default

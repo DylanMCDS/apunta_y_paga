@@ -341,3 +341,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797291221 | APY-123 | service side in Paths; router wiring, test_escalera hunk, test_cobros Verify escalated to human #1478 | Why: reject asked scoped decisions outside Paths
 - 1797292340 | APY-132 | host/staff see all rows, other participants only own, others 403; no red step (disclosed) | Why: unblocks APY-076
 - 1797292375 | plan | Dylan/Dylan | tasks added: APY-133 | Why: backlog without PR (Plan-Channel: claims)
+- 1797292517 | APY-066 | discount applied in charge_session before ladder (all rungs CoDi); ajuste MovimientoT actor descuento_codi | Why: git add denied headless from main cwd
