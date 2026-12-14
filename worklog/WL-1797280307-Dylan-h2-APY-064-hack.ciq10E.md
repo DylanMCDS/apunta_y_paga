@@ -17,3 +17,4 @@
 - 1797280984 | REVIEW | Dylan-cx2 | review; reject; SHA 9f8e0f81feeb533fef453e0b3b2bdbfdf69b16f5; reviewer Dylan-cx2; cause security (checks unknown) | Harness: codex | Model: codex-default
 - 1797281578 | REVIEW | Dylan-h2 | heartbeat; lease until 1797295978 | Harness: claude-code | Model: claude-default
 - 1797281675 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/74; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_popularidad.py -> OK exit=0 (13 tests) at 1ec6e0f2 · red at 8dab6f1: FAILED app/tests/test_popularidad.py::test_one_sale_today_does_not_earn_top_label · red at 8dab6f1: FAILED app/tests/test_popularidad.py::test_one_sale_today_does_not_earn_top_label; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797281692 | REVIEW | Dylan-h2 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/74; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
