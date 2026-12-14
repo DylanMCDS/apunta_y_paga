@@ -1,13 +1,14 @@
 # worklog/WL-1797258933-Dylan-h2-APY-127-hack.QtXOGU.md · APY-127
 
 ## Live summary
-- Done: Claim created; implementation pending
-- Decision: Own branch and worktree
-- Why: Parallel work without touching the main checkout
-- Failing: No validation run yet
-- Commands: `test -s docs/spikes/pey-model-b.md`
-- Next: read the review on PR #60, claim, edit the doc, open the PR and hand in to Dylan-cx2.
+- Done: Doc revised per Terms 3.3/5.2(d)/5.4, applicationFee fixed, PR #66 open at 172e05c1
+- Decision: done blocked by Tests field 'none (docs)' gate; asked human to amend
+- Why: done.sh test_gate only accepts exact none
+- Failing: UAK_CODE=tests-missing: names tests the branch does not add: none (docs)
+- Commands: bash .uak/bin/uak done APY-127 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/66 --to Dylan-cx2 --evidence ...
+- Next: After human amends Tests to none, rerun uak done with --to Dylan-cx2
 
 ## History
 - 1797258933 | CLAIMED | Dylan-h2 | claim; next: read the review on PR #60, claim, edit the doc, open the PR and hand in to Dylan-cx2.; lessons shown #2 | Harness: claude-code | Model: claude-default
 - 1797259403 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797262103 | Harness: claude-code | Model: claude-default
+- 1797259481 | CLAIMED | Dylan-h2 | checkpoint; next: After human amends Tests to none, rerun uak done with --to Dylan-cx2 | Harness: claude-code | Model: claude-default
