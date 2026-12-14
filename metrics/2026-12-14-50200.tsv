@@ -3,6 +3,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797205943	pace	-	0	-	40	-	cursor
 1797205944	board	-	0	-	1049	-	cursor
 1797205945	digest	-	0	-	1328	-	cursor
@@ -230,3 +231,30 @@
 1797209428	pace	-	0	-	46	-	cursor
 1797209429	board	-	0	-	1702	-	cursor
 1797209431	inbox	-	0	-	1322	Dylan-h2	cursor
+1797210666	board	-	0	-	1145	-	cursor
+1797210668	digest	-	0	-	1341	-	cursor
+1797210676	dash	-	0	-	2723	-	cursor
+1797210732	pace	-	0	-	42	-	cursor
+1797210733	board	-	0	-	1057	-	cursor
+1797210735	inbox	-	0	-	1178	Dylan-h2	cursor
+1797210736	board	-	0	-	989	-	cursor
+1797210737	board	-	0	-	952	-	cursor
+1797210737	pace	-	0	-	31	Dylan-h2	claude-code
+1797210741	next	-	0	-	4007	Dylan-h2	claude-code
+1797210743	hook-next	-	0	-	1372	Dylan-h2	claude-code
+1797210744	hook-inbox	-	0	-	1141	Dylan-h2	claude-code
+1797210744	next	-	0	-	324	Dylan-h2	claude-code
+1797210746	hook-pr-sync	APY-047	0	-	1777	Dylan-h2	claude-code
+1797210747	hook-status	-	0	-	237	Dylan-h2	claude-code
+1797210747	status	APY-043	0	-	813	Dylan-h2	claude-code
+1797210748	board	-	0	-	1154	Dylan-h2	claude-code
+1797210748	hook-pr-sync	APY-048	0	-	1514	Dylan-h2	claude-code
+1797210750	hook-pr-sync	APY-050	0	-	1486	Dylan-h2	claude-code
+1797210750	hook-heartbeat	APY-047	0	-	5751	Dylan-h2	claude-code
+1797210751	hook-status	-	0	-	267	Dylan-h2	claude-code
+1797210754	hook-heartbeat	APY-048	0	-	3062	Dylan-h2	claude-code
+1797210754	hook-inbox	-	0	-	1143	Dylan-h2	claude-code
+1797210757	hook-heartbeat	APY-050	0	-	3128	Dylan-h2	claude-code
+1797210760	hook-away	-	0	-	6320	Dylan-h2	claude-code
+1797210856	pace	-	0	-	33	-	cursor
+1797210857	board	-	0	-	1187	-	cursor
