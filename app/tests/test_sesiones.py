@@ -8,12 +8,11 @@ from sqlalchemy.pool import StaticPool
 from sqlmodel import Session, SQLModel, create_engine, select
 
 from app import db
+from app.config import get_settings
 from app.main import app
 from app.routers import sesiones
-from app.services import realtime
+from app.services import realtime, staff_auth
 from app.services import sesiones as service
-from app.services import staff_auth
-from app.config import get_settings
 
 NOW = datetime(2026, 12, 13, 20, 0, 0, tzinfo=UTC)
 
