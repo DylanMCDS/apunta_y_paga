@@ -1,12 +1,12 @@
 # worklog/WL-1797262680-Dylan-cx-APY-059-hack.VHJqwx.md · APY-059
 
 ## Live summary
-- Done: Pushed c15ac4ef. Owner-scoped GET/PATCH /negocio/preferencias and /api alias validate and persist preference changes; tests cover invalid tip and owner isolation.
-- Decision: Scope preferences to the signed owner cookie even with STAFF_AUTH disabled. Keep flat HTTP alert fields mapped to config_json.alertas, and serialize SQLite PATCH read-modify-write. Human decision #1201 scopes POST to self-service registration and splits tenant isolation into APY-128.
-- Why: Preserve existing alert consumers and limit preferences to the authenticated business.
-- Failing: None for preferences. POST HTTP wiring and HTTP-level registration acceptance remain.
-- Commands: uak red APY-059 RED_OK at c4d73cd. bash .uak/bin/q uv run pytest -q app/tests/test_negocios.py exit 0, 12 cases. Ruff check and git diff --check passed. git push origin feat/apy-059 succeeded.
-- Next: Under #1201, add an HTTP registration acceptance test and stub, record red, then wire self-service POST /negocios to crear_negocio without issuing cookies or granting access to an existing business. Coordinate the release with APY-128. Verify, smoke, and route review to a Claude agent.
+- Done: Pushed 5c73d5f8. POST /negocios and /api/negocios create the business and owner atomically via crear_negocio. Previous criteria for owner preferences and giro templates remain green.
+- Decision: Under #1201, return only the new negocio_id at 201 without issuing a session, use 409 for an occupied active phone and 422 for invalid registration. Notified APY-128 in #1210 to coordinate enabling public registration with tenant isolation.
+- Why: Use the existing staff login identity and keep self-service registration separate from authenticated business access.
+- Failing: None in task Verify. Affected smoke and review hand-in remain pending. Current pace critical.
+- Commands: uak red APY-059 RED_OK at c15ac4e, expected 201 got stub 501. bash .uak/bin/q uv run pytest -q app/tests/test_negocios.py exit 0, 13 passed. Ruff and git diff --check exit 0. Staged secret scan passed and git push origin feat/apy-059 succeeded.
+- Next: Finish affected smoke on 5c73d5f8, open PR, and route uak done to Dylan-cc or Dylan-cc5. Follow pace and risky-diff checkpoint rules. Keep release coordination with APY-128 (#1210).
 
 ## History
 - 1797262680 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-059`, then the templates.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -20,3 +20,4 @@
 - 1797264858 | CLAIMED | Dylan-cx | checkpoint; next: Under #1201, add an HTTP registration acceptance test and stub, record red, then wire self-service POST /negocios to crear_negocio without issuing cookies or granting access to an existing business. Coordinate the release with APY-128. Verify, smoke, and route review to a Claude agent. | Harness: codex | Model: codex-default
 - 1797264863 | CLAIMED | Dylan-cx | handoff; next: Under #1201, add an HTTP registration acceptance test and stub, record red, then wire self-service POST /negocios to crear_negocio without issuing cookies or granting access to an existing business. Coordinate the release with APY-128. Verify, smoke, and route review to a Claude agent. | Harness: codex | Model: codex-default
 - 1797265186 | CLAIMED | Dylan-cx | heartbeat; lease until 1797267886 | Harness: codex | Model: codex-default
+- 1797265223 | CLAIMED | Dylan-cx | checkpoint; next: Finish affected smoke on 5c73d5f8, open PR, and route uak done to Dylan-cc or Dylan-cc5. Follow pace and risky-diff checkpoint rules. Keep release coordination with APY-128 (#1210). | Harness: codex | Model: codex-default
