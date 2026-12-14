@@ -66,6 +66,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797205943	pace	-	0	-	40	-	cursor
 1797205944	board	-	0	-	1049	-	cursor
 1797205945	digest	-	0	-	1328	-	cursor
@@ -3278,3 +3279,32 @@
 1797239367	pace	-	0	-	28	Dylan-cc5	claude-code
 1797239368	inbox	-	0	-	1042	Dylan-h2	cursor
 1797239369	next	-	0	-	1412	Dylan-cc5	claude-code
+1797239369	hook-next	-	0	-	282	Dylan-cc5	claude-code
+1797239372	hook-inbox	-	0	-	2139	Dylan-cc5	claude-code
+1797239375	next	-	0	-	305	Dylan-cc5	claude-code
+1797239376	hook-inbox	-	0	-	1163	Dylan-cc5	claude-code
+1797239376	hook-pr-sync	APY-062	0	-	1627	Dylan-cc5	claude-code
+1797239377	hook-status	-	0	-	290	Dylan-cc5	claude-code
+1797239380	status	APY-062	0	-	769	Dylan-cc5	claude-code
+1797239385	board	-	0	-	1158	Dylan-cc5	claude-code
+1797239387	hook-inbox	-	0	-	1118	Dylan-cx2	codex
+1797239393	status	APY-084	0	-	1187	Dylan-cc5	claude-code
+1797239396	review	APY-065	0	-	5112	Dylan-cx2	codex
+1797239401	claim	APY-084	0	-	6482	Dylan-cc5	claude-code
+1797239402	inbox	-	0	-	1026	Dylan-cc5	claude-code
+1797239403	hook-inbox	-	0	-	1119	Dylan-cc5	claude-code
+1797239408	review	APY-062	0	-	9137	Dylan-cx2	codex
+1797239409	hook-inbox	-	0	-	1058	Dylan-cx2	codex
+1797239412	checkpoint	APY-084	0	-	6613	Dylan-cc5	claude-code
+1797239415	status	APY-062	0	-	1826	Dylan-cx2	codex
+1797239416	hook-inbox	-	0	-	1049	Dylan-cc5	claude-code
+1797239419	review	APY-054	0	-	4509	Dylan-cx2	codex
+1797239423	inbox	-	0	-	3880	Dylan-cc5	claude-code
+1797239424	hook-inbox	-	0	-	1074	Dylan-cc5	claude-code
+1797239428	hook-away	-	0	-	2983	Dylan-cc5	claude-code
+1797239428	status	APY-054	0	-	1904	Dylan-cx2	codex
+1797239429	status	APY-054	0	-	752	Dylan-cx2	codex
+1797239431	hook-inbox	-	0	-	1116	Dylan-cx2	codex
+1797239431	hook-inbox	-	0	-	1160	Dylan-cx2	codex
+1797239439	status	APY-062	0	-	1679	Dylan-cx2	codex
+1797239466	status	APY-062	0	-	1656	Dylan-cx2	codex
