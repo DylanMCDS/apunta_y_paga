@@ -8,11 +8,13 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 from sqlmodel import Session, select
 from starlette.exceptions import HTTPException
-from starlette.responses import Response
-from starlette.types import Scope
+from starlette.requests import HTTPConnection
+from starlette.responses import JSONResponse, Response
+from starlette.types import ASGIApp, Receive, Scope, Send
 
 from app import db, routers
 from app.config import get_settings
+from app.services import staff_auth
 from app.services.seed import seed_database  # registers demo_seed_row before create_all
 
 
@@ -37,9 +39,49 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
+class StaffAuthMiddleware:
+    """With STAFF_AUTH=1, staff paths need a valid staff cookie (401) and the right role (403)."""
+
+    def __init__(self, inner: ASGIApp) -> None:
+        self.inner = inner
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] not in ("http", "websocket") or not get_settings().staff_auth:
+            return await self.inner(scope, receive, send)
+        path = scope["path"]
+        if not staff_auth.is_staff_path(path):
+            return await self.inner(scope, receive, send)
+        principal = staff_auth.read_session(
+            HTTPConnection(scope).cookies.get(staff_auth.COOKIE)
+        )
+        method = scope.get("method", "GET")
+        status = 401 if principal is None else 403
+        if principal is None or principal.rol not in staff_auth.required_roles(
+            path, method
+        ):
+            if scope["type"] == "websocket":
+                await send({"type": "websocket.close", "code": 4401})
+            else:
+                detail = (
+                    "Inicia sesión como personal"
+                    if status == 401
+                    else "Tu rol no puede hacer esto"
+                )
+                await JSONResponse({"detail": detail}, status_code=status)(
+                    scope, receive, send
+                )
+            return
+        scope.setdefault("state", {})["staff"] = principal
+        await self.inner(scope, receive, send)
+
+
+app.add_middleware(StaffAuthMiddleware)
+
 # `routers` (not `app.routers`): the `app` variable shadows the package of the same name.
 for module in pkgutil.iter_modules(routers.__path__):
-    router = getattr(importlib.import_module(routers.__name__ + "." + module.name), "router", None)
+    router = getattr(
+        importlib.import_module(routers.__name__ + "." + module.name), "router", None
+    )
     if router is not None:
         app.include_router(router)
 
