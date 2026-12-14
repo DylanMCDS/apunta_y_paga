@@ -24,7 +24,7 @@ function pressPin(pin: string) {
 
 describe("Entrar", () => {
   it("login_redirects_to_mapa", async () => {
-    const fetchMock = vi.fn(async (url: string) =>
+    const fetchMock = vi.fn(async (url: string, _init?: RequestInit) =>
       url.endsWith("/auth/personal/negocio")
         ? new Response(JSON.stringify({ nombre: "El Fogón" }), { status: 200 })
         : new Response(JSON.stringify({ nombre: "Dueña", rol: "dueño" }), { status: 200 }),
