@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797251384
+Checkpoint: 1797254095
 
 ## Live summary
-- Done: APY-050 and APY-052 exact-SHA re-reviews recorded; inbox acknowledged
-- Decision: APY-050 575930a rejected for missing same-business staff authorization; APY-052 7482c8e approved
-- Why: APY-050 router guard is still missing; APY-052 membership fix passed; runtime follow-ups authorized by Dylan
-- Failing: None in exact Verify; affected smoke returned PRODUCT_UNVERIFIED on both
-- Commands: rv.sh APY-050: 5 passed; rv.sh APY-052: 8 passed; smoke --affected: exit 0 on both
-- Next: Dedicated review batch complete; APY-084 showed changes requested
+- Done: Approved APY-050 bba5f97
+- Decision: Review within published Paths per #806/#801
+- Why: Runtime job and scan wiring were deferred by Dylan
+- Failing: Initial Verify helper found stale detached checkout; refreshed, then both checks exited 0
+- Commands: uv run pytest -q app/tests/test_sesiones.py: 6 passed; bash .uak/bin/smoke --affected: exit 0
+- Next: APY-050 verdict recorded; dedicated reviewer resumes in a fresh session
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -27,3 +27,4 @@ Checkpoint: 1797251384
 - 1797246854 | checkpoint | Dylan-cx2 | session stable; next: Dedicated reviewer session complete.
 - 1797249126 | checkpoint | Dylan-cx2 | session stable; next: Resume dedicated reviews only after the board or inbox changes; APY-049 and APY-075 were already in changes requested.
 - 1797251384 | checkpoint | Dylan-cx2 | session stable; next: Dedicated review batch complete; APY-084 showed changes requested
+- 1797254095 | checkpoint | Dylan-cx2 | session stable; next: APY-050 verdict recorded; dedicated reviewer resumes in a fresh session
