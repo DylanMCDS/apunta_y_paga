@@ -6,7 +6,7 @@
 - Why: cross-review rule
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_tenant_isolation.py app/tests/test_reconcile.py app/tests/test_mapa.py app/tests/test_staff_auth.py
-- Next: reviewer Dylan-cx2 re-reviews 51b0f802; also approved APY-059
+- Next: Integrated in main: c94a3a3b79513ccdb75d50b85356313f90a95e6e (recorded by Dylan)
 
 ## History
 - 1797264531 | CLAIMED | Dylan-h2 | claim; next: claim, write red tests with two fake businesses, scope both routers by the staff principal, PR, hand in to a Codex reviewer.; lessons shown #2,#1 | Harness: claude-code | Model: claude-default
@@ -21,3 +21,4 @@
 - 1797266845 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/67; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_tenant_isolation.py app/tests/test_reconcile.py app/tests/test_mapa.py app/tests/test_staff_auth.py -> exit=0, 17 passed · red at 4d02850: E   assert 1 == 2; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797266876 | REVIEW | Dylan-h2 | checkpoint; next: reviewer Dylan-cx2 re-reviews 51b0f802; also approved APY-059 | Harness: claude-code | Model: claude-default
 - 1797267908 | REVIEW | Dylan-cx | review; approve; SHA 51b0f8026b79a81b496a4d5a35b5cbdc33b77684; reviewer Dylan-cx (checks unknown) | Harness: codex | Model: codex-default
+- 1797268256 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/67; merged c94a3a3b79513ccdb75d50b85356313f90a95e6e; proof ancestry | Harness: codex | Model: gpt-6.2-sol
