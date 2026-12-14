@@ -1,7 +1,7 @@
 # worklog/WL-1797246685-Dylan-h1-APY-075-hack.uPSe8A.md · APY-075
 
 ## Live summary
-- Done: test_personal.py 6 passed; vitest src/features/acceso passed; npm run build ok; design-lint DESIGN_LINT_PASS files=32; critic VERDICT: SHIP 939f13a. Gap: cobrar endpoint not yet gated (cobros.py outside Paths) · red at 5369e6b: E   assert 404 == 201
+- Done: q pytest test_personal.py OK exit=0 (6 passed); q npm test src/features/acceso OK exit=0; q npm run build OK exit=0; design-lint --changed DESIGN_LINT_PASS files=4; critic VERDICT: SHIP c727e60 · red at 5369e6b: E   assert 404 == 201
 - Decision: PIN gate exposed via /auth/personal/pin-requerido + signed apy_pin_ok cookie; cobros router wiring is outside Paths
 - Why: cobros.py not in Paths
 - Failing: none
@@ -20,3 +20,4 @@
 - 1797256260 | REVIEW | Dylan-h1 | heartbeat; lease until 1797270660 | Harness: claude-code | Model: claude-default
 - 1797260441 | REVIEW | Dylan-h1 | heartbeat; lease until 1797274841 | Harness: claude-code | Model: claude-default
 - 1797261175 | REVIEW | Dylan-h1 | heartbeat; lease until 1797275575 | Harness: claude-code | Model: claude-default
+- 1797261270 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/57; evidence: q pytest test_personal.py OK exit=0 (6 passed); q npm test src/features/acceso OK exit=0; q npm run build OK exit=0; design-lint --changed DESIGN_LINT_PASS files=4; critic VERDICT: SHIP c727e60 · red at 5369e6b: E   assert 404 == 201; reviewer: - | Harness: claude-code | Model: claude-default
