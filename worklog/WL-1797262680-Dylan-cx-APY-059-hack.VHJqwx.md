@@ -11,3 +11,4 @@
 ## History
 - 1797262680 | CLAIMED | Dylan-cx | claim; next: write the tests, `uak red APY-059`, then the templates.; lessons shown #2 | Harness: codex | Model: codex-default
 - 1797262775 | CLAIMED | Dylan-cx | checkpoint; next: Add the two remaining acceptance tests and stubs, record red, then implement POST /negocios and owner-scoped GET/PATCH /negocio/preferencias. Routers are auto-discovered. Inspect staff middleware and PIN storage integration before wiring and extend Paths if required. | Harness: codex | Model: codex-default
+- 1797262783 | CLAIMED | Dylan-cx | handoff; next: Add the two remaining acceptance tests and stubs, record red, then implement POST /negocios and owner-scoped GET/PATCH /negocio/preferencias. Routers are auto-discovered. Inspect staff middleware and PIN storage integration before wiring and extend Paths if required. | Harness: codex | Model: codex-default
