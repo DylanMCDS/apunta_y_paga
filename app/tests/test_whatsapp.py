@@ -82,6 +82,7 @@ def set_env(monkeypatch, on: bool = True):
         ("WHATSAPP_PHONE_NUMBER_ID", "1000"),
         ("WHATSAPP_VERIFY_TOKEN", VERIFY),
         ("WHATSAPP_APP_SECRET", SECRET),
+        ("PUBLIC_BASE_URL", "https://demo.example.com"),  # links sent outside are absolute (APY-046)
     ):
         if on:
             monkeypatch.setenv(k, v)
