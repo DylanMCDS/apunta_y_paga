@@ -1,12 +1,12 @@
 # worklog/WL-1797199958-Dylan-cc5-APY-042-hack.w0Ryus.md · APY-042
 
 ## Live summary
-- Done: q pytest test_barrido -> OK exit=0 6 passed · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO'
-- Decision: cobros.py wiring deferred to followup
-- Why: outside Paths, held by APY-039
-- Failing: none
-- Commands: q pytest test_barrido test_reconcile OK
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/39; run .uak/bin/smoke
+- Done: none new
+- Decision: cobros.py wiring needs Paths amend; asked human (#757)
+- Why: REVIEW tasks cannot extend; outside Paths held by APY-039
+- Failing: 3 rejects same finding cobros.py:148,255
+- Commands: uak extend refused (REVIEW)
+- Next: await human amend; then wire PeyUncertain in cobros.py -> barrido enqueue + pey_caido
 
 ## History
 - 1797199958 | CLAIMED | Dylan-cc5 | claim; next: write the tests with the Fake pey, `uak red APY-042`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -21,3 +21,4 @@
 - 1797201706 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797216106 | Harness: claude-code | Model: claude-default
 - 1797203679 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797218079 | Harness: claude-code | Model: claude-default
 - 1797217589 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797231989 | Harness: claude-code | Model: claude-default
+- 1797217611 | REVIEW | Dylan-cc5 | checkpoint; next: await human amend; then wire PeyUncertain in cobros.py -> barrido enqueue + pey_caido | Harness: claude-code | Model: claude-default

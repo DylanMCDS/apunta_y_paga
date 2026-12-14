@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797217608
+Updated: 1797217611
 AVAILABLE: (71; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 APY-053 
 CLAIMED: APY-040 APY-046 APY-054 
 BLOCKED: -
@@ -12,7 +12,7 @@ CANCELLED: APY-025
 Claims (first 24; status --task ID shows detail):
 APY-038 | REVIEW | Dylan-cc | until 1797231992
 APY-040 | CLAIMED | fer-1 | until 1797212452 (EXPIRED: release --expired --read-summary TOKEN)
-APY-042 | REVIEW | Dylan-cc5 | until 1797231989
+APY-042 | REVIEW | Dylan-cc5 | until 1797232011
 APY-043 | REVIEW | Dylan-h1 | until 1797221588
 APY-046 | CLAIMED | fer-2 | until 1797212367 (EXPIRED: release --expired --read-summary TOKEN)
 APY-047 | REVIEW | Dylan-h2 | until 1797231034
@@ -24,11 +24,11 @@ APY-063 | REVIEW | Dylan-h1 | until 1797220428
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797209667 | APY-046 | fail closed: join reply drops the link and logs when PUBLIC_BASE_URL is empty | Why: criterion: never a relative link
 - 1797209752 | APY-040 | preview-only split change; generic holder name | Why: router/cuenta outside Paths
 - 1797210737 | deadline decision/APY-040-1797209552/1797210452 | REVERSIBLE_AND_LOG | Option: Cambiar división reopens the split modes as a preview (GET /sesiones/{id}/cuenta?modo
 - 1797212922 | deadline lease/APY-040/1797212452 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797212922 | deadline lease/APY-046/1797212367 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1797217611 | APY-042 | cobros.py wiring needs Paths amend; asked human (#757) | Why: REVIEW tasks cannot extend; outside Paths held by APY-039
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
