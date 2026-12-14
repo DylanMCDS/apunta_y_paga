@@ -33,7 +33,7 @@ def cancelar_cargo(
     lugar = session.get(db.LugarT, cuenta.lugar_id)
     if lugar.negocio_id != personal.negocio_id:
         raise CorreccionRefused(403, "Solo el personal puede hacer esto")
-    if cuenta.estado != SesionEstado.ABIERTA:
+    if cuenta.estado not in (SesionEstado.ABIERTA, SesionEstado.CUENTA_PEDIDA):
         raise CorreccionRefused(
             409, "La cuenta ya está en cobro: usa una devolución o un ajuste"
         )

@@ -1,15 +1,19 @@
+from secrets import token_urlsafe
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlmodel import Session, create_engine, select
 
 from app import db
 from app.main import app
+from app.config import get_settings
 from app.routers.correcciones import get_session
+from app.services import staff_auth
 from app.services.seed import seed_database
 
 
 @pytest.fixture
-def ctx(tmp_path):
+def ctx(tmp_path, monkeypatch):
     engine = create_engine(f"sqlite:///{tmp_path / 'correcciones.db'}")
     db.init_db(engine)
     seed_database(engine)
@@ -42,15 +46,20 @@ def ctx(tmp_path):
             yield session
 
     app.dependency_overrides[get_session] = override
+    monkeypatch.setattr(get_settings(), "session_secret", token_urlsafe(32))
+    cookie = staff_auth.sign_session(
+        staff_auth.Principal(ids["personal"], ids["negocio"], "operador")
+    )
+    ids["cookie"] = cookie
     try:
-        yield TestClient(app), engine, ids
+        yield TestClient(app, cookies={staff_auth.COOKIE: cookie}), engine, ids
     finally:
         del app.dependency_overrides[get_session]
         engine.dispose()
 
 
 def staff(ids):
-    return {"X-Personal-Id": str(ids["personal"])}
+    return {}
 
 
 def test_cancel_cargo_removes_it_from_total(ctx):
@@ -113,3 +122,26 @@ def test_cancel_refused_while_cobrando(ctx):
     assert r.status_code == 409
     with Session(engine) as session:
         assert session.get(db.CargoT, ids["pastor"]).cantidad == 3
+
+
+def test_cancel_requires_staff_session(ctx):
+    _, engine, ids = ctx
+    anon = TestClient(app)
+    for path in (f"/cargos/{ids['pastor']}/cancelar", f"/api/cargos/{ids['pastor']}/cancelar"):
+        r = anon.post(path, json={"cantidad": 1, "motivo": "x"}, headers={"X-Personal-Id": "1"})
+        assert r.status_code == 401
+    with Session(engine) as session:
+        assert session.get(db.CargoT, ids["pastor"]).cantidad == 3
+
+
+def test_cancel_allowed_after_cuenta_pedida(ctx):
+    client, engine, ids = ctx
+    with Session(engine) as session:
+        cuenta = session.get(db.SesionT, ids["sesion"])
+        cuenta.estado = "CUENTA_PEDIDA"
+        session.add(cuenta)
+        session.commit()
+    r = client.post(
+        f"/cargos/{ids['pastor']}/cancelar", json={"cantidad": 1, "motivo": "antes de cobrar"}
+    )
+    assert r.status_code == 200

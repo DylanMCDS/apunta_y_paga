@@ -1,14 +1,16 @@
 from typing import Annotated
 
 from anyio import from_thread
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlmodel import Session
 
 from app import db
+from app.routers.staff_auth import require_staff
 from app.schemas import SesionEstado, WsEvent
 from app.services import realtime
 from app.services.correcciones import CorreccionRefused, cancelar_cargo
+from app.services.staff_auth import Principal
 
 router = APIRouter()
 
@@ -29,11 +31,11 @@ def cancelar(
     cargo_id: int,
     body: CancelacionIn,
     session: Annotated[Session, Depends(get_session)],
-    personal_id: Annotated[int | None, Header(alias="X-Personal-Id")] = None,
+    principal: Annotated[Principal, Depends(require_staff())],
 ) -> dict[str, int]:
     try:
         sesion_id, total, restante = cancelar_cargo(
-            session, cargo_id, personal_id, body.cantidad, body.motivo
+            session, cargo_id, principal.personal_id, body.cantidad, body.motivo
         )
     except CorreccionRefused as error:
         raise HTTPException(status_code=error.status, detail=error.detail) from error
