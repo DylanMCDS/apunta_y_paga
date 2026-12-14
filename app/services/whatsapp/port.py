@@ -12,6 +12,7 @@ from sqlmodel import Session, select
 
 from app import db
 from app.config import get_settings
+from app.services import participantes
 from app.services.whatsapp import commands
 
 log = logging.getLogger(__name__)
@@ -103,36 +104,13 @@ def process_inbound(session: Session, payload: dict) -> list[tuple[str, str]]:
         if letrero is None:
             replies.append((phone, _reply_without_code(session, phone, body)))
             continue
-        cliente = session.exec(
-            select(db.ClienteT).where(db.ClienteT.telefono_e164 == phone)
-        ).first()
-        if cliente is None:
-            cliente = db.ClienteT(telefono_e164=phone)
-            session.add(cliente)
-        if cliente.verificado_en is None:
-            cliente.verificado_en = _now()  # Meta authenticated the sender's number
-        sesion = session.exec(
-            select(db.SesionT)
-            .where(
-                db.SesionT.lugar_id == letrero.lugar_id, db.SesionT.estado == "ABIERTA"
-            )
-            .order_by(db.SesionT.id)
-        ).first()
-        if sesion is None:
-            sesion = db.SesionT(lugar_id=letrero.lugar_id, abierta_en=_now())
-            session.add(sesion)
-        session.flush()
-        linked = session.exec(
-            select(db.ParticipanteT).where(
-                db.ParticipanteT.sesion_id == sesion.id,
-                db.ParticipanteT.cliente_id == cliente.id,
-            )
-        ).first()
-        if linked is None:
-            session.add(db.ParticipanteT(sesion_id=sesion.id, cliente_id=cliente.id))
-        session.commit()
+        # Same admission as QR/OTP: host/staff approval rules and one lock (APY-124).
+        _, participante = participantes.join_by_phone(session, letrero.lugar_id, phone)
         link = public_link(f"/l/{letrero.qr_token}")
-        text = "¡Bienvenido! Ya estás en la mesa."
+        if participante.estado == "pendiente":
+            text = "Listo: avisamos al anfitrión para que te acepte en la mesa."
+        else:
+            text = "¡Bienvenido! Ya estás en la mesa."
         replies.append((phone, f"{text} Abre tu cuenta aquí: {link}" if link else text))
     return replies
 
