@@ -64,3 +64,4 @@
 - 1797287524 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797301924 | Harness: claude-code | Model: claude-default
 - 1797287567 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/58; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escaneo.py -> OK exit=0, 16 passed (accf0c2) · red at 452ba95: exit 1 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-default
 - 1797287577 | REVIEW | Dylan-cc5 | checkpoint; next: await cx2 review; then merge origin/main; APY-125 merge accf0c2 | Harness: claude-code | Model: claude-default
+- 1797287580 | REVIEW | Dylan-cc5 | handoff; next: await cx2 review; then merge origin/main; APY-125 merge accf0c2 | Harness: claude-code | Model: claude-default
