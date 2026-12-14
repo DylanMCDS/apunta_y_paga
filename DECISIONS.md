@@ -293,3 +293,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797272002 | APY-057 | wait for Paths amend adding app/routers/cargos_lectura.py | Why: uak extend refuses new files
 - 1797272104 | APY-044 | Hand off before beginning implementation because pace is critical | Why: No acceptance criterion was in progress when the claim was created
 - 1797272158 | plan --amend | Dylan/Dylan | amended: APY-057 Paths: web/src/features/asignacion/ → web/src/features/asignacion/, app/routers/cargos_lectura.py; | Why: scope or criteria fixed before review
+- 1797272364 | APY-057 | no new test file (outside Paths); verified endpoint by inline script | Why: Paths exclude app/tests

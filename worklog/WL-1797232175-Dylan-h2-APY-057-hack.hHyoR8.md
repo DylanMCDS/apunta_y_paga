@@ -1,12 +1,12 @@
 # worklog/WL-1797232175-Dylan-h2-APY-057-hack.hHyoR8.md · APY-057
 
 ## Live summary
-- Done: UI+tests green earlier, reclaimed claim
-- Decision: wait for Paths amend adding app/routers/cargos_lectura.py
-- Why: uak extend refuses new files
-- Failing: extend CONFLICT: not a file of base
+- Done: GET cargos router (cargos_lectura.py) pushed c4f61d0f, main merged, UI tests green
+- Decision: no new test file (outside Paths); verified endpoint by inline script
+- Why: Paths exclude app/tests
+- Failing: none
 - Commands: bash .uak/bin/q npm --prefix web test -- src/features/asignacion
-- Next: after amend: git fetch origin && git merge --no-edit origin/main; add GET cargos router; screenshots 1280/390; design-lint; design-critic once; uak done
+- Next: build, screenshots 1280/390 into .uak-shots/APY-057, design-lint, design-critic once, uak done
 
 ## History
 - 1797232175 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-057`, then the tab.; lessons shown #2; ahead on APY-038's handed-in commit cc77bf7 | Harness: claude-code | Model: claude-default
@@ -24,3 +24,4 @@
 - 1797271988 | CLAIMED | Dylan-h2 | claim; next: merge origin/main; screenshots 1280/390; design-lint; design-critic once; uak done; lessons shown #2; ahead on APY-038's handed-in commit cc77bf7 | Harness: claude-code | Model: claude-default
 - 1797272002 | CLAIMED | Dylan-h2 | checkpoint; next: after amend: git fetch origin && git merge --no-edit origin/main; add GET cargos router; screenshots 1280/390; design-lint; design-critic once; uak done | Harness: claude-code | Model: claude-default
 - 1797272006 | CLAIMED | Dylan-h2 | handoff; next: after amend: git fetch origin && git merge --no-edit origin/main; add GET cargos router; screenshots 1280/390; design-lint; design-critic once; uak done | Harness: claude-code | Model: claude-default
+- 1797272364 | CLAIMED | Dylan-h2 | checkpoint; next: build, screenshots 1280/390 into .uak-shots/APY-057, design-lint, design-critic once, uak done | Harness: claude-code | Model: claude-default
