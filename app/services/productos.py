@@ -49,7 +49,28 @@ def get_producto(session: Session, producto_id: int) -> db.ProductoT:
     return producto
 
 
+# Columns that cannot be null: an explicit null in a PATCH is refused, not stored.
+NOT_NULL = (
+    "nombre", "precio_base", "destacado_casa", "etiquetas_confirmadas", "alergenos_declarados",
+    "requiere_confirmacion", "precio_a_confirmar", "activo", "alias",
+)
+
+
+def _audit_value(value):
+    return value.isoformat() if isinstance(value, datetime) else value
+
+
+def check_seccion(session: Session, negocio_id: int, seccion_id: int | None) -> None:
+    """A product may only sit in a section of its own business."""
+    if seccion_id is None:
+        return
+    seccion = session.get(db.SeccionMenuT, seccion_id)
+    if seccion is None or seccion.negocio_id != negocio_id:
+        raise ProductoRefused(422, "La sección no pertenece a este negocio")
+
+
 def create_producto(session: Session, negocio_id: int, personal: db.PersonalT, data: dict) -> db.ProductoT:
+    check_seccion(session, negocio_id, data.get("seccion_id"))
     producto = db.ProductoT(negocio_id=negocio_id, **data)
     session.add(producto)
     session.flush()
@@ -64,6 +85,11 @@ def create_producto(session: Session, negocio_id: int, personal: db.PersonalT, d
 
 def edit_producto(session: Session, producto: db.ProductoT, personal: db.PersonalT, changes: dict) -> db.ProductoT:
     cambios: dict = {}
+    for name in NOT_NULL:
+        if name in changes and changes[name] is None:
+            raise ProductoRefused(422, f"{name} no puede ser nulo")
+    if changes.get("seccion_id") != producto.seccion_id:
+        check_seccion(session, producto.negocio_id, changes.get("seccion_id"))
     nuevo_precio = changes.get("precio_base")
     if nuevo_precio is not None and nuevo_precio != producto.precio_base:
         session.add(
@@ -79,7 +105,7 @@ def edit_producto(session: Session, producto: db.ProductoT, personal: db.Persona
     for name in EDITABLE:
         if name in changes and getattr(producto, name) != changes[name]:
             setattr(producto, name, changes[name])
-            cambios[name] = True if name == "vigente_hasta" else changes[name]
+            cambios[name] = _audit_value(changes[name])
     session.add(producto)
     auditoria.registrar(
         session, producto.negocio_id, f"personal:{personal.id}", "producto.editado",
@@ -100,17 +126,20 @@ def set_disponibilidad(session: Session, producto: db.ProductoT, personal: db.Pe
     )
     session.commit()
     session.refresh(producto)
-    if not disponible:
-        realtime.publish(
-            f"negocio:{producto.negocio_id}",
-            {
-                "tipo": "producto_agotado",
-                "topic": f"negocio:{producto.negocio_id}",
-                "estado": "agotado",
-                "detalle": {"producto_id": producto.id, "nombre": producto.nombre},
-            },
-        )
     return producto
+
+
+def publish_agotado(producto: db.ProductoT) -> None:
+    """Call from the event loop (async route): asyncio queues are not thread-safe."""
+    realtime.publish(
+        f"negocio:{producto.negocio_id}",
+        {
+            "tipo": "producto_agotado",
+            "topic": f"negocio:{producto.negocio_id}",
+            "estado": "agotado",
+            "detalle": {"producto_id": producto.id, "nombre": producto.nombre},
+        },
+    )
 
 
 def _hhmm(value: str) -> time:
@@ -165,6 +194,24 @@ def _producto_out(session: Session, producto: db.ProductoT) -> dict:
             for m in modificadores
         ],
     }
+
+
+def build_admin_list(session: Session, negocio_id: int) -> list[dict]:
+    """Every product of the business, including inactive, sold-out and out-of-hours ones."""
+    rows = session.exec(
+        select(db.ProductoT).where(db.ProductoT.negocio_id == negocio_id).order_by(db.ProductoT.id)
+    ).all()
+    return [
+        {
+            **_producto_out(session, p),
+            "seccion_id": p.seccion_id,
+            "activo": p.activo,
+            "disponible": p.disponible,
+            "horario_desde": p.horario_desde,
+            "horario_hasta": p.horario_hasta,
+        }
+        for p in rows
+    ]
 
 
 def build_menu(session: Session, negocio_id: int) -> dict:
