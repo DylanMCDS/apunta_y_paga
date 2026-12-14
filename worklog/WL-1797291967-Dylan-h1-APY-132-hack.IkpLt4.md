@@ -10,3 +10,4 @@
 
 ## History
 - 1797291967 | CLAIMED | Dylan-h1 | claim; next: claim, write the 3 tests, implement, PR, hand in to a Codex reviewer; then APY-076 (Dylan-h1) consumes it.; lessons shown #2 | Harness: claude-code | Model: claude-default
+- 1797292309 | CLAIMED | Dylan-h1 | heartbeat; lease until 1797295009 | Harness: claude-code | Model: claude-default
