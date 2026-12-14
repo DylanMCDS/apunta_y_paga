@@ -51,14 +51,31 @@ class CobrarResponse(BaseModel):
 
 
 def _require_pin(request: Request, session: Session, sesion_id: int, ids: list[int] | None) -> None:
-    """A signed-in staff member charging over `pin_sobre_monto` must have confirmed the PIN
-    (cookie apy_pin_ok, set by POST /auth/personal/confirmar). No staff cookie: unchanged."""
-    who = staff_auth.read_session(request.cookies.get(staff_auth.COOKIE))
-    if who is None:
-        return
+    """A charge over the session's business `pin_sobre_monto` needs a staff identity of that
+    business that confirmed the PIN (cookie apy_pin_ok, from POST /auth/personal/confirmar).
+    State and participant validation stays in the service: anything it would refuse returns here."""
     sesion = session.get(db.SesionT, sesion_id)
-    negocio = session.get(db.NegocioT, who.negocio_id)
-    if sesion is None or personal.pin_threshold(negocio) is None:
+    if sesion is None or sesion.estado not in ("CUENTA_PEDIDA", "COBRANDO"):
+        return
+    lugar = session.get(db.LugarT, sesion.lugar_id)
+    negocio = session.get(db.NegocioT, lugar.negocio_id) if lugar else None
+    if negocio is None or personal.pin_threshold(negocio) is None:
+        return
+    verificados = {
+        pid
+        for pid in session.exec(
+            select(db.ParticipanteT.id).where(
+                db.ParticipanteT.sesion_id == sesion_id,
+                db.ParticipanteT.estado == "activo",
+                db.ParticipanteT.cliente_id == db.ClienteT.id,
+                db.ClienteT.verificado_en != None,
+            )
+        )
+    }
+    if ids is not None and (not ids or any(i not in verificados for i in ids)):
+        return
+    cobrados = verificados if ids is None else set(ids)
+    if not cobrados:
         return
     todos = sorted(
         session.exec(
@@ -71,9 +88,14 @@ def _require_pin(request: Request, session: Session, sesion_id: int, ids: list[i
     parts = split_shares(
         cargos, sesion.propina_pct, [str(i) for i in todos], modo=sesion.modo_division
     )
-    total = sum(v for k, v in parts.items() if ids is None or int(k) in ids)
+    total = sum(v for k, v in parts.items() if int(k) in cobrados)
     if not personal.needs_pin(negocio, total):
         return
+    who = staff_auth.read_session(request.cookies.get(staff_auth.COOKIE))
+    if who is None:
+        raise HTTPException(status_code=401, detail="inicia sesión para cobrar este monto")
+    if who.negocio_id != negocio.id:
+        raise HTTPException(status_code=403, detail="esta sesión es de otro negocio")
     confirmed = personal.read_confirmation(request.cookies.get(personal.CONFIRM_COOKIE))
     if confirmed != who.personal_id:
         raise HTTPException(status_code=403, detail="PIN requerido para este monto")

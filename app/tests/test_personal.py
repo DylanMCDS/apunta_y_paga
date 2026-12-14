@@ -198,3 +198,76 @@ def test_charge_over_threshold_needs_pin_confirmation(client):
     finally:
         overrides.pop(cobros_router.get_session, None)
         overrides.pop(cobros_router.get_pey, None)
+
+
+def _seed_cobro(engine, *, negocio_id=1, with_participant=True):
+    from datetime import UTC, datetime
+
+    with Session(engine) as s:
+        if s.get(db.NegocioT, 2) is None:
+            s.add(db.NegocioT(id=2, nombre="Otro", giro="café", config_json={}))
+            s.flush()
+        s.add(db.LugarT(id=1, negocio_id=negocio_id, nombre="M1", plano_x=0, plano_y=0))
+        s.add(db.ClienteT(id=1, telefono_e164="+525500000099", verificado_en=datetime.now(UTC)))
+        s.add(
+            db.ProductoT(
+                id=1, negocio_id=negocio_id, nombre="Cena", tipo="plato", precio_base=250000
+            )
+        )
+        s.flush()
+        s.add(db.SesionT(id=1, lugar_id=1, estado="CUENTA_PEDIDA", abierta_en=datetime.now(UTC)))
+        s.flush()
+        if with_participant:
+            s.add(db.ParticipanteT(id=1, sesion_id=1, cliente_id=1))
+            s.add(
+                db.CargoT(
+                    sesion_id=1,
+                    producto_id=1,
+                    cantidad=1,
+                    precio_unitario_congelado=250000,
+                    asignado_a=["1"],
+                )
+            )
+        s.commit()
+
+
+@pytest.fixture
+def cobro_overrides():
+    from app.routers import cobros as cobros_router
+    from app.services.pey.fake import FakePey
+
+    overrides = app.dependency_overrides
+    overrides[cobros_router.get_session] = overrides[get_session]
+    overrides[cobros_router.get_pey] = lambda: FakePey()
+    yield
+    overrides.pop(cobros_router.get_session, None)
+    overrides.pop(cobros_router.get_pey, None)
+
+
+def test_confirmed_large_charge_succeeds_with_amount(client, cobro_overrides):
+    _seed_cobro(client.engine)
+    login(client, telefono=OPERADOR)
+    assert client.post("/auth/personal/confirmar", json={"pin": PIN}).status_code == 200
+    r = client.post("/sesiones/1/cobrar")
+    assert r.status_code == 200, r.text
+    assert r.json()["cobros"][0]["monto"] == 250000
+
+
+def test_large_charge_without_staff_identity_is_401(client, cobro_overrides, monkeypatch):
+    monkeypatch.setenv("STAFF_AUTH", "0")
+    get_settings.cache_clear()
+    _seed_cobro(client.engine)
+    assert client.post("/sesiones/1/cobrar").status_code == 401
+
+
+def test_pin_policy_uses_the_sessions_business(client, cobro_overrides):
+    _seed_cobro(client.engine, negocio_id=2)  # business 2 has no threshold: no PIN needed
+    login(client, telefono=OPERADOR)  # staff of business 1
+    r = client.post("/sesiones/1/cobrar")
+    assert r.status_code != 403 or "PIN" not in r.text
+
+
+def test_session_without_participants_keeps_422(client, cobro_overrides):
+    _seed_cobro(client.engine, with_participant=False)
+    login(client, telefono=OPERADOR)
+    assert client.post("/sesiones/1/cobrar").status_code == 422
