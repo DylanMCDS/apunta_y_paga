@@ -137,6 +137,7 @@ def crear(
     participante_id: int | None,
     personal_id: int | None,
     nota: str | None = None,
+    cliente_id: int | None = None,
 ) -> tuple[db.PedidoT, bool]:
     if origen not in ORIGENES:
         raise PedidoRefused(422, "Origen de pedido no válido")
@@ -154,6 +155,8 @@ def crear(
             raise PedidoRefused(404, "Participante no encontrado")
         if participante.estado != "activo":
             raise PedidoRefused(403, "El participante no está activo en la sesión")
+        if not es_staff and cliente_id != participante.cliente_id:
+            raise PedidoRefused(403, "No puedes pedir a nombre de otro participante")
     elif not es_staff:
         raise PedidoRefused(403, "Se requiere un participante activo o personal")
 

@@ -1,14 +1,14 @@
 from typing import Annotated, Literal
 
 from anyio import from_thread
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Cookie, Depends, Header, HTTPException
 from pydantic import BaseModel, Field
 from sqlmodel import Session
 
 from app import db
 from app.schemas import WsEvent
 from app.services import pedidos as service
-from app.services import realtime
+from app.services import mesa, realtime
 from app.services.pedidos import PedidoRefused
 
 router = APIRouter()
@@ -78,6 +78,7 @@ def crear_pedido(
     body: PedidoIn,
     session: Annotated[Session, Depends(get_session)],
     personal_id: PersonalHeader = None,
+    apy_cliente: Annotated[str | None, Cookie()] = None,
 ) -> dict:
     pedido, duplicado = _guard(
         lambda: service.crear(
@@ -88,6 +89,7 @@ def crear_pedido(
             body.participante_id,
             personal_id,
             body.nota,
+            mesa.read_cookie(apy_cliente),
         )
     )
     _notify(pedido)

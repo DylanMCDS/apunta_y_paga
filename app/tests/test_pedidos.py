@@ -5,6 +5,7 @@ from sqlmodel import Session, create_engine, select
 from app import db
 from app.main import app
 from app.routers.pedidos import get_session
+from app.services.mesa import COOKIE, sign_cookie
 from app.services.seed import seed_database
 
 
@@ -30,6 +31,7 @@ def ctx(tmp_path):
         ids = {
             "sesion": cuenta.id,
             "participante": participante.id,
+            "cliente": cliente.id,
             "personal": personal.id,
             "negocio": negocio.id,
         }
@@ -40,7 +42,9 @@ def ctx(tmp_path):
 
     app.dependency_overrides[get_session] = override
     try:
-        yield TestClient(app), engine, ids, productos
+        client = TestClient(app)
+        client.cookies.set(COOKIE, sign_cookie(ids["cliente"]))
+        yield client, engine, ids, productos
     finally:
         del app.dependency_overrides[get_session]
         engine.dispose()
@@ -58,6 +62,24 @@ def crear(client, ids, producto, cantidad=1, origen="chat", es_staff=False):
     else:
         body["participante_id"] = ids["participante"]
     return client.post(f"/sesiones/{ids['sesion']}/pedidos", json=body, headers=headers)
+
+
+def test_customer_order_requires_matching_verified_identity(ctx):
+    client, _, ids, p = ctx
+    body = {
+        "origen": "chat",
+        "participante_id": ids["participante"],
+        "items": [{"producto_id": p["Taco al pastor"], "cantidad": 1}],
+    }
+    url = f"/sesiones/{ids['sesion']}/pedidos"
+    client.cookies.clear()
+    assert client.post(url, json=body).status_code == 403
+    forged = {"Cookie": f"{COOKIE}={ids['cliente']}.deadbeef"}
+    assert client.post(url, json=body, headers=forged).status_code == 403
+    other = {"Cookie": f"{COOKIE}={sign_cookie(ids['cliente'] + 99)}"}
+    assert client.post(url, json=body, headers=other).status_code == 403
+    mine = {"Cookie": f"{COOKIE}={sign_cookie(ids['cliente'])}"}
+    assert client.post(url, json=body, headers=mine).status_code == 201
 
 
 def test_first_chat_order_needs_staff_acceptance(ctx):
