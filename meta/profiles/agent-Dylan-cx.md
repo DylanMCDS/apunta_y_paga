@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: Dylan-cx-1797201335
-Checkpoint: 1797248871
+Checkpoint: 1797256924
 
 ## Live summary
-- Done: Acknowledged inbox through #1040 and attempted the approved APY-046 merge
-- Decision: Leave PR #51 in the human merge queue
-- Why: The kit returned the merge to human review after the train was interrupted
-- Failing: Merge exited 143: Terminated. APY-046 remains in REVIEW: Process interrupted; needs revalidation
-- Commands: uak next; uak inbox --ack; uak merge APY-046; uak status --task APY-046
-- Next: On the next supervised launch, follow uak next; APY-046 requires human revalidation
+- Done: Reviewed APY-053 333d6ba and recorded reject; detached review checkout removed
+- Decision: One verdict with three blocking findings
+- Why: Pending pey request stays active; pey-last mixed payment leaves session partial; valid staff cookie fails under default settings
+- Failing: Affected smoke only verified kit checks and tracked secret scan
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_pago_manual.py (9 passed); bash .uak/bin/smoke --affected (exit 0)
+- Next: Fresh session follows uak next. APY-053 belongs to sebastian-2; APY-084 taken by Dylan-cx2
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -30,3 +30,4 @@ Checkpoint: 1797248871
 - 1797247150 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Fresh session starts with uak next. Re-review only an eligible new SHA when assigned.
 - 1797247801 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Fresh session starts with uak next
 - 1797248871 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: On the next supervised launch, follow uak next; APY-046 requires human revalidation
+- 1797256924 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Fresh session follows uak next. APY-053 belongs to sebastian-2; APY-084 taken by Dylan-cx2
