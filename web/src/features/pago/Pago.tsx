@@ -40,6 +40,11 @@ type ReissueResponse = {
 
 type Reissue = { kind: "idle" | "pending" | "error" } | { kind: "ready"; response: ReissueResponse };
 
+type CardLink = { kind: "idle" | "pending" | "error" } | { kind: "ready"; url: string };
+
+/** The push no longer collects: the customer needs another way to pay. */
+const DEAD_PUSH = ["EXPIRADO", "RECHAZADO", "ERROR"];
+
 type Props = {
   sesionId: string;
   /** Which customer is asking (the API identifies participants by id, as the cobrar body does). */
@@ -177,6 +182,7 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
   const [notReceived, setNotReceived] = useState(false);
   const [reissue, setReissue] = useState<Reissue>({ kind: "idle" });
   const [cobro, setCobro] = useState<MiCobro | null>(null);
+  const [card, setCard] = useState<CardLink>({ kind: "idle" });
   const { last } = useRealtime<{ estado?: string }>(demo ? null : `sesion:${sesionId}`);
 
   const fetchCobro = useCallback(async () => {
@@ -229,6 +235,18 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
     }
   }
 
+  /** The same share becomes a hosted card link (Apple Pay / Google Pay): POST /sesiones/{id}/cobros/{p}/link. */
+  async function chooseCard() {
+    if (!participanteId || card.kind === "pending" || card.kind === "ready") return;
+    setCard({ kind: "pending" });
+    try {
+      const response = await api<{ link_url: string }>(`/sesiones/${sesionId}/cobros/${participanteId}/link`, { method: "POST" });
+      setCard(response.link_url ? { kind: "ready", url: response.link_url } : { kind: "error" });
+    } catch {
+      setCard({ kind: "error" });
+    }
+  }
+
   if (load.kind === "loading") {
     return (
       <PageLayout recipe="detail" header={<PageHeader title="Tu pago" />}>
@@ -273,10 +291,15 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
     const shop = cobro?.negocio ?? negocio;
     const method = cobro?.metodo ?? metodo;
     const qr = qrUrl ?? cobro?.qr_url ?? undefined;
-    const link = linkUrl ?? cobro?.link_url ?? undefined;
-    const showFallback = method === "codi_qr" || method === "link" || notReceived;
-    const hero =
-      amount !== undefined
+    const link = (card.kind === "ready" ? card.url : undefined) ?? linkUrl ?? cobro?.link_url ?? undefined;
+    const expired = cobro !== null && DEAD_PUSH.includes(cobro.estado);
+    const replaced = cobro?.estado === "CANCELADO";
+    const showFallback = method === "codi_qr" || method === "link" || notReceived || card.kind === "ready";
+    const hero = expired
+      ? "Tu notificación venció. Paga con tarjeta, Apple Pay o Google Pay."
+      : replaced
+        ? "Este cobro fue reemplazado por uno nuevo."
+        : amount !== undefined
         ? `Revisa tu app del banco: cobro de ${pesos(amount)} de ${shop ?? "el negocio"}`
         : "Revisa tu app del banco para aprobar el cobro";
     return (
@@ -288,9 +311,15 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
             <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="inline-flex items-center gap-2">
                 <span aria-hidden className="size-2.5 rounded-full bg-accent motion-safe:animate-pulse" />
-                <Chip tone="accent" size="sm">
-                  Esperando confirmación
-                </Chip>
+                {replaced || expired ? (
+                  <Chip tone="warn" size="sm">
+                    {replaced ? "Cobro reemplazado" : "Notificación vencida"}
+                  </Chip>
+                ) : (
+                  <Chip tone="accent" size="sm">
+                    Esperando confirmación
+                  </Chip>
+                )}
               </span>
               {(demo || cobro?.demo_data) && <DemoBadge />}
             </div>
@@ -298,6 +327,34 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
             <p className="mt-3 text-text-2" role="status">
               Esta pantalla se convierte en tu ticket al pagar.
             </p>
+            {replaced && (
+              <div className="mt-4">
+                <Button size="sm" onClick={() => void fetchCobro()}>
+                  Ver cobro vigente
+                </Button>
+              </div>
+            )}
+            {!replaced && card.kind !== "ready" && !!participanteId && (
+              <div className="mt-4 flex flex-col items-start gap-2">
+                <Button
+                  variant={expired ? "primary" : "secondary"}
+                  className="h-auto min-h-12 py-2.5 text-center"
+                  onClick={() => void chooseCard()}
+                  disabled={card.kind === "pending"}
+                >
+                  {card.kind === "pending"
+                    ? "Preparando enlace…"
+                    : expired
+                      ? "Pagar con tarjeta / Apple Pay / Google Pay"
+                      : "Prefiero pagar con tarjeta"}
+                </Button>
+                {card.kind === "error" && (
+                  <p role="alert" className="text-sm text-bad">
+                    No pudimos preparar el enlace. Pídele al mesero que te ayude.
+                  </p>
+                )}
+              </div>
+            )}
             {showFallback && (
               <div className="mt-6 flex flex-col-reverse gap-4 border-t border-line pt-5 sm:flex-row sm:items-center">
                 {(qr || qrDemo) && (
@@ -317,7 +374,9 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
                 )}
                 <div className="flex min-w-0 flex-col gap-3">
                   <SectionHeader title={
-                      qr || link || qrDemo
+                      card.kind === "ready"
+                        ? "Paga con tarjeta"
+                        : qr || link || qrDemo
                         ? "O paga con CoDi"
                         : method === "codi_qr" || method === "link"
                           ? "Código no disponible"
@@ -356,7 +415,7 @@ export function Pago({ sesionId, participanteId, monto, negocio, metodo, qrUrl, 
                 </div>
               </div>
             )}
-            {!showFallback && (
+            {!showFallback && !expired && !replaced && (
               <div className="mt-4">
                 {reissue.kind === "error" ? (
                   <div className="flex flex-col items-start gap-3">
