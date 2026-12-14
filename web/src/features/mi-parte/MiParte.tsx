@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { api } from "../../lib/api";
 import { useRealtime } from "../../lib/realtime";
-import { Button, Chip, DemoBadge, SectionHeader, Surface, pesos } from "../../lib/ui";
+import { Button, Chip, DemoBadge, SectionHeader, Stat, Surface, pesos } from "../../lib/ui";
 import type { MesaCtx } from "../../lib/ui/slots";
 
 type Cuenta = { partes: Record<string, number> };
@@ -77,6 +77,13 @@ export function MiParte({ sesionId, participanteId, cobro }: MesaCtx) {
   return (
     <Surface>
       <SectionHeader title="Pagar mi parte" />
+      {mia != null && (
+        <>
+          <div className="mt-4">
+            <Stat label="Tu parte de la cuenta, con propina" value={pesos(mia)} />
+          </div>
+        </>
+      )}
       <Button
         variant="primary"
         className="mt-4 w-full"
@@ -98,7 +105,7 @@ export function MiParte({ sesionId, participanteId, cobro }: MesaCtx) {
           {otras.length === 0 && <li className="text-sm text-text-2">No hay nadie más con saldo por pagar.</li>}
           {otras.map(([id, monto]) => (
             <li key={id}>
-              <Button className="w-full justify-between" disabled={envio.kind === "pending"} onClick={() => pagar(Number(id))}>
+              <Button variant="ghost" className="w-full justify-between" disabled={envio.kind === "pending"} onClick={() => pagar(Number(id))}>
                 {`Persona ${id} · ${pesos(monto)}`}
               </Button>
             </li>

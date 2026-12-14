@@ -83,7 +83,7 @@ export function PagoManual({ sesionId }: { sesionId: string }) {
             ))}
           </ul>
           {pide && (
-            <div role="alertdialog" aria-label="Confirmar pago" className="mt-5 rounded-[var(--radius-md)] border border-line bg-sunken p-4">
+            <div role="alertdialog" aria-label="Confirmar pago" className="mt-5 border-t border-line pt-4">
               <p className="font-semibold">{`¿Confirmas que ${pide.p.nombre} pagó ${pesos(pide.p.monto_cents)} ${ETIQUETA[pide.metodo]}?`}</p>
               <p className="mt-1 text-sm text-text-2">Queda registrado a tu nombre y no se puede deshacer aquí.</p>
               {error && (
