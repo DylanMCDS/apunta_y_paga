@@ -6,7 +6,7 @@
 - Why: reject 6 aggregate rasterization
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_escaneo.py
-- Next: Humano: Edits a file outside Paths: pyproject.toml (Paths of APY-001). Revert that file on the branch (git checkout origin/main -- pyproject.toml), or the human merges the PR
+- Next: Integrated in main: 877d65e69b1db3e645713beae1669506cce49cd1 (recorded by Dylan)
 
 ## History
 - 1797239397 | CLAIMED | Dylan-cc5 | claim; next: record one Fake response from the El Fogón menu, write the tests, `uak red APY-084`.; lessons shown #2; ahead on APY-062's handed-in commit eabcbda | Harness: claude-code | Model: claude-default
@@ -69,3 +69,4 @@
 - 1797290013 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797304413 | Harness: claude-code | Model: claude-default
 - 1797290233 | REVIEW | Dylan-cx | review; approve; SHA accf0c2f3356b86927e7b489439643f65515e79e; reviewer Dylan-cx (checks unknown) | Harness: codex | Model: codex-default
 - 1797290586 | REVIEW | Dylan-cc5 | merge rechazado; Edits a file outside Paths: pyproject.toml (Paths of APY-001). Revert that file on the branch (git checkout origin/main -- pyproject.toml), or the human merges the PR | Harness: claude-code | Model: claude-default
+- 1797291063 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/58; merged 877d65e69b1db3e645713beae1669506cce49cd1; proof ancestry | Harness: codex | Model: gpt-6.2-sol
