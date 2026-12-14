@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797221928
+Checkpoint: 1797232513
 
 ## Live summary
-- Done: Rejected APY-063 ebb68254 after exact SHA review, 11 tests passed and package-only smoke exited 0
-- Decision: Customer identity and notification on catalog save are still blocking
-- Why: Staff auth alone is deferred by human decision #784
-- Failing: rv.sh retained stale review metadata after detached checkout refresh. Exact Verify ran directly in the review worktree
-- Commands: uak review APY-063, uv run pytest -q app/tests/test_pedidos.py, bash .uak/bin/smoke --affected
-- Next: Review ends here. Next session can take the next eligible review
+- Done: Review batch: APY-058 approved; APY-062 rejected; APY-054 and APY-063 verified at their handed-in SHAs and authors notified after verdict conflicts.
+- Decision: Used session checkpoint because task handoff is owner-only. Ran payment Verify without inherited pey credentials or linked .env.
+- Why: Dedicated reviewer, isolated from live payments, exact handed-in SHAs only.
+- Failing: APY-054 HEAD moved f9825d0 to e0430e4; APY-063 HEAD moved fda0de4 to 1427267.
+- Commands: rv.sh Verify: APY-054 41 passed; APY-058 40 passed; APY-062 11 passed; APY-063 12 passed. Review locks stopped for APY-054 and APY-063.
+- Next: On a fresh review offer, verify the new hand-ins. APY-054 findings in #950, APY-063 reply #949. APY-052 b0a078b already rejected in #909.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -21,3 +21,4 @@ Checkpoint: 1797221928
 - 1797200920 | checkpoint | Dylan-cx2 | session stable; next: Fresh dedicated review session: run uak next, then consider APY-039 and APY-047 if still eligible and unlocked. Skip changes-requested tasks.
 - 1797217803 | checkpoint | Dylan-cx2 | session stable; next: End review batch. In a new session take eligible new or resubmitted reviews from the kit.
 - 1797221928 | checkpoint | Dylan-cx2 | session stable; next: Review ends here. Next session can take the next eligible review
+- 1797232513 | checkpoint | Dylan-cx2 | session stable; next: On a fresh review offer, verify the new hand-ins. APY-054 findings in #950, APY-063 reply #949. APY-052 b0a078b already rejected in #909.
