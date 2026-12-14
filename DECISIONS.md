@@ -332,3 +332,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797287005 | deadline lease/APY-069/1797286649 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797287548 | APY-076 | blocked on backend scope: GET participantes + nombre in events | Why: findings need app/ files outside Paths
 - 1797287552 | APY-057 | critic once on 11dd5a2 | Why: prior FIX was mock artifacts
+- 1797287577 | APY-084 | MAX_TOTAL_PIXELS 40M, shared _RasterBudget across files | Why: reject 6 aggregate rasterization
