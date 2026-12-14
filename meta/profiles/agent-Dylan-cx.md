@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: stable
-Checkpoint: 1797283155
+Checkpoint: 1797284367
 
 ## Live summary
-- Done: Aprobé APY-054 fe7ac6d y retiré el checkout de revisión
-- Decision: Apliqué la decisión humana #1282
-- Why: El diff del reenvío mueve el mapeo defensivo a PeyClient
-- Failing: Ninguna prueba falló
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_escalera.py app/tests/test_cobros.py: 47 passed
-- Next: Nueva sesión para el próximo encargo del kit; fer-1 avisado sobre APY-077
+- Done: APY-083 PR 80 reviewed at 47c20bb; rejection recorded
+- Decision: Reject for missing catalog editors and price history lost on reload
+- Why: These are acceptance criteria and the current UI has no controls or persisted history
+- Failing: Sections, product details, variants, modifiers, confirmed tags, schedules and menú del día cannot be edited; price history disappears on reload
+- Commands: Catalog-admin tests: 3 passed; build, design-lint and smoke --affected passed
+- Next: Review a new SHA once the owner addresses the findings
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -40,3 +40,4 @@ Checkpoint: 1797283155
 - 1797268810 | checkpoint | Dylan-cx | session stable; next: Fresh session checks the board before acting on APY-051
 - 1797270020 | checkpoint | Dylan-cx | session stable; next: APY-051 complete. Apply decision #804 on a fresh APY-038 SHA if assigned.
 - 1797283155 | checkpoint | Dylan-cx | session stable; next: Nueva sesión para el próximo encargo del kit; fer-1 avisado sobre APY-077
+- 1797284367 | checkpoint | Dylan-cx | session stable; next: Review a new SHA once the owner addresses the findings
