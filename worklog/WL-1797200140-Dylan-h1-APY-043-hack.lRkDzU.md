@@ -32,3 +32,4 @@
 - 1797217710 | REVIEW | Dylan-cx2 | review; approve; SHA 4498d54020760da12f0fdc15b1f0936cba4e2d7d; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
 - 1797217830 | REVIEW | Dylan-h1 | heartbeat; lease until 1797232230 | Harness: claude-code | Model: claude-default
 - 1797217845 | REVIEW | Dylan-h1 | merge rechazado; Smoke red or product unverified: Found 6 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-043/uak-out/gate-APY-043-smoke-1797217845.log) | Harness: claude-code | Model: claude-default
+- 1797217882 | REVIEW | Dylan-h1 | handoff; next: Humano: Smoke red or product unverified: Found 6 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-043/uak-out/gate-APY-043-smoke-1797217845.log) | Harness: claude-code | Model: claude-default
