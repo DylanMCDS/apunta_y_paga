@@ -38,3 +38,4 @@
 - 1797227189 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/39; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_barrido.py -> OK exit=0 6 passed on 4aafdf88 · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO' · red at 257be55: E   AssertionError: assert 'ENVIADO' == 'PAGADO'; reviewer: -; reads changed: app/services/ledger.py by APY-056 (Dylan-h2) | Harness: claude-code | Model: claude-default
 - 1797227447 | REVIEW | Dylan-cx2 | review; approve; SHA 4aafdf88b38abc438229684ff0d319d4dea4eba9; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
 - 1797227508 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797241908 | Harness: claude-code | Model: claude-default
+- 1797229439 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797243839 | Harness: claude-code | Model: claude-default
