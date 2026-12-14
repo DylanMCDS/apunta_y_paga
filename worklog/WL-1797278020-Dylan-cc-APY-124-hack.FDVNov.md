@@ -10,3 +10,4 @@
 
 ## History
 - 1797278020 | CLAIMED | Dylan-cc | claim; next: after APY-049 and APY-046 are integrated, claim, write red tests, replace the direct insert, open the PR and hand in.; lessons shown #12,#2; ahead on APY-049's handed-in commit 05c9023 | Harness: claude-code | Model: claude-default
+- 1797278058 | CLAIMED | Dylan-cc | heartbeat; lease until 1797280758 | Harness: claude-code | Model: claude-default
