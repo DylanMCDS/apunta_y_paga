@@ -6,7 +6,7 @@
 - Why: Dylan amended Paths to include cobros.py and Cobrar.tsx
 - Failing: none new; test_cobros has 6 failures identical on main checkout
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_personal.py; npm --prefix web run build
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/57; run .uak/bin/smoke
+- Next: Integrated in main: ba606a0850e53a29e9e49f28a430311ab22aaa11 (recorded by Dylan)
 
 ## History
 - 1797246685 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-075`, then the screen.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -37,3 +37,4 @@
 - 1797266734 | REVIEW | Dylan-h1 | heartbeat; lease until 1797281134 | Harness: claude-code | Model: claude-default
 - 1797266759 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/57; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_personal.py -> OK exit=0 13 passed at 2095bd54 · red at 5369e6b: E   assert 404 == 201 · red at 5369e6b: E   assert 404 == 201; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797267113 | REVIEW | Dylan-cx2 | review; approve; SHA 2095bd543e348ce70a70dddd37c66892db26a8a8; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797267259 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/57; merged ba606a0850e53a29e9e49f28a430311ab22aaa11; proof ancestry | Harness: codex | Model: gpt-6.2-sol
