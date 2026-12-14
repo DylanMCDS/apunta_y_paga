@@ -39,7 +39,7 @@ def _actor(staff, negocio_id: int) -> str:
         raise HTTPException(status_code=403, detail="solo el dueño")
     if getattr(staff, "negocio_id", None) != negocio_id:
         raise HTTPException(status_code=403, detail="negocio ajeno")
-    return str(getattr(staff, "id", None) or "dueño")
+    return str(getattr(staff, "personal_id", None) or "dueño")
 
 
 def _webhook_url(negocio_id: int) -> str:

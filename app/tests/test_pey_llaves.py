@@ -56,7 +56,7 @@ def env(monkeypatch):
     app.dependency_overrides[pey_config.get_session] = override
     app.dependency_overrides[webhooks.get_session] = override
     app.dependency_overrides[pey_config.current_staff] = lambda: SimpleNamespace(
-        id=7, rol="dueño", negocio_id=1
+        personal_id=7, rol="dueño", negocio_id=1
     )
     yield engine
     app.dependency_overrides.clear()
@@ -161,3 +161,4 @@ def test_rotation_is_audited(env):
         rows = s.exec(select(db.AuditoriaT).where(db.AuditoriaT.negocio_id == 1)).all()
     assert [r.accion for r in rows] == ["pey.llaves.guardar", "pey.llaves.rotar"]
     assert all(BIZ_KEY not in json.dumps(r.detalle) for r in rows)
+    assert [r.actor for r in rows] == ["7", "7"]  # the authenticated owner's personal_id
