@@ -1,0 +1,78 @@
+"""AI port entry point: `get_ai(settings)` returns a guarded port (caps + cache)."""
+
+import hashlib
+import json
+from collections import OrderedDict, defaultdict
+
+from app.config import Settings
+from app.services.ai.claude import ClaudeAI
+from app.services.ai.fake import FakeAI
+from app.services.ai.port import (
+    AIError,
+    AINotConfigured,
+    AIPort,
+    AIResult,
+    AISchemaError,
+    AISessionCapExceeded,
+    Tool,
+    ToolCall,
+)
+
+__all__ = [
+    "AIError", "AINotConfigured", "AIPort", "AIResult", "AISchemaError", "AISessionCapExceeded",
+    "ClaudeAI", "FakeAI", "GuardedAI", "Tool", "ToolCall", "get_ai",
+]
+
+DEFAULT_MAX_MESSAGES = 30
+_CACHE_SIZE = 256
+
+
+class GuardedAI:
+    """Per-session message cap plus a response cache for repeated text questions."""
+
+    def __init__(self, inner: AIPort, max_messages: int = DEFAULT_MAX_MESSAGES):
+        self.inner = inner
+        self.max_messages = max_messages
+        self._used: dict[str, int] = defaultdict(int)
+        self._cache: OrderedDict[str, AIResult] = OrderedDict()
+
+    @property
+    def demo_data(self) -> bool:
+        return self.inner.demo_data
+
+    def _spend(self, session_id: str) -> None:
+        if self._used[session_id] >= self.max_messages:
+            raise AISessionCapExceeded("Límite de mensajes de IA alcanzado en esta sesión")
+        self._used[session_id] += 1
+
+    def structured(self, prompt, schema, *, session_id, image=None):
+        # Only text questions are cached; images are one-off.
+        key = None
+        if image is None:
+            key = hashlib.sha256(json.dumps([prompt, schema.__qualname__, schema.model_json_schema()], sort_keys=True).encode()).hexdigest()
+            if key in self._cache:
+                self._cache.move_to_end(key)
+                return self._cache[key]
+        self._spend(session_id)
+        result = self.inner.structured(prompt, schema, session_id=session_id, image=image)
+        if key is not None:
+            self._cache[key] = result
+            if len(self._cache) > _CACHE_SIZE:
+                self._cache.popitem(last=False)
+        return result
+
+    def tool_call(self, prompt, tools, *, session_id):
+        self._spend(session_id)
+        return self.inner.tool_call(prompt, tools, session_id=session_id)
+
+    def transcribe(self, audio, *, session_id):
+        self._spend(session_id)
+        return self.inner.transcribe(audio, session_id=session_id)
+
+
+def get_ai(settings: Settings) -> GuardedAI:
+    if settings.anthropic_api_key:
+        return GuardedAI(ClaudeAI(settings.anthropic_api_key, settings.stt_provider))
+    if settings.demo_mode:
+        return GuardedAI(FakeAI())
+    raise AINotConfigured("IA no configurada: falta ANTHROPIC_API_KEY")
