@@ -1,7 +1,7 @@
 # worklog/WL-1797237094-Dylan-h1-APY-049-hack.W98eB5.md · APY-049
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 (all passed) at 33f8078 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 at 33f8078 · red at 534a6b8: E   assert 404 == 200
 - Decision: port.py finding needs Paths amend
 - Why: port.py outside Paths, held by APY-046
 - Failing: none
@@ -28,3 +28,4 @@
 - 1797248775 | REVIEW | Dylan-h1 | heartbeat; lease until 1797263175 | Harness: claude-code | Model: claude-default
 - 1797248836 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/56; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 (all passed) at 33f8078 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200 · red at 534a6b8: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797248850 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/56; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
+- 1797249171 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/56; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 at 33f8078 · red at 534a6b8: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
