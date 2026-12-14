@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797292336
+Updated: 1797292340
 AVAILABLE: (50; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-020 APY-126 
 CLAIMED: APY-069 APY-079 
 BLOCKED: -
@@ -19,15 +19,15 @@ APY-079 | CLAIMED | fer-2 | until 1797285428 (EXPIRED: release --expired --read-
 APY-083 | REVIEW | fer-1 | until 1797298359
 APY-123 | REVIEW | Dylan-cc | until 1797305625
 APY-125 | REVIEW | Dylan-cc5 | until 1797305572
-APY-132 | REVIEW | Dylan-h1 | until 1797306728
+APY-132 | REVIEW | Dylan-h1 | until 1797306740
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797288088 | APY-125 | merge accf0c2 blocked by permission | Why: git merge in apy-125 worktree denied twice headless
 - 1797288470 | plan | Dylan/Dylan | tasks added: APY-132 | Why: backlog without PR (Plan-Channel: claims)
 - 1797288709 | APY-123 | escalate_due confirmed_only; orphan kept as movimiento found by apply_payment | Why: keep APY-054 integrated tests green
 - 1797290056 | APY-123 | authz always on; manual escalate needs terminal pey; sweep orphan links | Why: human #1455 + reject findings
 - 1797291221 | APY-123 | service side in Paths; router wiring, test_escalera hunk, test_cobros Verify escalated to human #1478 | Why: reject asked scoped decisions outside Paths
+- 1797292340 | APY-132 | host/staff see all rows, other participants only own, others 403; no red step (disclosed) | Why: unblocks APY-076
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
