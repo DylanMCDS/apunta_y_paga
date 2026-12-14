@@ -1,7 +1,7 @@
 # worklog/WL-1797202782-Dylan-cc-APY-054-hack.69QIch.md · APY-054
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_escalera.py: 14 passed on d892b437 (no code change since) · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409
+- Done: 15de4c75 maps declined/expired pey push statuses instead of raising (#985); merged origin/main as c3eb34e9; test_escalera 19 passed; full smoke PRODUCT_PASS with local .env set aside; secret scan pass · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409
 - Decision: ask human amend, do not hand in unchanged
 - Why: remaining findings need webhooks.py, barrido.py, db.py column, staff_auth outside Paths
 - Failing: uak extend: CONFLICT APY-054 is REVIEW
@@ -58,3 +58,4 @@
 - 1797269349 | REVIEW | Dylan-cc | heartbeat; lease until 1797283749 | Harness: claude-code | Model: claude-default
 - 1797269813 | REVIEW | Dylan-cc | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/48; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797270954 | CLAIMED | Dylan-cc | heartbeat; lease until 1797273654 | Harness: claude-code | Model: claude-default
+- 1797272116 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/48; evidence: 15de4c75 maps declined/expired pey push statuses instead of raising (#985); merged origin/main as c3eb34e9; test_escalera 19 passed; full smoke PRODUCT_PASS with local .env set aside; secret scan pass · red at 257be55: E   AssertionError: assert 500 == 409 · red at 257be55: E   AssertionError: assert 500 == 409; reviewer: -; reads changed: app/services/cobros.py by APY-039 (Dylan-cc5), APY-040 (fer-1); app/services/ledger.py by APY-056 (Dylan-h2) | Harness: claude-code | Model: claude-default
