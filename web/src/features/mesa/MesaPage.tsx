@@ -1,3 +1,4 @@
+import { CheckCircle } from "@phosphor-icons/react";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
 import { api } from "../../lib/api";
@@ -89,8 +90,9 @@ export function MesaPage({ params }: { params: Record<string, string> }) {
       {joined ? (
         <>
           {mesa.nombre && (
-            <p className="text-base font-semibold">
-              Hola {mesa.nombre}, ya estás en la {mesa.lugar} ✅
+            <p className="flex items-center gap-2 text-base font-semibold">
+              Hola {mesa.nombre}, ya estás en la {mesa.lugar}
+              <CheckCircle size={20} weight="fill" aria-label="Verificado" />
             </p>
           )}
           <Joined mesa={mesa} />

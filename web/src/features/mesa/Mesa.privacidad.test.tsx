@@ -34,7 +34,7 @@ test("a returning customer is greeted by nickname and can erase their data", asy
   render(<MesaPage params={{ token: "mesa-cuatro" }} />);
 
   fireEvent.click(await screen.findByRole("button", { name: "Ya me verifiqué aquí antes" }));
-  expect(await screen.findByText("Hola Ana, ya estás en la Mesa 4 ✅")).toBeInTheDocument();
+  expect(await screen.findByText(/Hola Ana, ya estás en la Mesa 4/)).toBeInTheDocument();
 
   fireEvent.click(screen.getByRole("button", { name: "Borrar mis datos" }));
   expect(await screen.findByText(/Borramos tu número/)).toBeInTheDocument();
