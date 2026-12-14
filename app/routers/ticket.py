@@ -6,6 +6,7 @@ from sqlmodel import Session
 from app.routers import cobros
 from app.routers.webhooks import get_session
 from app.services import ticket
+from app.services.pey.fake import FakePey
 
 router = APIRouter(tags=["ticket"])
 
@@ -46,6 +47,7 @@ def get_mi_cobro(
     pey: Annotated[object, Depends(optional_pey)],
 ) -> dict:
     try:
-        return ticket.mi_cobro(session, sesion_id, participante_id, pey)
+        cobro = ticket.mi_cobro(session, sesion_id, participante_id, pey)
+        return {**cobro, "demo_data": True} if isinstance(pey, FakePey) else cobro
     except ticket.NoCobro:
         raise HTTPException(status_code=404, detail="Este participante no tiene cobro en esta sesión")
