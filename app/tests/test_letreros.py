@@ -1,5 +1,6 @@
 import re
 from datetime import UTC, datetime
+from secrets import token_urlsafe
 from urllib.parse import parse_qs, quote, urlsplit
 
 import cv2
@@ -10,15 +11,17 @@ from sqlalchemy.pool import StaticPool
 from sqlmodel import Session, create_engine
 
 from app import db
+from app.config import get_settings
 from app.main import app
 from app.routers.letreros import get_session
+from app.services import staff_auth
 from app.services.letreros import marker_image, qr_image
 
 PUBLIC_URL = "https://apunta.example"
 
 
 @pytest.fixture
-def client():
+def client(monkeypatch):
     engine = create_engine(
         "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
     )
@@ -50,8 +53,10 @@ def client():
             yield session
 
     app.dependency_overrides[get_session] = override_session
+    monkeypatch.setattr(get_settings(), "session_secret", token_urlsafe(32))
+    cookie = staff_auth.sign_session(staff_auth.Principal(1, 1, "encargado"))
     try:
-        yield TestClient(app, base_url=PUBLIC_URL), engine
+        yield TestClient(app, base_url=PUBLIC_URL, cookies={staff_auth.COOKIE: cookie}), engine
     finally:
         del app.dependency_overrides[get_session]
         engine.dispose()

@@ -27,12 +27,24 @@ def _amount(cents: int) -> float:
 
 
 class PeyClient:
+    # Terminal non-paid statuses (names unverified against pey; unknown ones still raise).
+    _DECLINED = {
+        "REJECTED": CobroEstado.RECHAZADO,
+        "DECLINED": CobroEstado.RECHAZADO,
+        "NOT_ENROLLED": CobroEstado.RECHAZADO,
+        "FAILED": CobroEstado.ERROR,
+        "ERROR": CobroEstado.ERROR,
+        "EXPIRED": CobroEstado.EXPIRADO,
+    }
+
     def __init__(
         self,
         api_key: str,
         base_url: str = "",
         transport: httpx.BaseTransport | None = None,
+        success_url: str = "",
     ):
+        self._success_url = success_url
         self._http = httpx.Client(
             base_url=base_url or DEFAULT_BASE_URL,
             headers={"Authorization": f"Bearer {api_key}"},
@@ -54,6 +66,17 @@ class PeyClient:
         except ValueError as e:
             raise PeyError("respuesta de pey inválida") from e
 
+    def _return_url(self) -> str:
+        """Real HTTPS return URL: the configured one, else the deploy's PUBLIC_BASE_URL."""
+        if self._success_url:
+            return self._success_url
+        from app.config import get_settings
+
+        base = get_settings().public_base_url.rstrip("/")
+        if not base.startswith("https://"):
+            raise PeyError("falta PUBLIC_BASE_URL https para el link de pago")
+        return f"{base}/pago"
+
     def create_charge(self, req: ChargeRequest) -> Charge:
         # pey has no idempotency header: the caller's DB key is the guard against double sends.
         amount = _amount(req.amount_cents)
@@ -66,6 +89,20 @@ class PeyClient:
             )
             ref = data.get("transactionId")
             extra = {}
+        elif req.metodo == "link":
+            # Hosted checkout (CoDi + card + wallets). successUrl/backUrl must be HTTPS.
+            return_url = self._return_url()
+            data = self._post(
+                "/payment-link/create",
+                {
+                    "amount": amount,
+                    "successUrl": return_url,
+                    "backUrl": return_url,
+                    "clientReferenceId": req.idempotency_key[:255],
+                },
+            )
+            ref = data.get("id")
+            extra = {"link_url": data.get("url")}
         elif req.metodo == "codi_qr":
             data = self._post("/codi/qr", {"amount": amount})
             ref = data.get("id")
@@ -100,14 +137,20 @@ class PeyClient:
         except ValueError as e:
             raise PeyError("respuesta de pey inválida") from e
         status = str(data.get("status", "")).upper()
-        if status not in ("PENDING", "PAID"):
+        if status in self._DECLINED:
+            estado = self._DECLINED[status]  # surfaced, not raised: the ladder falls back at once
+        elif status == "PAID":
+            estado = CobroEstado.PAGADO
+        elif status == "PENDING":
+            estado = CobroEstado.ENVIADO
+        else:
             raise PeyError(f"estado de pey desconocido: {status or 'vacío'}")
         return Charge(
             reference=str(data.get("id") or reference),
             idempotency_key="",
             amount_cents=int((Decimal(str(data.get("amount", 0))) * 100).to_integral_value()),
             metodo="codi_push",
-            estado=CobroEstado.PAGADO if status == "PAID" else CobroEstado.ENVIADO,
+            estado=estado,
         )
 
     def verify_signature(self, body: bytes, signature: str) -> bool:
