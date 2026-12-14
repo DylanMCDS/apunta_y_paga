@@ -1678,3 +1678,18 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** whatsapp_join_is_pending_until_host_approves, whatsapp_join_uses_join_by_phone
 - **Verify:** `uv run pytest -q app/tests/test_whatsapp_join.py app/tests/test_whatsapp.py app/tests/test_participantes.py`
 - **Next step:** after APY-049 and APY-046 are integrated, claim, write red tests, replace the direct insert, open the PR and hand in.
+## APY-125 · Claude adapter sends the real image media type (png/webp) and PDF document blocks
+
+- **Type:** fix
+- **Priority:** P2
+- **Rubric / Spec:** follow-up of APY-084 (#1060, split by human Dylan): app/services/ai/claude.py:79 hardcodes image/jpeg, so menu scan only accepts JPEG
+- **Suggested agent:** Dylan-cc5
+- **Estimate:** 30 min
+- **Depends on:** APY-084
+- **Uses contract:** None
+- **Paths:** app/services/ai/claude.py, app/tests/test_ai_claude_media.py
+- **Freeze-Allowed:** no
+- **Acceptance:** the Claude adapter sends the media_type that matches the uploaded file's signature (image/jpeg, image/png, image/webp) and a PDF as a document block instead of an image block; an unsupported type is refused before any provider call. Existing AI port tests keep passing.
+- **Tests:** png_scan_sends_image_png, webp_scan_sends_image_webp, pdf_scan_sends_document_block, unknown_type_refused_without_provider_call
+- **Verify:** `uv run pytest -q app/tests/test_ai_claude_media.py app/tests/test_ai_port.py`
+- **Next step:** after APY-084 is integrated, claim, write red tests with the Fake transport, replace the hardcoded media type, open the PR and hand in.
