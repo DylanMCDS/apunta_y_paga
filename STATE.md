@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797263516
+Updated: 1797263527
 AVAILABLE: (61; last 12) ... APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-124 APY-125 APY-020 APY-057 APY-083 APY-126 
 CLAIMED: APY-059 
 BLOCKED: -
@@ -17,17 +17,17 @@ APY-049 | REVIEW | Dylan-h1 | until 1797277644
 APY-051 | REVIEW | sebastian-1 | until 1797271424
 APY-054 | REVIEW | Dylan-cc | until 1797277195
 APY-055 | REVIEW | Dylan-cc5 | until 1797277676
-APY-059 | CLAIMED | Dylan-cx | until 1797266142
+APY-059 | CLAIMED | Dylan-cx | until 1797266227
 APY-075 | REVIEW | Dylan-h1 | until 1797277820
 APY-084 | REVIEW | Dylan-cc5 | until 1797277679
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797262574 | plan --amend | Dylan/Dylan | amended: APY-075 Paths: web/src/features/acceso/, app/routers/personal.py, app/services/personal.py, app/tests/test_personal.py → web/
 - 1797262775 | APY-059 | Mostrador has no fixed place. Hotel defaults to Camastro and exposes Habitación as an alternative. Budget scope is group, individual or turn. | Why: Align
 - 1797263254 | APY-126 | release as already fixed upstream | Why: ruff I001 gone on main; 0 commits ahead
 - 1797263371 | APY-075 | server gate only when staff cookie present; window.prompt for PIN | Why: Dylan amended Paths to include cobros.py and Cobrar.tsx
 - 1797263442 | APY-059 | Build and verify atomic business/owner persistence before exposing registration. | Why: New staff sessions reach the existing map route, which selects the 
+- 1797263527 | APY-059 | Use the existing staff phone normalization, a four-to-six digit PIN, and SQLite writer serialization for the duplicate check. Leave registration HTTP wirin
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

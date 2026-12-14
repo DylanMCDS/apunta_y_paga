@@ -275,3 +275,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797263254 | APY-126 | release as already fixed upstream | Why: ruff I001 gone on main; 0 commits ahead
 - 1797263371 | APY-075 | server gate only when staff cookie present; window.prompt for PIN | Why: Dylan amended Paths to include cobros.py and Cobrar.tsx
 - 1797263442 | APY-059 | Build and verify atomic business/owner persistence before exposing registration. | Why: New staff sessions reach the existing map route, which selects the first business, and the internal reconcile route, which has no tenant argument.
+- 1797263527 | APY-059 | Use the existing staff phone normalization, a four-to-six digit PIN, and SQLite writer serialization for the duplicate check. Leave registration HTTP wiring pending the provisioning boundary. | Why: Current staff cookies reach first-business map and unscoped reconcile. Requested a provisioning or tenant-isolation decision in #1193.
