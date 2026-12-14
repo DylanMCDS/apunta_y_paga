@@ -1,5 +1,5 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	183
+#sum		fail	184
 #sum	pace	ok	173
 #sum	board	ok	243
 #sum	digest	ok	21
@@ -11,8 +11,8 @@
 #sum	hook-status	ok	134
 #sum	hook-heartbeat	ok	128
 #sum	status	fail	6
-#sum	status	ok	270
-#sum	review	ok	100
+#sum	status	ok	274
+#sum	review	ok	101
 #sum	claim	ok	8
 #sum	inbox	ok	232
 #sum	msg	ok	89
@@ -54,11 +54,6 @@
 #sum	recall	fail	1
 #sum	land	fail	1
 #sum	hook-away	fail	1
-1797234915	status	APY-063	0	-	1807	Dylan-cx2	codex
-1797234920	status	APY-065	0	-	752	Dylan-cx2	codex
-1797234929	status	APY-063	0	-	1779	Dylan-cx2	codex
-1797234930	review	APY-065	0	-	3762	Dylan-cx2	codex
-1797234932	status	APY-063	0	-	1799	Dylan-cx2	codex
 1797234932	hook-inbox	-	0	-	1067	Dylan-cx2	codex
 1797234937	status	APY-065	0	-	1742	Dylan-cx2	codex
 1797234938	status	APY-065	0	-	757	Dylan-cx2	codex
@@ -5054,3 +5049,8 @@
 1797277255	inbox	-	0	-	1188	Dylan-h1	cursor
 1797277255	next	-	0	-	1462	Dylan-cc5	claude-code
 1797277255	next	-	1	-	304	Dylan-cx	codex
+1797277255	hook-next	-	0	-	401	Dylan-cc5	claude-code
+1797277256	inbox	-	0	-	1053	Dylan-h2	cursor
+1797277257	hook-next	-	0	-	341	Dylan-cx	codex
+1797277258	hook-inbox	-	0	-	2586	Dylan-cc5	claude-code
+1797277873	hook-inbox	-	130	-	615392	Dylan-cx	codex
