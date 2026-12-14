@@ -12,3 +12,4 @@
 - 1797261171 | CLAIMED | Dylan-cc5 | claim; next: claim, run uv run ruff check --fix on the 2 files, verify, open the PR and hand in to a Claude reviewer.; lessons shown #8,#2,#1 | Harness: claude-code | Model: claude-default
 - 1797261190 | CLAIMED | Dylan-cc5 | checkpoint; next: in apy-126 worktree: run Verify, git add the 2 files, commit, push feat/apy-126, gh pr create, uak done --to Dylan-cx2; then fix APY-055 reject #1163 (cobros lock + monto_libre split) | Harness: claude-code | Model: claude-default
 - 1797263254 | CLAIMED | Dylan-cc5 | checkpoint; next: cancel/close APY-126; then APY-055 reject #1163 fix | Harness: claude-code | Model: claude-default
+- 1797263259 | CLAIMED | Dylan-cc5 | handoff; next: cancel/close APY-126; then APY-055 reject #1163 fix | Harness: claude-code | Model: claude-default
