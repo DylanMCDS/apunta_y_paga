@@ -1,23 +1,23 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
-#sum		fail	166
-#sum	pace	ok	132
-#sum	board	ok	185
+#sum		fail	167
+#sum	pace	ok	133
+#sum	board	ok	188
 #sum	digest	ok	18
 #sum	dash	ok	7
-#sum	next	ok	88
-#sum	hook-next	ok	57
-#sum	hook-inbox	ok	310
+#sum	next	ok	90
+#sum	hook-next	ok	58
+#sum	hook-inbox	ok	312
 #sum	hook-pr-sync	ok	139
 #sum	hook-status	ok	93
 #sum	hook-heartbeat	ok	91
 #sum	status	fail	5
-#sum	status	ok	184
-#sum	review	ok	70
+#sum	status	ok	185
+#sum	review	ok	71
 #sum	claim	ok	6
-#sum	inbox	ok	178
+#sum	inbox	ok	179
 #sum	msg	ok	68
 #sum	hook-away	ok	44
-#sum	timeline	ok	31
+#sum	timeline	ok	32
 #sum	recall	ok	7
 #sum	done	ok	25
 #sum	wait	fail	2
@@ -51,19 +51,6 @@
 #sum	msg	fail	1
 #sum	merge	fail	1
 #sum	integrate	ok	2
-1797227372	board	-	0	-	1163	-	cursor
-1797227374	inbox	-	0	-	1072	Dylan-cx2	cursor
-1797227375	board	-	0	-	1067	-	cursor
-1797227375	pace	-	0	-	32	Dylan-cx2	codex
-1797227378	next	-	0	-	2999	Dylan-cx2	codex
-1797227380	hook-next	-	0	-	197	Dylan-cx2	codex
-1797227382	hook-inbox	-	0	-	1071	Dylan-cx2	codex
-1797227385	next	-	0	-	216	Dylan-cx2	codex
-1797227387	hook-inbox	-	0	-	1031	Dylan-cx2	codex
-1797227388	status	APY-042	0	-	707	Dylan-cx2	codex
-1797227389	board	-	0	-	1140	Dylan-cx2	codex
-1797227390	timeline	APY-042	0	-	1974	Dylan-cx2	codex
-1797227397	review	APY-042	0	-	4464	Dylan-cx2	codex
 1797227404	status	APY-042	0	-	1771	Dylan-cx2	codex
 1797227406	inbox	-	0	-	3792	Dylan-cx2	codex
 1797227406	hook-inbox	-	0	-	1071	Dylan-cx2	codex
@@ -5051,3 +5038,16 @@
 1797270023	checkpoint	-	0	-	2878	Dylan-cx	codex
 1797270025	pace	-	0	-	29	-	cursor
 1797270026	board	-	0	-	1350	-	cursor
+1797270028	inbox	-	0	-	1068	Dylan-cc5	cursor
+1797270029	bb	-	0	-	2933	Dylan-cx	codex
+1797270034	hook-inbox	-	0	-	1060	Dylan-cx	codex
+1797270296	pace	-	0	-	253	-	cursor
+1797270298	board	-	0	-	1273	-	cursor
+1797270299	inbox	-	0	-	1095	Dylan-cc	cursor
+1797270300	inbox	-	0	-	1104	Dylan-cc5	cursor
+1797270301	inbox	-	0	-	1080	Dylan-cx	cursor
+1797270422	pace	-	0	-	29	-	cursor
+1797270423	board	-	0	-	1048	-	cursor
+1797270424	inbox	-	0	-	1107	Dylan-cc	cursor
+1797270425	inbox	-	0	-	1093	Dylan-cc5	cursor
+1797270426	inbox	-	0	-	1081	Dylan-cx	cursor
