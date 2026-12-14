@@ -56,3 +56,4 @@
 - 1797285370 | REVIEW | Dylan-h2 | heartbeat; lease until 1797299770 | Harness: claude-code | Model: claude-default
 - 1797285421 | REVIEW | Dylan-h2 | checkpoint; next: add venue fields to mock in .apy057_shots.py, optionally add a 'repartido entre todos' hint for unassigned lines in mesaTab.tsx, commit, re-shoot, new critic on new SHA, then uak done | Harness: claude-code | Model: claude-default
 - 1797285424 | REVIEW | Dylan-h2 | handoff; next: add venue fields to mock in .apy057_shots.py, optionally add a 'repartido entre todos' hint for unassigned lines in mesaTab.tsx, commit, re-shoot, new critic on new SHA, then uak done | Harness: claude-code | Model: claude-default
+- 1797287528 | REVIEW | Dylan-h2 | heartbeat; lease until 1797301928 | Harness: claude-code | Model: claude-default
