@@ -203,3 +203,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797218406 | allow | FerVarg24 | freeze exception: APY-046 | Why: ....
 - 1797218576 | APY-040 | split change preview only | Why: router/cuenta outside Paths
 - 1797218600 | extend APY-046 | fer-2 | +app/tests/test_whatsapp.py#set_env | Why: PUBLIC_BASE_URL for the join test; human allowed (msg #752)
+- 1797218743 | APY-046 | smoke red is pre-existing ruff F841 in test_mi_parte.py (main), left alone: outside Paths | Why: scope
