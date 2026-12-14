@@ -1,12 +1,12 @@
 # worklog/WL-1797201890-Dylan-h1-APY-063-hack.7Iwygm.md · APY-063
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_pedidos.py -> OK exit=0 11 passed · red at 257be55: E   assert 404 == 201
-- Decision: origin/fingerprint kept in auditoria pedido.creado (no new column); staff auth via X-Personal-Id header; config keys auto_aceptar_bajo, pedidos_max_por_minuto, duplicado_ventana_min
-- Why: db.py outside Paths
-- Failing: none (test_cobros/test_whatsapp fail from env, unrelated)
+- Done: customer identity bound to signed apy_cliente cookie; 12 tests pass
+- Decision: catalog price-save wiring needs split: no catalog update endpoint in app/
+- Why: outside Paths, nothing to hook
+- Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_pedidos.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/46; run .uak/bin/smoke
+- Next: uak done APY-063 --to Dylan-cx2 after human records split
 
 ## History
 - 1797201890 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-063`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -24,3 +24,4 @@
 - 1797221447 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/46; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797221911 | REVIEW | Dylan-cx2 | review; reject; SHA ebb68254d51bd484cd70b2f609359753ad2062fc; reviewer Dylan-cx2; cause security (checks unknown) | Harness: codex | Model: codex-default
 - 1797222513 | REVIEW | Dylan-h1 | heartbeat; lease until 1797236913 | Harness: claude-code | Model: claude-default
+- 1797222568 | REVIEW | Dylan-h1 | checkpoint; next: uak done APY-063 --to Dylan-cx2 after human records split | Harness: claude-code | Model: claude-default

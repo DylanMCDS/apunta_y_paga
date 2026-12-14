@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797222563
+Updated: 1797222568
 AVAILABLE: (68; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-020 APY-041 APY-053 
 CLAIMED: APY-052 APY-122 
 BLOCKED: -
@@ -23,16 +23,16 @@ APY-054 | REVIEW | Dylan-cc | until 1797235796
 APY-058 | REVIEW | Dylan-cc5 | until 1797234953
 APY-061 | REVIEW | Dylan-h1 | until 1797235753
 APY-062 | REVIEW | Dylan-cc5 | until 1797234956
-APY-063 | REVIEW | Dylan-h1 | until 1797236913
+APY-063 | REVIEW | Dylan-h1 | until 1797236968
 APY-122 | CLAIMED | Dylan-cc5 | until 1797223330
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797220630 | APY-122 | stage/commit denied from APY-042 cwd | Why: headless denies git -C and cd&&git
 - 1797220678 | APY-061 | X-Personal-Id identifies staff | Why: no auth layer yet
 - 1797220805 | APY-048 | wa.me finding left: existing test asserts wa.me/? (cannot edit); needs public-number endpoint | Why: git -C denied in headless, could not commit
 - 1797221379 | APY-054 | ingestion/ledger/db/auth deferred per human #831 | Why: Paths locked in REVIEW
 - 1797221603 | APY-053 | Reject APY-058 on security and acceptance criteria. | Why: Credential configuration requires tenant-bound owner authorization and redacted validation error
+- 1797222568 | APY-063 | catalog price-save wiring needs split: no catalog update endpoint in app/ | Why: outside Paths, nothing to hook
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
