@@ -14,3 +14,4 @@
 - 1797259481 | CLAIMED | Dylan-h2 | checkpoint; next: After human amends Tests to none, rerun uak done with --to Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797259485 | CLAIMED | Dylan-h2 | handoff; next: After human amends Tests to none, rerun uak done with --to Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797259858 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/66; evidence: test -s docs/spikes/pey-model-b.md -> exit 0; doc updated at 172e05c1 per pey Terms 3.3/5.2(d)/5.4 (no pooled account, direct-to-merchant) · no red: docs-only spike, no test possible; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797259865 | REVIEW | Dylan-h2 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/66; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
