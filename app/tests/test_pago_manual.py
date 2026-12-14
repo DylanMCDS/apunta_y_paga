@@ -1,3 +1,4 @@
+from secrets import token_urlsafe
 from typing import Literal
 
 import pytest
@@ -6,10 +7,12 @@ from sqlalchemy.pool import StaticPool
 from sqlmodel import Session, SQLModel, create_engine, select
 
 from app import db
+from app.config import get_settings
 from app.main import app
 from app.routers import pago_manual as pago_router
-from app.services import realtime
+from app.services import ledger, realtime, staff_auth
 from app.services.pago_manual import mark_paid
+from app.services.pey.webhook import Payment
 from app.services.staff_auth import Principal
 
 
@@ -132,42 +135,6 @@ def test_zero_balance_participant_does_not_keep_session_open(session):
     assert session.get(db.CobroT, 2) is None
 
 
-def test_pending_pey_cobro_is_cancelled_and_cash_cobro_created(session):
-    session.add(
-        db.CobroT(
-            id=1,
-            sesion_id=1,
-            participante_id=1,
-            monto=1500,
-            propina=150,
-            metodo="codi_push",
-            estado="ENVIADO",
-            pey_referencia="pey-pending-1",
-            idempotency_key="share-1",
-        )
-    )
-    session.commit()
-
-    cobro = pay(session, 1, "terminal")
-
-    old = session.get(db.CobroT, 1)
-    assert old.estado == "CANCELADO"
-    assert cobro.id != 1
-    assert (cobro.estado, cobro.metodo, cobro.reemplaza_a_cobro_id) == (
-        "PAGADO",
-        "terminal",
-        1,
-    )
-    assert (cobro.monto, cobro.propina, cobro.pey_referencia) == (1500, 150, None)
-    move = session.exec(select(db.MovimientoT)).one()
-    assert (move.cobro_id, move.monto) == (cobro.id, 1650)
-    audit = session.exec(select(db.AuditoriaT)).one()
-    assert audit.detalle["pey_cancelado"] == 1
-
-
-# --- HTTP: POST /cobros/{id}/marcar-pagado (staff only) ---
-
-
 def add_pey_cobro(session: Session, cobro_id: int, estado: str, person_id: int = 1):
     session.add(
         db.CobroT(
@@ -186,18 +153,52 @@ def add_pey_cobro(session: Session, cobro_id: int, estado: str, person_id: int =
     return cobro_id
 
 
-def test_expired_pey_cobro_is_replaced_by_cash(session):
+def test_pending_pey_cobro_is_refused_and_pey_still_settles_it(session):
+    add_pey_cobro(session, 1, "ENVIADO")
+
+    with pytest.raises(ValueError, match="pey"):
+        pay(session, 1)
+
+    # the confirmation race: pey settles the request after the staff attempt
+    events = ledger.apply_payment(session, 1, Payment("pey-1", 1650))
+    session.commit()
+    assert events is not None
+    assert session.get(db.CobroT, 1).estado == "PAGADO"
+    assert session.exec(select(db.CobroT)).all() == [session.get(db.CobroT, 1)]
+    assert [m.actor for m in session.exec(select(db.MovimientoT))] == ["pey"]
+
+
+def test_expired_pey_cobro_is_paid_in_cash_on_the_same_row(session):
     add_pey_cobro(session, 1, "EXPIRADO")
 
     cobro = pay(session, 1)
 
-    assert session.get(db.CobroT, 1).estado == "EXPIRADO"
-    assert (cobro.estado, cobro.metodo, cobro.reemplaza_a_cobro_id) == (
-        "PAGADO",
-        "efectivo",
-        1,
-    )
-    assert session.exec(select(db.MovimientoT)).one().cobro_id == cobro.id
+    assert (cobro.id, cobro.estado, cobro.metodo) == (1, "PAGADO", "efectivo")
+    assert len(session.exec(select(db.CobroT)).all()) == 1
+    audit = session.exec(select(db.AuditoriaT)).one()
+    assert audit.detalle["estado_previo"] == "EXPIRADO"
+
+
+def test_cash_after_expiry_then_last_share_by_pey_closes_session(session):
+    add_pey_cobro(session, 1, "EXPIRADO", person_id=1)
+    add_pey_cobro(session, 2, "ENVIADO", person_id=2)
+
+    pay(session, 1)
+    ledger.apply_payment(session, 1, Payment("pey-2", 1650))
+    session.commit()
+
+    assert session.get(db.SesionT, 1).estado == "PAGADA"
+
+
+def test_last_share_by_pey_first_then_cash_after_expiry_closes_session(session):
+    add_pey_cobro(session, 1, "EXPIRADO", person_id=1)
+    add_pey_cobro(session, 2, "ENVIADO", person_id=2)
+
+    ledger.apply_payment(session, 1, Payment("pey-2", 1650))
+    session.commit()
+    pay(session, 1)
+
+    assert session.get(db.SesionT, 1).estado == "PAGADA"
 
 
 def test_participant_with_other_active_cobro_is_refused(session):
@@ -264,3 +265,18 @@ def test_marcar_pagado_refuses_non_staff_and_other_business(http):
     assert bad.status_code == 422
     with Session(http) as s:
         assert s.get(db.CobroT, 1).estado == "CREADO"
+
+
+def test_signed_staff_cookie_marks_paid_without_override(http, monkeypatch):
+    del app.dependency_overrides[pago_router.current_staff]
+    monkeypatch.setattr(get_settings(), "session_secret", token_urlsafe(32))
+    cookie = staff_auth.sign_session(Principal(1, 1, "operador"))
+
+    anon = TestClient(app).post("/cobros/1/marcar-pagado", json={"metodo": "efectivo"})
+    r = TestClient(app, cookies={staff_auth.COOKIE: cookie}).post(
+        "/cobros/1/marcar-pagado", json={"metodo": "efectivo"}
+    )
+
+    assert anon.status_code == 401
+    assert r.status_code == 200, r.text
+    assert r.json()["estado"] == "PAGADO"

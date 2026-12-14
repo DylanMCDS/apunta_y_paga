@@ -7,7 +7,7 @@ from sqlmodel import Session, select, update
 
 from app import db
 from app.services import auditoria, cuenta, ledger
-from app.services.states import transition_cobro, transition_sesion
+from app.services.states import transition_sesion
 
 
 class PagoManualRefused(ValueError):
@@ -52,52 +52,34 @@ def mark_paid(
         # One active cobro per participant (idea §9.2): never pay a share twice.
         raise PagoManualRefused(409, "el participante tiene otro cobro activo")
 
-    now = datetime.now(UTC)
-    pey_cancelado = None
-    reemplazar = cobro.estado in ("ENVIADO", "EXPIRADO", "RECHAZADO", "ERROR")
     if cobro.estado == "ENVIADO":
-        # A pending pey request is cancelled; a late pey webhook finds it CANCELADO and is ignored.
-        cancelled = session.exec(
-            update(db.CobroT)
-            .where(db.CobroT.id == cobro_id, db.CobroT.estado == "ENVIADO")
-            .values(estado=transition_cobro("ENVIADO", "CANCELADO"))
+        # The pey port cannot cancel a request: recording cash now could charge twice.
+        raise PagoManualRefused(
+            409, "hay una solicitud de pey pendiente: espera a que expire o se rechace"
         )
-        if cancelled.rowcount != 1:
-            raise PagoManualRefused(409, "el cobro cambió")
-        pey_cancelado = cobro_id
-    if reemplazar:
-        # The failed or cancelled pey cobro stays as history; the cash payment is a new row.
-        cobro = db.CobroT(
-            sesion_id=cobro.sesion_id,
-            participante_id=cobro.participante_id,
-            monto=cobro.monto,
-            propina=cobro.propina,
-            metodo=metodo,
+
+    now = datetime.now(UTC)
+    estado_previo = cobro.estado
+    # A local share (CREADO, never sent) or a pey request that can no longer be paid
+    # (EXPIRADO, RECHAZADO, ERROR) becomes PAGADO on the same row, so every settlement
+    # path (ledger included) sees one cobro per participant.
+    claimed = session.exec(
+        update(db.CobroT)
+        .where(
+            db.CobroT.id == cobro_id,
+            db.CobroT.estado == estado_previo,
+            db.CobroT.estado.in_(("CREADO", "EXPIRADO", "RECHAZADO", "ERROR")),
+        )
+        .where((db.CobroT.estado != "CREADO") | db.CobroT.pey_referencia.is_(None))
+        .values(
             estado="PAGADO",
-            idempotency_key=f"manual-{cobro_id}",
+            metodo=metodo,
             pagado_en=now,
-            reemplaza_a_cobro_id=cobro_id,
             creado_por_personal_id=personal_id,
         )
-        session.add(cobro)
-        session.flush()
-    else:
-        claimed = session.exec(
-            update(db.CobroT)
-            .where(
-                db.CobroT.id == cobro_id,
-                db.CobroT.estado == "CREADO",
-                db.CobroT.pey_referencia.is_(None),
-            )
-            .values(
-                estado="PAGADO",
-                metodo=metodo,
-                pagado_en=now,
-                creado_por_personal_id=personal_id,
-            )
-        )
-        if claimed.rowcount != 1:
-            raise PagoManualRefused(409, "el cobro no se puede marcar pagado")
+    )
+    if claimed.rowcount != 1:
+        raise PagoManualRefused(409, "el cobro no se puede marcar pagado")
 
     actor = f"personal:{personal_id}"
     monto = cobro.monto + cobro.propina
@@ -106,8 +88,8 @@ def mark_paid(
         "participante_id": cobro.participante_id,
         "metodo": metodo,
     }
-    if pey_cancelado is not None:
-        detalle["pey_cancelado"] = pey_cancelado
+    if estado_previo != "CREADO":
+        detalle["estado_previo"] = estado_previo
     session.add(
         db.MovimientoT(cobro_id=cobro.id, tipo="cobro_pagado", monto=monto, actor=actor)
     )

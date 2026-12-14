@@ -2,11 +2,12 @@
 
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlmodel import Session
 
 from app import db
+from app.routers.staff_auth import require_staff
 from app.services.pago_manual import PagoManualRefused, mark_paid
 
 router = APIRouter()
@@ -17,9 +18,8 @@ def get_session():
         yield session
 
 
-def current_staff(request: Request):
-    """The staff principal set by the staff middleware (APY-047); None when absent."""
-    return getattr(request.state, "staff", None)
+# The existing staff dependency: middleware principal or the signed staff cookie, 401 without.
+current_staff = require_staff()
 
 
 class MarcarPagado(BaseModel):
