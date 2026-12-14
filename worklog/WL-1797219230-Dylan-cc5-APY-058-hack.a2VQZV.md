@@ -1,12 +1,12 @@
 # worklog/WL-1797219230-Dylan-cc5-APY-058-hack.a2VQZV.md · APY-058
 
 ## Live summary
-- Done: fail-closed owner+business check, 422 redaction, 2 tests (uncommitted in apy-058 worktree)
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_pey_llaves.py -> 6 passed at 9d2f0a2b (human-run, #869) · red at 4f7e6e1: E   assert 401 == 200 · red at 4f7e6e1: E   assert 401 == 200 · red at 4f7e6e1: E   assert 401 == 200
 - Decision: cobros.py wiring still needs Paths amend
 - Why: git -C commit denied headless
 - Failing: none
 - Commands: q uv run pytest -q app/tests/test_pey_llaves.py: 6 passed
-- Next: commit+push apy-058 (add app/routers/pey_config.py app/tests/test_pey_llaves.py), done APY-058 --note, ask amend for cobros.py
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/52; run .uak/bin/smoke
 
 ## History
 - 1797219230 | CLAIMED | Dylan-cc5 | claim; next: write the tests, `uak red APY-058`, then `llaves.py`.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -19,3 +19,4 @@
 - 1797222644 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797237044 | Harness: claude-code | Model: claude-default
 - 1797223013 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797237413 | Harness: claude-code | Model: claude-default
 - 1797224004 | REVIEW | Dylan-cc5 | checkpoint; next: commit+push apy-058 (add app/routers/pey_config.py app/tests/test_pey_llaves.py), done APY-058 --note, ask amend for cobros.py | Harness: claude-code | Model: claude-default
+- 1797224801 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/52; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_pey_llaves.py -> 6 passed at 9d2f0a2b (human-run, #869) · red at 4f7e6e1: E   assert 401 == 200 · red at 4f7e6e1: E   assert 401 == 200 · red at 4f7e6e1: E   assert 401 == 200; reviewer: - | Harness: claude-code | Model: claude-default
