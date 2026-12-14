@@ -6,7 +6,7 @@
 - Why: human #1225
 - Failing: none
 - Commands: uak status --task APY-038
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/37; run .uak/bin/smoke
+- Next: Integrated in main: 64ae1e9e691814b6d642cef2e8c8c76e58a0647f (recorded by Dylan)
 
 ## History
 - 1797199210 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_asignacion.py`, `uak red APY-038`, then the router.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -77,3 +77,4 @@
 - 1797273206 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/37; evidence: Merged origin/main into feat/apy-038 as 35393a75 (no task-code change). Verify: uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py passed. · red at cea7c13: E   assert 404 == 200 · red at cea7c13: E   assert 404 == 200; reviewer: -; reads changed: app/db.py by APY-035 (Dylan-cc); app/services/cuenta.py by APY-039 (Dylan-cc5); app/services/mesa.py by APY-048 (Dylan-h2) | Harness: claude-code | Model: claude-default
 - 1797274669 | REVIEW | Dylan-cc | heartbeat; lease until 1797289069 | Harness: claude-code | Model: claude-default
 - 1797277129 | REVIEW | Dylan-cx2 | review; approve; SHA 35393a75941b0f6ae483b0ca55ab98060c54806a; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797277909 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/37; merged 64ae1e9e691814b6d642cef2e8c8c76e58a0647f; proof ancestry | Harness: codex | Model: gpt-6.2-sol
