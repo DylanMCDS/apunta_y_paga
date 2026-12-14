@@ -2,10 +2,10 @@
 
 ## Live summary
 - Done: none new
-- Decision: still blocked: APY-038 in REVIEW (round 6)
-- Why: uak done CONFLICT until 038 integrated
+- Decision: wait for APY-038 INTEGRATED (Dylan #1301)
+- Why: uak done CONFLICT until then
 - Failing: none
-- Commands: uak wait APY-038 --for integrated; git fetch origin; git merge --no-edit origin/main; push; uak done APY-057 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/69 --to Dylan-cx2
+- Commands: uak wait APY-038 --for integrated; merge origin/main; push; uak done APY-057 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/69 --to Dylan-cx2
 - Next: when APY-038 INTEGRATED merge main, push, uak done
 
 ## History
@@ -38,3 +38,4 @@
 - 1797274792 | CLAIMED | Dylan-h2 | checkpoint; next: when APY-038 INTEGRATED merge main, push, uak done | Harness: claude-code | Model: claude-default
 - 1797274795 | CLAIMED | Dylan-h2 | handoff; next: when APY-038 INTEGRATED merge main, push, uak done | Harness: claude-code | Model: claude-default
 - 1797276000 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797278700 | Harness: claude-code | Model: claude-default
+- 1797276086 | CLAIMED | Dylan-h2 | checkpoint; next: when APY-038 INTEGRATED merge main, push, uak done | Harness: claude-code | Model: claude-default
