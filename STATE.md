@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797276070
+Updated: 1797276074
 AVAILABLE: (59; last 12) ... APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-123 APY-124 APY-129 APY-020 APY-083 APY-126 
 CLAIMED: APY-044 APY-057 APY-125 
 BLOCKED: -
@@ -17,15 +17,15 @@ APY-054 | REVIEW | Dylan-cc | until 1797289137
 APY-055 | REVIEW | Dylan-cc5 | until 1797290467
 APY-057 | CLAIMED | Dylan-h2 | until 1797278700
 APY-084 | REVIEW | Dylan-cc5 | until 1797290470
-APY-125 | CLAIMED | Dylan-cc5 | until 1797278764
+APY-125 | CLAIMED | Dylan-cc5 | until 1797278774
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797273134 | APY-057 | done blocked until APY-038 integrated | Why: uak done CONFLICT: APY-038 is REVIEW
 - 1797274724 | APY-054 | followed human #1263 | Why: within held symbol
 - 1797274792 | APY-057 | still blocked: APY-038 in REVIEW (round 6) | Why: uak done CONFLICT until 038 integrated
 - 1797274825 | APY-044 | Use the backend staff cookie for Unity and keep all checked-in Unity configuration free of keys | Why: POST /auth/personal/login issues apy_staff; Unity de
 - 1797275289 | APY-044 | Dylan confirmed in #1292 that APY-069 owns the backend. APY-044 sends lugar_id, cloud_anchor_id, expira_en (UTC ISO 8601) based on the provider acceptance;
+- 1797276074 | APY-125 | unrecognised signature keeps legacy image/jpeg because existing test_ai_port passes image=b'test' and cannot be edited | Why: acceptance says existing port
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
