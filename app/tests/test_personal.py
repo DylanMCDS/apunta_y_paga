@@ -1,0 +1,142 @@
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy.pool import StaticPool
+from sqlmodel import Session, create_engine, select
+
+from app import db
+from app.config import get_settings
+from app.main import app
+from app.routers.mesa import get_session
+from app.services import staff_auth
+
+PIN = "4821"
+DUENO = "5500000001"
+OPERADOR = "5500000002"
+NUEVO = "5500000003"
+
+
+@pytest.fixture
+def client(monkeypatch):
+    monkeypatch.setenv("SESSION_SECRET", "test-secret-not-real")
+    monkeypatch.setenv("STAFF_AUTH", "1")
+    get_settings.cache_clear()
+    staff_auth.reset_rate_limits()
+    engine = create_engine(
+        "sqlite://", connect_args={"check_same_thread": False}, poolclass=StaticPool
+    )
+    db.init_db(engine)
+    with Session(engine) as session:
+        session.add(
+            db.NegocioT(
+                id=1,
+                nombre="El Fogón",
+                giro="taquería",
+                config_json={"pin_sobre_monto": 100000},
+            )
+        )
+        session.flush()
+        for nombre, tel, rol in (("Dueña", DUENO, "dueño"), ("Op", OPERADOR, "operador")):
+            session.add(
+                db.PersonalT(
+                    negocio_id=1,
+                    nombre=nombre,
+                    telefono=tel,
+                    rol=rol,
+                    pin_hash=staff_auth.hash_pin(PIN),
+                )
+            )
+        session.commit()
+
+    def override_session():
+        with Session(engine) as session:
+            yield session
+
+    app.dependency_overrides[get_session] = override_session
+    http = TestClient(app)
+    http.engine = engine
+    try:
+        yield http
+    finally:
+        del app.dependency_overrides[get_session]
+        engine.dispose()
+        get_settings.cache_clear()
+
+
+def login(http, telefono=DUENO, pin=PIN):
+    return http.post("/auth/personal/login", json={"telefono": telefono, "pin": pin})
+
+
+def test_owner_invites_waiter_with_role(client):
+    assert login(client).status_code == 200
+
+    created = client.post(
+        "/negocio/personal",
+        json={"nombre": "Mesero", "telefono": NUEVO, "rol": "operador", "pin": "7342"},
+    )
+
+    assert created.status_code == 201
+    body = created.json()
+    assert body["rol"] == "operador" and "pin" not in body and "pin_hash" not in body
+    listed = client.get("/negocio/personal").json()
+    assert [p["nombre"] for p in listed] == ["Dueña", "Op", "Mesero"]
+    client.post("/auth/personal/logout")
+    assert login(client, telefono=NUEVO, pin="7342").json()["rol"] == "operador"
+
+
+def test_only_owner_manages_staff_and_input_is_validated(client):
+    login(client, telefono=OPERADOR)
+    denied = client.post(
+        "/negocio/personal",
+        json={"nombre": "X", "telefono": NUEVO, "rol": "operador", "pin": "7342"},
+    )
+    assert denied.status_code == 403
+
+    client.post("/auth/personal/logout")
+    login(client)
+    bad = [
+        {"nombre": "X", "telefono": NUEVO, "rol": "root", "pin": "7342"},
+        {"nombre": "X", "telefono": NUEVO, "rol": "operador", "pin": "12"},
+        {"nombre": "X", "telefono": "123", "rol": "operador", "pin": "7342"},
+        {"nombre": "X", "telefono": OPERADOR, "rol": "operador", "pin": "7342"},
+    ]
+    assert [client.post("/negocio/personal", json=b).status_code for b in bad] == [422] * 4
+
+
+def test_owner_changes_role_and_deactivates(client):
+    login(client)
+    with Session(client.engine) as s:
+        op_id = s.exec(select(db.PersonalT).where(db.PersonalT.telefono == OPERADOR)).one().id
+
+    patched = client.patch(f"/negocio/personal/{op_id}", json={"rol": "encargado", "pin": "9911"})
+    assert patched.status_code == 200 and patched.json()["rol"] == "encargado"
+    assert client.delete(f"/negocio/personal/{op_id}").status_code == 200
+
+    client.post("/auth/personal/logout")
+    assert login(client, telefono=OPERADOR, pin="9911").status_code == 401
+    login(client)
+    own = client.get("/negocio/personal").json()[0]["id"]
+    assert client.delete(f"/negocio/personal/{own}").status_code == 409  # never lock out the owner
+
+
+def test_large_charge_requires_pin(client):
+    login(client, telefono=OPERADOR)
+
+    small = client.get("/auth/personal/pin-requerido", params={"monto_cents": 5000}).json()
+    large = client.get("/auth/personal/pin-requerido", params={"monto_cents": 250000}).json()
+    assert small == {"requerido": False, "confirmado": False}
+    assert large == {"requerido": True, "confirmado": False}
+
+    assert client.post("/auth/personal/confirmar", json={"pin": "0000"}).status_code == 401
+    ok = client.post("/auth/personal/confirmar", json={"pin": PIN})
+    assert ok.status_code == 200
+    again = client.get("/auth/personal/pin-requerido", params={"monto_cents": 250000}).json()
+    assert again == {"requerido": True, "confirmado": True}
+
+
+def test_confirmation_token_is_short_lived_and_signed(client):
+    from app.services import personal
+
+    token = personal.sign_confirmation(7, now=1000.0)
+    assert personal.read_confirmation(token, now=1010.0) == 7
+    assert personal.read_confirmation(token, now=1000.0 + personal.CONFIRM_TTL + 1) is None
+    assert personal.read_confirmation(token + "x", now=1010.0) is None
