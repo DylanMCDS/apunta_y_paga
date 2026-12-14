@@ -4,7 +4,18 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "../../lib/api";
 import { Button, SectionHeader, Surface } from "../../lib/ui";
 
-type Alerta = { id: number; sesion_id: number; tipo: string; creada_en: string; atendida_en: string | null };
+/** `para_mi`: the server marks alerts for tables assigned to the logged-in staff member (or unassigned ones). Absent = unknown. */
+type Alerta = { id: number; sesion_id: number; tipo: string; creada_en: string; atendida_en: string | null; para_mi?: boolean };
+
+/** "hace 12 min": elapsed time of an alert; under a minute reads "ahora". */
+function hace(creada: string, ahora = Date.now()): string {
+  const t = Date.parse(creada.endsWith("Z") || creada.includes("+") ? creada : `${creada}Z`);
+  if (Number.isNaN(t)) return "";
+  const min = Math.max(0, Math.floor((ahora - t) / 60000));
+  if (min < 1) return "ahora";
+  if (min < 60) return `hace ${min} min`;
+  return `hace ${Math.floor(min / 60)} h`;
+}
 
 const TEXTO: Record<string, string> = {
   llamar_mesero: "llama al mesero",
@@ -39,7 +50,8 @@ export function AlertasPanel(_props: { mesa: unknown }) {
         const a = Array.isArray(lista) ? lista : [];
         const abiertas = a.filter((x) => x.atendida_en == null);
         const previas = conocidas.current;
-        const nuevas = previas !== null && abiertas.some((x) => !previas.has(x.id));
+        // Only alerts for my own tables buzz this phone (para_mi === false is another waiter's table).
+        const nuevas = previas !== null && abiertas.some((x) => !previas.has(x.id) && x.para_mi !== false);
         conocidas.current = new Set(abiertas.map((x) => x.id));
         if (nuevas && typeof navigator !== "undefined" && typeof navigator.vibrate === "function") navigator.vibrate([200, 100, 200]);
         setAlertas(a);
@@ -76,6 +88,7 @@ export function AlertasPanel(_props: { mesa: unknown }) {
             <span className="flex items-center gap-2 text-sm">
               <BellRinging size={20} aria-hidden />
               {nombres[a.sesion_id] ?? `Cuenta ${a.sesion_id}`} {TEXTO[a.tipo] ?? a.tipo}
+              <span className="tnum text-text-2">{hace(a.creada_en)}</span>
             </span>
             <Button size="sm" onClick={() => atender(a.id)}>
               Atender
