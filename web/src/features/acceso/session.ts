@@ -1,6 +1,6 @@
 type Fetch = typeof fetch;
 
-const OWNER_PREFIXES = ["/negocio", "/cobrar"];
+const OWNER_PREFIXES = ["/negocio", "/cobrar", "/brujula", "/mesero"];
 
 /**
  * Wrap fetch so a 401 from the owner app sends staff to /entrar.

@@ -13,9 +13,33 @@ from app.services.staff_auth import Principal
 
 router = APIRouter(tags=["personal"])
 
-Owner = Annotated[Principal, Depends(require_staff("dueño"))]
-AnyStaff = Annotated[Principal, Depends(require_staff())]
 Db = Annotated[Session, Depends(get_session)]
+
+
+def _fresh(who: Principal, session: Session, needs_owner: bool) -> Principal:
+    """The cookie only proves who logged in; role and active flag come from the database."""
+    row = session.get(db.PersonalT, who.personal_id)
+    if row is None or not row.activo or row.negocio_id != who.negocio_id:
+        raise HTTPException(status_code=401, detail="sesión inválida")
+    if needs_owner and row.rol != "dueño":
+        raise HTTPException(status_code=403, detail="solo el dueño")
+    return who
+
+
+def _owner(
+    who: Annotated[Principal, Depends(require_staff("dueño"))], session: Db
+) -> Principal:
+    return _fresh(who, session, True)
+
+
+def _any_staff(
+    who: Annotated[Principal, Depends(require_staff())], session: Db
+) -> Principal:
+    return _fresh(who, session, False)
+
+
+Owner = Annotated[Principal, Depends(_owner)]
+AnyStaff = Annotated[Principal, Depends(_any_staff)]
 
 
 class Persona(BaseModel):

@@ -118,6 +118,26 @@ def test_owner_changes_role_and_deactivates(client):
     assert client.delete(f"/negocio/personal/{own}").status_code == 409  # never lock out the owner
 
 
+def test_existing_session_revalidated_after_demotion_or_deactivation(client):
+    login(client)  # owner session cookie stays in the client
+    with Session(client.engine) as s:
+        owner = s.exec(select(db.PersonalT).where(db.PersonalT.telefono == DUENO)).one()
+        owner.rol = "operador"
+        s.add(owner)
+        s.commit()
+        oid = owner.id
+    assert client.get("/negocio/personal").status_code == 403
+
+    with Session(client.engine) as s:
+        owner = s.get(db.PersonalT, oid)
+        owner.rol = "dueño"
+        owner.activo = False
+        s.add(owner)
+        s.commit()
+    assert client.get("/negocio/personal").status_code == 401
+    assert client.get("/auth/personal/pin-requerido", params={"monto_cents": 1}).status_code == 401
+
+
 def test_large_charge_requires_pin(client):
     login(client, telefono=OPERADOR)
 
