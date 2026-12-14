@@ -208,3 +208,46 @@ def test_unavailable_product_leaves_the_snapshot(env):
     with Session(env) as s:
         assert s.get(service.PopularidadT, (1, 2)) is None
         assert s.get(service.PopularidadT, (1, 1)) is not None
+
+
+def test_semana_excludes_buckets_after_the_current_hour(env):
+    sell(env, 1, 1, local(1, 10))
+    sell(env, 1, 9, local(0, 21))  # later today than the 15:00 cutoff: counts nowhere
+    assert ranking(env)[1]["semana"] == pytest.approx(0.5 ** (1 / service.VIDA_MEDIA_DIAS))
+
+
+def test_cold_menu_uses_section_id_tiebreak_and_visibility(env):
+    with Session(env) as s:
+        s.add(db.SeccionMenuT(id=1, negocio_id=1, nombre="A", orden=1))
+        s.add(db.SeccionMenuT(id=2, negocio_id=1, nombre="B", orden=1))  # same orden: id decides
+        for pid, sec in ((1, 2), (2, 1)):
+            p = s.get(db.ProductoT, pid)
+            p.seccion_id = sec
+            s.add(p)
+        flan = s.get(db.ProductoT, 3)
+        flan.vigente_hasta = NOW - timedelta(hours=1)  # featured but outside its serving window
+        s.add(flan)
+        s.commit()
+    with Session(env) as s:
+        orden = [x["producto_id"] for x in service.popularidad(s, 1, NOW)]
+    assert orden == [2, 1]
+
+
+def test_two_fresh_refreshes_both_succeed(env):
+    import threading
+
+    errores: list[Exception] = []
+
+    def refresh() -> None:
+        try:
+            with Session(env) as s:
+                service.popularidad(s, 1, NOW)
+        except Exception as exc:  # noqa: BLE001
+            errores.append(exc)
+
+    hilos = [threading.Thread(target=refresh) for _ in range(2)]
+    [h.start() for h in hilos]
+    [h.join() for h in hilos]
+    assert errores == []
+    with Session(env) as s:
+        assert s.query(service.PopularidadT).count() == 3

@@ -3,8 +3,13 @@
 `venta_agregada` holds units and income per business, product, local day and hour, recomputed from
 non-cancelled cargos. Signals and labels are derived from it. A label is earned by sales, never invented:
 the house pick has its own label and a single sale never makes a best seller.
+
+Approximation (human decision, no schema change): a cargo has no timestamp, so its event time is its order's
+`creado_en` when it has a pedido, else the session opening. A direct charge made after midnight in a session
+opened before midnight is still bucketed on the opening day until a persisted `CargoT.creado_en` exists.
 """
 
+import threading
 from collections import defaultdict
 from datetime import UTC, date, datetime, timedelta
 from zoneinfo import ZoneInfo
@@ -12,7 +17,9 @@ from zoneinfo import ZoneInfo
 from sqlmodel import Field, Session, SQLModel, col, delete, select
 
 from app import db
+from app.services.productos import visible_ahora
 
+_LOCK = threading.RLock()
 TZ = ZoneInfo("America/Mexico_City")
 M = 10  # smoothing strength: how many "virtual" sales the prior is worth
 MIN_VENTAS_TOP = 5  # sales today needed for "Lo más pedido hoy"
@@ -97,15 +104,24 @@ def refrescar_todos(session: Session, now: datetime) -> None:
 
 
 def popularidad(session: Session, negocio_id: int, now: datetime) -> list[dict]:
-    """Recompute aggregates and the `popularidad` rows, and return them ranked, best first."""
+    """Recompute aggregates and the `popularidad` rows, and return them ranked, best first.
+
+    Refreshes are serialized so the periodic job and a GET never insert the same snapshot row twice.
+    """
+    with _LOCK:
+        return _popularidad(session, negocio_id, now)
+
+
+def _popularidad(session: Session, negocio_id: int, now: datetime) -> list[dict]:
     recomputar_agregados(session, negocio_id, now)
     local = now.astimezone(TZ)
     hoy, hora = local.date(), local.hour
-    productos = session.exec(
-        select(db.ProductoT).where(
-            db.ProductoT.negocio_id == negocio_id, col(db.ProductoT.activo).is_(True), col(db.ProductoT.disponible).is_(True)
-        )
-    ).all()
+    # Same visibility rule as the published menu (schedule, validity, availability).
+    productos = [
+        p
+        for p in session.exec(select(db.ProductoT).where(db.ProductoT.negocio_id == negocio_id).order_by(db.ProductoT.id))
+        if visible_ahora(p, local)
+    ]
     unidades = {p.id: {"hoy": 0, "ayer": 0, "mismo": 0, "semana": 0.0} for p in productos}
     for v in session.exec(select(VentaAgregadaT).where(VentaAgregadaT.negocio_id == negocio_id)):
         if v.producto_id not in unidades:
@@ -119,7 +135,7 @@ def popularidad(session: Session, negocio_id: int, now: datetime) -> list[dict]:
             u["ayer"] += v.unidades
         elif edad == 7 and en_banda:
             u["mismo"] += v.unidades
-        if 0 <= edad < 7:
+        if 0 <= edad < 7 and (edad > 0 or en_banda):  # today's future hours never count, as in `hoy`
             u["semana"] += v.unidades * 0.5 ** (edad / VIDA_MEDIA_DIAS)
     total_hoy = sum(u["hoy"] for u in unidades.values())
     prior = 1 / len(productos) if productos else 0.0
@@ -141,9 +157,10 @@ def popularidad(session: Session, negocio_id: int, now: datetime) -> list[dict]:
             }
         )
     orden_seccion = {
-        sec.id: sec.orden for sec in session.exec(select(db.SeccionMenuT).where(db.SeccionMenuT.negocio_id == negocio_id))
+        sec.id: (sec.orden, sec.id) for sec in session.exec(select(db.SeccionMenuT).where(db.SeccionMenuT.negocio_id == negocio_id))
     }
-    orden_menu = {p.id: (orden_seccion.get(p.seccion_id, 10**9), p.id) for p in productos}
+    # build_menu order: sections by (orden, id), then product id; products without a section go last ("Otros").
+    orden_menu = {p.id: (orden_seccion.get(p.seccion_id, (10**9, 10**9)), p.id) for p in productos}
     max_hoy = max((f["hoy"] for f in filas), default=0)
     max_semana = max((f["semana"] for f in filas), default=0.0)
     by_id = {p.id: p for p in productos}
