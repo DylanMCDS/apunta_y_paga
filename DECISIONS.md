@@ -300,3 +300,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797274724 | APY-054 | followed human #1263 | Why: within held symbol
 - 1797274792 | APY-057 | still blocked: APY-038 in REVIEW (round 6) | Why: uak done CONFLICT until 038 integrated
 - 1797274825 | APY-044 | Use the backend staff cookie for Unity and keep all checked-in Unity configuration free of keys | Why: POST /auth/personal/login issues apy_staff; Unity device build requires human tooling
+- 1797275289 | APY-044 | Dylan confirmed in #1292 that APY-069 owns the backend. APY-044 sends lugar_id, cloud_anchor_id, expira_en (UTC ISO 8601) based on the provider acceptance; confirm wire fields in APY-069 (#1298). Legacy Bearer behavior remains covered by the original test; Unity must use StaffAnchorSession. | Why: Backend POST /auth/personal/login issues apy_staff; fake HTTP proves the client flow while APY-069 is pending.
