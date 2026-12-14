@@ -280,3 +280,60 @@ test("sample_map_card_shows_subtotal_and_tip", async () => {
   expect(await screen.findByText("Subtotal $184.00 · Propina $18.40")).toBeVisible();
   expect(screen.getByText("$202.40")).toBeVisible();
 });
+
+function mapWithTwo(requests: { url: string; method?: string; body?: BodyInit | null }[], reply: (url: string) => Response) {
+  vi.stubGlobal("navigator", {
+    mediaDevices: { getUserMedia: async () => { throw new DOMException("Permiso denegado", "NotAllowedError"); } },
+  });
+  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+    if (url === "/api/negocio/mapa") {
+      return Response.json({ mesas: [{
+        lugar_id: 4, nombre: "Mesa 4", plano_x: 10, plano_y: 50, marker_id: 4,
+        estado: "cuenta", sesion_id: 7, total_cents: 18400,
+        participantes: [
+          { participante_id: 11, nombre: "Ana", monto_cents: 0, pagado: false, cobro_estado: null },
+          { participante_id: 12, nombre: "Luis", monto_cents: 0, pagado: false, cobro_estado: null },
+        ],
+      }] });
+    }
+    requests.push({ url, method: init?.method, body: init?.body });
+    return reply(url);
+  });
+}
+
+test("cobrar_a_uno_posts_single_participant", async () => {
+  const requests: { url: string; method?: string; body?: BodyInit | null }[] = [];
+  mapWithTwo(requests, () => Response.json({ cobros: [], fallidos: [] }));
+
+  render(<Cobrar />);
+  fireEvent.click(await screen.findByRole("button", { name: /Mesa 4/ }));
+  fireEvent.click(await screen.findByRole("button", { name: "Cobrar a uno" }));
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: /Cobrar a Luis/ })));
+
+  expect(requests).toEqual([
+    { url: "/api/sesiones/7/cobrar", method: "POST", body: JSON.stringify({ participante_ids: [12] }) },
+  ]);
+  expect(await screen.findByText("Cobro enviado a Luis.")).toBeVisible();
+  // only Luis was charged: the rest of the table can still be charged
+  expect(screen.getByRole("button", { name: /Cobrar a todos/ })).toBeEnabled();
+});
+
+test("cambiar_division_reopens_split", async () => {
+  const requests: { url: string; method?: string; body?: BodyInit | null }[] = [];
+  mapWithTwo(requests, () => Response.json({ total: 18400, propina: 1840, partes: { "11": 14720, "12": 5520 } }));
+
+  render(<Cobrar />);
+  fireEvent.click(await screen.findByRole("button", { name: /Mesa 4/ }));
+  fireEvent.click(await screen.findByRole("button", { name: "Cambiar división" }));
+  for (const modo of ["Partes iguales", "Por consumo", "Yo pago todo", "Monto libre"]) {
+    expect(screen.getByRole("button", { name: modo })).toBeVisible();
+  }
+  await act(async () => fireEvent.click(screen.getByRole("button", { name: "Por consumo" })));
+
+  expect(screen.getByRole("button", { name: "Por consumo" })).toHaveAttribute("aria-pressed", "true");
+  expect(requests).toEqual([{ url: "/api/sesiones/7/cuenta?modo=por_consumo", method: undefined, body: undefined }]);
+  expect(await screen.findByText("$147.20")).toBeVisible();
+  expect(screen.getByText("$55.20")).toBeVisible();
+  // a preview never charges
+  expect(requests.some((r) => r.url.endsWith("/cobrar"))).toBe(false);
+});
