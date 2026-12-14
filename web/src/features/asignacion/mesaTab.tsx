@@ -94,7 +94,7 @@ function Mesa({ sesionId, participanteId }: MesaCtx) {
   return (
     <div className="flex flex-col gap-4">
       <Surface>
-        <SectionHeader title="Tu parte hasta ahora" aside={data.demo_data ? <Chip tone="warn">Datos de muestra</Chip> : undefined} />
+        <SectionHeader title="Tu parte hasta ahora" />
         <p data-testid="mi-parte" className="tnum mt-2 text-2xl font-semibold">
           {pesos(running[participanteId] ?? 0)}
         </p>
@@ -136,10 +136,10 @@ function Mesa({ sesionId, participanteId }: MesaCtx) {
                   disabled={locked || pending === l.id}
                   onClick={() => void toggle(l)}
                   className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-semibold disabled:opacity-50 ${
-                    mine ? "border-accent bg-accent text-white" : "border-line text-text"
+                    mine ? "border-2 border-text bg-sunken text-text" : "border-line text-text-2"
                   }`}
                 >
-                  Es mío
+                  {mine ? "✓ Es mío" : "Es mío"}
                 </button>
               </li>
             );
