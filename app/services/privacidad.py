@@ -6,7 +6,6 @@ from sqlmodel import Session, select
 
 from app import db
 
-
 # charges whose money moved: the business must keep these tickets
 RETENIDOS = ("PAGADO", "DEVUELTO", "EN_DISPUTA")
 
