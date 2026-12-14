@@ -1708,3 +1708,18 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** existing app/tests/test_sesiones.py keeps passing
 - **Verify:** `uv run ruff check app/routers/ws.py app/tests/test_sesiones.py && uv run pytest -q app/tests/test_sesiones.py`
 - **Next step:** claim, run uv run ruff check --fix on the 2 files, verify, open the PR and hand in to a Claude reviewer.
+## APY-127 · Model B spike doc: apply the Codex cross-review (pey Terms §5.4, no pooled account)
+
+- **Type:** docs
+- **Priority:** P2
+- **Rubric / Spec:** follow-up of APY-045 (merged PR #60 at d9cbe29 before the Codex cross-review landed; #1133, review 6332407491): pey Terms §5.4 prohibit a pooled account for merchant distributions and describe the direct-to-merchant path
+- **Suggested agent:** Dylan-h2
+- **Estimate:** 20 min
+- **Depends on:** APY-045
+- **Uses contract:** None
+- **Paths:** docs/spikes/pey-model-b.md
+- **Freeze-Allowed:** yes
+- **Acceptance:** the doc reflects pey Terms §5.4 (no pooled account for merchant distributions; direct-to-merchant path) with the URL read on the day, removes or corrects any claim that contradicts it, and updates the questions for pey and the decision for Dylan accordingly. No invented facts. Reviewed by a Codex agent.
+- **Tests:** none (docs)
+- **Verify:** `test -s docs/spikes/pey-model-b.md`
+- **Next step:** read the review on PR #60, claim, edit the doc, open the PR and hand in to Dylan-cx2.
