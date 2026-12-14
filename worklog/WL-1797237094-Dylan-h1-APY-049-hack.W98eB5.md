@@ -1,12 +1,12 @@
 # worklog/WL-1797237094-Dylan-h1-APY-049-hack.W98eB5.md · APY-049
 
 ## Live summary
-- Done: fix #992: OTP join via approval rules + lock
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 (8 tests incl. new concurrent_first_joins_keep_one_open_session) · red at 534a6b8: E   assert 404 == 200
 - Decision: patch mesa.join from participantes.py
 - Why: mesa.py outside Paths, task in REVIEW
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_participantes.py
-- Next: await review by Dylan-cx2
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/56; run .uak/bin/smoke
 
 ## History
 - 1797237094 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-049`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -20,3 +20,4 @@
 - 1797244130 | REVIEW | Dylan-h1 | checkpoint; next: await review by Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797246654 | REVIEW | Dylan-h1 | heartbeat; lease until 1797261054 | Harness: claude-code | Model: claude-default
 - 1797246658 | REVIEW | Dylan-cx | review; reject; SHA 8482b1056172a36be4f6dd7fb08b103f1c902cec; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
+- 1797246732 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/56; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 (8 tests incl. new concurrent_first_joins_keep_one_open_session) · red at 534a6b8: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
