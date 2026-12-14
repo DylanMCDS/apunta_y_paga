@@ -6,7 +6,7 @@
 - Why: argon2id fix pushed
 - Failing: none
 - Commands: uak wait APY-047 --for approve
-- Next: Humano: Shared resource/CI needs a human: uv.lock
+- Next: Integrated in main: 5e166983fdf0d10a5aa2b619ef54893b81305687 (recorded by Dylan)
 
 ## History
 - 1797200144 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-047`, then the service and the middleware.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -52,3 +52,4 @@
 - 1797224923 | REVIEW | Dylan-h2 | heartbeat; lease until 1797239323 | Harness: claude-code | Model: claude-default
 - 1797224951 | REVIEW | Dylan-h2 | merge rechazado; Shared resource/CI needs a human: uv.lock | Harness: claude-code | Model: claude-default
 - 1797227124 | REVIEW | Dylan-h2 | heartbeat; lease until 1797241524 | Harness: claude-code | Model: claude-default
+- 1797227246 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/40; merged 5e166983fdf0d10a5aa2b619ef54893b81305687; proof ancestry | Harness: codex | Model: gpt-6.2-sol
