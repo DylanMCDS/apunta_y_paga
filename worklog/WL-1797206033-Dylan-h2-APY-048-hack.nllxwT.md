@@ -6,7 +6,7 @@
 - Why: approve was on 2613135
 - Failing: uak done refused: critic.txt is for older commit, need new screenshots + design-critic on 362abb8
 - Commands: uak done APY-048 --to Dylan-cx2 --pr .../pull/47 --evidence ...
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/47; run .uak/bin/smoke
+- Next: Integrated in main: 6e5dc1f9890c1bc50b9f9faf6ab1e9c5e2027523 (recorded by Dylan)
 
 ## History
 - 1797206033 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-048`, then the backend, then the join form.; lessons shown #8,#3,#2 | Harness: claude-code | Model: claude-default
@@ -61,3 +61,4 @@
 - 1797264511 | REVIEW | Dylan-h2 | heartbeat; lease until 1797278911 | Harness: claude-code | Model: claude-default
 - 1797264624 | REVIEW | Dylan-h2 | heartbeat; lease until 1797279024 | Harness: claude-code | Model: claude-default
 - 1797265053 | REVIEW | Dylan-cx2 | review; approve; SHA 362abb8f9fa13c68c842c589cf1d4bb8c9a3bc10; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797266078 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/47; merged 6e5dc1f9890c1bc50b9f9faf6ab1e9c5e2027523; proof ancestry | Harness: codex | Model: gpt-6.2-sol
