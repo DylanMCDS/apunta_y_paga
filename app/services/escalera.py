@@ -1,7 +1,8 @@
 """Ladder step 3: a push that expired or was refused escalates to a hosted pey link."""
 
+import os
 from dataclasses import dataclass
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from sqlmodel import Session, select, update
 
@@ -16,8 +17,7 @@ from app.services.states import transition_cobro
 
 EXPIRA_SEG = PUSH_VALIDITY_S  # pey keeps a push payable until its own expiry: never replace it earlier
 
-# Hosted link URLs by pey reference: the cobro table has no column for it (db.py is not ours).
-_links: dict[str, str] = {}
+TIMER_DEFAULT_S, TIMER_MIN_S, TIMER_MAX_S = 120, 90, 180
 
 _DEAD = ("EXPIRADO", "ERROR", "RECHAZADO", "CANCELADO")
 
@@ -34,12 +34,46 @@ class Escalated:
     sent_whatsapp: bool
 
 
+def timer_seconds() -> int:
+    """Seconds a push may stay pending before the sweep looks at it (ESCALERA_TIMER_S, kept in 90-180)."""
+    try:
+        wanted = int(os.environ.get("ESCALERA_TIMER_S", TIMER_DEFAULT_S))
+    except ValueError:
+        wanted = TIMER_DEFAULT_S
+    return max(TIMER_MIN_S, min(TIMER_MAX_S, wanted))
+
+
+def escalate_due(session: Session, pey, whatsapp=None) -> list[Escalated]:
+    """Escalate every push still pending after the timer, without a manual POST.
+
+    escalate() itself decides: the link is issued only after provider expiry, a refusal by the
+    bank, or the push's own validity; otherwise the push is kept and the next pass looks again."""
+    cutoff = datetime.now(UTC) - timedelta(seconds=timer_seconds())
+    pending = session.exec(
+        select(db.CobroT).where(
+            db.CobroT.metodo == Metodo.codi_push.value, db.CobroT.estado == "ENVIADO"
+        )
+    ).all()
+    shares = {
+        (c.sesion_id, c.participante_id)
+        for c in pending
+        if c.enviado_en is not None and _aware(c.enviado_en) <= cutoff
+    }
+    done: list[Escalated] = []
+    for sesion_id, participante_id in sorted(shares):
+        try:
+            done.append(escalate(session, sesion_id, participante_id, pey, whatsapp))
+        except EscaleraRefused:
+            session.rollback()  # still payable, unconfirmed or already paid: look again next pass
+    return done
+
+
 def forget_links() -> None:
-    _links.clear()
+    """Kept for callers that simulated a restart: the URL now lives on the cobro row."""
 
 
 def link_url(cobro: db.CobroT) -> str | None:
-    return _links.get(cobro.pey_referencia or "")
+    return cobro.link_url
 
 
 _LATE = "pago_tardio_push"  # marker: a replaced push was paid and settled its link cobro
@@ -168,6 +202,7 @@ def escalate(
         pey_referencia=charge.reference,
         idempotency_key=f"{push.idempotency_key}-link",
         reemplaza_a_cobro_id=push.id,
+        link_url=charge.link_url,
     )
     session.add(cobro)
     session.add(
@@ -175,9 +210,6 @@ def escalate(
     )
     session.commit()
     session.refresh(cobro)
-    if charge.link_url:
-        _links[charge.reference] = charge.link_url
-
     sent = False
     cliente = session.exec(
         select(db.ClienteT)

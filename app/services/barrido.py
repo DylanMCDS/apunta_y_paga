@@ -9,7 +9,7 @@ from sqlmodel import Session, select
 
 from app import db
 from app.schemas import CobroEstado
-from app.services import ledger, realtime
+from app.services import escalera, ledger, realtime
 from app.services.pey.port import Charge, ChargeRequest, PeyPort
 from app.services.pey.webhook import Payment
 from app.services.states import InvalidTransition, transition_cobro
@@ -61,11 +61,13 @@ def barrer(session: Session, pey: PeyPort, now: datetime | None = None) -> dict:
             continue
         diff = {"cobro_id": cobro.id, "local": cobro.estado, "pey": pey_estado}
         events = None
-        if cobro.estado == "ENVIADO":
+        if cobro.estado == "ENVIADO" or (
+            charge.estado == CobroEstado.PAGADO and cobro.estado in ("EXPIRADO", "ERROR", "RECHAZADO", "CANCELADO")
+        ):  # a replaced push that pey says was paid still settles its share through the ladder
             sesion = session.get(db.SesionT, cobro.sesion_id)
             negocio_id = session.get(db.LugarT, sesion.lugar_id).negocio_id
             if charge.estado == CobroEstado.PAGADO:
-                events = ledger.apply_payment(
+                events = escalera.apply_payment(
                     session,
                     negocio_id,
                     Payment(referencia=cobro.pey_referencia, amount_cents=charge.amount_cents),

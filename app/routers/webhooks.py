@@ -6,7 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlmodel import Session
 
 from app import db
-from app.services import ledger
+from app.services import escalera, ledger
 from app.services.pey import llaves, webhook
 
 router = APIRouter()
@@ -59,7 +59,7 @@ async def pey_webhook(
     try:
         session.flush()  # the UNIQUE pey_event_id decides duplicates before any state changes
         if payment is not None:
-            events = ledger.apply_payment(session, negocio_id, payment)
+            events = escalera.apply_payment(session, negocio_id, payment)
         session.commit()
     except IntegrityError:
         session.rollback()

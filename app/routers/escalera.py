@@ -1,17 +1,53 @@
+import asyncio
+import logging
+from contextlib import asynccontextmanager
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Cookie, Depends, HTTPException
 from pydantic import BaseModel
 from sqlmodel import Session
 
 from app import db
+from app.config import get_settings
 from app.routers.cobros import get_pey, get_session
 from app.schemas import Cobro
 from app.services import escalera as service
+from app.services import mesa, staff_auth
+from app.services.pey.client import PeyClient
 from app.services.pey.fake import FakePey
 from app.services.whatsapp import get_whatsapp
 
-router = APIRouter()
+log = logging.getLogger(__name__)
+PERIOD_SECONDS = 30  # how often the timer looks for pushes past ESCALERA_TIMER_S
+
+
+def _run_once() -> None:
+    settings = get_settings()
+    if not settings.pey_api_key:
+        return
+    pey = PeyClient(settings.pey_api_key, settings.pey_base_url)
+    with Session(db.get_engine()) as session:
+        service.escalate_due(session, pey, get_whatsapp())
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    async def loop():
+        while True:
+            await asyncio.sleep(PERIOD_SECONDS)
+            try:
+                await asyncio.to_thread(_run_once)
+            except Exception:
+                log.exception("escalera timer round failed")
+
+    task = asyncio.create_task(loop())
+    try:
+        yield
+    finally:
+        task.cancel()
+
+
+router = APIRouter(lifespan=lifespan)
 
 
 class LinkResponse(BaseModel):
@@ -43,11 +79,33 @@ def escalate_to_link(
     )
 
 
+def _may_see_link(
+    session: Session, cobro: db.CobroT, apy_cliente: str | None, apy_staff: str | None
+) -> bool:
+    """Staff of the cobro's business, or the customer who owns the share."""
+    principal = staff_auth.read_session(apy_staff)
+    if principal is not None:
+        sesion = session.get(db.SesionT, cobro.sesion_id)
+        lugar = session.get(db.LugarT, sesion.lugar_id)
+        return lugar.negocio_id == principal.negocio_id
+    cliente_id = mesa.read_cookie(apy_cliente)
+    participante = session.get(db.ParticipanteT, cobro.participante_id)
+    return cliente_id is not None and participante is not None and participante.cliente_id == cliente_id
+
+
 @router.get("/cobros/{cobro_id}/link")
-def get_link(cobro_id: int, session: Annotated[Session, Depends(get_session)]) -> LinkResponse:
+def get_link(
+    cobro_id: int,
+    session: Annotated[Session, Depends(get_session)],
+    apy_cliente: Annotated[str | None, Cookie()] = None,
+    apy_staff: Annotated[str | None, Cookie()] = None,
+) -> LinkResponse:
     cobro = session.get(db.CobroT, cobro_id)
     if cobro is None or cobro.metodo != "link":
         raise HTTPException(status_code=404, detail="no hay link para este cobro")
+    # Enforced whenever staff auth is on (production); the open demo/dev mode keeps the old behaviour.
+    if get_settings().staff_auth and not _may_see_link(session, cobro, apy_cliente, apy_staff):
+        raise HTTPException(status_code=403, detail="este link no es tuyo")
     url = service.link_url(cobro)
     if url is None or cobro.estado != "ENVIADO":
         raise HTTPException(status_code=409, detail="el link ya no está disponible")
