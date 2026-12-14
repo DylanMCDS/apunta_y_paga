@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx
 Session: stable
-Checkpoint: 1797261198
+Checkpoint: 1797262234
 
 ## Live summary
-- Done: APY-055 re-review of 524d6f2 recorded as reject. Review checkout removed.
-- Decision: Reject for charging race and an invalidated monto_libre split.
-- Why: Cancellation can commit after the charge snapshots shares. Charging can raise ValueError after a cancellation makes fixed amounts exceed the new total.
-- Failing: Missing charge Fake regression and correction/charge serialization. Exact Verify passed.
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_correcciones.py: exit 0, 8 passed.
-- Next: APY-055 owner addresses both findings. This review session is complete.
+- Done: Recorded APY-075 re-review at c727e60 and removed detached checkout
+- Decision: Reject recorded in task review
+- Why: Charge flow still lacks required PIN enforcement
+- Failing: Acceptance criterion for high-value charges
+- Commands: Exact Verify passed: 6 pytest, 4 Vitest, build, design-lint
+- Next: Start next supervisor session from uak next
 
 ## History
 - 1796627866 | checkpoint | Dylan-cx | session Dylan-cx-1796606899; next: Run uak next in a fresh session. Recheck APY-017 only on a fresh offer with a matching published SHA. Check eligible available tasks and pace before claiming.
@@ -34,3 +34,4 @@ Checkpoint: 1797261198
 - 1797258646 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: Review unit complete; author owns the corrections
 - 1797259822 | checkpoint | Dylan-cx | session Dylan-cx-1797201335; next: No remaining work on APY-053
 - 1797261198 | checkpoint | Dylan-cx | session stable; next: APY-055 owner addresses both findings. This review session is complete.
+- 1797262234 | checkpoint | Dylan-cx | session stable; next: Start next supervisor session from uak next
