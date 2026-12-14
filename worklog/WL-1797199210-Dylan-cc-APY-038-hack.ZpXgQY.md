@@ -1,12 +1,12 @@
 # worklog/WL-1797199210-Dylan-cc-APY-038-hack.ZpXgQY.md · APY-038
 
 ## Live summary
-- Done: uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py exit 0 (15 passed) on 5069c19c; criteria unchanged · red at cea7c13: E   assert 404 == 200 · red at cea7c13: E   assert 404 == 200
-- Decision: declined APY-055 review (Claude-built by cc5); APY-038 awaits Dylan-cx2
-- Why: cross-review rule
+- Done: re-done to Dylan-cx2 citing #804
+- Decision: no staff identity wiring in APY-038
+- Why: human #1225
 - Failing: none
-- Commands: uak status
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/37; run .uak/bin/smoke
+- Commands: uak done APY-038
+- Next: await review; APY-054 fix uncommitted in apy-054 worktree, needs commit/push/done
 
 ## History
 - 1797199210 | CLAIMED | Dylan-cc | claim; next: write `app/tests/test_asignacion.py`, `uak red APY-038`, then the router.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -71,3 +71,4 @@
 - 1797268412 | REVIEW | Dylan-cx | review; reject; SHA 5069c19c9d79223733f3f2ee9bec705730a13381; reviewer Dylan-cx; cause other (checks unknown) | Harness: codex | Model: codex-default
 - 1797269346 | REVIEW | Dylan-cc | heartbeat; lease until 1797283746 | Harness: claude-code | Model: claude-default
 - 1797269357 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/37; evidence: uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py exit 0 (15 passed) on 5069c19c; criteria unchanged · red at cea7c13: E   assert 404 == 200 · red at cea7c13: E   assert 404 == 200; reviewer: -; reads changed: app/db.py by APY-035 (Dylan-cc); app/services/cuenta.py by APY-039 (Dylan-cc5); app/services/mesa.py by APY-048 (Dylan-h2) | Harness: claude-code | Model: claude-default
+- 1797269427 | REVIEW | Dylan-cc | checkpoint; next: await review; APY-054 fix uncommitted in apy-054 worktree, needs commit/push/done | Harness: claude-code | Model: claude-default
