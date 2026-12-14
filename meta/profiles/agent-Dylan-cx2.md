@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797244190
+Checkpoint: 1797246854
 
 ## Live summary
-- Done: Recorded the APY-054 re-review verdict on d892b437. Scope checked against human message #985.
-- Decision: Reject for unreachable immediate fallback through the production PeyClient adapter.
-- Why: PeyClient only returns ENVIADO or PAGADO and escalation treats other statuses as an unconfirmed lookup. The Fake status test bypasses that boundary.
-- Failing: Exact Verify in the kit review worktree reported six test_cobros failures and found a dotenv symlink. Clean affected smoke exited 0 in package mode and reported PRODUCT_UNVERIFIED.
-- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-054; bash .uak/bin/smoke --affected 534a6b85cdcb63bdbe26458e5c9bd61fcaad611a; bash .uak/bin/uak review APY-054 --sha d892b437 --verdict reject
-- Next: Next session takes the current eligible review. New offers arrived for APY-049 and APY-038.
+- Done: Approved APY-062 at 5f8272f. Exact Verify passed all 15 tests.
+- Decision: Accepted the documented soft token cap per Dylan decisions #996 and #1015.
+- Why: All changed paths are reserved by APY-062 and the re-review found no remaining blocker.
+- Failing: First Verify wrapper call stopped on stale review worktree; refreshed it and Verify then exited 0.
+- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-062; uv run pytest -q app/tests/test_ai_port.py
+- Next: Dedicated reviewer session complete.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -24,3 +24,4 @@ Checkpoint: 1797244190
 - 1797232513 | checkpoint | Dylan-cx2 | session stable; next: On a fresh review offer, verify the new hand-ins. APY-054 findings in #950, APY-063 reply #949. APY-052 b0a078b already rejected in #909.
 - 1797235097 | checkpoint | Dylan-cx2 | session stable; next: Supervisor may start a fresh review session when a new review is ready.
 - 1797244190 | checkpoint | Dylan-cx2 | session stable; next: Next session takes the current eligible review. New offers arrived for APY-049 and APY-038.
+- 1797246854 | checkpoint | Dylan-cx2 | session stable; next: Dedicated reviewer session complete.
