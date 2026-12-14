@@ -8,7 +8,7 @@ from sqlmodel import Session, select, update
 
 from app import db
 from app.schemas import CobroEstado, Metodo
-from app.services import ledger, locks
+from app.services import ledger
 from app.services.cuenta import shares as split_shares
 from app.services.pey.client import PeyError, PeyUncertain
 from app.services.pey.port import ChargeRequest, PeyPort
@@ -41,16 +41,15 @@ def _key(sesion_id: int, participante_id: int) -> str:
     return f"sesion-{sesion_id}-participante-{participante_id}"
 
 
-OTRO_COBRADOR = "Otra persona del equipo"  # no staff identity reaches the router yet
-
-
 def charge_session(
     session: Session,
     sesion_id: int,
     pey: PeyPort,
     participante_ids: list[int] | None,
-    holder: str = OTRO_COBRADOR,
+    holder: str = "Otra persona del equipo",  # no staff identity reaches the router yet
 ) -> Result:
+    from app.services import locks
+
     sesion = session.get(db.SesionT, sesion_id)
     if sesion is None:
         raise CobroRefused(404, "sesión no encontrada")
@@ -105,7 +104,7 @@ def charge_session(
     key_lock = locks.sesion_key(sesion_id)
     token = locks.cobros.acquire(key_lock, holder)
     if token is None:
-        raise CobroRefused(409, f"{locks.cobros.holder(key_lock) or OTRO_COBRADOR} ya está cobrando esta mesa")
+        raise CobroRefused(409, f"{locks.cobros.holder(key_lock) or holder} ya está cobrando esta mesa")
     try:
         result = Result()
         existing = {
