@@ -214,3 +214,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797220575 | APY-038 | no staff wiring; follow-up after 038+047 | Why: Dylan #804
 - 1797220630 | APY-122 | stage/commit denied from APY-042 cwd | Why: headless denies git -C and cd&&git
 - 1797220678 | APY-061 | X-Personal-Id identifies staff | Why: no auth layer yet
+- 1797220805 | APY-048 | wa.me finding left: existing test asserts wa.me/? (cannot edit); needs public-number endpoint | Why: git -C denied in headless, could not commit

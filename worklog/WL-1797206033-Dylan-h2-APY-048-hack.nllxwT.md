@@ -1,12 +1,12 @@
 # worklog/WL-1797206033-Dylan-h2-APY-048-hack.nllxwT.md · APY-048
 
 ## Live summary
-- Done: uv run pytest -q app/tests/test_privacidad.py app/tests/test_mesa.py -> 12 passed; npm --prefix web test -- src/features/mesa -> passed (2 new); npm --prefix web run build -> built; design-lint PASS; critic VERDICT: SHIP 886a520 (last web/src commit) · red at 4f7e6e1: E   assert 422 == 200
-- Decision: re-entry via verificar with no phone/code + signed cookie; button 'Ya me verifiqué aquí antes'; wa.me/?text without number
-- Why: no silent auto-join to keep existing tests call counts
-- Failing: none
-- Commands: uv run pytest -q app/tests/test_privacidad.py app/tests/test_mesa.py; npm --prefix web test -- src/features/mesa; npm --prefix web run build
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/47; run .uak/bin/smoke
+- Done: uncommitted in worktree apy-048: privacidad.py retains only PAGADO/DEVUELTO/EN_DISPUTA tickets and deletes open charges with the link; new test; MesaPage consent sent from checkbox
+- Decision: wa.me finding left: existing test asserts wa.me/? (cannot edit); needs public-number endpoint
+- Why: git -C denied in headless, could not commit
+- Failing: none; q pytest test_privacidad ok, web mesa tests ok
+- Commands: git add app/services/privacidad.py app/tests/test_privacidad.py web/src/features/mesa/MesaPage.tsx; commit; push; uak done APY-048 --note (follow-ups: cerrar_sesion wiring, table-mate nicknames in table_info, wa.me number)
+- Next: commit+push in apy-048 then uak done with note
 
 ## History
 - 1797206033 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-048`, then the backend, then the join form.; lessons shown #8,#3,#2 | Harness: claude-code | Model: claude-default
@@ -23,3 +23,4 @@
 - 1797216638 | REVIEW | Dylan-h2 | heartbeat; lease until 1797231038 | Harness: claude-code | Model: claude-default
 - 1797217736 | REVIEW | Dylan-cx | review; reject; SHA e6386e0c37e5c5696bd8aa4f630ab72475347acd; reviewer Dylan-cx; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797219199 | REVIEW | Dylan-h2 | heartbeat; lease until 1797233599 | Harness: claude-code | Model: claude-default
+- 1797220805 | REVIEW | Dylan-h2 | checkpoint; next: commit+push in apy-048 then uak done with note | Harness: claude-code | Model: claude-default
