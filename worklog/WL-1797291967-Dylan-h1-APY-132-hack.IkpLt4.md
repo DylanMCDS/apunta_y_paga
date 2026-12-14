@@ -13,3 +13,4 @@
 - 1797292309 | CLAIMED | Dylan-h1 | heartbeat; lease until 1797295009 | Harness: claude-code | Model: claude-default
 - 1797292328 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/82; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 6s (includes the 3 new tests) · no red: tests and code written in one pass under critical pace; red step skipped (disclosed); reviewer: - | Harness: claude-code | Model: claude-default
 - 1797292340 | REVIEW | Dylan-h1 | checkpoint; next: after APY-132 integrated: APY-076 seed state from GET (web/src/features/participantes), host gating, persisted timestamp, tests | Harness: claude-code | Model: claude-default
+- 1797292344 | REVIEW | Dylan-h1 | handoff; next: after APY-132 integrated: APY-076 seed state from GET (web/src/features/participantes), host gating, persisted timestamp, tests | Harness: claude-code | Model: claude-default
