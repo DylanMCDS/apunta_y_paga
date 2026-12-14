@@ -1,12 +1,12 @@
 # worklog/WL-1797232243-Dylan-h1-APY-065-hack.dRdYo2.md · APY-065
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_optimizador.py -> OK exit=0 15 passed · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip
-- Decision: Own branch and worktree
-- Why: Parallel work without touching the main checkout
-- Failing: No validation run yet
-- Commands: `uv run pytest -q app/tests/test_optimizador.py`
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/55; run .uak/bin/smoke
+- Done: fix for #993 edited (_distinct may drop optional drink) + regression test, 16 passed, UNCOMMITTED in apy-065 worktree
+- Decision: drop-optional repair in _distinct
+- Why: reject #993
+- Failing: git -C apy-065 add denied headless
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_optimizador.py
+- Next: from apy-065 worktree: git add app/services/optimizador.py app/tests/test_optimizador.py, commit, git push origin feat/apy-065, uak done APY-065 --note
 
 ## History
 - 1797232243 | CLAIMED | Dylan-h1 | claim; next: write the tests on the El Fogón seed, `uak red APY-065`, then the optimizer.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -26,3 +26,4 @@
 - 1797239391 | REVIEW | Dylan-cx2 | review; reject; SHA 23551099e03f8bab41032a1223ca1765715a7c1e; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797241464 | REVIEW | Dylan-h1 | heartbeat; lease until 1797255864 | Harness: claude-code | Model: claude-default
 - 1797241492 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/55; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_optimizador.py -> OK exit=0 15 passed · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797241532 | REVIEW | Dylan-h1 | checkpoint; next: from apy-065 worktree: git add app/services/optimizador.py app/tests/test_optimizador.py, commit, git push origin feat/apy-065, uak done APY-065 --note | Harness: claude-code | Model: claude-default
