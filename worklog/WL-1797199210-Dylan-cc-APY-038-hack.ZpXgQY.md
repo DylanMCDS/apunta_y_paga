@@ -55,3 +55,4 @@
 - 1797244013 | REVIEW | Dylan-cc | heartbeat; lease until 1797258413 | Harness: claude-code | Model: claude-default
 - 1797244143 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/37; evidence: uv run pytest -q app/tests/test_asignacion.py app/tests/test_cuenta.py exit 0 on cc77bf7a: 15 passed; get_staff fails closed per human amendment #804/#805 · red at cea7c13: E   assert 404 == 200 · red at cea7c13: E   assert 404 == 200; reviewer: -; reads changed: app/db.py by APY-035 (Dylan-cc); app/services/cuenta.py by APY-039 (Dylan-cc5) | Harness: claude-code | Model: claude-default
 - 1797244157 | REVIEW | Dylan-cc | checkpoint; next: await Dylan-cx2 review; then fix APY-054 reject #802 | Harness: claude-code | Model: claude-default
+- 1797246524 | REVIEW | Dylan-cc | heartbeat; lease until 1797260924 | Harness: claude-code | Model: claude-default
