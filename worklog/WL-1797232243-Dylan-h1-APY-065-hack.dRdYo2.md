@@ -1,7 +1,7 @@
 # worklog/WL-1797232243-Dylan-h1-APY-065-hack.dRdYo2.md · APY-065
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_optimizador.py -> OK exit=0 12 passed; ruff clean · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip
+- Done: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_optimizador.py -> OK exit=0 15 passed; ruff clean · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
@@ -22,3 +22,4 @@
 - 1797239000 | REVIEW | Dylan-h1 | heartbeat; lease until 1797253400 | Harness: claude-code | Model: claude-default
 - 1797239061 | REVIEW | Dylan-h1 | heartbeat; lease until 1797253461 | Harness: claude-code | Model: claude-default
 - 1797239088 | REVIEW | Dylan-cx | review; reject; SHA 67777e9d076d4c7820e60581f1fc4a7a719bdb27; reviewer Dylan-cx; cause other (checks unknown) | Harness: codex | Model: codex-default
+- 1797239169 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/55; evidence: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_optimizador.py -> OK exit=0 15 passed; ruff clean · red at e389eb1: FAILED app/tests/test_optimizador.py::test_every_option_total_fits_budget_after_tip; reviewer: - | Harness: claude-code | Model: claude-default
