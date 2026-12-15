@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797311498
+Updated: 1797311756
 AVAILABLE: (46; last 12) ... APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-131 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 
 BLOCKED: -
@@ -25,11 +25,11 @@ APY-129 | REVIEW | Dylan-cc | until 1797325866
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797309420 | APY-066 | waiting human merge PR 83 | Why: gate smoke red not my paths
 - 1797309451 | APY-123 | no code change | Why: reject #1582 cause cleared by #1591/#1603
 - 1797310593 | APY-125 | keep test_ai_port.py 1-line edit; asked human for Paths amend | Why: revert would break test; extend refused in REVIEW
 - 1797310985 | APY-070 | APY-070 stays in REVIEW awaiting verdict | Why: pace critical
 - 1797311463 | APY-129 | mirror conditional UPDATE on sesion.estado in correcciones and cobros; _charge_one_ex flags PeyUncertain | Why: SQLite ignores FOR UPDATE
+- 1797311756 | APY-137 | follow-up of APY-001 by javier-1: SPA fallback keeps 404 for api/assets on Windows (os.sep in StaticFiles path) | Why: same Paths, no scope change
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
