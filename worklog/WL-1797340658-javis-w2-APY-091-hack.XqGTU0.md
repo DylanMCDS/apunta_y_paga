@@ -1,12 +1,13 @@
 # worklog/WL-1797340658-javis-w2-APY-091-hack.XqGTU0.md · APY-091
 
 ## Live summary
-- Done: Claim created; implementation pending
+- Done: red at 9c792b1 (assertion failures); q pytest app/tests/test_reportes.py: exit 0 (11 passed); full uv run pytest -q: exit 0 (188 s); ruff check app: All checks passed · red at 9c792b1: E   assert 0 == 15500
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
 - Commands: `uv run pytest -q app/tests/test_reportes.py`
-- Next: write the tests on seeded movements, `uak red APY-091`, then the report.
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/99; run .uak/bin/smoke
 
 ## History
 - 1797340658 | CLAIMED | javis-w2 | claim; next: write the tests on seeded movements, `uak red APY-091`, then the report.; lessons shown #12,#2 | Harness: unknown | Model: unknown
+- 1797341208 | REVIEW | javis-w2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/99; evidence: red at 9c792b1 (assertion failures); q pytest app/tests/test_reportes.py: exit 0 (11 passed); full uv run pytest -q: exit 0 (188 s); ruff check app: All checks passed · red at 9c792b1: E   assert 0 == 15500; reviewer: - | Harness: unknown | Model: unknown
