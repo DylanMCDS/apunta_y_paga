@@ -11,6 +11,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797310910	hook-digest	-	0	-	24547	-	claude-code
 1797310940	next	-	0	-	45826	-	claude-code
 1797310972	digest	-	0	-	30425	-	claude-code
@@ -124,3 +125,29 @@
 1797340848	status	APY-091	0	-	19256	javis-w2	claude-code
 1797340867	review	APY-081	0	-	32489	javis-cc2	claude-code
 1797340871	status	APY-091	0	-	19588	javis-w2	claude-code
+1797341324	done	APY-091	0	-	116491	javis-w2	claude-code
+1797341350	msg	-	0	-	21507	javis-w2	claude-code
+1797341390	hook-digest	-	0	-	18753	-	claude-code
+1797341403	next	-	0	-	26687	javis-w2	claude-code
+1797341431	status	-	0	-	22603	javis-w2	claude-code
+1797341436	status	-	2	invalid-option	1680	javis-w2	claude-code
+1797341441	next	-	2	error	1596	javis-w2	claude-code
+1797341469	status	-	0	-	23756	javis-w2	claude-code
+1797341502	status	APY-121	0	-	11821	javis-w2	claude-code
+1797341525	claim	APY-121	3	task-closed	15645	javis-w2	claude-code
+1797341545	status	APY-122	0	-	11766	javis-w2	claude-code
+1797341565	claim	APY-122	3	task-closed	12536	javis-w2	claude-code
+1797341594	status	APY-112	0	-	13325	javis-w2	claude-code
+1797341617	claim	APY-112	3	dependency-pending	16630	javis-w2	claude-code
+1797341637	status	APY-103	0	-	11679	javis-w2	claude-code
+1797341653	status	APY-090	0	-	20453	javis-w3	claude-code
+1797341655	status	APY-092	0	-	22009	javis-w3	claude-code
+1797341689	claim	APY-103	0	-	43157	javis-w2	claude-code
+1797341690	status	APY-092	0	-	20361	javis-w3	claude-code
+1797341694	status	-	0	-	32029	javis-cc2	claude-code
+1797341702	inbox	-	0	-	11277	javis-w2	claude-code
+1797341728	review	APY-091	0	-	28938	javis-cc2	claude-code
+1797341755	status	APY-091	0	-	24652	javis-cc2	claude-code
+1797341770	status	APY-103	0	-	14089	javis-w2	claude-code
+1797341814	red	APY-103	0	-	59319	javis-w2	claude-code
+1797341908	claim	APY-092	0	-	206668	javis-w3	claude-code
