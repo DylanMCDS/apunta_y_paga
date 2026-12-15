@@ -6,7 +6,7 @@
 - Why: revert would break test; extend refused in REVIEW
 - Failing: none
 - Commands: uak msg human
-- Next: Humano: Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR
+- Next: Integrated in main: 196da1164e8e908f4b87c086ab3cd6c9eb1ed7b8 (recorded by Dylan)
 
 ## History
 - 1797276029 | CLAIMED | Dylan-cc5 | claim; next: after APY-084 is integrated, claim, write red tests with the Fake transport, replace the hardcoded media type, open the PR and hand in.; lessons shown #2; ahead on APY-084's handed-in commit 3b46d1e | Harness: claude-code | Model: claude-default
@@ -59,3 +59,4 @@
 - 1797311338 | REVIEW | Dylan-cc5 | merge rechazado; Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR | Harness: claude-code | Model: claude-default
 - 1797311361 | REVIEW | Dylan-cc5 | handoff; next: Humano: Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR | Harness: claude-code | Model: claude-default
 - 1797313472 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797327872 | Harness: claude-code | Model: claude-default
+- 1797313623 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/70; merged 196da1164e8e908f4b87c086ab3cd6c9eb1ed7b8; proof ancestry | Harness: codex | Model: gpt-6.2-sol
