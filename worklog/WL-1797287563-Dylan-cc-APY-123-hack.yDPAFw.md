@@ -71,3 +71,4 @@
 - 1797330593 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py app/tests/test_barrido.py -> OK exit=0 · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797330602 | REVIEW | Dylan-cc | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/81; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797330782 | REVIEW | Dylan-h1 | review; approve; SHA cc9ee1b896daeb177c8b8bb171554a9d4305540b; reviewer Dylan-h1 (checks unknown) | Harness: claude-code | Model: claude-default
+- 1797332810 | REVIEW | Dylan-cc | heartbeat; lease until 1797347210 | Harness: claude-code | Model: claude-default
