@@ -1,15 +1,16 @@
 # worklog/WL-1797292397-Dylan-h2-APY-066-hack.BUxerR.md · APY-066
 
 ## Live summary
-- Done: Tests (3) + descuento_codi.py + cobros.py integration written in worktree, green; NOT committed
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py app/tests/test_negocios.py = OK exit=0, 37 passed; test_cobros has 6 env failures also on clean main; customer page/ticket text outside Paths · no red: tests and implementation were written together in an earlier session; red was never recorded
 - Decision: discount applied in charge_session before ladder (all rungs CoDi); ajuste MovimientoT actor descuento_codi
 - Why: git add denied headless from main cwd
 - Failing: git add/commit in /workspace/apunta_y_paga-wt/apy-066 requires approval (2 variants)
 - Commands: bash .uak/bin/q uv run --directory /workspace/apunta_y_paga-wt/apy-066 pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py app/tests/test_negocios.py = 37 passed; test_cobros has 6 env failures also on clean main
-- Next: git add the 3 files, commit, push feat/apy-066, PR, uak done; customer page/ticket 'Descuento CoDi' text is outside Paths (uak extend)
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/83; run .uak/bin/smoke
 
 ## History
 - 1797292397 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-066`, then the discount helper.; lessons shown #2 | Harness: claude-code | Model: claude-default
 - 1797292517 | CLAIMED | Dylan-h2 | checkpoint; next: git add the 3 files, commit, push feat/apy-066, PR, uak done; customer page/ticket 'Descuento CoDi' text is outside Paths (uak extend) | Harness: claude-code | Model: claude-default
 - 1797292525 | CLAIMED | Dylan-h2 | handoff; next: git add the 3 files, commit, push feat/apy-066, PR, uak done; customer page/ticket 'Descuento CoDi' text is outside Paths (uak extend) | Harness: claude-code | Model: claude-default
 - 1797293115 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797295815 | Harness: claude-code | Model: claude-default
+- 1797293145 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/83; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py app/tests/test_negocios.py = OK exit=0, 37 passed; test_cobros has 6 env failures also on clean main; customer page/ticket text outside Paths · no red: tests and implementation were written together in an earlier session; red was never recorded; reviewer: - | Harness: claude-code | Model: claude-default
