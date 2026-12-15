@@ -347,3 +347,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797295876 | plan | Dylan/Dylan | tasks added: APY-134 | Why: backlog without PR (Plan-Channel: claims)
 - 1797296024 | APY-067 | Resume in the new worktree in a fresh session at critical pace. | Why: No review offered. Preferred lane tasks are integrated. APY-067 was the first eligible board task.
 - 1797296068 | APY-123 | applied human #1485 decisions | Why: human authorized out-of-Paths edits
+- 1797296848 | plan --amend | Dylan/Dylan | amended: APY-126 Paths: app/routers/ws.py, app/tests/test_sesiones.py → app/services/escaneo/service.py, app/tests/test_escaneo.py, app/services/cuenta.py, app/tests/test_correcciones.py, app/services/pey/client.py, app/services/cobros.py, app/routers/popularidad.py, app/routers/escaneos.py; Verify changed; | Why: scope or criteria fixed before review

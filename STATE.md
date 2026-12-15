@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797296815
+Updated: 1797296848
 AVAILABLE: (50; last 12) ... APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-133 APY-134 APY-020 APY-126 
 CLAIMED: APY-067 APY-069 APY-079 
 BLOCKED: -
@@ -25,11 +25,11 @@ APY-132 | REVIEW | Dylan-h1 | until 1797310399
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797294758 | APY-066 | link/cash switch + ticket findings need Paths amend (extend refused in REVIEW) | Why: files escalera/pago_manual/ticket outside Paths
 - 1797295065 | APY-066 | repartir(host=) default 0, no contract change | Why: cx2 reject #1505 cobros.py:124
 - 1797295876 | plan | Dylan/Dylan | tasks added: APY-134 | Why: backlog without PR (Plan-Channel: claims)
 - 1797296024 | APY-067 | Resume in the new worktree in a fresh session at critical pace. | Why: No review offered. Preferred lane tasks are integrated. APY-067 was the first eligib
 - 1797296068 | APY-123 | applied human #1485 decisions | Why: human authorized out-of-Paths edits
+- 1797296848 | plan --amend | Dylan/Dylan | amended: APY-126 Paths: app/routers/ws.py, app/tests/test_sesiones.py → app/services/escaneo/service.py, app/tests/test_escaneo.py, ap
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
