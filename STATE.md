@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797309357
+Updated: 1797309385
 AVAILABLE: (47; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 
 BLOCKED: -
@@ -10,7 +10,7 @@ INTEGRATED: (72; last 12) ... APY-063 APY-064 APY-065 APY-073 APY-075 APY-084 AP
 CANCELLED: APY-025 APY-126 
 
 Claims (first 24; status --task ID shows detail):
-APY-066 | REVIEW | Dylan-h2 | until 1797322556
+APY-066 | REVIEW | Dylan-h2 | until 1797323785
 APY-067 | CLAIMED | Dylan-cx | until 1797302694 (EXPIRED: release --expired --read-summary TOKEN)
 APY-069 | CLAIMED | fer-1 | until 1797286649 (EXPIRED: release --expired --read-summary TOKEN)
 APY-070 | REVIEW | Dylan-h2 | until 1797322133
