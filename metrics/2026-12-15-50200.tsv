@@ -54,6 +54,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -2347,3 +2348,36 @@
 1797313944	hook-inbox	-	0	-	1198	Dylan-h2	claude-code
 1797313947	pace	-	0	-	28	-	cursor
 1797313949	board	-	0	-	1264	-	cursor
+1797315673	pace	-	0	-	85	-	cursor
+1797315674	board	-	0	-	1433	-	cursor
+1797315682	digest	-	0	-	1713	-	cursor
+1797315704	hook-inbox	-	0	-	1077	Dylan-h2	claude-code
+1797315704	hook-pr-sync	APY-070	0	-	1811	Dylan-h2	claude-code
+1797315706	hook-heartbeat	APY-070	0	-	3860	Dylan-h2	claude-code
+1797315708	hook-status	-	0	-	1716	Dylan-h2	claude-code
+1797315708	hook-status	-	0	-	4516	Dylan-h2	claude-code
+1797315710	status	APY-123	0	-	1894	-	cursor
+1797315711	status	APY-129	0	-	416	-	cursor
+1797315711	inbox	-	2	no-identity	74	-	cursor
+1797315717	inbox	-	2	no-identity	82	-	cursor
+1797315725	digest	-	0	-	1585	-	cursor
+1797315739	plan	-	0	-	4909	Dylan	cursor
+1797315741	allow	-	0	-	1234	Dylan	cursor
+1797315741	hook-inbox	-	0	-	1179	Dylan-h2	claude-code
+1797315742	status	APY-123	0	-	1264	-	cursor
+1797315748	msg	-	0	-	3162	Dylan-h2	claude-code
+1797315752	inbox	-	0	-	4158	Dylan-h2	claude-code
+1797315758	hook-away	-	0	-	3054	Dylan-h2	claude-code
+1797315789	board	-	0	-	1140	-	cursor
+1797315790	pace	-	0	-	38	-	cursor
+1797315790	status	APY-123	0	-	1470	-	cursor
+1797315791	board	-	0	-	1132	-	cursor
+1797315792	tokens	-	0	-	849	-	cursor
+1797315793	inbox	-	0	-	1189	Dylan-cc	cursor
+1797315794	status	APY-123	1	-	269	-	cursor
+1797315794	pace	-	0	-	29	-	cursor
+1797315795	inbox	-	0	-	1188	Dylan-cc5	cursor
+1797315796	inbox	-	0	-	1185	Dylan-h1	cursor
+1797315797	board	-	0	-	1139	-	cursor
+1797315797	pace	-	0	-	28	Dylan-h1	claude-code
+1797315798	next	-	1	-	401	Dylan-h1	claude-code
