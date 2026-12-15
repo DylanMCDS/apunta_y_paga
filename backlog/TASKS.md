@@ -1814,3 +1814,18 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** existing app/tests/test_cobros.py passes
 - **Verify:** `uv run pytest -q app/tests/test_cobros.py`
 - **Next step:** reproduce on a clean worktree, bisect with git log, fix, PR, hand in to a Codex reviewer (Claude cross-account if Codex is out).
+## APY-134 · Descuento CoDi carried through link/cash switch, ticket and customer page
+
+- **Type:** feature
+- **Priority:** P2
+- **Rubric / Spec:** split from APY-066 reject (cx2, #1507, human Dylan): when a CoDi-discounted charge switches to link or cash the discounted amount must not be reused; the ticket and customer page must show the Descuento CoDi line
+- **Suggested agent:** Dylan-h2
+- **Estimate:** 1.5 h
+- **Depends on:** APY-066, APY-123
+- **Paths:** app/services/escalera.py, app/services/pago_manual.py, app/services/ticket.py, app/tests/test_descuento_codi_flujos.py
+- **Reads:** app/services/descuento_codi.py, app/services/cobros.py
+- **Freeze-Allowed:** no
+- **Acceptance:** switching a CoDi charge to link or cash recomputes the amount without the CoDi discount; the ticket shows a "Descuento CoDi" line when applied; no change for non-CoDi payments. Customer page display is a separate web task if needed.
+- **Tests:** link_switch_drops_codi_discount, cash_switch_drops_codi_discount, ticket_shows_descuento_codi_line
+- **Verify:** `uv run pytest -q app/tests/test_descuento_codi_flujos.py`
+- **Next step:** after APY-066 and APY-123 are integrated, claim, tests first, PR, Codex reviewer.
