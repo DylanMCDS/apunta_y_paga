@@ -50,3 +50,4 @@
 - 1797307817 | REVIEW | Dylan-cc5 | handoff; next: wait for reviews of APY-125/APY-136; merge if approved; then claim an AVAILABLE P1 (APY-129/131/116) | Harness: claude-code | Model: claude-default
 - 1797309320 | REVIEW | Dylan-h1 | review; approve; SHA 9af09b1bd1e9810ad60633d22d0e24d7e4c2b7fd; reviewer Dylan-h1 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797310458 | REVIEW | Dylan-cc | merge rechazado; Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR | Harness: claude-code | Model: claude-default
+- 1797310580 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797324980 | Harness: claude-code | Model: claude-default
