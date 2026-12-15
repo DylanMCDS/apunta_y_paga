@@ -4,10 +4,10 @@ import json
 
 import httpx
 import pytest
+from pydantic import BaseModel
 
 from app.services.ai.claude import ClaudeAI
 from app.services.ai.port import AIError
-from pydantic import BaseModel
 
 JPEG = b"\xff\xd8\xff\xe0" + b"0" * 16
 PNG = b"\x89PNG\r\n\x1a\n" + b"0" * 16
