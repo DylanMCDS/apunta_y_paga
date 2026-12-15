@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797301083
+Checkpoint: 1797301825
 
 ## Live summary
-- Done: Recorded APY-123 rejection on 81a5627 and requested fixture scope decision in #1581
-- Decision: Reject for app/tests/test_barrido.py fixture outside approved Paths
-- Why: Human #1560 covers scheduler guard and manual endpoint in the router; legacy fixture scope needs a recorded amendment
-- Failing: Kit-listed Verify exit 1, six test_cobros.py failures tracked by APY-133; amended Verify exit 0
-- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-123; bash .uak/bin/q uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py
-- Next: End review session. Owner addresses the scope finding; APY-135 remains open for another eligible reviewer.
+- Done: Reviewed APY-070 da6e9de and recorded rejection
+- Decision: Return to author
+- Why: The existing setup and QR sign-in do not implement counter behavior; queue retry and expiry gaps remain
+- Failing: Affected smoke reported PRODUCT_UNVERIFIED
+- Commands: rv.sh APY-070: VERIFY_EXIT=0; bash .uak/bin/smoke --affected: secret scan passed; uak review APY-070: recorded
+- Next: Re-review only a new submitted commit after the author addresses the findings
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -50,3 +50,4 @@ Checkpoint: 1797301083
 - 1797294608 | checkpoint | Dylan-cx2 | session stable; next: End this review unit. Owner addresses verdict after the requested Paths amendment.
 - 1797298784 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session can handle APY-133 if still offered
 - 1797301083 | checkpoint | Dylan-cx2 | session stable; next: End review session. Owner addresses the scope finding; APY-135 remains open for another eligible reviewer.
+- 1797301825 | checkpoint | Dylan-cx2 | session stable; next: Re-review only a new submitted commit after the author addresses the findings
