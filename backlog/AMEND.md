@@ -454,3 +454,19 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** existing tests for the touched modules keep passing
 - **Verify:** `uv run ruff check app --extend-exclude app/services/cobros.py && uv run pytest -q app/tests/test_escaneo.py app/tests/test_correcciones.py app/tests/test_popularidad.py`
 - **Next step:** claim now (P0), fix, PR, hand in to a Codex reviewer; merging unblocks every gate.
+## APY-133 · test_cobros.py red on main: 6 demo/no-key failures
+
+- **Type:** fix
+- **Priority:** P1
+- **Rubric / Spec:** main 877d65e6: uv run pytest -q app/tests/test_cobros.py fails 6 (no_demo_no_key_still_503 gets 404, demo fake tests) even with pey env unset (#1478, human Dylan); blocks APY-123 Verify
+- **Suggested agent:** Dylan-cc5
+- **Estimate:** 1 h
+- **Depends on:** none
+- **Paths:** app/tests/test_cobros.py, app/routers/cobros.py
+- **Reads:** app/services/cobros.py
+- **Freeze-Allowed:** no
+- **Acceptance:** first find whether the failures come from the test env (local .env / settings leakage) or a route regression; fix the cause with no behavior change to production paths; all of app/tests/test_cobros.py green on a clean worktree with no pey env vars.
+- **Tests:** none
+- **Test-First:** no (lint-only or existing-test fix; the old Tests text was a sentence, not a test name, so done refused with tests-missing)
+- **Verify:** `uv run pytest -q app/tests/test_cobros.py`
+- **Next step:** reproduce on a clean worktree, bisect with git log, fix, PR, hand in to a Codex reviewer (Claude cross-account if Codex is out).

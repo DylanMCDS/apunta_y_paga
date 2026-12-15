@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797298389
+Updated: 1797298459
 AVAILABLE: (48; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 APY-126 APY-133 
 BLOCKED: -
@@ -27,11 +27,11 @@ APY-133 | CLAIMED | Dylan-cc | until 1797301042
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797296888 | plan --amend | Dylan/Dylan | amended: APY-126 Paths: app/services/escaneo/service.py, app/tests/test_escaneo.py, app/services/cuenta.py, app/tests/test_correcciones.
 - 1797296903 | plan --amend | Dylan/Dylan | amended: APY-126 Verify changed; | Why: scope or criteria fixed before review
 - 1797296992 | APY-067 | Used camera-level tests for selection, tapping, and the warning. The pose test covers the camera position in the sign coordinate frame. | Why: Critical pac
 - 1797297089 | APY-133 | autouse chdir-tmp fixture | Why: env_ignore_empty lets .env PEY_API_KEY override setenv('')
 - 1797297307 | APY-066 | merge gate red from main ruff errors (APY-126), not my diff | Why: Dylan msg #1529: he integrates once APY-126 is on main
+- 1797298459 | plan --amend | Dylan/Dylan | amended: APY-133 | Why: scope or criteria fixed before review
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
