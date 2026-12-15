@@ -1,4 +1,4 @@
-import { Minus, Plus } from "@phosphor-icons/react";
+import { Minus, Plus, WifiSlash } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 
 import { api } from "../../lib/api";
@@ -118,10 +118,17 @@ function CatalogoMesero({ sesionId }: { sesionId: string }) {
         <p
           role="status"
           data-testid="banner-offline"
-          className="mb-3 rounded-lg border border-line bg-accent-soft px-4 py-2 text-sm font-semibold text-accent"
+          className="mb-3 flex items-center gap-2 rounded-lg border border-line bg-warn px-4 py-2 text-sm font-semibold text-warn-ink"
         >
-          {online ? "Enviando pedidos en cola" : "Sin conexión"} ·{" "}
-          {pendientes === 1 ? "1 pedido en cola" : `${pendientes} pedidos en cola`}
+          <WifiSlash aria-hidden weight="bold" className="size-4 shrink-0" />
+          <span>
+            {online ? "Enviando pedidos en cola" : "Sin conexión"} ·{" "}
+            {pendientes === 0
+              ? "los pedidos se enviarán al volver"
+              : pendientes === 1
+                ? "1 pedido en cola"
+                : `${pendientes} pedidos en cola`}
+          </span>
         </p>
       )}
       {errorCarga ? (
