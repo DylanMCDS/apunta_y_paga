@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797355294
+Updated: 1797355437
 AVAILABLE: (23; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-020 APY-067 
 CLAIMED: APY-069 APY-079 APY-095 APY-104 
 BLOCKED: -
@@ -17,7 +17,7 @@ APY-079 | CLAIMED | fer-2 | until 1797285428 (EXPIRED: release --expired --read-
 APY-083 | REVIEW | fer-1 | until 1797308589
 APY-086 | REVIEW | Dylan-h1 | until 1797369660
 APY-089 | REVIEW | Dylan-h2 | until 1797369665
-APY-095 | CLAIMED | Dylan-h2 | until 1797357974
+APY-095 | CLAIMED | Dylan-h2 | until 1797358137
 APY-096 | REVIEW | javis-w6 | until 1797361043
 APY-098 | REVIEW | javis-w7 | until 1797361760
 APY-104 | CLAIMED | Dylan-h1 | until 1797357956
@@ -26,11 +26,11 @@ APY-109 | REVIEW | Dylan-cc5 | until 1797360189
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797346331 | APY-104 | wait for APY-086 integrated before PR | Why: 104 depends on 086; merge gate killed twice (exit 130)
 - 1797347256 | APY-089 | list ACEPTADO/EN_PREPARACION | Why: backend has no items yet
 - 1797347314 | APY-104 | wait for APY-086 INTEGRATED before PR | Why: 104 depends on 086; 086 approved d06b658 but uak merge APY-086 terminated 3x (143/130)
 - 1797351444 | APY-104 | wait for APY-086 INTEGRATED before PR | Why: 104 depends on 086
 - 1797355242 | deadline lease/APY-104/1797354157 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1797355437 | APY-095 | Mostrador (staff queue+QR code, Cobrar opens ChargeCard) and MiTurno (Eres el #N from GET /api/negocio/fila); route /negocio/mostrador and customer /mostra
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
