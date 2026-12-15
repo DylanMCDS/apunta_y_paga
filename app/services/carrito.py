@@ -62,7 +62,10 @@ def _view(session: Session, sesion_id: int, participante_id: int) -> dict:
         .where(db.PedidoT.sesion_id == sesion_id, db.PedidoT.participante_id == participante_id)
         .order_by(db.PedidoT.id)
     ).all()
+    cuenta = session.get(db.SesionT, sesion_id)
+    lugar = session.get(db.LugarT, cuenta.lugar_id)
     return {
+        "negocio_id": lugar.negocio_id,
         "items": items,
         "total_cents": total,
         "pedidos": [
