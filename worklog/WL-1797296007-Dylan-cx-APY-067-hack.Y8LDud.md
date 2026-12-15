@@ -2,11 +2,11 @@
 
 ## Live summary
 - Done: f39bcba5 is clean and pushed. Recorded Verify OK and confirmed changed design lint passed for 6 files. Created /tmp/apy067_browser.py with a 960×720, three-marker canvas stream, real worker instrumentation, local fixture HTTP server and reduced-motion browser assertions/screenshots for both widths.
-- Decision: Handoff after reproducing browser worker script load failure across preview and standalone HTTP fixture, and across installed Chrome and Playwright Chromium.
-- Why: Critical pace. Browser evidence exposed a possible real-worker issue beyond jsdom coverage.
+- Decision: Handoff the browser gate with a reproducible fixture and isolate classic worker script loading next
+- Why: Chromium repeatedly aborts classic-worker importScripts despite local HTTP 200; changing loopback host, local fixture server and Chromium binary did not resolve it. Current pace is critical.
 - Failing: Chromium reports Uncaught NetworkError: Failed to execute importScripts on WorkerGlobalScope for aruco-DGyNiCv6.js or aruco_4x4_1000-DHA_fXou.js, sometimes despite the server logging HTTP 200. No worker frame or screenshots captured.
 - Commands: python3 /tmp/apy067_browser.py; bash .uak/bin/design-lint --changed -> DESIGN_LINT_PASS files=6
-- Next: Isolate classic worker dependency loading in a minimal local browser probe or use a different browser runtime to distinguish environment from product. Rerun fixture, capture both widths, obtain critic and submit PR. Temporary server stops with the fixture process.
+- Next: Apply option: Handoff the browser gate with a reproducible fixture and isolate classic worker script loading next
 
 ## History
 - 1797296007 | CLAIMED | Dylan-cx | claim; next: write the tests with recorded detections, `uak red APY-067`, then `detection.ts`.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -22,3 +22,4 @@
 - 1797299978 | CLAIMED | Dylan-cx | pending decision APY-067-1797299978; option: Handoff the browser gate with a reproducible fixture and isolate classic worker script loading next; Why: Chromium repeatedly aborts classic-worker importScripts despite local HTTP 200; changing loopback host, local fixture server and Chromium binary did not resolve it. Current pace is critical. | Harness: codex | Model: codex-default
 - 1797299989 | CLAIMED | Dylan-cx | checkpoint; next: Isolate classic worker dependency loading in a minimal local browser probe or use a different browser runtime to distinguish environment from product. Rerun fixture, capture both widths, obtain critic and submit PR. Temporary server stops with the fixture process. | Harness: codex | Model: codex-default
 - 1797299994 | CLAIMED | Dylan-cx | handoff; next: Isolate classic worker dependency loading in a minimal local browser probe or use a different browser runtime to distinguish environment from product. Rerun fixture, capture both widths, obtain critic and submit PR. Temporary server stops with the fixture process. | Harness: codex | Model: codex-default
+- 1797301034 | CLAIMED | scheduler | deadline decision APY-067-1797299978; option: Handoff the browser gate with a reproducible fixture and isolate classic worker script loading next; Why: Chromium repeatedly aborts classic-worker importScripts despite local HTTP 200; changing loopback host, local fixture server and Chromium binary did not resolve it. Current pace is critical.

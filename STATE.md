@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797301021
+Updated: 1797301034
 AVAILABLE: (47; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-070 APY-079 
 BLOCKED: -
@@ -28,11 +28,11 @@ APY-135 | REVIEW | Dylan-cc5 | until 1797314575
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797299683 | plan | Dylan/Dylan | tasks added: APY-135 | Why: backlog without PR (Plan-Channel: claims)
 - 1797299814 | plan --amend | Dylan/Dylan | amended: APY-135 | Why: scope or criteria fixed before review
 - 1797299905 | APY-123 | barrido router get_pey optional; llaves.get_pey faked None in test_barrido | Why: human #1560 authorized barrido.py scheduler+endpoint edits
 - 1797299910 | APY-067 | Use a synthetic 960×720 camera stream and the real worker on /cobrar with a fixture map. | Why: Exercise downscaling, pose, reticle, tapping and foreign-m
 - 1797299989 | APY-067 | Handoff after reproducing browser worker script load failure across preview and standalone HTTP fixture, and across installed Chrome and Playwright Chromiu
+- 1797301034 | deadline decision/APY-067-1797299978/1797300878 | REVERSIBLE_AND_LOG | Option: Handoff the browser gate with a reproducible fixture and isolate classic worker script
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
