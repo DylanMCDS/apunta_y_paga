@@ -426,3 +426,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797346331 | APY-104 | wait for APY-086 integrated before PR | Why: 104 depends on 086; merge gate killed twice (exit 130)
 - 1797347256 | APY-089 | list ACEPTADO/EN_PREPARACION | Why: backend has no items yet
 - 1797347314 | APY-104 | wait for APY-086 INTEGRATED before PR | Why: 104 depends on 086; 086 approved d06b658 but uak merge APY-086 terminated 3x (143/130)
+- 1797351444 | APY-104 | wait for APY-086 INTEGRATED before PR | Why: 104 depends on 086

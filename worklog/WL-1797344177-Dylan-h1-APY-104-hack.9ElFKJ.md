@@ -1,12 +1,12 @@
 # worklog/WL-1797344177-Dylan-h1-APY-104-hack.9ElFKJ.md · APY-104
 
 ## Live summary
-- Done: carrito.py + 4 tests green, pushed 78fa7fe
+- Done: carrito tools, 4 tests green, pushed 78fa7fe
 - Decision: wait for APY-086 INTEGRATED before PR
-- Why: 104 depends on 086; 086 approved d06b658 but uak merge APY-086 terminated 3x (143/130)
-- Failing: uak merge APY-086: Terminated
+- Why: 104 depends on 086
+- Failing: uak merge APY-086 hangs 900s x4
 - Commands: uv run pytest -q app/tests/test_mesero_pedidos.py
-- Next: if APY-086 INTEGRATED: gh pr create, uak done APY-104 --to Dylan-cx2; else retry uak merge APY-086
+- Next: when APY-086 INTEGRATED: gh pr create, uak done APY-104 --to Dylan-cx2
 
 ## History
 - 1797344177 | CLAIMED | Dylan-h1 | claim; next: write the tests with scripted Fake tool calls, `uak red APY-104`, then the tools.; lessons shown #17,#2; ahead on APY-086's handed-in commit d06b658 | Harness: claude-code | Model: claude-default
@@ -20,3 +20,4 @@
 - 1797347318 | CLAIMED | Dylan-h1 | handoff; next: if APY-086 INTEGRATED: gh pr create, uak done APY-104 --to Dylan-cx2; else retry uak merge APY-086 | Harness: claude-code | Model: claude-default
 - 1797347323 | CLAIMED | Dylan-h1 | heartbeat; lease until 1797350023 | Harness: claude-code | Model: claude-default
 - 1797348220 | CLAIMED | Dylan-h1 | heartbeat; lease until 1797350920 | Harness: claude-code | Model: claude-default
+- 1797351444 | CLAIMED | Dylan-h1 | checkpoint; next: when APY-086 INTEGRATED: gh pr create, uak done APY-104 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
