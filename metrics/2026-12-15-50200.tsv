@@ -28,6 +28,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -1288,3 +1289,36 @@
 1797301729	board	-	0	-	1094	-	cursor
 1797301730	pace	-	0	-	30	Dylan-h1	claude-code
 1797301730	next	-	1	-	490	Dylan-h1	claude-code
+1797301731	hook-next	-	0	-	529	Dylan-h1	claude-code
+1797301731	hook-next	-	0	-	335	Dylan-cx2	codex
+1797301733	hook-inbox	-	0	-	1174	Dylan-cx2	codex
+1797301733	hook-inbox	-	0	-	1216	Dylan-h1	claude-code
+1797301733	next	-	0	-	292	Dylan-cx2	codex
+1797301734	hook-inbox	-	0	-	1098	Dylan-h2	claude-code
+1797301734	next	-	0	-	412	Dylan-h1	claude-code
+1797301735	hook-inbox	-	0	-	1202	Dylan-cx2	codex
+1797301736	hook-inbox	-	0	-	1167	Dylan-h1	claude-code
+1797301736	status	APY-070	0	-	734	Dylan-cx2	codex
+1797301736	hook-pr-sync	APY-132	0	-	1797	Dylan-h1	claude-code
+1797301736	hook-status	-	0	-	383	Dylan-h1	claude-code
+1797301737	hook-heartbeat	APY-132	0	-	3115	Dylan-h1	claude-code
+1797301738	status	APY-135	0	-	1447	Dylan-h1	claude-code
+1797301738	hook-pr-sync	APY-076	0	-	1620	Dylan-h1	claude-code
+1797301738	timeline	APY-070	0	-	2489	Dylan-cx2	codex
+1797301739	hook-status	-	0	-	1593	Dylan-h1	claude-code
+1797301742	inbox	-	0	-	6589	Dylan-h2	claude-code
+1797301744	hook-inbox	-	0	-	1286	Dylan-h2	claude-code
+1797301746	hook-heartbeat	APY-076	0	-	7040	Dylan-h1	claude-code
+1797301750	hook-away	-	0	-	5671	Dylan-h2	claude-code
+1797301755	review	APY-135	0	-	15346	Dylan-h1	claude-code
+1797301756	review	APY-132	0	-	1376	Dylan-h1	claude-code
+1797301756	hook-inbox	-	0	-	1244	Dylan-h1	claude-code
+1797301760	review	APY-070	0	-	19589	Dylan-cx2	codex
+1797301761	hook-inbox	-	0	-	1209	Dylan-h1	claude-code
+1797301763	hook-inbox	-	0	-	1261	Dylan-cx2	codex
+1797301763	status	APY-133	0	-	1203	Dylan-h1	claude-code
+1797301766	review	APY-133	0	-	1277	Dylan-h1	claude-code
+1797301769	status	APY-070	0	-	1619	Dylan-cx2	codex
+1797301770	inbox	-	0	-	3952	Dylan-h1	claude-code
+1797301771	status	APY-070	0	-	664	Dylan-cx2	codex
+1797301776	hook-away	-	0	-	3089	Dylan-h1	claude-code
