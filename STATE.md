@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797313790
+Updated: 1797313872
 AVAILABLE: (45; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 
 BLOCKED: -
@@ -14,7 +14,7 @@ APY-067 | CLAIMED | Dylan-cx | until 1797302694 (EXPIRED: release --expired --re
 APY-069 | CLAIMED | fer-1 | until 1797286649 (EXPIRED: release --expired --read-summary TOKEN)
 APY-070 | REVIEW | Dylan-h2 | until 1797327890
 APY-074 | REVIEW | fer-2 | until 1797295998
-APY-076 | REVIEW | Dylan-h1 | until 1797327907
+APY-076 | REVIEW | Dylan-h1 | until 1797328272
 APY-077 | REVIEW | fer-1 | until 1797308609
 APY-078 | REVIEW | fer-1 | until 1797308586
 APY-079 | CLAIMED | fer-2 | until 1797285428 (EXPIRED: release --expired --read-summary TOKEN)
@@ -26,11 +26,11 @@ APY-137 | REVIEW | javier-1 | until 1797327947
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797311463 | APY-129 | mirror conditional UPDATE on sesion.estado in correcciones and cobros; _charge_one_ex flags PeyUncertain | Why: SQLite ignores FOR UPDATE
 - 1797311756 | APY-137 | follow-up of APY-001 by javier-1: SPA fallback keeps 404 for api/assets on Windows (os.sep in StaticFiles path) | Why: same Paths, no scope change
 - 1797313429 | APY-131 | delta over APY-132 | Why: criteria
 - 1797313480 | APY-070 | stay in REVIEW, approved by cc5 | Why: smoke red 3 failed is outside my Paths; pace critical
 - 1797313547 | APY-137 | Path(path).parts | Why: os.sep on Windows
+- 1797313872 | APY-076 | wait for APY-131 merge, then seed UI | Why: backend contract pending merge, in review by cc5
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

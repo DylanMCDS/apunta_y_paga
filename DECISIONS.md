@@ -385,3 +385,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797313429 | APY-131 | delta over APY-132 | Why: criteria
 - 1797313480 | APY-070 | stay in REVIEW, approved by cc5 | Why: smoke red 3 failed is outside my Paths; pace critical
 - 1797313547 | APY-137 | Path(path).parts | Why: os.sep on Windows
+- 1797313872 | APY-076 | wait for APY-131 merge, then seed UI | Why: backend contract pending merge, in review by cc5
