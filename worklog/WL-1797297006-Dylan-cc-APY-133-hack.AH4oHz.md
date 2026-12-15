@@ -17,3 +17,4 @@
 - 1797298342 | CLAIMED | Dylan-cc | handoff; next: after human amends Tests: add that named test, uak red, uak done --pr 84 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797298720 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/84; evidence: uv run pytest -q app/tests/test_cobros.py exit 0; 28 passed on d3fa842 (autouse chdir-tmp fixture so a local .env cannot leak PEY_API_KEY); no production path changed; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797298726 | REVIEW | Dylan-cc | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/84; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
+- 1797309410 | REVIEW | Dylan-h2 | review; approve; SHA d3fa842e1434436d2da7f84929f9669c628a0c16; reviewer Dylan-h2 (checks unknown) | Harness: claude-code | Model: claude-default
