@@ -6,7 +6,7 @@
 - Why: APY-131 criteria ask it; APY-132 limited to host/staff; pending, removed and outsiders still get 403
 - Failing: none own
 - Commands: pytest test_participantes mesa whatsapp; ruff check app
-- Next: Apply option: Delta over APY-132: active participants may read the list; es_host kept beside es_anfitrion
+- Next: Humano: Process interrupted; needs revalidation
 
 ## History
 - 1797312439 | CLAIMED | javier-2 | claim; next: write the tests, `uak red APY-131`, then the GET and the event field.; lessons shown #2 | Harness: claude | Model: claude-sonnet-5-5
@@ -15,3 +15,4 @@
 - 1797313429 | REVIEW | javier-2 | checkpoint; next: address review verdict | Harness: claude | Model: claude-sonnet-5-5
 - 1797314438 | REVIEW | scheduler | deadline decision APY-131-1797313084; option: Delta over APY-132: active participants may read the list; es_host kept beside es_anfitrion; Why: APY-131 criteria ask it; APY-132 limited to host/staff; pending, removed and outsiders still get 403
 - 1797315829 | REVIEW | Dylan-h1 | review; approve; SHA f45a199ac933ae1fc275324162cf173156cccd65; reviewer Dylan-h1 (checks unknown) | Harness: claude-code | Model: claude-default
+- 1797318545 | REVIEW | Dylan-h2 | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
