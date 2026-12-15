@@ -6,7 +6,7 @@
 - Why: critic P1s: one primary, 390 overflow
 - Failing: none
 - Commands: q npm --prefix web test -- src/features/pedidos; q npm --prefix web run build; design-lint --changed
-- Next: Wait for review verdict; fix a reject. Pending inbox: review request APY-071 (Dylan-h2, PR 94, afae1b7) for a free agent
+- Next: Humano: Smoke red or product unverified:      Errors  5 errors (log: C:/Users/javis/Desktop/apunta_y_paga/.git/uak-out/gate-APY-087-smoke-1797334164.log)
 
 ## History
 - 1797326236 | CLAIMED | Dylan-cc5 | claim; next: write the tests, `uak red APY-087`, then the panel.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -20,3 +20,4 @@
 - 1797332803 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797347203 | Harness: claude-code | Model: claude-default
 - 1797332864 | REVIEW | Dylan-cc5 | handoff; next: Wait for review verdict; fix a reject. Pending inbox: review request APY-071 (Dylan-h2, PR 94, afae1b7) for a free agent | Harness: claude-code | Model: claude-default
 - 1797333211 | REVIEW | Dylan-h2 | review; approve; SHA 014e00105752ed0229396ea99116cb19819032cd; reviewer Dylan-h2 (checks unknown) | Harness: claude-code | Model: claude-default
+- 1797334164 | REVIEW | javis-cc | merge rechazado; Smoke red or product unverified:      Errors  5 errors (log: C:/Users/javis/Desktop/apunta_y_paga/.git/uak-out/gate-APY-087-smoke-1797334164.log) | Harness: claude-code | Model: unknown
