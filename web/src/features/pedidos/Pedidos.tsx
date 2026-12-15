@@ -22,7 +22,7 @@ export type Pedido = {
 
 const REFRESCO_MS = 5000;
 
-function PedidoCard({ pedido, onDone }: { pedido: Pedido; onDone: () => void }) {
+function PedidoCard({ pedido, onDone, destacado }: { pedido: Pedido; onDone: () => void; destacado: boolean }) {
   const [enVuelo, setEnVuelo] = useState(false);
   const enVueloRef = useRef(false);
   const [error, setError] = useState("");
@@ -58,7 +58,9 @@ function PedidoCard({ pedido, onDone }: { pedido: Pedido; onDone: () => void }) 
           </p>
           {pedido.nota && <p className="text-sm text-text-2">{pedido.nota}</p>}
         </div>
-        <span className="font-semibold tabular-nums">{pesos(pedido.total_cents)}</span>
+        <span className={`font-mono font-semibold tabular-nums ${destacado ? "text-[length:var(--text-2xl)] leading-none" : "text-[length:var(--text-lg)]"}`}>
+          {pesos(pedido.total_cents)}
+        </span>
       </div>
 
       {pedido.posible_duplicado && (
@@ -70,8 +72,9 @@ function PedidoCard({ pedido, onDone }: { pedido: Pedido; onDone: () => void }) 
       {modificando && (
         <div className="mt-3 space-y-2">
           {(pedido.items ?? []).map((item) => (
-            <label key={item.id} className="flex items-center gap-2 text-sm">
+            <label key={item.id} className="flex min-h-11 items-center gap-3 text-sm">
               <input
+                className="size-5 accent-[var(--accent)]"
                 type="checkbox"
                 checked={quitados.includes(item.id)}
                 onChange={() =>
@@ -84,13 +87,21 @@ function PedidoCard({ pedido, onDone }: { pedido: Pedido; onDone: () => void }) 
           <label className="block text-sm">
             Motivo
             <input
-              className="mt-1 block w-full rounded border px-2 py-1"
+              className="mt-1 block h-11 w-full rounded-[var(--radius-sm)] border border-line bg-surface px-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
               value={motivo}
               onChange={(e) => setMotivo(e.target.value)}
             />
           </label>
+        </div>
+      )}
+
+      {error && <p role="alert" className="mt-2 text-sm">{error}</p>}
+
+      {modificando ? (
+        <div className="mt-3 flex gap-2">
           <Button
             variant="primary"
+            className="flex-1 px-3"
             disabled={!puedeGuardar || enVuelo}
             onClick={() =>
               enviar("modificar", {
@@ -101,22 +112,23 @@ function PedidoCard({ pedido, onDone }: { pedido: Pedido; onDone: () => void }) 
           >
             Guardar cambio
           </Button>
+          <Button className="flex-1 px-3" disabled={enVuelo} onClick={() => setModificando(false)}>
+            Cancelar
+          </Button>
+        </div>
+      ) : (
+        <div className="mt-3 flex gap-2">
+          <Button variant={destacado ? "primary" : "secondary"} className="flex-1 px-3" disabled={enVuelo} onClick={() => enviar("aceptar")}>
+            Aceptar
+          </Button>
+          <Button className="flex-1 px-3" disabled={enVuelo} onClick={() => setModificando(true)}>
+            Modificar
+          </Button>
+          <Button className="flex-1 px-3" disabled={enVuelo} onClick={() => enviar("rechazar")}>
+            Rechazar
+          </Button>
         </div>
       )}
-
-      {error && <p role="alert" className="mt-2 text-sm">{error}</p>}
-
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Button variant="primary" disabled={enVuelo} onClick={() => enviar("aceptar")}>
-          Aceptar
-        </Button>
-        <Button disabled={enVuelo} onClick={() => setModificando((m) => !m)}>
-          Modificar
-        </Button>
-        <Button disabled={enVuelo} onClick={() => enviar("rechazar")}>
-          Rechazar
-        </Button>
-      </div>
     </Surface>
   );
 }
@@ -149,9 +161,22 @@ export function Pedidos({ negocioId }: { negocioId: number | null }) {
   return (
     <section aria-label="Pedidos pendientes" className="space-y-3">
       <SectionHeader title="Pedidos pendientes" aside={pedidos ? <Chip>{pedidos.length}</Chip> : undefined} />
-      {error && !pedidos && <p role="alert">No se pudieron cargar los pedidos.</p>}
-      {pedidos?.length === 0 && <p className="text-text-2">Sin pedidos pendientes</p>}
-      {pedidos?.map((p) => <PedidoCard key={p.id} pedido={p} onDone={cargar} />)}
+      {!pedidos && !error && <p className="text-text-2">Cargando pedidos…</p>}
+      {error && !pedidos && (
+        <Surface size="sm">
+          <p role="alert">No se pudieron cargar los pedidos.</p>
+          <Button className="mt-3" size="sm" onClick={cargar}>
+            Reintentar
+          </Button>
+        </Surface>
+      )}
+      {pedidos?.length === 0 && (
+        <Surface size="sm">
+          <p className="font-medium">Sin pedidos pendientes</p>
+          <p className="text-sm text-text-2">Cuando alguien pida por chat o con el mesero, aparece aquí al instante.</p>
+        </Surface>
+      )}
+      {pedidos?.map((p, i) => <PedidoCard key={p.id} pedido={p} onDone={cargar} destacado={i === 0} />)}
     </section>
   );
 }
