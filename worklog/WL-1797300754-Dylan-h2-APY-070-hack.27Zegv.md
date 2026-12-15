@@ -1,12 +1,12 @@
 # worklog/WL-1797300754-Dylan-h2-APY-070-hack.27Zegv.md · APY-070
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_mostrador.py -> OK exit=0 ...... [100%] · no red: reject fix round: new tests added alongside the originals, which were already green when first handed in
-- Decision: one sesion per queue entry at a tipo=mostrador lugar
-- Why: reuses charge_session unchanged
-- Failing: none in my tests; test_mesa whatsapp join fails independently
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_mostrador.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/86; run .uak/bin/smoke
+- Done: reject fixes pushed 4b69bbd6, resubmitted to cx2
+- Decision: own /api/mostrador/verificar instead of editing mesa.py
+- Why: mesa.py outside Paths, task in REVIEW cannot extend
+- Failing: none
+- Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_mostrador.py
+- Next: await review; mesa.verify_otp mostrador branch needs human amend
 
 ## History
 - 1797300754 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-070`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -17,3 +17,4 @@
 - 1797301816 | REVIEW | Dylan-cx2 | review; reject; SHA da6e9de951f2ce388c168b38517552a374fded44; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797302108 | REVIEW | Dylan-h2 | heartbeat; lease until 1797316508 | Harness: claude-code | Model: claude-default
 - 1797302184 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/86; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_mostrador.py -> OK exit=0 ...... [100%] · no red: reject fix round: new tests added alongside the originals, which were already green when first handed in; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797302196 | REVIEW | Dylan-h2 | checkpoint; next: await review; mesa.verify_otp mostrador branch needs human amend | Harness: claude-code | Model: claude-default

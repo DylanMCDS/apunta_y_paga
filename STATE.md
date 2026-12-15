@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797302192
+Updated: 1797302196
 AVAILABLE: (47; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 
 BLOCKED: -
@@ -13,7 +13,7 @@ Claims (first 24; status --task ID shows detail):
 APY-066 | REVIEW | Dylan-h2 | until 1797315512
 APY-067 | CLAIMED | Dylan-cx | until 1797302694
 APY-069 | CLAIMED | fer-1 | until 1797286649 (EXPIRED: release --expired --read-summary TOKEN)
-APY-070 | REVIEW | Dylan-h2 | until 1797316584
+APY-070 | REVIEW | Dylan-h2 | until 1797316596
 APY-074 | REVIEW | fer-2 | until 1797295998
 APY-076 | REVIEW | Dylan-h1 | until 1797316143
 APY-077 | REVIEW | fer-1 | until 1797308609
@@ -28,11 +28,11 @@ APY-135 | REVIEW | Dylan-cc5 | until 1797314575
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797301034 | deadline decision/APY-067-1797299978/1797300878 | REVERSIBLE_AND_LOG | Option: Handoff the browser gate with a reproducible fixture and isolate classic worker script
 - 1797301715 | allow | Dylan | test change: APY-123 | Why: Dylan approves app/tests/test_barrido.py fixture edit (llaves.get_pey faked None) that follows the #1560 router change
 - 1797301720 | APY-070 | one sesion per queue entry at a tipo=mostrador lugar | Why: reuses charge_session unchanged
 - 1797301776 | plan --amend | Dylan/Dylan | amended: APY-123 Paths: app/routers/webhooks.py, app/services/barrido.py, app/db.py#CobroT, app/services/staff_auth.py, app/services/esc
 - 1797301881 | APY-123 | keep fixture hunk; ask human amend (extend refused, claim narrowed) | Why: reverting breaks test_barrido with router get_pey wiring authorized by #1560
+- 1797302196 | APY-070 | own /api/mostrador/verificar instead of editing mesa.py | Why: mesa.py outside Paths, task in REVIEW cannot extend
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
