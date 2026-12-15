@@ -39,3 +39,4 @@
 - 1797301117 | REVIEW | Dylan-cc | heartbeat; lease until 1797315517 | Harness: claude-code | Model: claude-default
 - 1797301881 | CLAIMED | Dylan-cc | checkpoint; next: await human amend for test_barrido.py + routers/barrido.py, then uak done --note | Harness: claude-code | Model: claude-default
 - 1797301891 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py exit 0 on 81a5627 (per Dylan-cx2 #1582 amended Verify passed); scope amended by human #1590 · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797302229 | REVIEW | Dylan-cc | heartbeat; lease until 1797316629 | Harness: claude-code | Model: claude-default
