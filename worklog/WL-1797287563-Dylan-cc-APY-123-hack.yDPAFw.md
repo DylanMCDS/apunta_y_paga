@@ -54,3 +54,4 @@
 - 1797318425 | CLAIMED | Dylan-cc | heartbeat; lease until 1797321125 | Harness: claude-code | Model: claude-default
 - 1797318802 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: Verify: uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py (green at 81a5627 per prior session) · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797318811 | REVIEW | Dylan-cc | checkpoint; next: wait for review verdict | Harness: claude-code | Model: claude-default
+- 1797320766 | REVIEW | Dylan-cc | heartbeat; lease until 1797335166 | Harness: claude-code | Model: claude-default
