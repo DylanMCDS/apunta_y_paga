@@ -1,12 +1,12 @@
 # worklog/WL-1797344224-Dylan-cc-APY-105-hack.dHMjw2.md · APY-105
 
 ## Live summary
-- Done: PR #108 open, critic SHIP 09c27b3, design-lint pass, tests green
+- Done: q npm --prefix web test -- src/features/voz: OK exit=0; design-lint pass; critic VERDICT: SHIP 18563b4 (rerun on merge of main; voz UI files unchanged) · red at 7069a21: AssertionError: expected [] to have a length of 1 but got +0
 - Decision: keep claim; uak done refused: APY-085 still REVIEW
 - Why: dependency not INTEGRATED
 - Failing: uak done CONFLICT: APY-085 not INTEGRATED
 - Commands: bash .uak/bin/uak wait APY-085 --for integrated; git fetch origin; git merge --no-edit origin/main; git push origin feat/apy-105
-- Next: when APY-085 INTEGRATED: merge origin/main, push, uak done APY-105 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/108 --to Dylan-cx2 --evidence (tests OK, lint pass, critic SHIP 09c27b3; if main merge changes web/src, critic needs rerun)
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/108; run .uak/bin/smoke
 
 ## History
 - 1797344224 | CLAIMED | Dylan-cc | claim; next: write the tests with a MediaRecorder stub, `uak red APY-105`, then the screen.; lessons shown #17,#2; ahead on APY-085's handed-in commit 7069a21 | Harness: claude-code | Model: claude-default
@@ -19,3 +19,4 @@
 - 1797345453 | CLAIMED | Dylan-cc | heartbeat; lease until 1797348153 | Harness: claude-code | Model: claude-default
 - 1797345532 | CLAIMED | Dylan-cc | checkpoint; next: when APY-085 INTEGRATED: merge origin/main, push, uak done APY-105 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/108 --to Dylan-cx2 --evidence (tests OK, lint pass, critic SHIP 09c27b3; if main merge changes web/src, critic needs rerun) | Harness: claude-code | Model: claude-default
 - 1797345537 | CLAIMED | Dylan-cc | handoff; next: when APY-085 INTEGRATED: merge origin/main, push, uak done APY-105 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/108 --to Dylan-cx2 --evidence (tests OK, lint pass, critic SHIP 09c27b3; if main merge changes web/src, critic needs rerun) | Harness: claude-code | Model: claude-default
+- 1797345877 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/108; evidence: q npm --prefix web test -- src/features/voz: OK exit=0; design-lint pass; critic VERDICT: SHIP 18563b4 (rerun on merge of main; voz UI files unchanged) · red at 7069a21: AssertionError: expected [] to have a length of 1 but got +0; reviewer: - | Harness: claude-code | Model: claude-default
