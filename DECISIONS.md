@@ -345,3 +345,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797294758 | APY-066 | link/cash switch + ticket findings need Paths amend (extend refused in REVIEW) | Why: files escalera/pago_manual/ticket outside Paths
 - 1797295065 | APY-066 | repartir(host=) default 0, no contract change | Why: cx2 reject #1505 cobros.py:124
 - 1797295876 | plan | Dylan/Dylan | tasks added: APY-134 | Why: backlog without PR (Plan-Channel: claims)
+- 1797296024 | APY-067 | Resume in the new worktree in a fresh session at critical pace. | Why: No review offered. Preferred lane tasks are integrated. APY-067 was the first eligible board task.
