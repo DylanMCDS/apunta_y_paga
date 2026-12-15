@@ -81,24 +81,6 @@ def charge_session(
     if not activos:
         raise CobroRefused(422, "no hay participantes verificados")
 
-    # Shares come from the whole active table so a retry or a subset keeps the same amounts.
-    todos = sorted(
-        i
-        for i in session.exec(
-            select(db.ParticipanteT.id).where(
-                db.ParticipanteT.sesion_id == sesion_id,
-                db.ParticipanteT.estado == "activo",
-            )
-        )
-    )
-    cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id)))
-    shares = split_shares(
-        cargos,
-        sesion.propina_pct,
-        [str(i) for i in todos],
-        modo=sesion.modo_division,
-    )
-
     # One staff member charges a table at a time (idea §6.6): two requests reading `existing`
     # together would each create a cobro for the same person.
     key_lock = locks.sesion_key(sesion_id)
@@ -106,7 +88,52 @@ def charge_session(
     if token is None:
         raise CobroRefused(409, f"{locks.cobros.holder(key_lock) or holder} ya está cobrando esta mesa")
     try:
+        # Freeze the account before reading it: a correction (APY-055) locks this row and refuses
+        # COBRANDO, so shares can no longer go stale between the snapshot and the charges.
+        sesion = session.exec(
+            select(db.SesionT).where(db.SesionT.id == sesion_id).with_for_update()
+        ).one()
+        session.refresh(sesion)
+        flipped = sesion.estado == "CUENTA_PEDIDA"
+        if flipped:
+            sesion.estado = transition_sesion(sesion.estado, "COBRANDO")
+            session.add(sesion)
+            session.commit()
+        # Shares come from the whole active table so a retry or a subset keeps the same amounts.
+        todos = sorted(
+            i
+            for i in session.exec(
+                select(db.ParticipanteT.id).where(
+                    db.ParticipanteT.sesion_id == sesion_id,
+                    db.ParticipanteT.estado == "activo",
+                )
+            )
+        )
+        cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id, db.CargoT.cancelado_en == None)))
+        shares = split_shares(
+            cargos,
+            sesion.propina_pct,
+            [str(i) for i in todos],
+            modo=sesion.modo_division,
+        )
+
+        # local import: module-level import lines are outside APY-066 regions
+        from app.services import descuento_codi
+
         result = Result()
+        pct_codi = descuento_codi.pct_negocio(session, lugar.negocio_id)
+        pagadores = [pid for pid in activos if shares[str(pid)] > 0]
+        host_ids = [
+            p for p in pagadores if activos[p].cliente_id == sesion.anfitrion_cliente_id
+        ]
+        host_idx = pagadores.index(host_ids[0]) if host_ids else 0
+        descuentos = dict(
+            zip(
+                pagadores,
+                descuento_codi.repartir([shares[str(p)] for p in pagadores], pct_codi, host_idx),
+                strict=True,
+            )
+        )
         existing = {
             c.idempotency_key: c
             for c in session.exec(select(db.CobroT).where(db.CobroT.sesion_id == sesion_id))
@@ -119,18 +146,24 @@ def charge_session(
                 result.cobros.append(existing[key])
                 continue
             cliente = session.get(db.ClienteT, part.cliente_id)
-            cobro = _charge_one(pey, key, shares[str(pid)], cliente.telefono_e164)
+            # APY-066: every rung of the ladder is CoDi, so the CoDi discount applies to it.
+            descuento = descuentos.get(pid, 0)
+            monto = shares[str(pid)] - descuento
+            cobro = _charge_one(pey, key, monto, cliente.telefono_e164)
             if cobro is None:
                 result.fallidos.append(pid)
                 continue
             cobro.sesion_id, cobro.participante_id = sesion_id, pid
             session.add(cobro)
+            session.flush()
+            descuento_codi.registrar(session, cobro, descuento)
             result.cobros.append(cobro)
 
-        if any(c.id is None for c in result.cobros) and sesion.estado == "CUENTA_PEDIDA":
-            sesion.estado = transition_sesion(sesion.estado, "COBRANDO")
-            session.add(sesion)
-        elif not result.cobros:
+        if not result.cobros:
+            if flipped:  # nothing was charged: the account is open to corrections again
+                sesion.estado = "CUENTA_PEDIDA"
+                session.add(sesion)
+                session.commit()
             return result
         session.commit()
         for c in result.cobros:
