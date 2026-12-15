@@ -246,14 +246,12 @@ def test_host_lists_participants_with_state(env):
         rows = {r["participante_id"]: r for r in body.json()["participantes"]}
         assert len(rows) == 2
         assert rows[pid]["estado"] == "pendiente"
-        assert rows[pid]["es_anfitrion"] is False
+        assert rows[pid]["es_host"] is False
         assert rows[pid]["pendiente_desde"] is not None
         assert "nombre" in rows[pid]
         assert not any("telefono" in k for k in rows[pid])
-        assert [r for r in rows.values() if r["es_anfitrion"]][0]["estado"] == "activo"
-    own = customer(2).get("/sesiones/1/participantes")
-    assert own.status_code == 200
-    assert [r["participante_id"] for r in own.json()["participantes"]] == [pid]
+        assert [r for r in rows.values() if r["es_host"]][0]["estado"] == "activo"
+    assert customer(2).get("/sesiones/1/participantes").status_code == 403
 
 
 def test_non_member_gets_403(env):
@@ -261,7 +259,7 @@ def test_non_member_gets_403(env):
     join(2)
     assert customer(3).get("/sesiones/1/participantes").status_code == 403
     assert staff(2, 2).get("/sesiones/1/participantes").status_code == 403
-    assert TestClient(app).get("/sesiones/1/participantes").status_code == 401
+    assert TestClient(app).get("/sesiones/1/participantes").status_code == 403
 
 
 def test_participante_event_includes_nombre(env):

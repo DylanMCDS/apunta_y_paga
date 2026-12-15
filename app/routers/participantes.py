@@ -52,7 +52,7 @@ def listar(
     cliente_id = mesa.read_cookie(apy_cliente)
     negocio_id = _staff_negocio(apy_staff)
     if cliente_id is None and negocio_id is None:
-        raise HTTPException(401, "Inicia sesión")
+        raise HTTPException(403, "Solo el anfitrión o el personal ven la lista")
     return {"participantes": _call(service.listar, session, sesion_id, cliente_id, negocio_id)}
 
 

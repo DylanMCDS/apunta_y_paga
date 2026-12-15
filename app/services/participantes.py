@@ -69,27 +69,24 @@ def _nombre(session: Session, participante: db.ParticipanteT) -> str | None:
 def listar(
     session: Session, sesion_id: int, cliente_id: int | None, staff_negocio_id: int | None
 ) -> list[dict]:
-    """Host and same-negocio staff see everyone; any other participant sees only their own row."""
+    """Only the session host and same-negocio staff may list; everyone else gets 403."""
     sesion = _sesion(session, sesion_id)
     _ensure_host(session, sesion)
     negocio_id = _negocio_id(session, sesion)
     full = staff_negocio_id == negocio_id or _is_host(session, sesion, cliente_id)
-    own = mesa.participante_of(session, sesion.id, cliente_id) if cliente_id is not None else None
-    if not full and own is None:
-        raise Refused(403, "No eres parte de esta mesa")
+    if not full:
+        raise Refused(403, "Solo el anfitrión o el personal ven la lista")
     rows = session.exec(
         select(db.ParticipanteT).where(db.ParticipanteT.sesion_id == sesion.id).order_by(col(db.ParticipanteT.id))
     ).all()
     out = []
     for row in rows:
-        if not full and row.id != own.id:
-            continue
         out.append(
             {
                 "participante_id": row.id,
                 "nombre": _nombre(session, row),
                 "estado": row.estado,
-                "es_anfitrion": row.cliente_id == sesion.anfitrion_cliente_id,
+                "es_host": row.cliente_id == sesion.anfitrion_cliente_id,
                 "pendiente_desde": (
                     since.isoformat() if row.estado == "pendiente" and (since := _pending_since(session, row, negocio_id)) else None
                 ),
