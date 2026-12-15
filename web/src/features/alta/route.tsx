@@ -124,7 +124,7 @@ function PasoPey({ negocioId, alGuardar }: { negocioId: number; alGuardar: () =>
       <h2 className="text-lg font-semibold">Conecta pey</h2>
       {vista ? (
         <div className="mt-3 flex flex-col gap-3">
-          <Chip tone="ok">Conectado</Chip>
+          <span className="self-start"><Chip tone="ok">Conectado</Chip></span>
           <p className="text-sm">Llave guardada: ••••{vista.api_key_ultimos4}</p>
           <p className="text-sm">Registra esta URL de webhook en pey:</p>
           <code className="break-all rounded-xl bg-surface-2 p-3 text-sm">{vista.webhook_url}</code>
@@ -166,7 +166,7 @@ function PasoEnlace({ paso, ultimo, alAvanzar }: { paso: number; ultimo: boolean
       {paso === 4 && (
         <div className="mt-4 flex flex-wrap gap-3" aria-label="Vista previa de letreros">
           {["Mesa 1", "Mesa 2"].map((lugar) => (
-            <div key={lugar} className="flex w-40 flex-col items-center gap-2 rounded-2xl border border-line bg-surface-2 p-4 text-center">
+            <div key={lugar} className="flex w-40 flex-col items-center gap-2 p-2 text-center">
               <div className="flex h-24 w-24 items-center justify-center rounded-xl border border-dashed border-line text-sm text-text-2">QR</div>
               <p className="text-base font-semibold">{lugar}</p>
               <p className="text-xs text-text-2">Escanea y paga</p>
