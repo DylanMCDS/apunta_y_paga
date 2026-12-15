@@ -4,18 +4,22 @@ charged through the normal APY-015 path (cobros.charge_session)."""
 
 import hashlib
 import hmac
+import threading
 import time
 from datetime import UTC, datetime
 
 from sqlmodel import Session, col, select
 
 from app import db
-from app.services import cobros, mesa
+from app.services import cobros, mesa, plano
 from app.services.pey.port import PeyPort
 
 TIPO = "mostrador"
 IN_QUEUE = ("ABIERTA", "CUENTA_PEDIDA", "COBRANDO", "PARCIAL")  # PAGADA/CERRADA = served, out
 READY = ("CUENTA_PEDIDA", "COBRANDO", "PARCIAL")
+
+
+_SCAN_LOCK = threading.Lock()  # one live turn per customer/place: check + insert is serialized
 
 
 class MostradorError(Exception):
@@ -32,7 +36,7 @@ def lugar_of(session: Session, negocio_id: int) -> db.LugarT | None:
         select(db.LugarT).where(
             db.LugarT.negocio_id == negocio_id,
             db.LugarT.tipo == TIPO,
-            db.LugarT.activo == True,  # noqa: E712
+            db.LugarT.activo == True,
         )
     ).first()
 
@@ -52,7 +56,7 @@ def current_code(session: Session, negocio_id: int) -> dict:
     letrero = (
         session.exec(
             select(db.LetreroT).where(
-                db.LetreroT.lugar_id == lugar.id, db.LetreroT.revocado_en == None  # noqa: E711
+                db.LetreroT.lugar_id == lugar.id, db.LetreroT.revocado_en == None
             )
         ).first()
         if lugar
@@ -72,6 +76,20 @@ def current_code(session: Session, negocio_id: int) -> dict:
     }
 
 
+def crear_mostrador(session: Session, negocio_id: int, *, actor: str) -> db.LugarT:
+    """Supported setup: the one counter of a business (idempotent: a second call returns it)."""
+    with _SCAN_LOCK:
+        lugar = lugar_of(session, negocio_id)
+        if lugar is None:
+            lugar = plano.crear_lugar(
+                session,
+                negocio_id,
+                {"nombre": "Mostrador", "tipo": TIPO, "x": 0, "y": 0},
+                actor=actor,
+            )
+        return lugar
+
+
 def _entries(session: Session, lugar_id: int) -> list[tuple[db.SesionT, db.ClienteT]]:
     rows = session.exec(
         select(db.SesionT, db.ClienteT)
@@ -81,6 +99,8 @@ def _entries(session: Session, lugar_id: int) -> list[tuple[db.SesionT, db.Clien
         .order_by(col(db.SesionT.id))
     ).all()
     # orders ready to charge first, then arrival order (stable sort keeps arrival inside each group)
+    today = cobros._local_day(datetime.now(UTC))  # yesterday's turns cannot be charged: out of the queue
+    rows = [r for r in rows if r[0].abierta_en and cobros._local_day(r[0].abierta_en) == today]
     return sorted(rows, key=lambda r: r[0].estado not in READY)
 
 
@@ -100,6 +120,21 @@ def fila(session: Session, negocio_id: int) -> list[dict]:
     ]
 
 
+def verificar_cliente(session: Session, phone: str, nickname: str | None) -> db.ClienteT:
+    """Phone check of the QR/OTP entry: the customer, verified, with no table session joined."""
+    cliente = session.exec(select(db.ClienteT).where(db.ClienteT.telefono_e164 == phone)).first()
+    if cliente is None:
+        cliente = db.ClienteT(telefono_e164=phone)
+        session.add(cliente)
+    nickname = (nickname or "").strip()[:40]
+    if nickname:
+        cliente.nombre_opcional = nickname
+    if cliente.verificado_en is None:
+        cliente.verificado_en = datetime.now(UTC)
+    session.commit()
+    return cliente
+
+
 def scan(session: Session, letrero: db.LetreroT, cliente_id: int, codigo: str | None) -> dict:
     lugar = session.get(db.LugarT, letrero.lugar_id)
     if lugar.tipo != TIPO or not lugar.activo:
@@ -108,20 +143,23 @@ def scan(session: Session, letrero: db.LetreroT, cliente_id: int, codigo: str | 
     every = _rotation_s(negocio)
     if every is not None:
         slot = int(_now() // every)
-        if not codigo or not hmac.compare_digest(codigo, _code(letrero.qr_token, slot)):
+        if (
+            not codigo
+            or not codigo.isascii()
+            or not hmac.compare_digest(codigo, _code(letrero.qr_token, slot))
+        ):
             raise MostradorError(410, "el código del mostrador expiró, escanea de nuevo")
     cliente = session.get(db.ClienteT, cliente_id)
     if cliente is None or cliente.verificado_en is None:
         raise MostradorError(401, "verifica tu número para entrar a la fila")
-    mine = next(
-        (s for s, c in _entries(session, lugar.id) if c.id == cliente.id), None
-    )
-    if mine is None:
-        mine = db.SesionT(lugar_id=lugar.id, abierta_en=datetime.now(UTC))
-        session.add(mine)
-        session.flush()
-        session.add(db.ParticipanteT(sesion_id=mine.id, cliente_id=cliente.id))
-        session.commit()
+    with _SCAN_LOCK:
+        mine = next((s for s, c in _entries(session, lugar.id) if c.id == cliente.id), None)
+        if mine is None:
+            mine = db.SesionT(lugar_id=lugar.id, abierta_en=datetime.now(UTC))
+            session.add(mine)
+            session.flush()
+            session.add(db.ParticipanteT(sesion_id=mine.id, cliente_id=cliente.id))
+            session.commit()
     posicion = next(f["posicion"] for f in fila(session, lugar.negocio_id) if f["sesion_id"] == mine.id)
     return {
         "sesion_id": mine.id,
