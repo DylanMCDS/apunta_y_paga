@@ -8,7 +8,6 @@ from pydantic import BaseModel
 from sqlmodel import Session
 
 from app import db
-from app.config import get_settings
 from app.routers.cobros import get_pey, get_session
 from app.schemas import Cobro
 from app.services import escalera as service
