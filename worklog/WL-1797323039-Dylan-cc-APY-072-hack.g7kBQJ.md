@@ -12,3 +12,4 @@
 - 1797323039 | CLAIMED | Dylan-cc | claim; next: write the tests, `uak red APY-072`, then the queue.; lessons shown #2 | Harness: claude-code | Model: claude-default
 - 1797323051 | CLAIMED | Dylan-cc | checkpoint; next: write tests offline_order_is_queued, queue_replays_in_order_when_online, replay_uses_same_idempotency_key in web/src/lib/offline, uak red APY-072, then queue + sw + banner; read web/DESIGN.md catalogo row first | Harness: claude-code | Model: claude-default
 - 1797323054 | CLAIMED | Dylan-cc | handoff; next: write tests offline_order_is_queued, queue_replays_in_order_when_online, replay_uses_same_idempotency_key in web/src/lib/offline, uak red APY-072, then queue + sw + banner; read web/DESIGN.md catalogo row first | Harness: claude-code | Model: claude-default
+- 1797323393 | CLAIMED | Dylan-cc | heartbeat; lease until 1797326093 | Harness: claude-code | Model: claude-default
