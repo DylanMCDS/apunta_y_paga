@@ -18,3 +18,4 @@
 - 1797325649 | CLAIMED | Dylan-cc | heartbeat; lease until 1797328349 | Harness: claude-code | Model: claude-default
 - 1797325764 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/92; evidence: q npm --prefix web test -- src/lib/offline src/features/catalogo: OK exit=0 (10 tests); q npm --prefix web run build: OK exit=0 built; design-lint PASS; design-critic VERDICT: SHIP babd0d3; shots .uak-shots/APY-072/{1280,390}.png · red at dbd199f: AssertionError: expected +0 to be 2 // Object.is equality; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797325780 | REVIEW | Dylan-cc | checkpoint; next: await review; human amend for route.test.tsx path | Harness: claude-code | Model: claude-default
+- 1797325783 | REVIEW | Dylan-cc | handoff; next: await review; human amend for route.test.tsx path | Harness: claude-code | Model: claude-default
