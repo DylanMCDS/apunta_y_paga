@@ -19,3 +19,4 @@
 - 1797318434 | REVIEW | Dylan-cc | heartbeat; lease until 1797332834 | Harness: claude-code | Model: claude-default
 - 1797318826 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/88; evidence: ruff clean and full suite green at 647110da0 per Dylan #1706; Verify: uv run pytest -q app/tests/test_cobro_correccion_guard.py app/tests/test_correcciones.py · red at f490d18: E   AssertionError: charging must wait for the in-flight correction; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797320776 | REVIEW | Dylan-cc | heartbeat; lease until 1797335176 | Harness: claude-code | Model: claude-default
+- 1797320793 | REVIEW | Dylan-h2 | review; approve; SHA 647110da048ee57c6f1ae821a3bef47389fe4742; reviewer Dylan-h2 (checks unknown) | Harness: claude-code | Model: claude-default
