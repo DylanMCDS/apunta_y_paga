@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797342683
+Updated: 1797342707
 AVAILABLE: (31; last 12) ... APY-110 APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 APY-082 APY-085 APY-086 
 BLOCKED: -
@@ -25,11 +25,11 @@ APY-103 | REVIEW | javis-w2 | until 1797356367
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797337624 | APY-081 | screenshots need chrome/playwright approval; asked human | Why: design-critic needs 1280.png+390.png
 - 1797340095 | allow | Dylan | test change: APY-087 | Why: #1821: Mapa.test.tsx / Mapa.slots.test.tsx fetch mocks made URL-aware (pedidos panel slot steals ordered replies); no ass
 - 1797340191 | APY-082 | positions in 0..100 units; caja saved via PUT /negocio/plano (ancho/alto 100); personal PUT replaces (no GET exists); walk mode has manual Dar un paso fall
 - 1797340375 | APY-081 | QR preview is placeholder labelled Vista previa | Why: critic P1 hero density
 - 1797342569 | APY-082 | Stage stays an editable 2D grid (iso venue out of scope) | Why: critic gave FIX 3 times, each time a new hierarchy nit
+- 1797342707 | extend APY-086 | Dylan-h1 | +app/services/whatsapp/commands/__init__.py | Why: catch-all hook: dispatch() calls a catch_all Command before falling back to the menu (
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

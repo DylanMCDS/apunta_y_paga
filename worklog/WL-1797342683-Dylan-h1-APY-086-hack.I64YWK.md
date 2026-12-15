@@ -10,3 +10,4 @@
 
 ## History
 - 1797342683 | CLAIMED | Dylan-h1 | claim; next: write the tests with scripted Fake tool calls, `uak red APY-086`, then the agent loop.; lessons shown #17,#12,#2 | Harness: claude-code | Model: claude-default
+- 1797342707 | CLAIMED | Dylan-h1 | Paths extended: +app/services/whatsapp/commands/__init__.py · why: catch-all hook: dispatch() calls a catch_all Command before falling back to the menu (additive, default off) | Harness: claude-code | Model: claude-default

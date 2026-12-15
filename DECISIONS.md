@@ -413,3 +413,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797340191 | APY-082 | positions in 0..100 units; caja saved via PUT /negocio/plano (ancho/alto 100); personal PUT replaces (no GET exists); walk mode has manual Dar un paso fallback | Why: backend has no read of caja or assignments
 - 1797340375 | APY-081 | QR preview is placeholder labelled Vista previa | Why: critic P1 hero density
 - 1797342569 | APY-082 | Stage stays an editable 2D grid (iso venue out of scope) | Why: critic gave FIX 3 times, each time a new hierarchy nit
+- 1797342707 | extend APY-086 | Dylan-h1 | +app/services/whatsapp/commands/__init__.py | Why: catch-all hook: dispatch() calls a catch_all Command before falling back to the menu (additive, default off)

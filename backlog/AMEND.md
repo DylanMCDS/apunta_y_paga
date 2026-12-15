@@ -547,3 +547,21 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** pending_push_auto_escalates_on_timer, webhook_settlement_goes_through_ladder, sweep_settlement_goes_through_ladder, link_url_survives_restart, get_link_requires_authorization
 - **Verify:** `uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py`
 - **Next step:** after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.
+
+## APY-086 · WhatsApp virtual waiter core: menu questions, filters, allergens, not-in-menu, schedule
+
+- **Type:** feature
+- **Priority:** P2
+- **Rubric / Spec:** C5 · Wave 3 · `IDEA.md` §7 (virtual waiter = LLM on the WhatsApp port; conflict: idea §8.3 puts it in the web page); idea §8.3 intents, tools `buscar_productos`, `ver_producto`; §16.3; §17 (not in menu, out of hours)
+- **Suggested agent:** Dylan-cc
+- **Estimate:** 4 h
+- **Depends on:** APY-046, APY-061, APY-062
+- **Uses contract:** None
+- **Paths:** app/services/mesero_virtual/, app/services/whatsapp/commands/zz_mesero.py, app/tests/test_mesero_virtual.py, app/services/whatsapp/commands/__init__.py
+- **Reads:** app/services/productos.py, app/services/ai/models.py
+- **Freeze-Allowed:** no
+- **Acceptance:** A lowest-priority catch-all command routes free text from a linked sender to an agent with read-only tools `buscar_productos(texto, filtros)` and `ver_producto(id)`; every price and name in replies comes from tool results; filters use confirmed tags only; allergen answers repeat declared allergens plus "confirma con el personal", or "no tengo esa información"; unknown items answer "No está en el menú; lo más parecido es…" by catalog similarity; out-of-hours items are refused with the schedule. Business tone from preferences. Fake AI in tests.
+- **Tests:** answers_price_from_catalog_only, allergen_answer_adds_confirm_with_staff, unknown_item_suggests_closest, breakfast_refused_after_noon
+- **Verify:** `uv run pytest -q app/tests/test_mesero_virtual.py`
+- **Next step:** write the tests with scripted Fake tool calls, `uak red APY-086`, then the agent loop.
+
