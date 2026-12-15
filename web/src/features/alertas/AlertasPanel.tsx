@@ -85,10 +85,14 @@ export function AlertasPanel(_props: { mesa: unknown }) {
       <ul className="mt-2 flex flex-col gap-2">
         {abiertas.map((a) => (
           <li key={a.id} className="flex items-center justify-between gap-3">
-            <span className="flex items-center gap-2 text-sm">
-              <BellRinging size={20} aria-hidden />
-              {nombres[a.sesion_id] ?? `Cuenta ${a.sesion_id}`} {TEXTO[a.tipo] ?? a.tipo}
-              <span className="tnum text-text-2">{hace(a.creada_en)}</span>
+            <span className="flex items-start gap-2 text-sm">
+              <BellRinging size={20} className="mt-0.5 shrink-0" aria-hidden />
+              <span className="flex flex-col">
+                <span>
+                  {nombres[a.sesion_id] ?? `Cuenta ${a.sesion_id}`} {TEXTO[a.tipo] ?? a.tipo}
+                </span>
+                <span className="tnum whitespace-nowrap text-text-2">{hace(a.creada_en)}</span>
+              </span>
             </span>
             <Button size="sm" onClick={() => atender(a.id)}>
               Atender
