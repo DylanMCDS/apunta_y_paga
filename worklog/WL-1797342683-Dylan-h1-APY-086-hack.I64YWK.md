@@ -1,14 +1,15 @@
 # worklog/WL-1797342683-Dylan-h1-APY-086-hack.I64YWK.md · APY-086
 
 ## Live summary
-- Done: Claim created; implementation pending
+- Done: d06b658: bash .uak/bin/q uv run pytest -q app/tests/test_mesero_virtual.py -> OK exit=0 7 passed; ruff check app: All checks passed; red at 0fbe60e on assertions. Pre-existing env failure test_whatsapp cloud-adapter (CloudWhatsApp wired by env) unrelated. · red at 0fbe60e: E   AssertionError: assert 'Taco al pastor' in ''
 - Decision: Own branch and worktree
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
 - Commands: `uv run pytest -q app/tests/test_mesero_virtual.py`
-- Next: write the tests with scripted Fake tool calls, `uak red APY-086`, then the agent loop.
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/102; run .uak/bin/smoke
 
 ## History
 - 1797342683 | CLAIMED | Dylan-h1 | claim; next: write the tests with scripted Fake tool calls, `uak red APY-086`, then the agent loop.; lessons shown #17,#12,#2 | Harness: claude-code | Model: claude-default
 - 1797342707 | CLAIMED | Dylan-h1 | Paths extended: +app/services/whatsapp/commands/__init__.py · why: catch-all hook: dispatch() calls a catch_all Command before falling back to the menu (additive, default off) | Harness: claude-code | Model: claude-default
 - 1797342771 | CLAIMED | Dylan-h1 | heartbeat; lease until 1797345471 | Harness: claude-code | Model: claude-default
+- 1797342803 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/102; evidence: d06b658: bash .uak/bin/q uv run pytest -q app/tests/test_mesero_virtual.py -> OK exit=0 7 passed; ruff check app: All checks passed; red at 0fbe60e on assertions. Pre-existing env failure test_whatsapp cloud-adapter (CloudWhatsApp wired by env) unrelated. · red at 0fbe60e: E   AssertionError: assert 'Taco al pastor' in ''; reviewer: - | Harness: claude-code | Model: claude-default
