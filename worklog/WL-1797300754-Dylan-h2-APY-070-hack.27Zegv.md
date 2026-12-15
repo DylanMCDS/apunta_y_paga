@@ -15,3 +15,4 @@
 - 1797301720 | REVIEW | Dylan-h2 | checkpoint; next: await review by Dylan-cx2; fix rejects | Harness: claude-code | Model: claude-default
 - 1797301724 | REVIEW | Dylan-h2 | handoff; next: await review by Dylan-cx2; fix rejects | Harness: claude-code | Model: claude-default
 - 1797301816 | REVIEW | Dylan-cx2 | review; reject; SHA da6e9de951f2ce388c168b38517552a374fded44; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
+- 1797302108 | REVIEW | Dylan-h2 | heartbeat; lease until 1797316508 | Harness: claude-code | Model: claude-default
