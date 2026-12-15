@@ -1,12 +1,12 @@
 # worklog/WL-1797296007-Dylan-cx-APY-067-hack.Y8LDud.md · APY-067
 
 ## Live summary
-- Done: Loaded task and camera UI guidance, installed locked web dependencies, and wrote all four named tests plus the pose transform stub. RED_OK at 877d65e: 4 failed, 19 passed on assertions.
-- Decision: Used camera-level tests for selection, tapping, and the warning. The pose test covers the camera position in the sign coordinate frame.
-- Why: Critical pace. The red checkpoint is recorded and the branch tip stays green for review.
-- Failing: Expected red across the four new tests. Implementation, Verify, browser captures and critic are pending.
-- Commands: npm --prefix web ci --no-audit --no-fund | bash .uak/bin/uak red APY-067
-- Next: Implement nearest selection including unknown IDs, tappable dimmed markers, Spanish warning with no charge card, worker downscale and full-resolution crop re-detection, and pose export. Run Verify and the camera UI gate. Preserve the tests and stub in the working tree and reuse the recorded red.
+- Done: Implemented reticle selection, tappable markers, unknown-marker charge guard, downscaled worker scan and crop refinement, and pose export.
+- Decision: Preserved the existing five-second fallback and retained tapped markers while visible.
+- Why: Existing tests cover fallback and charge behavior. Pose uses the printed 20 cm marker and estimated focal length.
+- Failing: Verify in progress. Browser captures and critic pending.
+- Commands: git diff --check
+- Next: Collect Verify output, commit and push once green, then capture and verify the camera UI.
 
 ## History
 - 1797296007 | CLAIMED | Dylan-cx | claim; next: write the tests with recorded detections, `uak red APY-067`, then `detection.ts`.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -15,3 +15,4 @@
 - 1797296875 | CLAIMED | Dylan-cx | heartbeat; lease until 1797299575 | Harness: codex | Model: codex-default
 - 1797296992 | CLAIMED | Dylan-cx | checkpoint; next: Implement nearest selection including unknown IDs, tappable dimmed markers, Spanish warning with no charge card, worker downscale and full-resolution crop re-detection, and pose export. Run Verify and the camera UI gate. Preserve the tests and stub in the working tree and reuse the recorded red. | Harness: codex | Model: codex-default
 - 1797297001 | CLAIMED | Dylan-cx | handoff; next: Implement nearest selection including unknown IDs, tappable dimmed markers, Spanish warning with no charge card, worker downscale and full-resolution crop re-detection, and pose export. Run Verify and the camera UI gate. Preserve the tests and stub in the working tree and reuse the recorded red. | Harness: codex | Model: codex-default
+- 1797298497 | CLAIMED | Dylan-cx | checkpoint; next: Collect Verify output, commit and push once green, then capture and verify the camera UI. | Harness: codex | Model: codex-default

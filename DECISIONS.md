@@ -355,3 +355,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797297307 | APY-066 | merge gate red from main ruff errors (APY-126), not my diff | Why: Dylan msg #1529: he integrates once APY-126 is on main
 - 1797298459 | plan --amend | Dylan/Dylan | amended: APY-133 | Why: scope or criteria fixed before review
 - 1797298462 | plan --amend | Dylan/Dylan | amended: APY-126 | Why: scope or criteria fixed before review
+- 1797298497 | APY-067 | Preserved the existing five-second fallback and retained tapped markers while visible. | Why: Existing tests cover fallback and charge behavior. Pose uses the printed 20 cm marker and estimated focal length.
