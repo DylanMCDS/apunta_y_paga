@@ -23,6 +23,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797310910	hook-digest	-	0	-	24547	-	claude-code
 1797310940	next	-	0	-	45826	-	claude-code
 1797310972	digest	-	0	-	30425	-	claude-code
@@ -272,3 +273,25 @@
 1797363249	status	APY-102	0	-	22825	-	claude-code
 1797363275	status	APY-120	0	-	23953	-	claude-code
 1797363367	status	APY-108	0	-	27426	-	claude-code
+1797363398	status	APY-110	0	-	28532	-	claude-code
+1797363423	review	APY-105	3	conflict	23241	javis-w6	claude-code
+1797363427	status	APY-111	0	-	26678	-	claude-code
+1797363452	status	APY-112	0	-	23424	-	claude-code
+1797363478	status	APY-113	0	-	24071	-	claude-code
+1797363509	status	APY-114	0	-	28914	-	claude-code
+1797363542	status	APY-115	0	-	30554	-	claude-code
+1797363565	status	APY-117	0	-	20867	-	claude-code
+1797363585	status	APY-130	0	-	18970	-	claude-code
+1797363607	status	APY-130	0	-	11437	javis-cc3	claude-code
+1797363634	claim	APY-130	3	dependency-pending	18584	javis-cc3	claude-code
+1797363651	status	APY-099	0	-	11841	javis-cc3	claude-code
+1797363700	claim	APY-099	0	-	41458	javis-cc3	claude-code
+1797363711	inbox	-	0	-	10223	javis-cc3	claude-code
+1797363729	status	APY-100	0	-	12835	javis-cc3	claude-code
+1797363762	claim	APY-100	3	one-live-task	26764	javis-cc3	claude-code
+1797363784	status	APY-101	0	-	16802	javis-cc3	claude-code
+1797363806	claim	APY-101	3	dependency-pending	15296	javis-cc3	claude-code
+1797363823	status	APY-094	0	-	12120	javis-cc3	claude-code
+1797363849	claim	APY-094	3	dependency-pending	18535	javis-cc3	claude-code
+1797363874	status	APY-099	0	-	19776	javis-cc3	claude-code
+1797363979	register-reviewer	-	0	-	40139	TU_NOMBRE	other
