@@ -15,6 +15,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797310910	hook-digest	-	0	-	24547	-	claude-code
 1797310940	next	-	0	-	45826	-	claude-code
 1797310972	digest	-	0	-	30425	-	claude-code
@@ -180,3 +181,19 @@
 1797343856	merge	APY-092	0	-	504779	javis-cc2	claude-code
 1797343868	wait	APY-092	0	-	515185	javis-cc2	claude-code
 1797343921	status	-	0	-	43096	javis-cc2	claude-code
+1797344133	status	-	0	-	43161	javis-cc2	claude-code
+1797344174	status	APY-093	0	-	14640	javis-w5	claude-code
+1797344199	status	APY-093	0	-	14111	javis-w5	claude-code
+1797344335	review	APY-085	0	-	77475	javis-cc2	claude-code
+1797344359	review	APY-090	0	-	18975	javis-cc2	claude-code
+1797344379	status	APY-082	0	-	19287	javis-cc2	claude-code
+1797344383	status	APY-090	0	-	22513	javis-cc2	claude-code
+1797344384	status	APY-085	0	-	24117	javis-cc2	claude-code
+1797344396	claim	APY-093	0	-	189835	javis-w5	claude-code
+1797344480	review	APY-085	0	-	25021	javis-cc2	claude-code
+1797344508	review	APY-090	0	-	25483	javis-cc2	claude-code
+1797344528	status	APY-093	0	-	20259	javis-w5	claude-code
+1797344546	red	APY-093	0	-	39659	javis-w5	claude-code
+1797344565	review	APY-082	0	-	38737	javis-cc2	claude-code
+1797344597	merge	APY-085	3	-	23000	javis-cc2	claude-code
+1797344623	merge	APY-090	3	-	22572	javis-cc2	claude-code
