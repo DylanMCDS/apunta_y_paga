@@ -129,6 +129,9 @@ class CobroT(SQLModel, table=True):
     pagado_en: datetime | None = None
     reemplaza_a_cobro_id: int | None = Field(default=None, foreign_key="cobro.id")
     creado_por_personal_id: int | None = Field(default=None, foreign_key="personal.id")
+    # APY-123: hosted pey link of a link cobro, durable across restarts. exclude=True keeps it out
+    # of model_dump(), so no Cobro response leaks it (GET /cobros/{id}/link is the authorized way).
+    link_url: str | None = Field(default=None, exclude=True)
 
 
 class EventoPeyT(SQLModel, table=True):

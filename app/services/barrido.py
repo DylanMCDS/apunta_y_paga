@@ -9,7 +9,7 @@ from sqlmodel import Session, select
 
 from app import db
 from app.schemas import CobroEstado
-from app.services import ledger, realtime
+from app.services import escalera, ledger, realtime
 from app.services.pey.port import Charge, ChargeRequest, PeyPort
 from app.services.pey.webhook import Payment
 from app.services.states import InvalidTransition, transition_cobro
@@ -30,7 +30,19 @@ def _day_start(now: datetime) -> datetime:
     return local.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(UTC)
 
 
-def barrer(session: Session, pey: PeyPort, now: datetime | None = None) -> dict:
+def _client_for(session: Session, pey, pey_for, negocio_id: int):
+    """The client of the owning business (its own key), else the global one; None when neither exists."""
+    client = None
+    if pey_for is not None:
+        try:
+            client = pey_for(negocio_id)
+        except Exception:  # noqa: BLE001 - one business's key lookup must not abort the sweep
+            log.warning("sweep: key lookup failed for negocio %s", negocio_id)
+            return None
+    return client or pey
+
+
+def barrer(session: Session, pey: PeyPort | None, now: datetime | None = None, pey_for=None) -> dict:
     """Compare every cobro of the business day (and any still ENVIADO) with pey; fix via the ledger path.
 
     Idempotent: a fixed cobro leaves ENVIADO, so a second run finds nothing to change.
@@ -50,22 +62,38 @@ def barrer(session: Session, pey: PeyPort, now: datetime | None = None) -> dict:
         ):
             continue  # settled cobros of earlier days are not part of this sweep
         try:
-            charge = pey.get_charge(cobro.pey_referencia)
-        except Exception:  # noqa: BLE001 - pey down or unknown reference
+            sesion_c = session.get(db.SesionT, cobro.sesion_id)
+            lugar_c = session.get(db.LugarT, sesion_c.lugar_id) if sesion_c else None
+            client = (
+                _client_for(session, pey, pey_for, lugar_c.negocio_id) if lugar_c else pey
+            )  # no owning business known: the global client
+            if client is None:
+                raise LookupError("no pey client")
+            charge = client.get_charge(cobro.pey_referencia)
+        except Exception:  # noqa: BLE001 - pey down, unknown reference or key lookup failed
             log.warning("sweep: get_charge failed for cobro %s", cobro.id)
             out["sin_respuesta"] += 1
             continue
         out["revisados"] += 1
         pey_estado = charge.estado.value
-        if pey_estado == cobro.estado:
+        # a link settled locally by a late push payment can still be really paid: pey says PAGADO too
+        late_link = (
+            cobro.metodo == "link"
+            and cobro.estado == "PAGADO"
+            and cobro.reemplaza_a_cobro_id is not None
+            and charge.estado == CobroEstado.PAGADO
+        )
+        if pey_estado == cobro.estado and not late_link:
             continue
         diff = {"cobro_id": cobro.id, "local": cobro.estado, "pey": pey_estado}
         events = None
-        if cobro.estado == "ENVIADO":
+        if cobro.estado == "ENVIADO" or late_link or (
+            charge.estado == CobroEstado.PAGADO and cobro.estado in ("EXPIRADO", "ERROR", "RECHAZADO", "CANCELADO")
+        ):  # a replaced push that pey says was paid still settles its share through the ladder
             sesion = session.get(db.SesionT, cobro.sesion_id)
             negocio_id = session.get(db.LugarT, sesion.lugar_id).negocio_id
             if charge.estado == CobroEstado.PAGADO:
-                events = ledger.apply_payment(
+                events = escalera.apply_payment(
                     session,
                     negocio_id,
                     Payment(referencia=cobro.pey_referencia, amount_cents=charge.amount_cents),
@@ -98,8 +126,43 @@ def barrer(session: Session, pey: PeyPort, now: datetime | None = None) -> dict:
             ledger.publish_all(events)
         if cobro.estado == "ENVIADO" and charge.estado == CobroEstado.ENVIADO:
             continue
+        if late_link and not events:  # nothing new to record
+            continue
         out["discrepancias"].append(diff)
+    _sweep_orphan_links(session, pey, out, pey_for)
     return out
+
+
+def _sweep_orphan_links(session: Session, pey: PeyPort | None, out: dict, pey_for=None) -> None:
+    """A link created while its push settled has no cobro row, only a ledger marker: if pey says it
+    was paid, apply_payment records the sobrepago (idempotent, so repeated sweeps add nothing)."""
+    marks = session.exec(
+        select(db.MovimientoT).where(db.MovimientoT.tipo.startswith(escalera._ORPHAN))
+    ).all()
+    for mark in marks:
+        ref = mark.tipo[len(escalera._ORPHAN) :]
+        cobro = session.get(db.CobroT, mark.cobro_id)
+        sesion = session.get(db.SesionT, cobro.sesion_id)
+        negocio_id = session.get(db.LugarT, sesion.lugar_id).negocio_id
+        # the link was created under the owning business's key: look it up with that key
+        client = _client_for(session, pey, pey_for, negocio_id)
+        try:
+            if client is None:
+                raise LookupError("no pey client")
+            charge = client.get_charge(ref)
+        except Exception:  # noqa: BLE001 - pey down or unknown reference
+            out["sin_respuesta"] += 1
+            continue
+        out["revisados"] += 1
+        if charge.estado != CobroEstado.PAGADO:
+            continue
+        events = escalera.apply_payment(
+            session, negocio_id, Payment(referencia=ref, amount_cents=charge.amount_cents)
+        )
+        session.commit()
+        if events:
+            out["corregidos"] += 1
+            ledger.publish_all(events)
 
 
 @dataclass
