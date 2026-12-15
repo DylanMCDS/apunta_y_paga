@@ -342,3 +342,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797292340 | APY-132 | host/staff see all rows, other participants only own, others 403; no red step (disclosed) | Why: unblocks APY-076
 - 1797292375 | plan | Dylan/Dylan | tasks added: APY-133 | Why: backlog without PR (Plan-Channel: claims)
 - 1797292517 | APY-066 | discount applied in charge_session before ladder (all rungs CoDi); ajuste MovimientoT actor descuento_codi | Why: git add denied headless from main cwd
+- 1797294758 | APY-066 | link/cash switch + ticket findings need Paths amend (extend refused in REVIEW) | Why: files escalera/pago_manual/ticket outside Paths
