@@ -129,6 +129,9 @@ class CobroT(SQLModel, table=True):
     pagado_en: datetime | None = None
     reemplaza_a_cobro_id: int | None = Field(default=None, foreign_key="cobro.id")
     creado_por_personal_id: int | None = Field(default=None, foreign_key="personal.id")
+    # APY-123: hosted pey link of a link cobro, durable across restarts. exclude=True keeps it out
+    # of model_dump(), so no Cobro response leaks it (GET /cobros/{id}/link is the authorized way).
+    link_url: str | None = Field(default=None, exclude=True)
 
 
 class EventoPeyT(SQLModel, table=True):
@@ -169,6 +172,31 @@ class ClienteNegocioT(SQLModel, table=True):
     visitas: int = 0
     ultima_visita: datetime | None = None
     datos_factura_cifrados: str | None = None  # encrypted, server-only
+
+
+class NotificacionT(SQLModel, table=True):
+    """APY-074: one ticket sent per cobro (unique cobro_id = idempotent) and its rating."""
+
+    __tablename__ = "notificacion"
+    id: int | None = Field(default=None, primary_key=True)
+    cobro_id: int = Field(foreign_key="cobro.id", unique=True)
+    cliente_id: int = Field(foreign_key="cliente.id", index=True)
+    negocio_id: int = Field(foreign_key="negocio.id", index=True)
+    canal: str = "whatsapp"
+    calificada: bool = False
+    enviada_en: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class ResenaT(SQLModel, table=True):
+    """APY-074: a 1-3 star comment, private to the owner."""
+
+    __tablename__ = "resena"
+    id: int | None = Field(default=None, primary_key=True)
+    negocio_id: int = Field(foreign_key="negocio.id", index=True)
+    cliente_id: int = Field(foreign_key="cliente.id")
+    estrellas: int
+    comentario: str | None = None
+    creada_en: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
 class SeccionMenuT(SQLModel, table=True):
