@@ -1,12 +1,12 @@
 # worklog/WL-1797327970-Dylan-h2-APY-071-hack.xT3ADO.md · APY-071
 
 ## Live summary
-- Done: ruff smoke errors fixed (B008, RUF100, SIM102), pushed 7b534bf, ruff clean, otp+mesa tests 12 pass
+- Done: uv run ruff check app -> All checks passed; q pytest app/tests (deselect test_whatsapp not_wired, env-dependent, untouched file) -> OK exit=0; test_otp+test_mesa 12 passed · red at 0ce44d8: E   assert 404 == 200
 - Decision: lint-only, no contract change
 - Why: smoke gate red on ruff
 - Failing: none
 - Commands: uv run ruff check app; q pytest test_otp test_mesa
-- Next: await review of PR 94
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/94; run .uak/bin/smoke
 
 ## History
 - 1797327970 | CLAIMED | Dylan-h2 | claim; next: write the tests with the Fakes, `uak red APY-071`, then the service.; lessons shown #3,#2 | Harness: claude-code | Model: claude-default
@@ -19,3 +19,4 @@
 - 1797330880 | REVIEW | Dylan-h2 | checkpoint; next: await review of PR 94 | Harness: claude-code | Model: claude-default
 - 1797330884 | REVIEW | Dylan-h2 | handoff; next: await review of PR 94 | Harness: claude-code | Model: claude-default
 - 1797332761 | REVIEW | Dylan-h2 | heartbeat; lease until 1797347161 | Harness: claude-code | Model: claude-default
+- 1797332764 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/94; evidence: uv run ruff check app -> All checks passed; q pytest app/tests (deselect test_whatsapp not_wired, env-dependent, untouched file) -> OK exit=0; test_otp+test_mesa 12 passed · red at 0ce44d8: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
