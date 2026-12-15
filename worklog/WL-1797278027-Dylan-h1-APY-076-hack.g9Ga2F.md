@@ -6,7 +6,7 @@
 - Why: pending joiner is refused the list
 - Failing: none
 - Commands: q npm --prefix web test -- src/features/participantes; build; design-lint
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/73; run .uak/bin/smoke
+- Next: Humano: Smoke red or product unverified:       Tests  2 failed / 112 passed (114) (log: /workspace/apunta_y_paga/.git/worktrees/apy-076/uak-out/gate-APY-076-smoke-1797323400.log)
 
 ## History
 - 1797278027 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-076`, then the slot files.; lessons shown #2; ahead on APY-049's handed-in commit 05c9023 | Harness: claude-code | Model: claude-default
@@ -53,3 +53,4 @@
 - 1797323078 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/73; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797323112 | REVIEW | Dylan-cc5 | review; approve; SHA 2a6f4922f33a7ca59132358d8f60709878863abe; reviewer Dylan-cc5 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797323388 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/73; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
+- 1797323400 | REVIEW | Dylan-h1 | merge rechazado; Smoke red or product unverified:       Tests  2 failed / 112 passed (114) (log: /workspace/apunta_y_paga/.git/worktrees/apy-076/uak-out/gate-APY-076-smoke-1797323400.log) | Harness: claude-code | Model: claude-default
