@@ -384,3 +384,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797311756 | APY-137 | follow-up of APY-001 by javier-1: SPA fallback keeps 404 for api/assets on Windows (os.sep in StaticFiles path) | Why: same Paths, no scope change
 - 1797313429 | APY-131 | delta over APY-132 | Why: criteria
 - 1797313480 | APY-070 | stay in REVIEW, approved by cc5 | Why: smoke red 3 failed is outside my Paths; pace critical
+- 1797313547 | APY-137 | Path(path).parts | Why: os.sep on Windows

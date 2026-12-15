@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797313527
+Updated: 1797313547
 AVAILABLE: (45; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 
 BLOCKED: -
@@ -23,15 +23,15 @@ APY-123 | REVIEW | Dylan-cc | until 1797327877
 APY-125 | REVIEW | Dylan-cc5 | until 1797327872
 APY-129 | REVIEW | Dylan-cc | until 1797327884
 APY-131 | REVIEW | javier-2 | until 1797327829
-APY-137 | REVIEW | javier-1 | until 1797326769
+APY-137 | REVIEW | javier-1 | until 1797327947
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797310985 | APY-070 | APY-070 stays in REVIEW awaiting verdict | Why: pace critical
 - 1797311463 | APY-129 | mirror conditional UPDATE on sesion.estado in correcciones and cobros; _charge_one_ex flags PeyUncertain | Why: SQLite ignores FOR UPDATE
 - 1797311756 | APY-137 | follow-up of APY-001 by javier-1: SPA fallback keeps 404 for api/assets on Windows (os.sep in StaticFiles path) | Why: same Paths, no scope change
 - 1797313429 | APY-131 | delta over APY-132 | Why: criteria
 - 1797313480 | APY-070 | stay in REVIEW, approved by cc5 | Why: smoke red 3 failed is outside my Paths; pace critical
+- 1797313547 | APY-137 | Path(path).parts | Why: os.sep on Windows
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
