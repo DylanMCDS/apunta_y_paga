@@ -17,3 +17,4 @@
 - 1797330447 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: Found 4 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-071/uak-out/gate-APY-071-smoke-1797330447.log) | Harness: claude-code | Model: claude-default
 - 1797330483 | REVIEW | Dylan-h2 | heartbeat; lease until 1797344883 | Harness: claude-code | Model: claude-default
 - 1797330880 | REVIEW | Dylan-h2 | checkpoint; next: await review of PR 94 | Harness: claude-code | Model: claude-default
+- 1797330884 | REVIEW | Dylan-h2 | handoff; next: await review of PR 94 | Harness: claude-code | Model: claude-default
