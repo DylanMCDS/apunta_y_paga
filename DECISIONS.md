@@ -403,3 +403,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797327966 | allow | Dylan | test change: APY-072 | Why: #1740: route.test.tsx offline banner test outside Paths (amend refused in REVIEW); human merge authorizes this one test file
 - 1797328070 | APY-123 | no code change, human instructed merge+done | Why: kit needs new owner commit after cx2 reject
 - 1797328278 | APY-087 | Poll 5s + websocket refetch; modify posts items+motivo; duplicate chip from optional posible_duplicado/duplicado_de | Why: Backend GET /pedidos returns no items/cliente/duplicate; UI handles them as optional fields
+- 1797330855 | APY-087 | Only first card has filled Aceptar; no DemoBadge (real API data) | Why: critic P1s: one primary, 390 overflow
