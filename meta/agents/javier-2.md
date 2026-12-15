@@ -1,11 +1,11 @@
 # javier-2
 Agent: javier-2
 Started: 1797312439
-Events: 3
-Events-Since-Checkpoint: 3
-Checkpoints: 0
+Events: 4
+Events-Since-Checkpoint: 0
+Checkpoints: 1
 Sessions: 1
-Last-Checkpoint: 0
+Last-Checkpoint: 1797313429
 Human: JaavRJ
 Last-Session: javier-2-1797312436
-Updated: 1797313139
+Updated: 1797313429
