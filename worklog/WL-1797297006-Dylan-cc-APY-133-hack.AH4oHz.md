@@ -12,3 +12,4 @@
 - 1797297006 | CLAIMED | Dylan-cc | claim; next: reproduce on a clean worktree, bisect with git log, fix, PR, hand in to a Codex reviewer (Claude cross-account if Codex is out).; lessons shown #2 | Harness: claude-code | Model: claude-default
 - 1797297044 | CLAIMED | Dylan-cc | heartbeat; lease until 1797299744 | Harness: claude-code | Model: claude-default
 - 1797297089 | CLAIMED | Dylan-cc | checkpoint; next: after human amends Tests: add that named test, uak red, uak done --pr 84 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
+- 1797297093 | CLAIMED | Dylan-cc | handoff; next: after human amends Tests: add that named test, uak red, uak done --pr 84 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
