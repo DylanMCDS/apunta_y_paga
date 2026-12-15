@@ -5,6 +5,7 @@ import logging
 from sqlmodel import Session, select
 
 from app import db
+from app.services.pago_manual import codi_discount
 
 PAID = {"PAGADA", "CERRADA"}
 
@@ -53,6 +54,8 @@ def build_ticket(session: Session, sesion_id: int, participante_id: int | None =
     ).all()
     subtotal = sum(line["subtotal_cents"] for line in lineas)
     propina = sum(c.propina for c in cobros)
+    # APY-134: only the discount still standing on paid cobros (a share that left CoDi nets to 0).
+    descuento = codi_discount(session, [c.id for c in cobros])
     mi_parte = None
     if participante_id is not None:
         mine = [c for c in cobros if c.participante_id == participante_id]
@@ -62,7 +65,7 @@ def build_ticket(session: Session, sesion_id: int, participante_id: int | None =
                 "monto_cents": mine[-1].monto,
                 "propina_cents": mine[-1].propina,
             }
-    return {
+    out = {
         "sesion_id": sesion_id,
         "negocio": negocio.nombre,
         "lugar": lugar.nombre,
@@ -70,10 +73,13 @@ def build_ticket(session: Session, sesion_id: int, participante_id: int | None =
         "lineas": lineas,
         "subtotal_cents": subtotal,
         "propina_cents": propina,
-        "total_cents": subtotal + propina,
+        "total_cents": subtotal + propina - descuento,
         "referencias": [c.pey_referencia for c in cobros if c.pey_referencia],
         "mi_parte": mi_parte,
     }
+    if descuento > 0:  # absent without a CoDi discount: the ticket does not change for others
+        out["descuento_codi"] = {"etiqueta": "Descuento CoDi", "monto_cents": descuento}
+    return out
 
 
 def mi_cobro(session: Session, sesion_id: int, participante_id: int, pey=None) -> dict:

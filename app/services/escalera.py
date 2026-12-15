@@ -10,6 +10,8 @@ from app import db
 from app.schemas import CobroEstado, Metodo
 from app.services import ledger
 from app.services.cobros import PUSH_VALIDITY_S, REISSUING
+from app.services.descuento_codi import ACTOR
+from app.services.pago_manual import codi_discount, reverse_codi_discount
 from app.services.pey.client import PeyError, PeyUncertain
 from app.services.pey.port import ChargeRequest
 from app.services.pey.webhook import Payment
@@ -173,6 +175,8 @@ def escalate(
     # request (link or QR) creates a replacement instrument for this share.
     push_ref = push.pey_referencia
     was = push.estado  # ENVIADO, or a dead state the sweep set (timer recovery)
+    # APY-134: a link is not CoDi, so the push's CoDi discount does not carry over: full price.
+    descuento = codi_discount(session, [push.id])
     claimed = session.exec(
         update(db.CobroT)
         .where(
@@ -189,7 +193,7 @@ def escalate(
         charge = pey.create_charge(
             ChargeRequest(
                 idempotency_key=f"{push.idempotency_key}-link",
-                amount_cents=push.monto + push.propina,
+                amount_cents=push.monto + descuento + push.propina,
                 metodo=Metodo.link,
             )
         )
@@ -230,7 +234,7 @@ def escalate(
     cobro = db.CobroT(
         sesion_id=sesion_id,
         participante_id=participante_id,
-        monto=push.monto,
+        monto=push.monto + descuento,
         propina=push.propina,
         metodo=Metodo.link.value,
         estado=transition_cobro("CREADO", "ENVIADO"),
@@ -243,6 +247,7 @@ def escalate(
     session.add(
         db.MovimientoT(cobro_id=push.id, tipo="push_reemplazado_por_link", monto=push.monto, actor="cliente")
     )
+    reverse_codi_discount(session, push.id, descuento)
     session.commit()
     session.refresh(cobro)
     sent = False
@@ -328,6 +333,18 @@ def apply_payment(session: Session, negocio_id: int, payment: Payment) -> list[t
             return None
         live = next((c for c in siblings if c.estado == "ENVIADO"), None)
         if live is not None:  # paid the old instrument: it settles the share
+            if (
+                live.reemplaza_a_cobro_id == cobro.id
+                and live.monto > cobro.monto
+                and payment.amount_cents in (cobro.monto, cobro.monto + cobro.propina)
+            ):
+                # APY-134: the old push was paid through CoDi, so its discount applies after all
+                # and the link settles at the push's amount.
+                extra = live.monto - cobro.monto
+                live.monto = cobro.monto
+                session.add(live)
+                session.add(db.MovimientoT(cobro_id=live.id, tipo="ajuste", monto=extra, actor=ACTOR))
+                session.flush()
             events = ledger.apply_payment(
                 session, negocio_id, Payment(live.pey_referencia, payment.amount_cents)
             )
