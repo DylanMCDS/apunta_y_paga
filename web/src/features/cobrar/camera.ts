@@ -1,26 +1,34 @@
 import cvUrl from "js-aruco2/src/cv.js?url&no-inline";
 import arucoUrl from "js-aruco2/src/aruco.js?url&no-inline";
 import dictionaryUrl from "js-aruco2/src/dictionaries/aruco_4x4_1000.js?url&no-inline";
+import svdUrl from "js-aruco2/src/svd.js?url&no-inline";
+import positUrl from "js-aruco2/src/posit1.js?url&no-inline";
 
-import type { DetectionFrame } from "./detection";
+import { estimateStaffPosition, type DetectionFrame, type Marker, type MarkerPose } from "./detection";
+
+type WorkerFrame = Omit<DetectionFrame, "markers"> & { markers: (Marker & { pose?: MarkerPose })[] };
 
 export function watchFrames(
   video: HTMLVideoElement,
   onFrame: (frame: DetectionFrame) => void,
   onError: () => void,
 ) {
-  const capture = document.createElement("canvas");
   const worker = new Worker(new URL("./detector.worker.js", import.meta.url));
-  worker.postMessage([cvUrl, arucoUrl, dictionaryUrl].map((url) => new URL(url, location.href).href));
+  worker.postMessage([cvUrl, arucoUrl, dictionaryUrl, svdUrl, positUrl].map((url) => new URL(url, location.href).href));
   worker.onerror = onError;
-  let pixels: CanvasRenderingContext2D | null = null;
+  let stopped = false;
   let busy = false;
   let lastTime = -1;
   let frameRequest = requestAnimationFrame(readFrame);
 
-  worker.onmessage = ({ data }: MessageEvent<DetectionFrame>) => {
+  worker.onmessage = ({ data }: MessageEvent<WorkerFrame>) => {
     busy = false;
-    onFrame(data);
+    onFrame({
+      ...data,
+      markers: data.markers.map(({ pose, ...marker }) => pose
+        ? { ...marker, staffPosition: estimateStaffPosition(pose) }
+        : marker),
+    });
   };
 
   function readFrame() {
@@ -29,29 +37,28 @@ export function watchFrames(
       return;
     }
 
-    const scale = Math.min(1, 960 / Math.max(video.videoWidth, video.videoHeight));
-    const width = Math.round(video.videoWidth * scale);
-    const height = Math.round(video.videoHeight * scale);
-    if (!width || !height) return;
-
-    pixels ??= capture.getContext("2d", { willReadFrequently: true });
-    if (!pixels) {
-      onError();
-      return;
-    }
-
+    if (!video.videoWidth || !video.videoHeight) return;
     lastTime = video.currentTime;
-    if (capture.width !== width) capture.width = width;
-    if (capture.height !== height) capture.height = height;
-    pixels.drawImage(video, 0, 0, width, height);
-    const image = pixels.getImageData(0, 0, width, height);
     busy = true;
-    worker.postMessage(image, [image.data.buffer]);
+    void captureFrame();
+  }
+
+  async function captureFrame() {
+    try {
+      const image = await createImageBitmap(video);
+      if (stopped) {
+        image.close();
+        return;
+      }
+      worker.postMessage(image, [image]);
+    } catch {
+      if (!stopped) onError();
+    }
   }
 
   return () => {
+    stopped = true;
     cancelAnimationFrame(frameRequest);
     worker.terminate();
-    capture.width = 0;
   };
 }

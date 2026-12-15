@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { markerPolygon, resolveDetection } from "./detection";
+import { estimateStaffPosition, markerPolygon, resolveDetection } from "./detection";
 
 const mesa = { lugar_id: 12, marker_id: 4, nombre: "Mesa 4" };
 const frame = {
@@ -30,5 +30,13 @@ describe("Cobrar camera detection", () => {
   it("overlay_hugs_marker_corners", () => {
     expect(markerPolygon(frame, 4)).toBe("100,50 260,40 280,170 90,160");
     expect(markerPolygon(frame, 19)).toBeNull();
+  });
+
+  it("pose_gives_staff_position", () => {
+    const pose = {
+      rotation: [[0, -1, 0], [1, 0, 0], [0, 0, 1]],
+      translation: [0.2, 0.4, 1.5],
+    };
+    expect(estimateStaffPosition(pose)).toEqual({ x: -0.4, y: 0.2, z: -1.5 });
   });
 });

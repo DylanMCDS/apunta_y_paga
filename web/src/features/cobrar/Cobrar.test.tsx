@@ -37,7 +37,7 @@ test("shows_tap_fallback_when_camera_denied", async () => {
   expect(screen.getByText("Luis")).toBeVisible();
 });
 
-async function cameraWithMap() {
+async function cameraWithMap(includeSecondTable = false) {
   vi.useFakeTimers();
   let running = true;
   vi.stubGlobal("navigator", {
@@ -50,7 +50,11 @@ async function cameraWithMap() {
       lugar_id: 4, nombre: "Mesa 4", plano_x: 10, plano_y: 50, marker_id: 4,
       estado: "cuenta", sesion_id: 7, total_cents: 10120,
       participantes: [{ nombre: "Ana", monto_cents: 10120, pagado: false, cobro_estado: null }],
-    }],
+    }, ...(includeSecondTable ? [{
+      lugar_id: 2, nombre: "Mesa 2", plano_x: 70, plano_y: 50, marker_id: 2,
+      estado: "cuenta", sesion_id: 5, total_cents: 8000,
+      participantes: [{ nombre: "Luz", monto_cents: 8000, pagado: false, cobro_estado: null }],
+    }] : [])],
   }));
 
   let receive: ((event: { data: DetectionFrame }) => void) | undefined;
@@ -61,14 +65,55 @@ async function cameraWithMap() {
   }
   vi.stubGlobal("Worker", CameraWorker);
   await act(async () => { render(<Cobrar />); });
+  function detectFrame(markers: DetectionFrame["markers"]) {
+    act(() => receive?.({ data: { width: 200, height: 100, markers } }));
+  }
   return {
     detect(id: number) {
-      const marker = { id, corners: [{ x: 20, y: 20 }, { x: 40, y: 40 }] };
-      act(() => receive?.({ data: { width: 200, height: 100, markers: [marker] } }));
+      detectFrame([{ id, corners: [{ x: 20, y: 20 }, { x: 40, y: 40 }] }]);
     },
+    detectFrame,
     isRunning: () => running,
   };
 }
+
+function markerAt(id: number, x: number): DetectionFrame["markers"][number] {
+  return { id, corners: [
+    { x: x - 10, y: 40 }, { x: x + 10, y: 40 },
+    { x: x + 10, y: 60 }, { x: x - 10, y: 60 },
+  ] };
+}
+
+test("nearest_to_reticle_is_selected", async () => {
+  const camera = await cameraWithMap(true);
+  camera.detectFrame([markerAt(4, 60), markerAt(2, 101)]);
+  expect(screen.queryByText("Mesa 2 · detectada")).toBeVisible();
+  expect(screen.getByText("Luz")).toBeVisible();
+  expect(screen.queryByText("Ana")).not.toBeInTheDocument();
+});
+
+test("other_markers_are_tappable", async () => {
+  const camera = await cameraWithMap(true);
+  const markers = [markerAt(4, 101), markerAt(2, 60)];
+  camera.detectFrame(markers);
+  expect(screen.queryByText("Mesa 4 · detectada")).toBeVisible();
+  const otherMarker = screen.queryByRole("button", { name: "Mesa 2" });
+  expect(otherMarker).toBeVisible();
+  if (otherMarker) fireEvent.click(otherMarker);
+  camera.detectFrame(markers);
+  expect(screen.queryByText("Mesa 2 · detectada")).toBeVisible();
+  expect(screen.getByText("Luz")).toBeVisible();
+});
+
+test("foreign_marker_shows_warning_and_no_card", async () => {
+  const camera = await cameraWithMap();
+  camera.detect(4);
+  expect(screen.getByRole("button", { name: /Cobrar a todos/ })).toBeEnabled();
+  camera.detectFrame([markerAt(4, 60), markerAt(99, 101)]);
+  expect(screen.queryByText("Letrero no reconocido: revísalo")).toBeVisible();
+  expect(screen.queryByRole("button", { name: /Cobrar a todos/ })).not.toBeInTheDocument();
+  expect(screen.queryByText("Ana")).not.toBeInTheDocument();
+});
 
 test("shows the detected table and its account while the camera stays open", async () => {
   const camera = await cameraWithMap();

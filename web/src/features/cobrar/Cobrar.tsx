@@ -4,7 +4,7 @@ import { api } from "../../lib/api";
 import { Button, ChargeCard, Chip, DemoBadge, PageHeader, PageLayout, SectionHeader, Surface, VenueMap, pesos } from "../../lib/ui";
 import { chargeParts, chargeSummary, sampleMap, type BusinessMap } from "./businessMap";
 import { watchFrames } from "./camera";
-import { markerPolygon, resolveDetection, type DetectionFrame } from "./detection";
+import { markerCenter, markerPolygon, resolveDetection, selectMarker, type DetectionFrame } from "./detection";
 
 type ChargeStatus = "pending" | "sent" | "partial" | "error" | "busy";
 
@@ -43,13 +43,16 @@ export function Cobrar() {
   const [fallback, setFallback] = useState<string | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [frame, setFrame] = useState<DetectionFrame | null>(null);
+  const [preferredMarker, setPreferredMarker] = useState<number | null>(null);
   const [charges, setCharges] = useState<Partial<Record<number, ChargeStatus>>>({});
   const [singles, setSingles] = useState<Partial<Record<number, { nombre: string; status: ChargeStatus }>>>({});
   const [opciones, setOpciones] = useState<Opciones | null>(null);
   const [previa, setPrevia] = useState<Previa | null>(null);
   const sending = useRef(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const detection = frame ? resolveDetection(frame, map?.mesas ?? []) : null;
+  const marker = frame ? selectMarker(frame, preferredMarker) : undefined;
+  const detection = frame && marker ? resolveDetection(frame, map?.mesas ?? [], marker) : null;
+  const foreignMarker = !fallback && map && marker && !detection;
   const table = fallback ? map?.mesas.find((mesa) => mesa.lugar_id === selected) : detection?.mesa;
   const sessionId = table?.sesion_id;
   const chargeStatus = sessionId == null ? undefined : charges[sessionId];
@@ -111,7 +114,8 @@ export function Cobrar() {
 
   const onFrame = useEffectEvent((result: DetectionFrame) => {
     setFrame(result.markers.length ? result : null);
-    return Boolean(resolveDetection(result, map?.mesas ?? []));
+    setPreferredMarker((current) => result.markers.some(({ id }) => id === current) ? current : null);
+    return result.markers.some(({ id }) => map?.mesas.some((mesa) => mesa.marker_id === id));
   });
 
   useEffect(() => {
@@ -191,29 +195,48 @@ export function Cobrar() {
       ) : (
         <div className="relative grid aspect-[4/3] [container-type:size] place-items-center overflow-hidden rounded-[var(--radius-lg)] border border-line bg-sunken" style={{ maxHeight: "calc(100svh - 200px)" }}>
           <video ref={videoRef} aria-label="Visor de la cámara" autoPlay playsInline muted className="absolute inset-0 h-full w-full object-cover" />
-          {frame && detection && (
+          <span aria-hidden="true" className="pointer-events-none absolute h-5 w-5 rounded-full border-2 border-white/80 shadow-sm" />
+          {frame && marker && (
             <>
               <div
-                aria-hidden="true"
                 className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
                 style={{
                   width: `max(100cqw, 100cqh * ${frame.width / frame.height})`,
                   height: `max(100cqh, 100cqw * ${frame.height / frame.width})`,
                 }}
               >
-                <svg viewBox={`0 0 ${frame.width} ${frame.height}`} preserveAspectRatio="none" className="h-full w-full overflow-visible">
-                  <polygon
-                    points={markerPolygon(frame, detection.mesa.marker_id ?? -1) ?? ""}
-                    className="fill-accent/15 stroke-accent"
-                    strokeWidth={3}
-                    strokeLinejoin="round"
-                    vectorEffect="non-scaling-stroke"
-                  />
+                <svg aria-hidden="true" viewBox={`0 0 ${frame.width} ${frame.height}`} preserveAspectRatio="none" className="h-full w-full overflow-visible">
+                  {frame.markers.map(({ id }) => (
+                    <polygon
+                      key={id}
+                      points={markerPolygon(frame, id) ?? ""}
+                      className={id === marker.id ? "fill-accent/15 stroke-accent" : "fill-black/45 stroke-white/60"}
+                      strokeWidth={id === marker.id ? 3 : 2}
+                      strokeLinejoin="round"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  ))}
                 </svg>
+                {frame.markers.filter(({ id }) => id !== marker.id).map((candidate) => {
+                  const { x, y } = markerCenter(candidate);
+                  const name = map?.mesas.find((mesa) => mesa.marker_id === candidate.id)?.nombre;
+                  return (
+                    <button
+                      key={candidate.id}
+                      type="button"
+                      aria-label={name ?? `Letrero ${candidate.id}`}
+                      className="pointer-events-auto absolute h-11 w-11 -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-white"
+                      style={{ left: `${x * 100 / frame.width}%`, top: `${y * 100 / frame.height}%` }}
+                      onClick={() => setPreferredMarker(candidate.id)}
+                    />
+                  );
+                })}
               </div>
-              <div className="absolute top-4">
-                <Chip tone="accent">{detection.mesa.nombre} · detectada</Chip>
-              </div>
+              {detection && (
+                <div className="pointer-events-none absolute top-4">
+                  <Chip tone="accent">{detection.mesa.nombre} · detectada</Chip>
+                </div>
+              )}
             </>
           )}
           <Button className="absolute right-4 bottom-4" onClick={() => setFallback("Toca una mesa del mapa.")}>
@@ -221,7 +244,11 @@ export function Cobrar() {
           </Button>
         </div>
       )}
-      panel={table?.participantes.length ? (
+      panel={foreignMarker ? (
+        <Surface>
+          <p role="alert" className="font-semibold">Letrero no reconocido: revísalo</p>
+        </Surface>
+      ) : table?.participantes.length ? (
         <div className="space-y-3">
           <fieldset
             className="space-y-3"
