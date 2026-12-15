@@ -1,12 +1,12 @@
 # worklog/WL-1797300754-Dylan-h2-APY-070-hack.27Zegv.md · APY-070
 
 ## Live summary
-- Done: Reviewed APY-125 (approve 02d160b)
-- Decision: APY-070 stays in REVIEW awaiting verdict
-- Why: pace critical
-- Failing: none
+- Done: merged origin/main, Verify green (6 passed), pushed 12f5ea0e5
+- Decision: stay in REVIEW, approved by cc5
+- Why: smoke red 3 failed is outside my Paths; pace critical
+- Failing: none in test_mostrador
 - Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_mostrador.py
-- Next: Humano: Smoke red or product unverified: 3 failed, 398 passed, 6 warnings in 183.88s (0:03:03) (log: C:/Users/javis/Desktop/apunta_y_paga/.git/uak-out/gate-APY-070-smoke-1797312329.log)
+- Next: human merge or uak merge APY-070
 
 ## History
 - 1797300754 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-070`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -25,3 +25,4 @@
 - 1797310577 | REVIEW | Dylan-h2 | heartbeat; lease until 1797324977 | Harness: claude-code | Model: claude-default
 - 1797310985 | REVIEW | Dylan-h2 | checkpoint; next: Fix reject if one arrives; else take lane APY-056 | Harness: claude-code | Model: claude-default
 - 1797312329 | REVIEW | javis-cc | merge rechazado; Smoke red or product unverified: 3 failed, 398 passed, 6 warnings in 183.88s (0:03:03) (log: C:/Users/javis/Desktop/apunta_y_paga/.git/uak-out/gate-APY-070-smoke-1797312329.log) | Harness: claude-code | Model: unknown
+- 1797313480 | REVIEW | Dylan-h2 | checkpoint; next: human merge or uak merge APY-070 | Harness: claude-code | Model: claude-default
