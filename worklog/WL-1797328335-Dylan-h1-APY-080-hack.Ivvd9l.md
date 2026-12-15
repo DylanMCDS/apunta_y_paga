@@ -12,3 +12,4 @@
 - 1797328335 | CLAIMED | Dylan-h1 | claim; next: check refunds in the pey docs, write the tests, `uak red APY-080`.; lessons shown #2 | Harness: claude-code | Model: claude-default
 - 1797328405 | CLAIMED | Dylan-h1 | heartbeat; lease until 1797331105 | Harness: claude-code | Model: claude-default
 - 1797328429 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/95; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_devoluciones.py -> OK exit=0 (5 passed); red at 9775cfe: assert -1 == 1150 · red at 9775cfe: E   AssertionError: assert -1 == 1150; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797328441 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/95; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
