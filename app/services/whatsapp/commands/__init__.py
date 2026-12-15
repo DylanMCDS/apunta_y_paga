@@ -16,6 +16,7 @@ class Command:
     words: tuple[str, ...]  # lowercase; the first one is what the menu shows
     priority: int  # the highest wins when several commands match one text
     handler: Callable[["Context"], str]
+    catch_all: bool = False  # answers free text no other command matched (APY-086)
 
 
 @dataclass
@@ -46,14 +47,18 @@ def discover(package: str = __name__) -> list[Command]:
 
 def menu(ctx: Context) -> str:
     lines = [f"Estás en {ctx.lugar.nombre}. Escribe una de estas palabras:"]
-    lines += [f"• {c.words[0]}" for c in discover()]
+    lines += [f"• {c.words[0]}" for c in discover() if not c.catch_all]
     return "\n".join(lines)
 
 
 def dispatch(ctx: Context) -> str:
     """The highest-priority command whose word is in the text; the menu when none matches."""
     said = set(re.findall(r"\w+", ctx.texto.lower()))
-    for cmd in discover():
-        if said & set(cmd.words):
+    found = discover()
+    for cmd in found:
+        if not cmd.catch_all and said & set(cmd.words):
+            return cmd.handler(ctx)
+    for cmd in found:
+        if cmd.catch_all:
             return cmd.handler(ctx)
     return menu(ctx)
