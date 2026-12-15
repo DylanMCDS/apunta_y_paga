@@ -109,7 +109,7 @@ def charge_session(
                 )
             )
         )
-        cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id, db.CargoT.cancelado_en == None)))  # noqa: E711
+        cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id, db.CargoT.cancelado_en == None)))
         shares = split_shares(
             cargos,
             sesion.propina_pct,
@@ -117,7 +117,23 @@ def charge_session(
             modo=sesion.modo_division,
         )
 
+        # local import: module-level import lines are outside APY-066 regions
+        from app.services import descuento_codi
+
         result = Result()
+        pct_codi = descuento_codi.pct_negocio(session, lugar.negocio_id)
+        pagadores = [pid for pid in activos if shares[str(pid)] > 0]
+        host_ids = [
+            p for p in pagadores if activos[p].cliente_id == sesion.anfitrion_cliente_id
+        ]
+        host_idx = pagadores.index(host_ids[0]) if host_ids else 0
+        descuentos = dict(
+            zip(
+                pagadores,
+                descuento_codi.repartir([shares[str(p)] for p in pagadores], pct_codi, host_idx),
+                strict=True,
+            )
+        )
         existing = {
             c.idempotency_key: c
             for c in session.exec(select(db.CobroT).where(db.CobroT.sesion_id == sesion_id))
@@ -130,12 +146,17 @@ def charge_session(
                 result.cobros.append(existing[key])
                 continue
             cliente = session.get(db.ClienteT, part.cliente_id)
-            cobro = _charge_one(pey, key, shares[str(pid)], cliente.telefono_e164)
+            # APY-066: every rung of the ladder is CoDi, so the CoDi discount applies to it.
+            descuento = descuentos.get(pid, 0)
+            monto = shares[str(pid)] - descuento
+            cobro = _charge_one(pey, key, monto, cliente.telefono_e164)
             if cobro is None:
                 result.fallidos.append(pid)
                 continue
             cobro.sesion_id, cobro.participante_id = sesion_id, pid
             session.add(cobro)
+            session.flush()
+            descuento_codi.registrar(session, cobro, descuento)
             result.cobros.append(cobro)
 
         if not result.cobros:
