@@ -1,12 +1,12 @@
 # worklog/WL-1797300754-Dylan-h2-APY-070-hack.27Zegv.md · APY-070
 
 ## Live summary
-- Done: reject fixes pushed 4b69bbd6, resubmitted to cx2
-- Decision: own /api/mostrador/verificar instead of editing mesa.py
-- Why: mesa.py outside Paths, task in REVIEW cannot extend
+- Done: Reviewed APY-125 (approve 02d160b)
+- Decision: APY-070 stays in REVIEW awaiting verdict
+- Why: pace critical
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_mostrador.py
-- Next: Humano: Process interrupted; needs revalidation
+- Next: Fix reject if one arrives; else take lane APY-056
 
 ## History
 - 1797300754 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-070`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -23,3 +23,4 @@
 - 1797307823 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: Found 1 error. (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-070-smoke-1797307823.log) | Harness: claude-code | Model: claude-default
 - 1797309400 | REVIEW | Dylan-cc | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
 - 1797310577 | REVIEW | Dylan-h2 | heartbeat; lease until 1797324977 | Harness: claude-code | Model: claude-default
+- 1797310985 | REVIEW | Dylan-h2 | checkpoint; next: Fix reject if one arrives; else take lane APY-056 | Harness: claude-code | Model: claude-default
