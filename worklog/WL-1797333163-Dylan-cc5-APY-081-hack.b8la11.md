@@ -12,3 +12,4 @@
 - 1797333163 | CLAIMED | Dylan-cc5 | claim; next: write the tests, `uak red APY-081`, then the steps.; lessons shown #2 | Harness: claude-code | Model: claude-default
 - 1797335195 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797337895 | Harness: claude-code | Model: claude-default
 - 1797335268 | CLAIMED | Dylan-cc5 | checkpoint; next: capture screenshots 1280/390 into .uak-shots/APY-081, design-critic, then PR + uak done | Harness: claude-code | Model: claude-default
+- 1797335282 | CLAIMED | Dylan-cc5 | handoff; next: capture screenshots 1280/390 into .uak-shots/APY-081, design-critic, then PR + uak done | Harness: claude-code | Model: claude-default
