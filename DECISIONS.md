@@ -392,3 +392,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797316121 | APY-070 | leave whatsapp test, outside Paths | Why: fails alone, env-dependent (.env)
 - 1797318811 | APY-123 | no code change | Why: Paths amended by human #1695
 - 1797320933 | APY-076 | 403 on GET with own participanteId => waiting state | Why: pending joiner is refused the list
+- 1797323051 | APY-072 | start fresh session on this UI task | Why: session scope: one unit, context already used on review triage

@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797323044
+Updated: 1797323051
 AVAILABLE: (43; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-072 APY-079 
 BLOCKED: -
@@ -13,7 +13,7 @@ Claims (first 24; status --task ID shows detail):
 APY-067 | CLAIMED | Dylan-cx | until 1797302694 (EXPIRED: release --expired --read-summary TOKEN)
 APY-068 | REVIEW | Dylan-cc5 | until 1797337418
 APY-069 | CLAIMED | fer-1 | until 1797286649 (EXPIRED: release --expired --read-summary TOKEN)
-APY-072 | CLAIMED | Dylan-cc | until 1797325739
+APY-072 | CLAIMED | Dylan-cc | until 1797325751
 APY-074 | REVIEW | fer-2 | until 1797295998
 APY-076 | REVIEW | Dylan-h1 | until 1797337422
 APY-077 | REVIEW | fer-1 | until 1797308609
@@ -24,11 +24,11 @@ APY-123 | REVIEW | Dylan-cc | until 1797337433
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797315734 | plan --amend | Dylan/Dylan | amended: APY-123 Paths: app/routers/webhooks.py, app/services/barrido.py, app/db.py#CobroT, app/services/staff_auth.py, app/services/esc
 - 1797315835 | APY-076 | wait for APY-131 merge then seed UI | Why: backend contract pending merge
 - 1797316121 | APY-070 | leave whatsapp test, outside Paths | Why: fails alone, env-dependent (.env)
 - 1797318811 | APY-123 | no code change | Why: Paths amended by human #1695
 - 1797320933 | APY-076 | 403 on GET with own participanteId => waiting state | Why: pending joiner is refused the list
+- 1797323051 | APY-072 | start fresh session on this UI task | Why: session scope: one unit, context already used on review triage
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
