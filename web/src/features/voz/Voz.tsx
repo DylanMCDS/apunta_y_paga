@@ -144,7 +144,7 @@ export function Voz({ sesionId, mesaNombre }: { sesionId: number; mesaNombre: st
             ))}
           </ul>
           {borrador.candidatos.map((c, idx) => (
-            <div key={`${c.texto}-${idx}`} className="mt-3 rounded-[var(--radius-sm)] border border-warn p-3">
+            <div key={`${c.texto}-${idx}`} className="mt-3 border-t border-line pt-3">
               <p className="text-sm">
                 <Chip tone="warn">¿Cuál es “{c.texto}”?</Chip>
               </p>
@@ -163,6 +163,11 @@ export function Voz({ sesionId, mesaNombre }: { sesionId: number; mesaNombre: st
               </div>
             </div>
           ))}
+          <p className="mt-4 flex items-baseline justify-between border-t border-line pt-3 text-xl font-semibold">
+            <span>Total {mesaNombre}</span>
+            <span className="font-mono tabular-nums">{pesos(borrador.total_cents)}</span>
+          </p>
+          {pendientes.length > 0 && <p className="mt-2 text-sm text-text-2">Elige una opción para confirmar.</p>}
           {error && <p role="alert" className="mt-2 text-sm">{error}</p>}
           <div className="mt-4 grid grid-cols-2 gap-2">
             <Button variant="primary" disabled={pendientes.length > 0 || fase === "guardando"} onClick={confirmar}>
@@ -180,7 +185,7 @@ export function Voz({ sesionId, mesaNombre }: { sesionId: number; mesaNombre: st
           <p className="text-sm text-text-2">Dicta el pedido de {mesaNombre}. El audio no se guarda.</p>
           <Button
             variant="primary"
-            className="mt-3 w-full select-none touch-none"
+            className="mt-3 w-full min-h-16 select-none touch-none text-lg"
             disabled={fase === "procesando"}
             onPointerDown={() => void empezar()}
             onPointerUp={soltar}
@@ -188,6 +193,7 @@ export function Voz({ sesionId, mesaNombre }: { sesionId: number; mesaNombre: st
             onKeyDown={(e) => { if ((e.key === " " || e.key === "Enter") && !e.repeat) void empezar(); }}
             onKeyUp={(e) => { if (e.key === " " || e.key === "Enter") soltar(); }}
           >
+            <span aria-hidden="true" className="mr-2">●</span>
             {fase === "grabando" ? "Escuchando… suelta para enviar" : fase === "procesando" ? "Procesando…" : "Mantén para hablar"}
           </Button>
           {error && <p role="alert" className="mt-2 text-sm">{error}</p>}
