@@ -419,3 +419,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797344233 | APY-105 | start on APY-085 handed-in commit 7069a21 | Why: dependency in REVIEW allows ahead start
 - 1797344271 | APY-109 | none yet | Why: disk /workspace 100% full, cannot write files
 - 1797344629 | APY-105 | audio via MediaRecorder base64 to /comandas/voz; confirm posts lineas to /sesiones/ID/cargos | Why: matches APY-085 API and cargos router
+- 1797345267 | APY-104 | in-memory cart per (sesion,participante) | Why: no table in Paths
