@@ -25,11 +25,15 @@ test("offers WhatsApp verification with the table code and a returning-customer 
 });
 
 test("a returning customer is greeted by nickname and can erase their data", async () => {
-  const fetchMock = vi
-    .fn()
-    .mockResolvedValueOnce(json(base))
-    .mockResolvedValueOnce(json({ ...base, participante_id: 7, nombre: "Ana" }))
-    .mockResolvedValueOnce(json({ borrado: true, mensaje: "Borramos tu número, tu apodo y tu historial." }));
+  const replies = [
+    json(base),
+    json({ ...base, participante_id: 7, nombre: "Ana" }),
+    json({ borrado: true, mensaje: "Borramos tu número, tu apodo y tu historial." }),
+  ];
+  // URL-aware: the participantes slot GET is refused (403) and does not consume an ordered reply.
+  const fetchMock = vi.fn(async (url: string, _init?: RequestInit) =>
+    String(url).includes("/participantes") ? json({ detail: "x" }, 403) : (replies.shift() ?? json(base)),
+  );
   vi.stubGlobal("fetch", fetchMock);
   render(<MesaPage params={{ token: "mesa-cuatro" }} />);
 
@@ -38,5 +42,6 @@ test("a returning customer is greeted by nickname and can erase their data", asy
 
   fireEvent.click(screen.getByRole("button", { name: "Borrar mis datos" }));
   expect(await screen.findByText(/Borramos tu número/)).toBeInTheDocument();
-  expect(fetchMock.mock.calls[2][1]).toMatchObject({ method: "DELETE" });
+  const own = fetchMock.mock.calls.filter((c) => !String(c[0]).includes("/participantes"));
+  expect(own[2][1]).toMatchObject({ method: "DELETE" });
 });

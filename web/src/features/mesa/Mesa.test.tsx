@@ -31,19 +31,21 @@ test("an unknown letrero shows a clear error", async () => {
 });
 
 test("joining with the simulated code shows the live bill and the demo badge", async () => {
-  const fetchMock = vi
-    .fn()
-    .mockResolvedValueOnce(json(base))
-    .mockResolvedValueOnce(
-      json({
-        ...base,
-        participante_id: 7,
-        cuenta: {
-          lineas: [{ producto_id: 1, nombre: "Taco al pastor", cantidad: 4, precio_unitario_cents: 2800, subtotal_cents: 11200 }],
-          subtotal_cents: 11200,
-        },
-      }),
-    );
+  const replies = [
+    json(base),
+    json({
+      ...base,
+      participante_id: 7,
+      cuenta: {
+        lineas: [{ producto_id: 1, nombre: "Taco al pastor", cantidad: 4, precio_unitario_cents: 2800, subtotal_cents: 11200 }],
+        subtotal_cents: 11200,
+      },
+    }),
+  ];
+  // URL-aware: the participantes slot GET is refused (403) and does not consume an ordered reply.
+  const fetchMock = vi.fn(async (url: string) =>
+    String(url).includes("/participantes") ? json({ detail: "x" }, 403) : (replies.shift() ?? json(base)),
+  );
   vi.stubGlobal("fetch", fetchMock);
   render(<MesaPage params={{ token: "mesa-cuatro" }} />);
 
@@ -55,8 +57,9 @@ test("joining with the simulated code shows the live bill and the demo badge", a
 
   expect(await screen.findByText("Taco al pastor")).toBeInTheDocument();
   expect(screen.getByText("$112.00", { selector: "[data-testid=total]" })).toBeInTheDocument();
-  await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
-  expect(String(fetchMock.mock.calls[1][0])).toBe("/api/auth/otp/verificar");
+  const urls = () => fetchMock.mock.calls.map((c) => String(c[0])).filter((u) => !u.includes("/participantes"));
+  await waitFor(() => expect(urls()).toHaveLength(2));
+  expect(urls()[1]).toBe("/api/auth/otp/verificar");
   expect(screen.getAllByText("Datos de demostración").length).toBeGreaterThan(0);
 });
 
