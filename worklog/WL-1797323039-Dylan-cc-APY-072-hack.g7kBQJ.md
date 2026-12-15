@@ -14,3 +14,4 @@
 - 1797323054 | CLAIMED | Dylan-cc | handoff; next: write tests offline_order_is_queued, queue_replays_in_order_when_online, replay_uses_same_idempotency_key in web/src/lib/offline, uak red APY-072, then queue + sw + banner; read web/DESIGN.md catalogo row first | Harness: claude-code | Model: claude-default
 - 1797323393 | CLAIMED | Dylan-cc | heartbeat; lease until 1797326093 | Harness: claude-code | Model: claude-default
 - 1797323475 | CLAIMED | Dylan-cc | checkpoint; next: capture .uak-shots/APY-072/1280.png+390.png (offline banner), design-lint --changed, design-critic SHIP, gh pr create, uak done --to Dylan-h1 | Harness: claude-code | Model: claude-default
+- 1797323479 | CLAIMED | Dylan-cc | handoff; next: capture .uak-shots/APY-072/1280.png+390.png (offline banner), design-lint --changed, design-critic SHIP, gh pr create, uak done --to Dylan-h1 | Harness: claude-code | Model: claude-default
