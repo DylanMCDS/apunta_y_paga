@@ -6,7 +6,7 @@
 - Why: critic P1s: one primary, 390 overflow
 - Failing: none
 - Commands: q npm --prefix web test -- src/features/pedidos; q npm --prefix web run build; design-lint --changed
-- Next: Humano: Smoke red or product unverified:      Errors  5 errors (log: /workspace/apunta_y_paga/.git/uak-out/gate-APY-087-smoke-1797335234.log)
+- Next: Humano: Process interrupted; needs revalidation
 
 ## History
 - 1797326236 | CLAIMED | Dylan-cc5 | claim; next: write the tests, `uak red APY-087`, then the panel.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -24,3 +24,4 @@
 - 1797335198 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797349598 | Harness: claude-code | Model: claude-default
 - 1797334788 | REVIEW | javis-cc2 | merge rechazado; Smoke red or product unverified:      Errors  5 errors (log: C:/Users/javis/Desktop/apunta_y_paga/.git/uak-out/gate-APY-087-smoke-1797334788.log) | Harness: claude-code | Model: unknown
 - 1797335234 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified:      Errors  5 errors (log: /workspace/apunta_y_paga/.git/uak-out/gate-APY-087-smoke-1797335234.log) | Harness: claude-code | Model: claude-default
+- 1797335311 | REVIEW | Dylan-cc | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
