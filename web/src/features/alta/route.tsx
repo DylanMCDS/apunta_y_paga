@@ -163,6 +163,18 @@ function PasoEnlace({ paso, ultimo, alAvanzar }: { paso: number; ultimo: boolean
     <Surface>
       <h2 className="text-lg font-semibold">{PASOS[paso]}</h2>
       <p className="mt-2 text-sm text-text-2">{e.texto}</p>
+      {paso === 4 && (
+        <div className="mt-4 flex flex-wrap gap-3" aria-label="Vista previa de letreros">
+          {["Mesa 1", "Mesa 2"].map((lugar) => (
+            <div key={lugar} className="flex w-40 flex-col items-center gap-2 rounded-2xl border border-line bg-surface-2 p-4 text-center">
+              <div className="flex h-24 w-24 items-center justify-center rounded-xl border border-dashed border-line text-sm text-text-2">QR</div>
+              <p className="text-base font-semibold">{lugar}</p>
+              <p className="text-xs text-text-2">Escanea y paga</p>
+            </div>
+          ))}
+          <p className="w-full text-xs text-text-2">Vista previa. El PDF trae un QR por cada lugar de tu plano.</p>
+        </div>
+      )}
       <div className="mt-3 flex flex-wrap gap-2">
         <a href={e.href}>
           <Button variant="secondary">{e.accion}</Button>
@@ -188,13 +200,22 @@ function Alta() {
       recipe="flow"
       header={<PageHeader title="Abre tu negocio" subtitle="Unos 20 minutos, paso a paso. Tu avance se guarda." />}
     >
-      <ol className="flex flex-wrap gap-2" aria-label="Pasos">
-        {PASOS.map((nombre, i) => (
-          <li key={nombre} aria-current={i === paso ? "step" : undefined}>
-            <Chip tone={i < paso ? "ok" : i === paso ? "accent" : "neutral"}>{`${i + 1}. ${nombre}`}</Chip>
-          </li>
-        ))}
-      </ol>
+      <div className="flex flex-col gap-2">
+        <p className="text-sm font-medium">
+          {terminado ? "Completaste los 8 pasos" : `Paso ${paso + 1} de ${PASOS.length} · ${PASOS[paso]}`}
+        </p>
+        <ol className="grid grid-cols-8 gap-1" aria-label="Pasos">
+          {PASOS.map((nombre, i) => (
+            <li
+              key={nombre}
+              aria-current={i === paso ? "step" : undefined}
+              className={`h-2 rounded-full ${i < paso ? "bg-ok" : i === paso ? "bg-accent" : "bg-line"}`}
+            >
+              <span className="sr-only">{`${i + 1}. ${nombre}`}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
       {terminado ? (
         <Surface>
           <h2 className="text-lg font-semibold">Todo listo</h2>
