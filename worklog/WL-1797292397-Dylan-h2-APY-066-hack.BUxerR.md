@@ -22,3 +22,4 @@
 - 1797294758 | REVIEW | Dylan-h2 | checkpoint; next: after human amend: fix escalera/pago_manual/ticket, then uak done --note | Harness: claude-code | Model: claude-default
 - 1797294762 | REVIEW | Dylan-h2 | handoff; next: after human amend: fix escalera/pago_manual/ticket, then uak done --note | Harness: claude-code | Model: claude-default
 - 1797295065 | REVIEW | Dylan-h2 | checkpoint; next: after Paths amend: escalera/pago_manual gross restore + ticket Descuento CoDi, then uak done --note | Harness: claude-code | Model: claude-default
+- 1797295986 | REVIEW | Dylan-h2 | heartbeat; lease until 1797310386 | Harness: claude-code | Model: claude-default
