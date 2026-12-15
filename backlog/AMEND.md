@@ -517,3 +517,18 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** pending_push_auto_escalates_on_timer, webhook_settlement_goes_through_ladder, sweep_settlement_goes_through_ladder, link_url_survives_restart, get_link_requires_authorization
 - **Verify:** `uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py`
 - **Next step:** after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.
+## APY-136 · Smoke green on main: test_whatsapp_inbound_join_publishes_participante_unido_once fails (duplicate event)
+
+- **Type:** fix
+- **Priority:** P0
+- **Rubric / Spec:** main 3584488d (after APY-135) smoke red: app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once fails at test_mesa.py:176 (a second participante_unido event is queued after a WhatsApp inbound join). Reproduced on clean origin/main by human Dylan round 124. Blocks every merge gate (APY-066, APY-074, all teammates).
+- **Suggested agent:** Dylan-cc5
+- **Estimate:** 45 min
+- **Depends on:** None
+- **Uses contract:** None
+- **Paths:** app/services/mesa.py, app/tests/test_mesa.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** a join by WhatsApp publishes participante_unido exactly once (find why the wrapper around port.process_inbound and join() both publish, or why a repeated inbound re-publishes, and fix the root cause, not the test assertion); the existing test test_whatsapp_inbound_join_publishes_participante_unido_once (already on main, red recorded) passes unchanged in its assertions; no other test regresses; .uak/bin/smoke on the branch fails only on the known cobros.py:112 unused noqa (fixed by APY-066) or is green.
+- **Tests:** -
+- **Verify:** `uv run pytest -q app/tests/test_mesa.py`
+- **Next step:** claim now (P0), fix, PR, hand in to a reviewer of the OTHER Claude account (Codex is out of usage); merging unblocks every gate.

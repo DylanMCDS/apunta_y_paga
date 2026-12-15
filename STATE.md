@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797306015
+Updated: 1797306447
 AVAILABLE: (47; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 APY-136 
 BLOCKED: -
@@ -28,11 +28,11 @@ APY-136 | CLAIMED | Dylan-cc5 | until 1797308542
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797301881 | APY-123 | keep fixture hunk; ask human amend (extend refused, claim narrowed) | Why: reverting breaks test_barrido with router get_pey wiring authorized by #1560
 - 1797302196 | APY-070 | own /api/mostrador/verificar instead of editing mesa.py | Why: mesa.py outside Paths, task in REVIEW cannot extend
 - 1797303009 | deadline lease/APY-067/1797302694 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797305679 | plan | Dylan/Dylan | tasks added: APY-136 | Why: backlog without PR (Plan-Channel: claims)
 - 1797305839 | APY-136 | no comment-gaming of tests-missing; asked human | Why: test pre-exists on main so done's tests-missing check cannot pass
+- 1797306447 | plan --amend | Dylan/Dylan | amended: APY-136 | Why: scope or criteria fixed before review
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
