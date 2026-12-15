@@ -14,3 +14,4 @@
 - 1797355441 | CLAIMED | Dylan-h2 | handoff; next: start session with cwd apy-095, symlink or npm ci node_modules, uak red APY-095 -- <cmd>, implement | Harness: claude-code | Model: claude-default
 - 1797358776 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797361476 | Harness: claude-code | Model: claude-default
 - 1797358943 | CLAIMED | Dylan-h2 | checkpoint; next: capture .uak-shots/APY-095/1280.png+390.png (playwright, mock API), design-lint, design-critic on SHA, gh pr create, uak done --to Dylan-cx2 | Harness: claude-code | Model: claude-default
+- 1797358947 | CLAIMED | Dylan-h2 | handoff; next: capture .uak-shots/APY-095/1280.png+390.png (playwright, mock API), design-lint, design-critic on SHA, gh pr create, uak done --to Dylan-cx2 | Harness: claude-code | Model: claude-default
