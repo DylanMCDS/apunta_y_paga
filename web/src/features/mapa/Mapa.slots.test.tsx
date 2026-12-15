@@ -21,7 +21,15 @@ afterEach(() => vi.unstubAllGlobals());
 
 test("table_panel_links_to_mesero_and_cobrar", async () => {
   vi.stubGlobal("WebSocket", class { close() {} } as unknown as typeof WebSocket);
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ negocio_id: 1, mesas: [mesa] }))));
+  vi.stubGlobal(
+    "fetch",
+    // URL-aware: the pedidos panel slot also calls fetch; only /negocio/mapa gets the map body.
+    vi.fn(async (url: string) =>
+      String(url).includes("/negocio/mapa")
+        ? new Response(JSON.stringify({ negocio_id: 1, mesas: [mesa] }))
+        : new Response(JSON.stringify([]), { status: 403 }),
+    ),
+  );
   render(<Mapa />);
 
   fireEvent.click(await screen.findByRole("button", { name: /Mesa 4: Cobrando/ }));

@@ -32,7 +32,15 @@ const mesa = (n: number, extra: Partial<MesaApi> = {}): MesaApi => ({
 
 function stub(mesas: MesaApi[]) {
   vi.stubGlobal("WebSocket", FakeSocket);
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ negocio_id: 1, mesas }))));
+  vi.stubGlobal(
+    "fetch",
+    // URL-aware: the pedidos panel slot also calls fetch; only /negocio/mapa gets the map body.
+    vi.fn(async (url: string) =>
+      String(url).includes("/negocio/mapa")
+        ? new Response(JSON.stringify({ negocio_id: 1, mesas }))
+        : new Response(JSON.stringify([]), { status: 403 }),
+    ),
+  );
 }
 
 afterEach(() => vi.unstubAllGlobals());
@@ -81,10 +89,13 @@ test("a slow older refresh never rolls a table back over a newer one", async () 
   const body = (estado: MesaApi["estado"]) =>
     new Response(JSON.stringify({ negocio_id: 1, mesas: [mesa(4, { estado, sesion_id: 9 })] }));
   const pending: Array<(r: Response) => void> = [];
-  const fetchMock = vi
-    .fn()
-    .mockResolvedValueOnce(body("libre"))
-    .mockImplementation(() => new Promise<Response>((res) => pending.push(res)));
+  let mapaCalls = 0;
+  const fetchMock = vi.fn((url: string) => {
+    if (!String(url).includes("/negocio/mapa")) return Promise.resolve(new Response(JSON.stringify([]), { status: 403 }));
+    mapaCalls += 1;
+    if (mapaCalls === 1) return Promise.resolve(body("libre"));
+    return new Promise<Response>((res) => pending.push(res));
+  });
   vi.stubGlobal("fetch", fetchMock);
   render(<Mapa />);
   await screen.findByRole("button", { name: /Mesa 4: Libre/ });
@@ -102,7 +113,15 @@ test("a websocket reconnect refetches the map even without a new event", async (
   vi.stubGlobal("WebSocket", FakeSocket);
   const body = (estado: MesaApi["estado"]) =>
     new Response(JSON.stringify({ negocio_id: 1, mesas: [mesa(4, { estado, sesion_id: 9 })] }));
-  vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(body("cuenta")).mockImplementation(async () => body("pagado")));
+  let mapaCalls = 0;
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async (url: string) => {
+      if (!String(url).includes("/negocio/mapa")) return new Response(JSON.stringify([]), { status: 403 });
+      mapaCalls += 1;
+      return mapaCalls === 1 ? body("cuenta") : body("pagado");
+    }),
+  );
   render(<Mapa />);
   await screen.findByRole("button", { name: /Mesa 4: Pidió la cuenta/ });
   act(() => sockets[0].onopen?.());
