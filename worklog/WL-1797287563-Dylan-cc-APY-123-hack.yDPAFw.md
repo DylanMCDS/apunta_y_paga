@@ -1,12 +1,12 @@
 # worklog/WL-1797287563-Dylan-cc-APY-123-hack.yDPAFw.md · APY-123
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py -> OK exit=0 4s · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2}
-- Decision: service side in Paths; router wiring, test_escalera hunk, test_cobros Verify escalated to human #1478
-- Why: reject asked scoped decisions outside Paths
-- Failing: test_cobros 6 preexisting
-- Commands: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/81; run .uak/bin/smoke
+- Done: router barrido pey_for wired (1efddae), done handed in to Dylan-cx
+- Decision: applied human #1485 decisions
+- Why: human authorized out-of-Paths edits
+- Failing: none; test_cobros 6 pre-existing (APY-133)
+- Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py
+- Next: await review; merge gate sends barrido.py/test_escalera.py scope to human (authorized #1485)
 
 ## History
 - 1797287563 | CLAIMED | Dylan-cc | claim; next: after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.; lessons shown #14,#13,#2 | Harness: claude-code | Model: claude-default
@@ -28,3 +28,4 @@
 - 1797291225 | REVIEW | Dylan-cc | handoff; next: await human amend (router barrido.py pey_for), then uak done APY-123 --note | Harness: claude-code | Model: claude-default
 - 1797295972 | REVIEW | Dylan-cc | heartbeat; lease until 1797310372 | Harness: claude-code | Model: claude-default
 - 1797296055 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py -> OK exit=0 4s · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797296068 | REVIEW | Dylan-cc | checkpoint; next: await review; merge gate sends barrido.py/test_escalera.py scope to human (authorized #1485) | Harness: claude-code | Model: claude-default
