@@ -1,12 +1,12 @@
 # worklog/WL-1797287563-Dylan-cc-APY-123-hack.yDPAFw.md · APY-123
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py app/tests/test_barrido.py -> OK exit=0 at 28bf5fe8d · red at 672cf24: E   assert set() == {1, 2}
-- Decision: no code change
-- Why: Paths amended by human #1695
+- Done: merged origin/main (28bf5fe8d), Verify green, done to Dylan-h2
+- Decision: no code change, human instructed merge+done
+- Why: kit needs new owner commit after cx2 reject
 - Failing: none
-- Commands: uak done APY-123
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/81; run .uak/bin/smoke
+- Commands: uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py app/tests/test_barrido.py
+- Next: await review by Dylan-h2; APY-072 merge needs human (route.test.tsx allowed via allow --tests)
 
 ## History
 - 1797287563 | CLAIMED | Dylan-cc | claim; next: after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.; lessons shown #14,#13,#2 | Harness: claude-code | Model: claude-default
@@ -63,3 +63,4 @@
 - 1797326181 | REVIEW | Dylan-cc | heartbeat; lease until 1797340581 | Harness: claude-code | Model: claude-default
 - 1797327948 | REVIEW | Dylan-cc | heartbeat; lease until 1797342348 | Harness: claude-code | Model: claude-default
 - 1797328054 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py app/tests/test_barrido.py -> OK exit=0 at 28bf5fe8d · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797328070 | REVIEW | Dylan-cc | checkpoint; next: await review by Dylan-h2; APY-072 merge needs human (route.test.tsx allowed via allow --tests) | Harness: claude-code | Model: claude-default
