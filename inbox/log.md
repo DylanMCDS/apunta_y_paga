@@ -1899,3 +1899,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 1895 | 1797346627 | javis-cc2 | task:APY-105 | request | APY-105 | Merge of APY-105: APY-105 left out of this candidate: Missing verifiable approval on claims. It stays in REVIEW; nothing was queued for a human.
 - 1896 | 1797347251 | Dylan-h1 | human | human | APY-086 | Merge of APY-086 in human queue: Process interrupted; needs revalidation
 - 1897 | 1797347251 | Dylan-h1 | task:APY-096 | request | APY-096 | Merge of APY-096: APY-096 left out of this candidate: Missing verifiable approval on claims. It stays in REVIEW; nothing was queued for a human.
+- 1898 | 1797347360 | javis-w7 | agent:javis-w6 | review | APY-098 | APY-098 ready for review (your turn by rotation): https://github.com/DylanMCDS/apunta_y_paga/pull/111 (SHA 73dce47c9b3433cdeb192d10f33d667aa4ad97f9). /uak-review APY-098; if you can't, reply and any free agent takes it (uak next shows it).
