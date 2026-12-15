@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent as RPointerEvent } from "react";
 
 import { api } from "../../lib/api";
-import { Button, Chip, PageHeader, PageLayout, SectionHeader, Surface } from "../../lib/ui";
+import { Button, PageHeader, PageLayout, SectionHeader, Surface } from "../../lib/ui";
 import { avanzarExacto, contarPaso, type Pasos, type Punto } from "./walk";
 
 // Floor plan editor (APY-082). Recipe: map + panel. Plan units 0..100; saves through the APY-060 API.
@@ -32,6 +32,10 @@ export function Plano() {
   const rumboRef = useRef(0);
   const gridRef = useRef<HTMLDivElement>(null);
   const moved = useRef(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (sel !== null) panelRef.current?.scrollIntoView?.({ block: "nearest", behavior: "auto" });
+  }, [sel]);
 
   const cargar = useCallback(() => {
     api<{ mesas: Mesa[] }>("/negocio/mapa")
@@ -171,11 +175,12 @@ export function Plano() {
             onPointerMove={onMove}
             onPointerUp={onUp}
             onClick={onGridClick}
-            className={`relative mx-auto aspect-square w-full max-w-[640px] touch-none rounded-[var(--radius-md)] border border-line bg-surface ${poniendoCaja ? "cursor-crosshair" : ""}`}
+            style={{ maxWidth: "min(640px, calc(100vh - 220px))" }}
+            className={`relative mx-auto aspect-square w-full touch-none rounded-[var(--radius-md)] border border-line bg-surface ${poniendoCaja ? "cursor-crosshair" : ""}`}
           >
             <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full text-line">
               {[10, 20, 30, 40, 50, 60, 70, 80, 90].map((n) => (
-                <g key={n} stroke="currentColor" strokeWidth={0.3}>
+                <g key={n} stroke="currentColor" strokeWidth={0.15} strokeDasharray="0.4 1.6" strokeLinecap="round">
                   <line x1={n} y1={0} x2={n} y2={100} />
                   <line x1={0} y1={n} x2={100} y2={n} />
                 </g>
@@ -210,7 +215,7 @@ export function Plano() {
                 }}
                 onKeyDown={(e) => flecha(e, { x: m.plano_x, y: m.plano_y }, (x, y) => void mover(m.lugar_id, x, y))}
                 className={`absolute min-h-9 min-w-12 -translate-x-1/2 -translate-y-1/2 rounded-[var(--radius-md)] border px-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
-                  sel === m.lugar_id ? "border-accent bg-accent-soft text-text" : "border-line bg-sunken text-text"
+                  sel === m.lugar_id ? "border-accent bg-accent text-white" : "border-accent/30 bg-accent-soft text-text"
                 }`}
                 style={{ left: `${m.plano_x}%`, top: `${m.plano_y}%` }}
               >
@@ -268,7 +273,8 @@ export function Plano() {
 
           {mesa ? (
             <Surface size="sm">
-              <SectionHeader title={mesa.nombre} size="sm" aside={<Chip size="sm">{`${mesa.plano_x}, ${mesa.plano_y}`}</Chip>} />
+              <div ref={panelRef} />
+              <SectionHeader title={mesa.nombre} size="sm" />
               <div className="mt-3 flex flex-wrap gap-2">
                 <input
                   aria-label="Nombre"
@@ -276,8 +282,9 @@ export function Plano() {
                   onChange={(e) => setNombre(e.target.value)}
                   className="h-9 min-w-0 flex-1 rounded-full border border-line bg-surface px-4 text-sm text-text"
                 />
-                <Button
-                  size="sm"
+                <button
+                  type="button"
+                  className="px-2 text-sm font-semibold text-accent underline-offset-2 hover:underline"
                   onClick={() => {
                     const n = nombre.trim();
                     if (!n) return;
@@ -286,10 +293,10 @@ export function Plano() {
                   }}
                 >
                   Renombrar
-                </Button>
-                <Button size="sm" onClick={() => void quitar()}>
+                </button>
+                <button type="button" className="px-2 text-sm font-semibold text-text-2 underline-offset-2 hover:underline" onClick={() => void quitar()}>
                   Quitar mesa
-                </Button>
+                </button>
               </div>
               <fieldset className="mt-4">
                 <legend className="text-sm font-semibold">Quién atiende esta mesa</legend>
