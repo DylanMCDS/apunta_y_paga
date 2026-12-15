@@ -58,7 +58,7 @@ function PedidoCard({ pedido, onDone, destacado }: { pedido: Pedido; onDone: () 
           </p>
           {pedido.nota && <p className="text-sm text-text-2">{pedido.nota}</p>}
         </div>
-        <span className={`font-mono font-semibold tabular-nums ${destacado ? "text-[length:var(--text-2xl)] leading-none" : "text-[length:var(--text-lg)]"}`}>
+        <span className={`font-mono font-semibold tabular-nums ${destacado ? "text-[length:var(--text-xl)] leading-none sm:text-[length:var(--text-2xl)]" : "text-[length:var(--text-lg)]"}`}>
           {pesos(pedido.total_cents)}
         </span>
       </div>
@@ -72,7 +72,7 @@ function PedidoCard({ pedido, onDone, destacado }: { pedido: Pedido; onDone: () 
       {modificando && (
         <div className="mt-3 space-y-2">
           {(pedido.items ?? []).map((item) => (
-            <label key={item.id} className="flex min-h-11 items-center gap-3 text-sm">
+            <label key={item.id} className="flex items-center gap-3 py-1 text-sm">
               <input
                 className="size-5 accent-[var(--accent)]"
                 type="checkbox"
@@ -98,10 +98,10 @@ function PedidoCard({ pedido, onDone, destacado }: { pedido: Pedido; onDone: () 
       {error && <p role="alert" className="mt-2 text-sm">{error}</p>}
 
       {modificando ? (
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 grid grid-cols-2 gap-2">
           <Button
             variant="primary"
-            className="flex-1 px-3"
+            className="min-w-0 px-3"
             disabled={!puedeGuardar || enVuelo}
             onClick={() =>
               enviar("modificar", {
@@ -112,19 +112,19 @@ function PedidoCard({ pedido, onDone, destacado }: { pedido: Pedido; onDone: () 
           >
             Guardar cambio
           </Button>
-          <Button className="flex-1 px-3" disabled={enVuelo} onClick={() => setModificando(false)}>
+          <Button className="min-w-0 px-3" disabled={enVuelo} onClick={() => setModificando(false)}>
             Cancelar
           </Button>
         </div>
       ) : (
-        <div className="mt-3 flex gap-2">
-          <Button variant={destacado ? "primary" : "secondary"} className="flex-1 px-3" disabled={enVuelo} onClick={() => enviar("aceptar")}>
+        <div className="mt-3 grid grid-cols-3 gap-2">
+          <Button variant={destacado ? "primary" : "secondary"} className="min-w-0 px-2" disabled={enVuelo} onClick={() => enviar("aceptar")}>
             Aceptar
           </Button>
-          <Button className="flex-1 px-3" disabled={enVuelo} onClick={() => setModificando(true)}>
+          <Button className="min-w-0 px-2" disabled={enVuelo} onClick={() => setModificando(true)}>
             Modificar
           </Button>
-          <Button className="flex-1 px-3" disabled={enVuelo} onClick={() => enviar("rechazar")}>
+          <Button className="min-w-0 px-2" disabled={enVuelo} onClick={() => enviar("rechazar")}>
             Rechazar
           </Button>
         </div>
