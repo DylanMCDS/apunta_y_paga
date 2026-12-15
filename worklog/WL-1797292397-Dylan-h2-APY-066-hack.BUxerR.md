@@ -1,12 +1,12 @@
 # worklog/WL-1797292397-Dylan-h2-APY-066-hack.BUxerR.md · APY-066
 
 ## Live summary
-- Done: d7929274 fixes split remainder to host and 100% zero-net no charge
-- Decision: link/cash switch + ticket findings need Paths amend (extend refused in REVIEW)
-- Why: files escalera/pago_manual/ticket outside Paths
-- Failing: extend CONFLICT: task in REVIEW
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py
-- Next: after human amend: fix escalera/pago_manual/ticket, then uak done --note
+- Done: f4a5bc62 host-explicit leftover; 27 tests pass
+- Decision: repartir(host=) default 0, no contract change
+- Why: cx2 reject #1505 cobros.py:124
+- Failing: none
+- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py
+- Next: after Paths amend: escalera/pago_manual gross restore + ticket Descuento CoDi, then uak done --note
 
 ## History
 - 1797292397 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-066`, then the discount helper.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -21,3 +21,4 @@
 - 1797294583 | REVIEW | Dylan-cx2 | review; reject; SHA d7929274c0dd9275bd03571b05dc51e2454a1514; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797294758 | REVIEW | Dylan-h2 | checkpoint; next: after human amend: fix escalera/pago_manual/ticket, then uak done --note | Harness: claude-code | Model: claude-default
 - 1797294762 | REVIEW | Dylan-h2 | handoff; next: after human amend: fix escalera/pago_manual/ticket, then uak done --note | Harness: claude-code | Model: claude-default
+- 1797295065 | REVIEW | Dylan-h2 | checkpoint; next: after Paths amend: escalera/pago_manual gross restore + ticket Descuento CoDi, then uak done --note | Harness: claude-code | Model: claude-default
