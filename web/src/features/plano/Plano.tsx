@@ -257,7 +257,7 @@ export function Plano() {
                 placeholder="Mesa 9"
                 className="h-9 min-w-0 flex-1 rounded-full border border-line bg-surface px-4 text-sm text-text"
               />
-              <Button size="sm" variant="primary" onClick={() => void agregar()}>
+              <Button size="sm" variant={sel !== null ? "secondary" : "primary"} onClick={() => void agregar()}>
                 Agregar mesa
               </Button>
             </div>
