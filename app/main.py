@@ -93,7 +93,8 @@ class SPAStaticFiles(StaticFiles):
         try:
             return await super().get_response(path, scope)
         except HTTPException as exc:
-            if exc.status_code != 404 or path.split("/", 1)[0] in ("api", "assets"):
+            # `path` arrives normalized with the OS separator ("api\\nope" on Windows).
+            if exc.status_code != 404 or Path(path).parts[0] in ("api", "assets"):
                 raise
             return await super().get_response("index.html", scope)
 
