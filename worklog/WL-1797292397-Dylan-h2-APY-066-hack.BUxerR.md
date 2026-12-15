@@ -1,12 +1,12 @@
 # worklog/WL-1797292397-Dylan-h2-APY-066-hack.BUxerR.md · APY-066
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py exit 0, 27 passed at 13a5aca6; ruff check app/services/cobros.py: All checks passed · no red: lint-only fix (noqa/import order); red recorded earlier as written together
-- Decision: repartir(host=) default 0, no contract change
-- Why: cx2 reject #1505 cobros.py:124
-- Failing: none
-- Commands: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py
-- Next: Humano: Smoke red or product unverified: Found 12 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-066-smoke-1797297282.log)
+- Done: approved by cx2 at 13a5aca6
+- Decision: merge gate red from main ruff errors (APY-126), not my diff
+- Why: Dylan msg #1529: he integrates once APY-126 is on main
+- Failing: uak merge: MERGE_HUMAN smoke Found 12 errors
+- Commands: bash .uak/bin/uak merge APY-066
+- Next: after APY-126 lands on main: uak merge APY-066 or uak integrate APY-066
 
 ## History
 - 1797292397 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-066`, then the discount helper.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -35,3 +35,4 @@
 - 1797297243 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/83; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py exit 0, 27 passed at 13a5aca6; ruff check app/services/cobros.py: All checks passed · no red: lint-only fix (noqa/import order); red recorded earlier as written together; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797297266 | REVIEW | Dylan-h2 | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
 - 1797297282 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: Found 12 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-066-smoke-1797297282.log) | Harness: claude-code | Model: claude-default
+- 1797297307 | REVIEW | Dylan-h2 | checkpoint; next: after APY-126 lands on main: uak merge APY-066 or uak integrate APY-066 | Harness: claude-code | Model: claude-default
