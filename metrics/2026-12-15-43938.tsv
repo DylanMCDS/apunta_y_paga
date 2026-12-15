@@ -1,6 +1,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797310910	hook-digest	-	0	-	24547	-	claude-code
 1797310940	next	-	0	-	45826	-	claude-code
 1797310972	digest	-	0	-	30425	-	claude-code
@@ -29,3 +30,27 @@
 1797312194	done	APY-137	3	ui-shots-missing	88579	javier-1	claude
 1797312211	register-reviewer	-	0	-	24072	jaavrj	other
 1797312260	review	APY-129	0	-	28352	javis-cc	claude-code
+1797312291	status	APY-129	0	-	18626	javis-cc	claude-code
+1797312310	hook-digest	-	0	-	31018	-	claude-code
+1797312318	status	APY-129	0	-	23876	javis-cc	claude-code
+1797312323	status	-	0	-	33947	-	claude-code
+1797312338	status	APY-129	0	-	15136	javis-cc	claude-code
+1797312375	next	-	0	-	50855	-	claude-code
+1797312402	done	APY-137	0	-	203641	javier-1	claude
+1797312431	status	APY-131	0	-	15584	javier-2	claude
+1797312465	status	-	0	-	27114	-	claude-code
+1797312494	claim	APY-131	0	-	55480	javier-2	claude
+1797312505	inbox	-	0	-	9043	javier-2	claude
+1797312530	status	APY-131	0	-	20470	javier-2	claude-code
+1797312558	status	-	0	-	36271	-	claude-code
+1797312587	status	APY-132	0	-	42977	javier-2	claude-code
+1797312631	status	APY-076	0	-	40764	javier-2	claude-code
+1797312711	map	-	0	-	2607	javier-2	claude-code
+1797312733	review	APY-129	0	-	44901	javis-cc	claude-code
+1797312750	status	APY-131	0	-	21043	javier-2	claude-code
+1797312755	inbox	-	0	-	15707	javis-cc2	claude-code
+1797312778	red	APY-131	0	-	50725	javier-2	claude-code
+1797312813	status	-	0	-	49645	javis-cc2	claude-code
+1797312857	review	APY-137	3	conflict	37355	javis-cc2	claude-code
+1797312896	merge	APY-070	0	-	623548	javis-cc	claude-code
+1797312899	status	APY-070	0	-	38571	javis-cc2	claude-code
