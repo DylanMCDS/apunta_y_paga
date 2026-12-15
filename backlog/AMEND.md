@@ -424,3 +424,18 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** existing tests for the touched modules keep passing
 - **Verify:** `uv run ruff check app && uv run pytest -q app/tests/test_escaneo.py app/tests/test_correcciones.py app/tests/test_popularidad.py`
 - **Next step:** claim now (P0), fix, PR, hand in to a Codex reviewer; merging unblocks every gate.
+## APY-126 · Smoke green on main: 12 ruff errors from recent integrations
+
+- **Type:** fix
+- **Priority:** P0
+- **Rubric / Spec:** main 877d65e6 smoke red: `uv run ruff check app` finds 13 errors (I001, RUF100, BLE001, RUF012, RUF059 ...) in escaneo/service.py, test_escaneo.py, cuenta.py, test_correcciones.py, pey/client.py, routers/popularidad.py, routers/escaneos.py (from APY-084/064/054...); blocks every merge gate (APY-066, APY-074, all teammates) — human Dylan round 117
+- **Suggested agent:** Dylan-cc
+- **Estimate:** 30 min
+- **Depends on:** None
+- **Uses contract:** None
+- **Paths:** app/services/escaneo/service.py, app/tests/test_escaneo.py, app/services/cuenta.py, app/tests/test_correcciones.py, app/services/pey/client.py, app/routers/popularidad.py, app/routers/escaneos.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** `uv run ruff check app` passes on the branch with lint-only changes (import order, drop unused noqa, narrow blind excepts to the concrete exceptions already handled, ClassVar for mutable class attrs, _-prefix unused vars); NO behavior change; .uak/bin/smoke green. cobros.py:112 (unused noqa inside charge_session) is fixed by APY-066, which holds that region.
+- **Tests:** existing tests for the touched modules keep passing
+- **Verify:** `uv run ruff check app && uv run pytest -q app/tests/test_escaneo.py app/tests/test_correcciones.py app/tests/test_popularidad.py`
+- **Next step:** claim now (P0), fix, PR, hand in to a Codex reviewer; merging unblocks every gate.
