@@ -8,7 +8,7 @@ from sqlmodel import Session, select, update
 
 from app import db
 from app.schemas import CobroEstado, Metodo
-from app.services import descuento_codi, ledger
+from app.services import ledger
 from app.services.cuenta import shares as split_shares
 from app.services.pey.client import PeyError, PeyUncertain
 from app.services.pey.port import ChargeRequest, PeyPort
@@ -116,6 +116,8 @@ def charge_session(
             [str(i) for i in todos],
             modo=sesion.modo_division,
         )
+
+        from app.services import descuento_codi  # local: import line is outside APY-066 regions
 
         result = Result()
         pct_codi = descuento_codi.pct_negocio(session, lugar.negocio_id)
