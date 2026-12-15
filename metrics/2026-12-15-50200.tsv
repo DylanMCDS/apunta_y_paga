@@ -6,6 +6,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -273,3 +274,25 @@
 1797294740	board	-	0	-	1163	-	cursor
 1797294740	pace	-	0	-	32	Dylan-h2	claude-code
 1797294741	next	-	1	-	393	Dylan-h2	claude-code
+1797294741	hook-next	-	0	-	352	Dylan-h2	claude-code
+1797294741	hook-next	-	0	-	257	Dylan-cx	codex
+1797294743	hook-inbox	-	0	-	979	Dylan-h2	claude-code
+1797294743	next	-	0	-	291	Dylan-cx	codex
+1797294746	status	APY-066	0	-	830	Dylan-h2	claude-code
+1797294746	hook-inbox	-	0	-	1146	Dylan-h2	claude-code
+1797294746	hook-pr-sync	APY-066	0	-	1687	Dylan-h2	claude-code
+1797294747	hook-status	-	0	-	299	Dylan-h2	claude-code
+1797294747	status	APY-077	0	-	758	Dylan-cx	codex
+1797294748	extend	-	2	invalid-option	68	Dylan-h2	claude-code
+1797294750	timeline	APY-077	0	-	2183	Dylan-cx	codex
+1797294750	extend	APY-066	3	conflict	1188	Dylan-h2	claude-code
+1797294756	msg	-	0	-	3015	Dylan-h2	claude-code
+1797294762	checkpoint	APY-066	0	-	3771	Dylan-h2	claude-code
+1797295024	review	APY-077	1	push-failed	272854	Dylan-cx	codex
+1797295024	pace	-	0	-	249	-	cursor
+1797295026	board	-	0	-	1359	-	cursor
+1797295026	hook-inbox	-	0	-	1197	Dylan-h2	claude-code
+1797295026	hook-inbox	-	0	-	1301	Dylan-cx	codex
+1797295027	inbox	-	0	-	1211	Dylan-cc	cursor
+1797295028	handoff	APY-066	0	-	266136	Dylan-h2	claude-code
+1797295029	inbox	-	0	-	1201	Dylan-cc5	cursor
