@@ -22,3 +22,4 @@
 - 1797307805 | REVIEW | Dylan-cc5 | review; approve; SHA 4b69bbd6e1178ecd1db4b018971bd61b5dc23803; reviewer Dylan-cc5 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797307823 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: Found 1 error. (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-070-smoke-1797307823.log) | Harness: claude-code | Model: claude-default
 - 1797309400 | REVIEW | Dylan-cc | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
+- 1797310577 | REVIEW | Dylan-h2 | heartbeat; lease until 1797324977 | Harness: claude-code | Model: claude-default
