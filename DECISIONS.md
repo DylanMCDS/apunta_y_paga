@@ -406,3 +406,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797330855 | APY-087 | Only first card has filled Aceptar; no DemoBadge (real API data) | Why: critic P1s: one primary, 390 overflow
 - 1797330880 | APY-071 | lint-only, no contract change | Why: smoke gate red on ruff
 - 1797332962 | APY-123 | uak merge APY-123 terminated (exit 143) by merge-train timeout | Why: train builds candidate incl. other tasks
+- 1797335268 | APY-081 | progress in localStorage alta:v1; pey key cleared after save, shows last4 | Why: no GET for resume; PUT /negocio/pey returns only last4
