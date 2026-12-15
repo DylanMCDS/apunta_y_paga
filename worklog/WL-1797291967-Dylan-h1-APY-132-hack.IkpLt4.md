@@ -15,3 +15,4 @@
 - 1797292340 | REVIEW | Dylan-h1 | checkpoint; next: after APY-132 integrated: APY-076 seed state from GET (web/src/features/participantes), host gating, persisted timestamp, tests | Harness: claude-code | Model: claude-default
 - 1797292344 | REVIEW | Dylan-h1 | handoff; next: after APY-132 integrated: APY-076 seed state from GET (web/src/features/participantes), host gating, persisted timestamp, tests | Harness: claude-code | Model: claude-default
 - 1797292422 | REVIEW | Dylan-cx | review; reject; SHA e38e1e9e3bd5c40ef2ac6e2cbcde9c9994d9f6b2; reviewer Dylan-cx; cause protocol (checks unknown) | Harness: codex | Model: codex-default
+- 1797294368 | REVIEW | Dylan-h1 | heartbeat; lease until 1797308768 | Harness: claude-code | Model: claude-default
