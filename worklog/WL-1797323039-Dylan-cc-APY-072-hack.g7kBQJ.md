@@ -1,12 +1,12 @@
 # worklog/WL-1797323039-Dylan-cc-APY-072-hack.g7kBQJ.md · APY-072
 
 ## Live summary
-- Done: q npm --prefix web test -- src/lib/offline src/features/catalogo: OK exit=0 (10 tests); q npm --prefix web run build: OK exit=0 built; design-lint PASS; design-critic VERDICT: SHIP babd0d3; shots .uak-shots/APY-072/{1280,390}.png · red at dbd199f: AssertionError: expected +0 to be 2 // Object.is equality
-- Decision: queue offline only when navigator.onLine is false; online network errors keep old retry behavior
-- Why: existing test reuses key on network failure; must not break
+- Done: banner fixed to warn tone, critic SHIP babd0d3, PR 92, done to Dylan-h1
+- Decision: banner uses warn tokens + WifiSlash
+- Why: critic FIX on accent use
 - Failing: none
 - Commands: npm --prefix web test -- src/lib/offline src/features/catalogo && npm --prefix web run build
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/92; run .uak/bin/smoke
+- Next: await review; human amend for route.test.tsx path
 
 ## History
 - 1797323039 | CLAIMED | Dylan-cc | claim; next: write the tests, `uak red APY-072`, then the queue.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -17,3 +17,4 @@
 - 1797323479 | CLAIMED | Dylan-cc | handoff; next: capture .uak-shots/APY-072/1280.png+390.png (offline banner), design-lint --changed, design-critic SHIP, gh pr create, uak done --to Dylan-h1 | Harness: claude-code | Model: claude-default
 - 1797325649 | CLAIMED | Dylan-cc | heartbeat; lease until 1797328349 | Harness: claude-code | Model: claude-default
 - 1797325764 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/92; evidence: q npm --prefix web test -- src/lib/offline src/features/catalogo: OK exit=0 (10 tests); q npm --prefix web run build: OK exit=0 built; design-lint PASS; design-critic VERDICT: SHIP babd0d3; shots .uak-shots/APY-072/{1280,390}.png · red at dbd199f: AssertionError: expected +0 to be 2 // Object.is equality; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797325780 | REVIEW | Dylan-cc | checkpoint; next: await review; human amend for route.test.tsx path | Harness: claude-code | Model: claude-default

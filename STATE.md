@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797325776
+Updated: 1797325780
 AVAILABLE: (42; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 APY-088 
 BLOCKED: -
@@ -12,7 +12,7 @@ CANCELLED: APY-025 APY-126
 Claims (first 24; status --task ID shows detail):
 APY-067 | CLAIMED | Dylan-cx | until 1797302694 (EXPIRED: release --expired --read-summary TOKEN)
 APY-069 | CLAIMED | fer-1 | until 1797286649 (EXPIRED: release --expired --read-summary TOKEN)
-APY-072 | REVIEW | Dylan-cc | until 1797340164
+APY-072 | REVIEW | Dylan-cc | until 1797340180
 APY-074 | REVIEW | fer-2 | until 1797295998
 APY-076 | REVIEW | Dylan-h1 | until 1797340087
 APY-077 | REVIEW | fer-1 | until 1797308609
@@ -24,11 +24,11 @@ APY-123 | REVIEW | Dylan-cc | until 1797340053
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797323475 | APY-072 | queue offline only when navigator.onLine is false; online network errors keep old retry behavior | Why: existing test reuses key on network failure; must n
 - 1797323510 | APY-076 | needs Paths amend for Mesa.test.tsx and Mesa.privacidad.test.tsx | Why: order-based fetch mocks lose a reply to the participantes slot GET
 - 1797323604 | APY-088 | cart in-memory per (sesion,participante); prices always from catalog; enviar reuses pedidos.crear | Why: no db.py change allowed in Paths
 - 1797323684 | APY-088 | tab id pedir (not menu): built-in read-only Menú tab lives in MesaPage.tsx outside my Paths; cart GET returns negocio_id for /negocios/{id}/menu | Why: ca
 - 1797325668 | allow | Dylan | test change: APY-076 | Why: #1735: Mesa.test.tsx / Mesa.privacidad.test.tsx mocks become URL-aware (participantes slot GET steals call-order replies)
+- 1797325780 | APY-072 | banner uses warn tokens + WifiSlash | Why: critic FIX on accent use
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
