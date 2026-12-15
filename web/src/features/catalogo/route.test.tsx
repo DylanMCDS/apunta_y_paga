@@ -140,3 +140,15 @@ describe("reintentos del pedido", () => {
     expect(claves[1]).not.toBe(claves[0]);
   });
 });
+
+describe("sin conexión", () => {
+  it("muestra el banner con el tamaño de la cola al confirmar offline", async () => {
+    vi.spyOn(navigator, "onLine", "get").mockReturnValue(false);
+    abrirCatalogo();
+    await screen.findByRole("heading", { name: "Pedido · Mesa 4" });
+    agregar("Taco al pastor");
+    fireEvent.click(screen.getByRole("button", { name: "Confirmar pedido" }));
+    expect(await screen.findByText(/Sin conexión · 1 pedido en cola/)).toBeInTheDocument();
+    vi.restoreAllMocks();
+  });
+});
