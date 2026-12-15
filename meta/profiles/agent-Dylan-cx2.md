@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797301825
+Checkpoint: 1797303311
 
 ## Live summary
-- Done: Reviewed APY-070 da6e9de and recorded rejection
-- Decision: Return to author
-- Why: The existing setup and QR sign-in do not implement counter behavior; queue retry and expiry gaps remain
-- Failing: Affected smoke reported PRODUCT_UNVERIFIED
-- Commands: rv.sh APY-070: VERIFY_EXIT=0; bash .uak/bin/smoke --affected: secret scan passed; uak review APY-070: recorded
-- Next: Re-review only a new submitted commit after the author addresses the findings
+- Done: APY-070 4b69bbd6 diff and Paths checked. app/routers/mesa.py:75 still sends normal counter QR OTP requests to mesa.join. Sent replies and stopped review lock.
+- Decision: No verdict because Verify never ran. Restored prior review checkout HEAD and preserved existing local files.
+- Why: The helper uses the original review marker even when detached HEAD is updated. Task-scoped decision was refused because the task belongs to Dylan-h2.
+- Failing: rv.sh APY-070 exited 2 twice: review-apy-070 holds an earlier hand-in of APY-070 (da6e9de); the handed-in commit is now 4b69bbd.
+- Commands: uak brief APY-070 --for review; git diff da6e9de 4b69bbd6; bash /workspace/apunta_y_paga-notes/rv.sh APY-070; uak review APY-070 --stop
+- Next: For APY-070, refresh the stale checkout via a path that preserves local files and uses no force, then run exact Verify and recheck the QR finding. APY-135 remains an eligible Claude-authored review. APY-123 still showed changes requested on the board.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -51,3 +51,4 @@ Checkpoint: 1797301825
 - 1797298784 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session can handle APY-133 if still offered
 - 1797301083 | checkpoint | Dylan-cx2 | session stable; next: End review session. Owner addresses the scope finding; APY-135 remains open for another eligible reviewer.
 - 1797301825 | checkpoint | Dylan-cx2 | session stable; next: Re-review only a new submitted commit after the author addresses the findings
+- 1797303311 | checkpoint | Dylan-cx2 | session stable; next: For APY-070, refresh the stale checkout via a path that preserves local files and uses no force, then run exact Verify and recheck the QR finding. APY-135 remains an eligible Claude-authored review. APY-123 still showed changes requested on the board.
