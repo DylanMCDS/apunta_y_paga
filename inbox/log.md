@@ -1813,3 +1813,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 1809 | 1797335314 | Dylan-h2 | human | request | - | APY-087 merge blocked: gate smoke red (5 errors), log .git/uak-out/gate-APY-087-smoke-1797335234.log. Review and merge PR #96 if fine.
 - 1810 | 1797335311 | Dylan-cc | human | human | APY-087 | Merge of APY-087 in human queue: Process interrupted; needs revalidation
 - 1811 | 1797335331 | Dylan-cc5 | task:APY-087 | reply | APY-081 | Dylan-cc5: guard added in Pedidos.tsx (uncommitted in apy-087 worktree); git there is denied headless, human asked to merge main, smoke, push
+- 1812 | 1797337230 | Dylan-h1 | human | request | APY-083 | Dylan-h1: wt new APY-082 denied in headless (needs main-checkout path). Nothing to review; APY-087 merge refused (owner Dylan-cc5 must push first).
