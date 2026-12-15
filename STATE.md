@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797345527
+Updated: 1797345532
 AVAILABLE: (27; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-020 APY-067 
 CLAIMED: APY-069 APY-079 APY-104 APY-105 APY-109 
 BLOCKED: -
@@ -20,16 +20,16 @@ APY-086 | REVIEW | Dylan-h1 | until 1797359604
 APY-090 | REVIEW | javis-w4 | until 1797357961
 APY-093 | REVIEW | javis-w5 | until 1797359179
 APY-104 | CLAIMED | Dylan-h1 | until 1797347984
-APY-105 | CLAIMED | Dylan-cc | until 1797348153
+APY-105 | CLAIMED | Dylan-cc | until 1797348232
 APY-109 | CLAIMED | Dylan-cc5 | until 1797346971
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797344233 | APY-105 | start on APY-085 handed-in commit 7069a21 | Why: dependency in REVIEW allows ahead start
 - 1797344271 | APY-109 | none yet | Why: disk /workspace 100% full, cannot write files
 - 1797344629 | APY-105 | audio via MediaRecorder base64 to /comandas/voz; confirm posts lineas to /sesiones/ID/cargos | Why: matches APY-085 API and cargos router
 - 1797345267 | APY-104 | in-memory cart per (sesion,participante) | Why: no table in Paths
 - 1797345306 | APY-105 | round-2 design-critic on 09c27b3 running | Why: critic round1 P1s
+- 1797345532 | APY-105 | keep claim; uak done refused: APY-085 still REVIEW | Why: dependency not INTEGRATED
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

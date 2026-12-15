@@ -1,12 +1,12 @@
 # worklog/WL-1797344224-Dylan-cc-APY-105-hack.dHMjw2.md · APY-105
 
 ## Live summary
-- Done: shots 1280/390 captured, critic round1 FIX addressed in 09c27b3 (total row, hint, no card-in-card, bigger button), tests green
-- Decision: round-2 design-critic on 09c27b3 running
-- Why: critic round1 P1s
-- Failing: none
-- Commands: bash .uak/bin/q npm --prefix web test -- src/features/voz; python3 .uak-shots/APY-105/shots.py (needs vite on 8251)
-- Next: if critic.txt SHIP 09c27b3: gh pr create, uak done APY-105 --to Dylan-cx2
+- Done: PR #108 open, critic SHIP 09c27b3, design-lint pass, tests green
+- Decision: keep claim; uak done refused: APY-085 still REVIEW
+- Why: dependency not INTEGRATED
+- Failing: uak done CONFLICT: APY-085 not INTEGRATED
+- Commands: bash .uak/bin/uak wait APY-085 --for integrated; git fetch origin; git merge --no-edit origin/main; git push origin feat/apy-105
+- Next: when APY-085 INTEGRATED: merge origin/main, push, uak done APY-105 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/108 --to Dylan-cx2 --evidence (tests OK, lint pass, critic SHIP 09c27b3; if main merge changes web/src, critic needs rerun)
 
 ## History
 - 1797344224 | CLAIMED | Dylan-cc | claim; next: write the tests with a MediaRecorder stub, `uak red APY-105`, then the screen.; lessons shown #17,#2; ahead on APY-085's handed-in commit 7069a21 | Harness: claude-code | Model: claude-default
@@ -17,3 +17,4 @@
 - 1797344632 | CLAIMED | Dylan-cc | handoff; next: capture .uak-shots/APY-105 1280+390 (draft with yellow item), design-lint --changed, design-critic once, gh pr create, uak done APY-105 --to Dylan-cx2 (waits APY-085 integrated) | Harness: claude-code | Model: claude-default
 - 1797345306 | CLAIMED | Dylan-cc | checkpoint; next: if critic.txt SHIP 09c27b3: gh pr create, uak done APY-105 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797345453 | CLAIMED | Dylan-cc | heartbeat; lease until 1797348153 | Harness: claude-code | Model: claude-default
+- 1797345532 | CLAIMED | Dylan-cc | checkpoint; next: when APY-085 INTEGRATED: merge origin/main, push, uak done APY-105 --pr https://github.com/DylanMCDS/apunta_y_paga/pull/108 --to Dylan-cx2 --evidence (tests OK, lint pass, critic SHIP 09c27b3; if main merge changes web/src, critic needs rerun) | Harness: claude-code | Model: claude-default
