@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797344177
+Updated: 1797344185
 AVAILABLE: (29; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-020 APY-067 
 CLAIMED: APY-069 APY-079 APY-104 APY-109 
 BLOCKED: -
@@ -19,16 +19,16 @@ APY-083 | REVIEW | fer-1 | until 1797308589
 APY-085 | REVIEW | Dylan-cc5 | until 1797357309
 APY-086 | REVIEW | Dylan-h1 | until 1797358564
 APY-090 | REVIEW | javis-w4 | until 1797357961
-APY-104 | CLAIMED | Dylan-h1 | until 1797346877
+APY-104 | CLAIMED | Dylan-h1 | until 1797346885
 APY-109 | CLAIMED | Dylan-cc5 | until 1797346027
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797340191 | APY-082 | positions in 0..100 units; caja saved via PUT /negocio/plano (ancho/alto 100); personal PUT replaces (no GET exists); walk mode has manual Dar un paso fall
 - 1797340375 | APY-081 | QR preview is placeholder labelled Vista previa | Why: critic P1 hero density
 - 1797342569 | APY-082 | Stage stays an editable 2D grid (iso venue out of scope) | Why: critic gave FIX 3 times, each time a new hierarchy nit
 - 1797342707 | extend APY-086 | Dylan-h1 | +app/services/whatsapp/commands/__init__.py | Why: catch-all hook: dispatch() calls a catch_all Command before falling back to the menu (
 - 1797342905 | APY-085 | cancelar/asignar returned as validated intent only; staff via X-Personal-Id like pedidos | Why: scope: tests name only draft, candidates, sold out, audio; 
+- 1797344185 | APY-104 | start from APY-086 handed-in commit | Why: depends on 086
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
