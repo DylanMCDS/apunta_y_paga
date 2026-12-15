@@ -354,3 +354,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797297089 | APY-133 | autouse chdir-tmp fixture | Why: env_ignore_empty lets .env PEY_API_KEY override setenv('')
 - 1797297307 | APY-066 | merge gate red from main ruff errors (APY-126), not my diff | Why: Dylan msg #1529: he integrates once APY-126 is on main
 - 1797298459 | plan --amend | Dylan/Dylan | amended: APY-133 | Why: scope or criteria fixed before review
+- 1797298462 | plan --amend | Dylan/Dylan | amended: APY-126 | Why: scope or criteria fixed before review
