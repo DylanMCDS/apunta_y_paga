@@ -13,3 +13,4 @@
 - 1797301108 | CLAIMED | Dylan-h2 | heartbeat; lease until 1797303808 | Harness: claude-code | Model: claude-default
 - 1797301702 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/86; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_mostrador.py -> OK exit=0 4s ....  [100%] (4 passed on da6e9de9). Unrelated: app/tests/test_mesa.py::test_whatsapp_inbound_join_publishes_participante_unido_once fails in this worktree (not touched). · no red: session resumed with spec only; service and tests were written together, red was not recorded; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797301720 | REVIEW | Dylan-h2 | checkpoint; next: await review by Dylan-cx2; fix rejects | Harness: claude-code | Model: claude-default
+- 1797301724 | REVIEW | Dylan-h2 | handoff; next: await review by Dylan-cx2; fix rejects | Harness: claude-code | Model: claude-default
