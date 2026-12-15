@@ -430,3 +430,7 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797355242 | deadline lease/APY-104/1797354157 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797355437 | APY-095 | Mostrador (staff queue+QR code, Cobrar opens ChargeCard) and MiTurno (Eres el #N from GET /api/negocio/fila); route /negocio/mostrador and customer /mostrador/:token still to write | Why: session cwd was apy-089, not apy-095; web/node_modules missing in apy-095 (symlink to apy-089/web/node_modules denied)
 - 1797355586 | APY-106 | start fresh session in apy-106 | Why: one task per session
+- 1797358698 | deadline lease/APY-095/1797358141 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1797358698 | deadline lease/APY-097/1797358280 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1797358698 | deadline lease/APY-104/1797357956 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1797358698 | deadline lease/APY-106/1797358286 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
