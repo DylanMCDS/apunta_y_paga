@@ -7,7 +7,8 @@ from pydantic import BaseModel
 from sqlmodel import Session
 
 from app.routers.webhooks import get_session
-from app.services import mesa
+from app.routers.otp import get_captcha
+from app.services import mesa, otp
 
 router = APIRouter(tags=["mesa"])
 
@@ -52,8 +53,10 @@ def table_page(
 @router.post("/api/auth/otp/verificar")
 def verify_otp(
     body: Verificar,
+    request: Request,
     response: Response,
     session: Annotated[Session, Depends(get_session)],
+    captcha: Annotated[otp.CaptchaPort | None, Depends(get_captcha)],
     apy_cliente: Annotated[str | None, Cookie()] = None,
 ) -> dict:
     from app.db import ClienteT  # local: keeps the change inside verify_otp
@@ -70,7 +73,11 @@ def verify_otp(
         phone = mesa.normalize_phone(body.telefono or "")
         if phone is None:
             raise HTTPException(status_code=400, detail="Número no válido")
-        if body.codigo != mesa.OTP_DEMO_CODE:
+        try:
+            valid = otp.check(phone, body.codigo, captcha, request.headers.get("x-captcha-token"))
+        except otp.CaptchaRequired:
+            raise HTTPException(status_code=403, detail="Resuelve el captcha para continuar") from None
+        if not valid:
             raise HTTPException(status_code=400, detail="Código incorrecto")
     cliente, participante = mesa.join(session, letrero, phone, body.nickname)
     response.set_cookie(
@@ -85,5 +92,5 @@ def verify_otp(
         "participante_id": participante.id,
         "nombre": cliente.nombre_opcional,
         "verificado": True,
-        "demo_data": True,  # the OTP is simulated
+        "demo_data": not otp.provider_configured(),  # the simulated OTP is labeled
     }
