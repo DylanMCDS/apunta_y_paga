@@ -436,3 +436,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797358698 | deadline lease/APY-106/1797358286 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797358802 | APY-104 | wait APY-086 | Why: 104 depends on 086; 086 gate smoke red (zz_mesero words=() at d06b658, fix uncommitted in apy-086 worktree)
 - 1797358943 | APY-095 | customer route /mostrador/:token not added (App discovers one route per feature file; needs sesion id source) | Why: scope Paths only mostrador/
+- 1797358996 | APY-097 | tables CotizacionT/EvidenciaT live in services/taller.py (db.py outside Paths); charges via cobros._charge_one_ex with fixed idempotency keys | Why: db.py not in Paths
