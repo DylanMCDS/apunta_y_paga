@@ -1,12 +1,12 @@
 # worklog/WL-1797276029-Dylan-cc5-APY-125-hack.ErTP0P.md · APY-125
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_ai_claude_media.py app/tests/test_ai_port.py -> OK exit=0 21 passed · red at 3b46d1e: E   AssertionError: assert ('image' == 'image' · red at 3b46d1e: E   AssertionError: assert ('image' == 'image' · red at 3b46d1e: E   AssertionError: assert ('image' == 'image' · red at 3b46d1e: E   AssertionError: assert ('image' == 'image' · red at 3b46d1e: E   AssertionError: assert ('image' == 'image' · red at 3b46d1e: E   AssertionError: assert ('image' == 'image' · red at 3b46d1e: E   AssertionError: assert ('image' == 'image' · red at 3b46d1e: E   AssertionError: assert ('image' == 'image' · red at 3b46d1e: E   AssertionError: assert ('image' == 'image' · red at 3b46d1e: E   AssertionError: assert ('image' == 'image' · red at 3b46d1e: E   AssertionError: assert ('image' == 'image' · red at 3b46d1e: E   AssertionError: assert ('image' == 'image' · red at 3b46d1e: E   AssertionError: assert ('image' == 'image'
-- Decision: merge accf0c2 blocked by permission
-- Why: git merge in apy-125 worktree denied twice headless
+- Done: approved APY-132 (831461) and APY-070 (4b69bbd) as cross-account reviewer; APY-136 (mine) in REVIEW PR#87
+- Decision: APY-125 and APY-136 await review; APY-062 worktree already exists, APY-046 integrated
+- Why: reviews first per Dylan msg
 - Failing: none
-- Commands: git -C /workspace/apunta_y_paga-wt/apy-125 merge --no-edit accf0c2f3356b86927e7b489439643f65515e79e
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/70; run .uak/bin/smoke
+- Commands: bash .uak/bin/uak review APY-070|APY-132 --verdict approve
+- Next: wait for reviews of APY-125/APY-136; merge if approved; then claim an AVAILABLE P1 (APY-129/131/116)
 
 ## History
 - 1797276029 | CLAIMED | Dylan-cc5 | claim; next: after APY-084 is integrated, claim, write red tests with the Fake transport, replace the hardcoded media type, open the PR and hand in.; lessons shown #2; ahead on APY-084's handed-in commit 3b46d1e | Harness: claude-code | Model: claude-default
@@ -46,3 +46,4 @@
 - 1797305580 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797319980 | Harness: claude-code | Model: claude-default
 - 1797305727 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797320127 | Harness: claude-code | Model: claude-default
 - 1797307722 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797322122 | Harness: claude-code | Model: claude-default
+- 1797307813 | REVIEW | Dylan-cc5 | checkpoint; next: wait for reviews of APY-125/APY-136; merge if approved; then claim an AVAILABLE P1 (APY-129/131/116) | Harness: claude-code | Model: claude-default

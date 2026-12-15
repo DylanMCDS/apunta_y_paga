@@ -373,3 +373,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797305839 | APY-136 | no comment-gaming of tests-missing; asked human | Why: test pre-exists on main so done's tests-missing check cannot pass
 - 1797306447 | plan --amend | Dylan/Dylan | amended: APY-136 | Why: scope or criteria fixed before review
 - 1797307801 | APY-066 | wait for human integrate | Why: gate smoke red: test_mesa whatsapp_inbound_join_publishes_participante_unido_once (candidate train, not my paths)
+- 1797307813 | APY-125 | APY-125 and APY-136 await review; APY-062 worktree already exists, APY-046 integrated | Why: reviews first per Dylan msg
