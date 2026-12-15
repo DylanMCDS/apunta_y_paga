@@ -63,6 +63,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -2937,3 +2938,27 @@
 1797323761	hook-pr-sync	APY-072	0	-	1839	Dylan-cc	claude-code
 1797323761	hook-status	-	0	-	336	Dylan-cc	claude-code
 1797323763	hook-pr-sync	APY-123	0	-	2087	Dylan-cc	claude-code
+1797325634	pace	-	0	-	54	-	cursor
+1797325636	board	-	0	-	1329	-	cursor
+1797325638	digest	-	0	-	1929	-	cursor
+1797325643	inbox	-	2	no-identity	85	-	cursor
+1797325647	wait	APY-072	4	-	1848592	Dylan-cc	claude-code
+1797325651	hook-inbox	-	0	-	1185	Dylan-cc	claude-code
+1797325651	status	APY-076	0	-	2511	-	cursor
+1797325651	hook-pr-sync	APY-072	0	-	1929	Dylan-cc	claude-code
+1797325652	hook-status	-	0	-	441	Dylan-cc	claude-code
+1797325653	hook-heartbeat	APY-072	0	-	3503	Dylan-cc	claude-code
+1797325653	hook-status	-	0	-	391	Dylan-cc	claude-code
+1797325654	hook-pr-sync	APY-123	0	-	2104	Dylan-cc	claude-code
+1797325658	hook-heartbeat	APY-123	0	-	4261	Dylan-cc	claude-code
+1797325668	plan	-	3	conflict	2103	Dylan	cursor
+1797325671	hook-inbox	-	0	-	1266	Dylan-cc	claude-code
+1797325671	allow	-	0	-	3253	Dylan	cursor
+1797325673	pace	-	0	-	27	-	cursor
+1797325675	board	-	0	-	1617	-	cursor
+1797325676	tokens	-	0	-	850	-	cursor
+1797325677	inbox	-	0	-	1412	Dylan-cc5	cursor
+1797325679	board	-	0	-	1324	-	cursor
+1797325679	inbox	-	0	-	1249	Dylan-h1	cursor
+1797325679	pace	-	0	-	30	Dylan-cc5	claude-code
+1797325679	next	-	1	-	888	Dylan-cc5	claude-code
