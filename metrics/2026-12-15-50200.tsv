@@ -23,6 +23,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -1137,3 +1138,37 @@
 1797300177	hook-inbox	-	0	-	1567	Dylan-cx2	codex
 1797300180	done	APY-135	0	-	12584	Dylan-cc5	claude-code
 1797300182	hook-inbox	-	0	-	1466	Dylan-cc5	claude-code
+1797300186	status	APY-123	0	-	3751	Dylan-cx2	codex
+1797300188	status	APY-123	0	-	5930	Dylan-cx2	codex
+1797300190	bb	-	0	-	7685	Dylan-cx2	codex
+1797300195	msg	-	0	-	10193	Dylan-cc5	claude-code
+1797300651	board	-	0	-	1308	-	cursor
+1797300651	pace	-	0	-	35	-	cursor
+1797300653	digest	-	0	-	1701	-	cursor
+1797300665	board	-	0	-	1131	-	cursor
+1797300675	status	APY-076	0	-	4468	-	cursor
+1797300677	graph	-	0	-	1975	-	cursor
+1797300677	inbox	-	2	no-identity	81	-	cursor
+1797300677	hook-inbox	-	0	-	482566	Dylan-cx2	codex
+1797300680	inbox	-	0	-	484996	Dylan-cx2	codex
+1797300681	inbox	-	0	-	485715	Dylan-cc5	claude-code
+1797300683	hook-inbox	-	0	-	1195	Dylan-cc5	claude-code
+1797300683	hook-pr-sync	APY-135	0	-	1797	Dylan-cc5	claude-code
+1797300683	log	APY-076	2	no-identity	82	-	cursor
+1797300684	hook-status	-	0	-	1498	Dylan-cc5	claude-code
+1797300684	graph	-	0	-	1683	-	cursor
+1797300686	status	APY-131	0	-	1392	-	cursor
+1797300686	hook-pr-sync	APY-125	0	-	1848	Dylan-cc5	claude-code
+1797300687	hook-away	-	0	-	3094	Dylan-cc5	claude-code
+1797300694	status	APY-132	0	-	714	-	cursor
+1797300694	status	APY-129	0	-	255	-	cursor
+1797300716	pace	-	0	-	47	-	cursor
+1797300717	release	APY-131	3	conflict	1323	Dylan	cursor
+1797300718	board	-	0	-	1336	-	cursor
+1797300719	inbox	-	0	-	1230	Dylan-h1	cursor
+1797300720	msg	-	0	-	3262	Dylan	cursor
+1797300721	inbox	-	0	-	1275	Dylan-h2	cursor
+1797300722	board	-	0	-	1227	-	cursor
+1797300723	board	-	0	-	1129	-	cursor
+1797300723	pace	-	0	-	33	Dylan-h2	claude-code
+1797300724	next	-	1	-	430	Dylan-h2	claude-code
