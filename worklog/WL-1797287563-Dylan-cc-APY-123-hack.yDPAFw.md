@@ -65,3 +65,4 @@
 - 1797328054 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py app/tests/test_barrido.py -> OK exit=0 at 28bf5fe8d · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797328070 | REVIEW | Dylan-cc | checkpoint; next: await review by Dylan-h2; APY-072 merge needs human (route.test.tsx allowed via allow --tests) | Harness: claude-code | Model: claude-default
 - 1797328485 | REVIEW | Dylan-cc | handoff; next: await review by Dylan-h2; APY-072 merge needs human (route.test.tsx allowed via allow --tests) | Harness: claude-code | Model: claude-default
+- 1797330430 | REVIEW | Dylan-cc | heartbeat; lease until 1797344830 | Harness: claude-code | Model: claude-default
