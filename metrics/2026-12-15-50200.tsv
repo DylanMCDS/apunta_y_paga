@@ -80,6 +80,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -4131,3 +4132,40 @@
 1797342882	pace	-	0	-	29	Dylan-cc	claude-code
 1797342883	hook-inbox	-	0	-	1431	Dylan-cc5	claude-code
 1797342886	next	-	0	-	3923	Dylan-cc	claude-code
+1797342887	hook-next	-	0	-	412	Dylan-cc	claude-code
+1797342889	hook-inbox	-	0	-	1468	Dylan-cc	claude-code
+1797342895	hook-pr-sync	APY-082	0	-	1741	Dylan-cc	claude-code
+1797342895	hook-inbox	-	0	-	1391	Dylan-cc	claude-code
+1797342895	hook-status	-	0	-	408	Dylan-cc	claude-code
+1797342902	done	APY-085	0	-	8176	Dylan-cc5	claude-code
+1797342904	hook-inbox	-	0	-	1390	Dylan-cc5	claude-code
+1797342906	board	-	0	-	1261	-	cursor
+1797342909	checkpoint	APY-085	0	-	4307	Dylan-cc5	claude-code
+1797342913	handoff	APY-085	0	-	3975	Dylan-cc5	claude-code
+1797342916	hook-inbox	-	0	-	1510	Dylan-cc	claude-code
+1797342917	status	APY-085	0	-	6822	-	cursor
+1797342918	status	APY-086	0	-	709	-	cursor
+1797342920	hook-inbox	-	0	-	1285	Dylan-cc5	claude-code
+1797342923	hook-away	-	0	-	3610	Dylan-cc5	claude-code
+1797342935	hook-inbox	-	0	-	1214	Dylan-cc	claude-code
+1797342939	msg	-	0	-	3402	Dylan	cursor
+1797342947	msg	-	0	-	3488	Dylan	cursor
+1797342994	wait	APY-082	4	-	60523	Dylan-cc	claude-code
+1797342997	hook-inbox	-	0	-	1381	Dylan-cc	claude-code
+1797343001	pace	-	0	-	24	-	cursor
+1797343003	board	-	0	-	1380	-	cursor
+1797343004	done	APY-082	3	red-missing	3994	Dylan-cc	claude-code
+1797343014	done	APY-082	0	-	7650	Dylan-cc	claude-code
+1797343019	handoff	APY-082	0	-	3940	Dylan-cc	claude-code
+1797343020	hook-inbox	-	0	-	1316	Dylan-cc	claude-code
+1797343023	inbox	-	0	-	4485	Dylan-cc	claude-code
+1797343029	hook-inbox	-	0	-	1442	Dylan-cc	claude-code
+1797343032	hook-away	-	0	-	3352	Dylan-cc	claude-code
+1797343123	pace	-	0	-	25	-	cursor
+1797343124	board	-	0	-	1435	-	cursor
+1797343245	pace	-	0	-	26	-	cursor
+1797343246	board	-	0	-	1326	-	cursor
+1797343248	inbox	-	0	-	1428	Dylan-cc5	cursor
+1797343249	board	-	0	-	1276	-	cursor
+1797343249	pace	-	0	-	26	Dylan-cc5	claude-code
+1797343252	next	-	0	-	2557	Dylan-cc5	claude-code
