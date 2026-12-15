@@ -47,3 +47,4 @@
 - 1797305727 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797320127 | Harness: claude-code | Model: claude-default
 - 1797307722 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797322122 | Harness: claude-code | Model: claude-default
 - 1797307813 | REVIEW | Dylan-cc5 | checkpoint; next: wait for reviews of APY-125/APY-136; merge if approved; then claim an AVAILABLE P1 (APY-129/131/116) | Harness: claude-code | Model: claude-default
+- 1797307817 | REVIEW | Dylan-cc5 | handoff; next: wait for reviews of APY-125/APY-136; merge if approved; then claim an AVAILABLE P1 (APY-129/131/116) | Harness: claude-code | Model: claude-default
