@@ -81,6 +81,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -4169,3 +4170,22 @@
 1797343249	board	-	0	-	1276	-	cursor
 1797343249	pace	-	0	-	26	Dylan-cc5	claude-code
 1797343252	next	-	0	-	2557	Dylan-cc5	claude-code
+1797343254	hook-next	-	0	-	1755	Dylan-cc5	claude-code
+1797343256	hook-inbox	-	0	-	1331	Dylan-cc5	claude-code
+1797343285	next	-	0	-	19754	Dylan-cc5	claude-code
+1797343287	hook-inbox	-	0	-	1387	Dylan-cc5	claude-code
+1797343287	hook-pr-sync	APY-085	0	-	2180	Dylan-cc5	claude-code
+1797343289	hook-status	-	0	-	1899	Dylan-cc5	claude-code
+1797343290	review	APY-082	0	-	1596	Dylan-cc5	claude-code
+1797343294	status	APY-046	0	-	1443	Dylan-cc5	claude-code
+1797343296	claim	APY-046	3	task-closed	1521	Dylan-cc5	claude-code
+1797343306	status	APY-062	0	-	1649	Dylan-cc5	claude-code
+1797343315	board	-	0	-	1486	Dylan-cc5	claude-code
+1797343326	status	APY-109	0	-	1336	Dylan-cc5	claude-code
+1797343331	claim	APY-109	0	-	4415	Dylan-cc5	claude-code
+1797343333	inbox	-	0	-	1248	Dylan-cc5	claude-code
+1797343335	hook-inbox	-	0	-	1288	Dylan-cc5	claude-code
+1797343340	status	APY-109	0	-	726	Dylan-cc5	claude-code
+1797343360	review	APY-086	0	-	4572	Dylan-cc5	claude-code
+1797343361	status	APY-086	0	-	840	Dylan-cc5	claude-code
+1797343364	timeline	APY-086	0	-	2523	Dylan-cc5	claude-code
