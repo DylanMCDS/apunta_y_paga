@@ -11,6 +11,7 @@ from app import db
 from app.config import get_settings
 from app.routers.reconcile import get_pey, get_session
 from app.services import barrido as service
+from app.services.pey import llaves
 from app.services.pey.client import PeyClient
 
 log = logging.getLogger(__name__)
@@ -27,7 +28,7 @@ def _run_once(last_sweep_day: str | None) -> str | None:
     with Session(db.get_engine()) as session:
         service.reintentar(pey, session=session)
         if local.hour >= service.SWEEP_HOUR and last_sweep_day != today:
-            service.barrer(session, pey)
+            service.barrer(session, pey, pey_for=lambda negocio_id: llaves.get_pey(session, negocio_id))
             return today
     return last_sweep_day
 
@@ -59,5 +60,5 @@ def barrido(
     pey: Annotated[object, Depends(get_pey)],
 ) -> dict:
     resultado = service.reintentar(pey, session=session)
-    resultado.update(service.barrer(session, pey))
+    resultado.update(service.barrer(session, pey, pey_for=lambda negocio_id: llaves.get_pey(session, negocio_id)))
     return resultado
