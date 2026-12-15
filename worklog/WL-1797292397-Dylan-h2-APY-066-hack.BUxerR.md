@@ -6,7 +6,7 @@
 - Why: Dylan msg #1529: he integrates once APY-126 is on main
 - Failing: uak merge: MERGE_HUMAN smoke Found 12 errors
 - Commands: bash .uak/bin/uak merge APY-066
-- Next: after APY-126 lands on main: uak merge APY-066 or uak integrate APY-066
+- Next: Humano: Smoke red or product unverified: 1 failed, 391 passed, 6 warnings in 26.05s (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-066-smoke-1797307743.log)
 
 ## History
 - 1797292397 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-066`, then the discount helper.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -41,3 +41,4 @@
 - 1797300728 | REVIEW | Dylan-h2 | heartbeat; lease until 1797315128 | Harness: claude-code | Model: claude-default
 - 1797301112 | REVIEW | Dylan-h2 | heartbeat; lease until 1797315512 | Harness: claude-code | Model: claude-default
 - 1797307728 | REVIEW | Dylan-h2 | heartbeat; lease until 1797322128 | Harness: claude-code | Model: claude-default
+- 1797307743 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: 1 failed, 391 passed, 6 warnings in 26.05s (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-066-smoke-1797307743.log) | Harness: claude-code | Model: claude-default
