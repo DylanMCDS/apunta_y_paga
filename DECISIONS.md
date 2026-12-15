@@ -378,3 +378,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797309327 | APY-132 | left APY-132 for human merge | Why: gate smoke red, not mine to override
 - 1797309420 | APY-066 | waiting human merge PR 83 | Why: gate smoke red not my paths
 - 1797309451 | APY-123 | no code change | Why: reject #1582 cause cleared by #1591/#1603
+- 1797310593 | APY-125 | keep test_ai_port.py 1-line edit; asked human for Paths amend | Why: revert would break test; extend refused in REVIEW

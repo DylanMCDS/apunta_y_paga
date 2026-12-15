@@ -1,12 +1,12 @@
 # worklog/WL-1797276029-Dylan-cc5-APY-125-hack.ErTP0P.md · APY-125
 
 ## Live summary
-- Done: approved APY-132 (831461) and APY-070 (4b69bbd) as cross-account reviewer; APY-136 (mine) in REVIEW PR#87
-- Decision: APY-125 and APY-136 await review; APY-062 worktree already exists, APY-046 integrated
-- Why: reviews first per Dylan msg
+- Done: fix pushed, in REVIEW
+- Decision: keep test_ai_port.py 1-line edit; asked human for Paths amend
+- Why: revert would break test; extend refused in REVIEW
 - Failing: none
-- Commands: bash .uak/bin/uak review APY-070|APY-132 --verdict approve
-- Next: Humano: Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR
+- Commands: uak msg human
+- Next: await amend/review
 
 ## History
 - 1797276029 | CLAIMED | Dylan-cc5 | claim; next: after APY-084 is integrated, claim, write red tests with the Fake transport, replace the hardcoded media type, open the PR and hand in.; lessons shown #2; ahead on APY-084's handed-in commit 3b46d1e | Harness: claude-code | Model: claude-default
@@ -51,3 +51,4 @@
 - 1797309320 | REVIEW | Dylan-h1 | review; approve; SHA 9af09b1bd1e9810ad60633d22d0e24d7e4c2b7fd; reviewer Dylan-h1 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797310458 | REVIEW | Dylan-cc | merge rechazado; Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR | Harness: claude-code | Model: claude-default
 - 1797310580 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797324980 | Harness: claude-code | Model: claude-default
+- 1797310593 | REVIEW | Dylan-cc5 | checkpoint; next: await amend/review | Harness: claude-code | Model: claude-default

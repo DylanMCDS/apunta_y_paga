@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797310589
+Updated: 1797310593
 AVAILABLE: (47; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 
 BLOCKED: -
@@ -20,17 +20,17 @@ APY-078 | REVIEW | fer-1 | until 1797308586
 APY-079 | CLAIMED | fer-2 | until 1797285428 (EXPIRED: release --expired --read-summary TOKEN)
 APY-083 | REVIEW | fer-1 | until 1797308589
 APY-123 | REVIEW | Dylan-cc | until 1797324924
-APY-125 | REVIEW | Dylan-cc5 | until 1797324980
+APY-125 | REVIEW | Dylan-cc5 | until 1797324993
 APY-132 | REVIEW | Dylan-h1 | until 1797324851
 APY-133 | REVIEW | Dylan-cc | until 1797313126
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797307813 | APY-125 | APY-125 and APY-136 await review; APY-062 worktree already exists, APY-046 integrated | Why: reviews first per Dylan msg
 - 1797308156 | APY-066 | declined APY-125 review: cannot run Verify in review checkout (cd denied) | Why: headless perms
 - 1797309327 | APY-132 | left APY-132 for human merge | Why: gate smoke red, not mine to override
 - 1797309420 | APY-066 | waiting human merge PR 83 | Why: gate smoke red not my paths
 - 1797309451 | APY-123 | no code change | Why: reject #1582 cause cleared by #1591/#1603
+- 1797310593 | APY-125 | keep test_ai_port.py 1-line edit; asked human for Paths amend | Why: revert would break test; extend refused in REVIEW
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
