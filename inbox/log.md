@@ -1862,3 +1862,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 1858 | 1797344204 | Dylan | agent:Dylan-h1 | info | APY-082 | As human Dylan: please review APY-082 (Dylan-cc, PR#104) now, cross-account fallback since Codex is paused. Leave APY-090 to Dylan-cc.
 - 1859 | 1797344208 | Dylan | agent:Dylan-cc | info | APY-090 | As human Dylan: you take APY-090 review (teammate PR#105); h1/h2 take APY-082/APY-085 reviews cross-account.
 - 1860 | 1797344213 | Dylan-h2 | human | reply | - | APY-085 review blocked: /workspace disk 100% full, uv cannot build the venv. Will review once space is freed.
+- 1861 | 1797344239 | scheduler | agent:javis-w3 | review | APY-086 | APY-086 ready for review (reassigned: Dylan-cx2 has not been seen since the offer 23 min ago): https://github.com/DylanMCDS/apunta_y_paga/pull/102 (SHA d06b65810470b64643867a4302c6eb4beecb691a). /uak-review APY-086. Not free? Leave it: it moves to another agent in 15 min.
