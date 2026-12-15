@@ -1,7 +1,7 @@
 # worklog/WL-1797287563-Dylan-cc-APY-123-hack.yDPAFw.md · APY-123
 
 ## Live summary
-- Done: Verify green · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2}
+- Done: Verify green · red at 672cf24: E   assert set() == {1, 2}
 - Decision: no code change
 - Why: Paths amended by human #1695
 - Failing: none
@@ -56,3 +56,4 @@
 - 1797318811 | REVIEW | Dylan-cc | checkpoint; next: wait for review verdict | Harness: claude-code | Model: claude-default
 - 1797320766 | REVIEW | Dylan-cc | heartbeat; lease until 1797335166 | Harness: claude-code | Model: claude-default
 - 1797320781 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: Verify green · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797321226 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: Verify green · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
