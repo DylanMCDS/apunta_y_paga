@@ -35,6 +35,7 @@ def _guard(call):
         raise HTTPException(status_code=error.status, detail=error.detail) from error
 
 
+@router.get("/api/sesiones/{sesion_id}/carrito", include_in_schema=False)
 @router.get("/sesiones/{sesion_id}/carrito")
 def ver_carrito(
     sesion_id: int,
@@ -46,6 +47,7 @@ def ver_carrito(
     return _guard(lambda: service.ver(session, sesion_id, participante_id, cliente))
 
 
+@router.patch("/api/sesiones/{sesion_id}/carrito", include_in_schema=False)
 @router.patch("/sesiones/{sesion_id}/carrito")
 def poner_en_carrito(
     sesion_id: int,
@@ -59,6 +61,7 @@ def poner_en_carrito(
     )
 
 
+@router.post("/api/sesiones/{sesion_id}/carrito/enviar", status_code=201, include_in_schema=False)
 @router.post("/sesiones/{sesion_id}/carrito/enviar", status_code=201)
 def enviar_carrito(
     sesion_id: int,
