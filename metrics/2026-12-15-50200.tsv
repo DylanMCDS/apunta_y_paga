@@ -22,6 +22,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -1113,3 +1114,26 @@
 1797300146	inbox	-	0	-	1394	Dylan-h1	cursor
 1797300146	pace	-	0	-	30	Dylan-cx2	codex
 1797300147	next	-	0	-	2165	Dylan-cc5	claude-code
+1797300147	hook-next	-	0	-	382	Dylan-cc5	claude-code
+1797300147	inbox	-	0	-	1351	Dylan-h2	cursor
+1797300148	next	-	0	-	1705	Dylan-cx2	codex
+1797300149	hook-inbox	-	0	-	1503	Dylan-cc5	claude-code
+1797300150	hook-next	-	0	-	239	Dylan-cx2	codex
+1797300151	hook-inbox	-	0	-	1081	Dylan-cx2	codex
+1797300152	status	APY-135	0	-	198	Dylan-cc5	claude-code
+1797300152	next	-	0	-	270	Dylan-cx2	codex
+1797300154	hook-inbox	-	0	-	1307	Dylan-cc5	claude-code
+1797300154	hook-pr-sync	APY-135	0	-	1893	Dylan-cc5	claude-code
+1797300154	hook-inbox	-	0	-	1215	Dylan-cx2	codex
+1797300154	hook-status	-	0	-	352	Dylan-cc5	claude-code
+1797300155	hook-heartbeat	APY-135	0	-	3325	Dylan-cc5	claude-code
+1797300156	hook-status	-	0	-	367	Dylan-cc5	claude-code
+1797300156	status	APY-123	0	-	504	Dylan-cx2	codex
+1797300156	hook-pr-sync	APY-125	0	-	2090	Dylan-cc5	claude-code
+1797300157	board	-	0	-	1685	Dylan-cx2	codex
+1797300159	hook-heartbeat	APY-125	0	-	3483	Dylan-cc5	claude-code
+1797300160	timeline	APY-123	0	-	3315	Dylan-cx2	codex
+1797300175	review	APY-123	0	-	12903	Dylan-cx2	codex
+1797300177	hook-inbox	-	0	-	1567	Dylan-cx2	codex
+1797300180	done	APY-135	0	-	12584	Dylan-cc5	claude-code
+1797300182	hook-inbox	-	0	-	1466	Dylan-cc5	claude-code
