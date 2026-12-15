@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797355580
+Updated: 1797355586
 AVAILABLE: (21; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-020 APY-067 
 CLAIMED: APY-069 APY-079 APY-095 APY-097 APY-104 APY-106 
 BLOCKED: -
@@ -23,16 +23,16 @@ APY-097 | CLAIMED | Dylan-cc5 | until 1797358280
 APY-098 | REVIEW | javis-w7 | until 1797361760
 APY-104 | CLAIMED | Dylan-h1 | until 1797357956
 APY-105 | REVIEW | Dylan-cc | until 1797369958
-APY-106 | CLAIMED | Dylan-cc | until 1797358274
+APY-106 | CLAIMED | Dylan-cc | until 1797358286
 APY-109 | REVIEW | Dylan-cc5 | until 1797369952
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797347256 | APY-089 | list ACEPTADO/EN_PREPARACION | Why: backend has no items yet
 - 1797347314 | APY-104 | wait for APY-086 INTEGRATED before PR | Why: 104 depends on 086; 086 approved d06b658 but uak merge APY-086 terminated 3x (143/130)
 - 1797351444 | APY-104 | wait for APY-086 INTEGRATED before PR | Why: 104 depends on 086
 - 1797355242 | deadline lease/APY-104/1797354157 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797355437 | APY-095 | Mostrador (staff queue+QR code, Cobrar opens ChargeCard) and MiTurno (Eres el #N from GET /api/negocio/fila); route /negocio/mostrador and customer /mostra
+- 1797355586 | APY-106 | start fresh session in apy-106 | Why: one task per session
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
