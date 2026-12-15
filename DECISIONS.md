@@ -425,3 +425,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797345799 | APY-089 | list from /pedidos?estado=ACEPTADO and EN_PREPARACION, buttons preparar/entregar | Why: backend returns no items yet; component treats items/nota as optional
 - 1797346331 | APY-104 | wait for APY-086 integrated before PR | Why: 104 depends on 086; merge gate killed twice (exit 130)
 - 1797347256 | APY-089 | list ACEPTADO/EN_PREPARACION | Why: backend has no items yet
+- 1797347314 | APY-104 | wait for APY-086 INTEGRATED before PR | Why: 104 depends on 086; 086 approved d06b658 but uak merge APY-086 terminated 3x (143/130)
