@@ -1,9 +1,11 @@
-import { Minus, Plus } from "@phosphor-icons/react";
+import { Minus, Plus, WifiSlash } from "@phosphor-icons/react";
 import { useEffect, useRef, useState } from "react";
 
 import { api } from "../../lib/api";
 import { Button, DemoBadge, Surface } from "../../lib/ui/kit";
 import { pesos } from "../../lib/ui/money";
+import { colaGlobal } from "../../lib/offline/queue";
+import { useOffline } from "../../lib/offline/useOffline";
 import type { FeatureRoute } from "../../lib/ui/router";
 import { PageHeader, PageLayout } from "../../lib/ui/shell";
 
@@ -25,6 +27,7 @@ function CatalogoMesero({ sesionId }: { sesionId: string }) {
   const endpoint = `/sesiones/${encodeURIComponent(sesionId)}`;
   const claveRef = useRef(nuevaClave());
   const enVueloRef = useRef(false);
+  const { online, pendientes, refrescar } = useOffline();
 
   useEffect(() => {
     const controller = new AbortController();
@@ -57,6 +60,21 @@ function CatalogoMesero({ sesionId }: { sesionId: string }) {
       .filter(({ id }) => cantidades[id] > 0)
       .map(({ id }) => ({ producto_id: id, cantidad: cantidades[id] }));
     if (lineas.length === 0) return;
+    if (!navigator.onLine) {
+      // No connection: keep the order (and its key) on the device; it replays in order when the network returns.
+      await colaGlobal.enqueue({
+        kind: "pedido",
+        path: `${endpoint}/cargos`,
+        body: JSON.stringify({ lineas }),
+        idempotencyKey: claveRef.current,
+      });
+      claveRef.current = nuevaClave();
+      setCantidades({});
+      setTotalCuenta(undefined);
+      await refrescar();
+      enVueloRef.current = false;
+      return;
+    }
     setGuardando(true);
     setErrorPedido("");
     try {
@@ -96,6 +114,23 @@ function CatalogoMesero({ sesionId }: { sesionId: string }) {
         />
       }
     >
+      {(!online || pendientes > 0) && (
+        <p
+          role="status"
+          data-testid="banner-offline"
+          className="mb-3 flex items-center gap-2 rounded-lg border border-line bg-warn px-4 py-2 text-sm font-semibold text-warn-ink"
+        >
+          <WifiSlash aria-hidden weight="bold" className="size-4 shrink-0" />
+          <span>
+            {online ? "Enviando pedidos en cola" : "Sin conexión"} ·{" "}
+            {pendientes === 0
+              ? "los pedidos se enviarán al volver"
+              : pendientes === 1
+                ? "1 pedido en cola"
+                : `${pendientes} pedidos en cola`}
+          </span>
+        </p>
+      )}
       {errorCarga ? (
         <Surface>
           <p role="alert">No se pudo cargar el menú de esta mesa.</p>
