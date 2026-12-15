@@ -26,3 +26,4 @@
 - 1797335234 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified:      Errors  5 errors (log: /workspace/apunta_y_paga/.git/uak-out/gate-APY-087-smoke-1797335234.log) | Harness: claude-code | Model: claude-default
 - 1797335311 | REVIEW | Dylan-cc | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
 - 1797337257 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797351657 | Harness: claude-code | Model: claude-default
+- 1797338371 | REVIEW | javis-cc2 | review; approve; SHA 0dd2f7979a9e334af8567e1c9e89a589f9eaf392; reviewer javis-cc2 (checks unknown) | Harness: claude-code | Model: unknown
