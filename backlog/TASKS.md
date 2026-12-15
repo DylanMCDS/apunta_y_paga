@@ -1829,3 +1829,18 @@ Append-only; added to .uak/TASKS.md from main. Why: adding tasks never waits for
 - **Tests:** link_switch_drops_codi_discount, cash_switch_drops_codi_discount, ticket_shows_descuento_codi_line
 - **Verify:** `uv run pytest -q app/tests/test_descuento_codi_flujos.py`
 - **Next step:** after APY-066 and APY-123 are integrated, claim, tests first, PR, Codex reviewer.
+## APY-135 · Smoke green on main: 12 ruff errors from recent integrations (replaces cancelled APY-126)
+
+- **Type:** fix
+- **Priority:** P0
+- **Rubric / Spec:** main 877d65e6 smoke red: `uv run ruff check app` finds 13 errors (I001, RUF100, BLE001, RUF012, RUF059 ...) in escaneo/service.py, test_escaneo.py, cuenta.py, test_correcciones.py, pey/client.py, routers/popularidad.py, routers/escaneos.py (from APY-084/064/054...); blocks every merge gate (APY-066, APY-074, all teammates) — human Dylan round 119; APY-126 was cancelled by mistake (a00985dd fixed an older set; main 877d65e6 has 12 new errors)
+- **Suggested agent:** Dylan-cc5
+- **Estimate:** 30 min
+- **Depends on:** None
+- **Uses contract:** None
+- **Paths:** app/services/escaneo/service.py, app/tests/test_escaneo.py, app/services/cuenta.py, app/tests/test_correcciones.py, app/services/pey/client.py, app/routers/popularidad.py, app/routers/escaneos.py
+- **Freeze-Allowed:** yes
+- **Acceptance:** `uv run ruff check app` (excluding cobros.py) passes on the branch with lint-only changes (import order, drop unused noqa, narrow blind excepts to the concrete exceptions already handled, ClassVar for mutable class attrs, _-prefix unused vars); NO behavior change; .uak/bin/smoke green. cobros.py:112 (unused noqa inside charge_session) is fixed by APY-066, which holds that region.
+- **Tests:** existing tests for the touched modules keep passing
+- **Verify:** `uv run ruff check app --extend-exclude app/services/cobros.py && uv run pytest -q app/tests/test_escaneo.py app/tests/test_correcciones.py app/tests/test_popularidad.py`
+- **Next step:** claim now (P0), fix, PR, hand in to a Codex reviewer; merging unblocks every gate.

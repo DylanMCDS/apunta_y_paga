@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797298784
+Updated: 1797299683
 AVAILABLE: (48; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 
 BLOCKED: -
@@ -26,11 +26,11 @@ APY-133 | REVIEW | Dylan-cc | until 1797313126
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797297307 | APY-066 | merge gate red from main ruff errors (APY-126), not my diff | Why: Dylan msg #1529: he integrates once APY-126 is on main
 - 1797298459 | plan --amend | Dylan/Dylan | amended: APY-133 | Why: scope or criteria fixed before review
 - 1797298462 | plan --amend | Dylan/Dylan | amended: APY-126 | Why: scope or criteria fixed before review
 - 1797298497 | APY-067 | Preserved the existing five-second fallback and retained tapped markers while visible. | Why: Existing tests cover fallback and charge behavior. Pose uses 
 - 1797298535 | APY-067 | Manual marker choice persists while visible. The existing known-marker timeout remains in place. Staff position is estimated in meters relative to the 20 c
+- 1797299683 | plan | Dylan/Dylan | tasks added: APY-135 | Why: backlog without PR (Plan-Channel: claims)
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

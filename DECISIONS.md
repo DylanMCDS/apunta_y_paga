@@ -357,3 +357,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797298462 | plan --amend | Dylan/Dylan | amended: APY-126 | Why: scope or criteria fixed before review
 - 1797298497 | APY-067 | Preserved the existing five-second fallback and retained tapped markers while visible. | Why: Existing tests cover fallback and charge behavior. Pose uses the printed 20 cm marker and estimated focal length.
 - 1797298535 | APY-067 | Manual marker choice persists while visible. The existing known-marker timeout remains in place. Staff position is estimated in meters relative to the 20 cm printed marker. | Why: Preserve the manual fallback and expose an approximate position without calibration.
+- 1797299683 | plan | Dylan/Dylan | tasks added: APY-135 | Why: backlog without PR (Plan-Channel: claims)
