@@ -6,7 +6,7 @@
 - Why: critic P1s: one primary, 390 overflow
 - Failing: none
 - Commands: q npm --prefix web test -- src/features/pedidos; q npm --prefix web run build; design-lint --changed
-- Next: Humano: Process interrupted; needs revalidation
+- Next: Humano: Edits a file outside Paths: web/src/features/mapa/Mapa.slots.test.tsx (Paths of APY-011). Revert that file on the branch (git checkout origin/main -- web/src/features/mapa/Mapa.slots.test.tsx), or the human merges the PR
 
 ## History
 - 1797326236 | CLAIMED | Dylan-cc5 | claim; next: write the tests, `uak red APY-087`, then the panel.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -27,3 +27,4 @@
 - 1797335311 | REVIEW | Dylan-cc | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
 - 1797337257 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797351657 | Harness: claude-code | Model: claude-default
 - 1797338371 | REVIEW | javis-cc2 | review; approve; SHA 0dd2f7979a9e334af8567e1c9e89a589f9eaf392; reviewer javis-cc2 (checks unknown) | Harness: claude-code | Model: unknown
+- 1797338816 | REVIEW | javis-cc2 | merge rechazado; Edits a file outside Paths: web/src/features/mapa/Mapa.slots.test.tsx (Paths of APY-011). Revert that file on the branch (git checkout origin/main -- web/src/features/mapa/Mapa.slots.test.tsx), or the human merges the PR | Harness: claude-code | Model: unknown
