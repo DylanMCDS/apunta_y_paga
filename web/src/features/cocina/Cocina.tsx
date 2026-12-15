@@ -39,28 +39,30 @@ function Ticket({ comanda, onDone }: { comanda: Comanda; onDone: () => void }) {
   }
 
   return (
-    <Surface>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[length:var(--text-xl)] font-semibold leading-none">{comanda.mesa ?? `Sesión ${comanda.sesion_id}`}</p>
-        <Chip tone={enPreparacion ? "warn" : undefined}>{enPreparacion ? "En preparación" : "Nueva"}</Chip>
+    <Surface className="flex h-full flex-col">
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-5xl font-semibold leading-none">{comanda.mesa ?? `Sesión ${comanda.sesion_id}`}</p>
+        <span className="shrink-0 text-base font-semibold">
+          <Chip tone={enPreparacion ? "warn" : undefined}>{enPreparacion ? "En preparación" : "Nueva"}</Chip>
+        </span>
       </div>
-      <ul className="mt-3 space-y-2">
+      <ul className="mt-4 flex-1 space-y-3">
         {(comanda.items ?? []).map((item) => (
-          <li key={item.id} className="text-[length:var(--text-lg)]">
+          <li key={item.id} className="text-3xl leading-tight">
             <span className="font-mono font-semibold tabular-nums">{item.cantidad}×</span> {item.nombre}
-            {item.nota && <span className="block text-base font-medium text-text-2">{item.nota}</span>}
+            {item.nota && <span className="block text-xl font-semibold text-text">{item.nota}</span>}
           </li>
         ))}
       </ul>
-      {comanda.nota && <p className="mt-2 text-base text-text-2">{comanda.nota}</p>}
-      {error && <p role="alert" className="mt-2 text-sm">{error}</p>}
-      <div className="mt-4">
+      {comanda.nota && <p className="mt-3 text-xl font-medium text-text">{comanda.nota}</p>}
+      {error && <p role="alert" className="mt-2 text-base">{error}</p>}
+      <div className="mt-5">
         {enPreparacion ? (
-          <Button variant="primary" className="w-full" disabled={enVuelo} onClick={() => enviar("entregar")}>
+          <Button variant="primary" className="h-14 w-full text-2xl" disabled={enVuelo} onClick={() => enviar("entregar")}>
             Listo
           </Button>
         ) : (
-          <Button className="w-full" disabled={enVuelo} onClick={() => enviar("preparar")}>
+          <Button className="h-14 w-full text-2xl" disabled={enVuelo} onClick={() => enviar("preparar")}>
             En preparación
           </Button>
         )}
@@ -113,7 +115,7 @@ export function Cocina({ negocioId }: { negocioId: number | null }) {
           <p className="text-sm text-text-2">Los pedidos aceptados aparecen aquí al instante.</p>
         </Surface>
       )}
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {comandas?.map((c) => <Ticket key={c.id} comanda={c} onDone={cargar} />)}
       </div>
     </section>
