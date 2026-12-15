@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797308151
+Updated: 1797308156
 AVAILABLE: (47; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 
 BLOCKED: -
@@ -10,7 +10,7 @@ INTEGRATED: (72; last 12) ... APY-063 APY-064 APY-065 APY-073 APY-075 APY-084 AP
 CANCELLED: APY-025 APY-126 
 
 Claims (first 24; status --task ID shows detail):
-APY-066 | REVIEW | Dylan-h2 | until 1797322201
+APY-066 | REVIEW | Dylan-h2 | until 1797322556
 APY-067 | CLAIMED | Dylan-cx | until 1797302694 (EXPIRED: release --expired --read-summary TOKEN)
 APY-069 | CLAIMED | fer-1 | until 1797286649 (EXPIRED: release --expired --read-summary TOKEN)
 APY-070 | REVIEW | Dylan-h2 | until 1797322133
@@ -28,11 +28,11 @@ APY-136 | REVIEW | Dylan-cc5 | until 1797320869
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797305679 | plan | Dylan/Dylan | tasks added: APY-136 | Why: backlog without PR (Plan-Channel: claims)
 - 1797305839 | APY-136 | no comment-gaming of tests-missing; asked human | Why: test pre-exists on main so done's tests-missing check cannot pass
 - 1797306447 | plan --amend | Dylan/Dylan | amended: APY-136 | Why: scope or criteria fixed before review
 - 1797307801 | APY-066 | wait for human integrate | Why: gate smoke red: test_mesa whatsapp_inbound_join_publishes_participante_unido_once (candidate train, not my paths)
 - 1797307813 | APY-125 | APY-125 and APY-136 await review; APY-062 worktree already exists, APY-046 integrated | Why: reviews first per Dylan msg
+- 1797308156 | APY-066 | declined APY-125 review: cannot run Verify in review checkout (cd denied) | Why: headless perms
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
