@@ -8,7 +8,7 @@ from sqlmodel import Session, select, update
 
 from app import db
 from app.schemas import CobroEstado, Metodo
-from app.services import ledger
+from app.services import descuento_codi, ledger
 from app.services.cuenta import shares as split_shares
 from app.services.pey.client import PeyError, PeyUncertain
 from app.services.pey.port import ChargeRequest, PeyPort
@@ -118,6 +118,7 @@ def charge_session(
         )
 
         result = Result()
+        pct_codi = descuento_codi.pct_negocio(session, lugar.negocio_id)
         existing = {
             c.idempotency_key: c
             for c in session.exec(select(db.CobroT).where(db.CobroT.sesion_id == sesion_id))
@@ -130,12 +131,16 @@ def charge_session(
                 result.cobros.append(existing[key])
                 continue
             cliente = session.get(db.ClienteT, part.cliente_id)
-            cobro = _charge_one(pey, key, shares[str(pid)], cliente.telefono_e164)
+            # APY-066: every rung of the ladder is CoDi, so the CoDi discount applies to it.
+            monto, descuento = descuento_codi.aplicar(LADDER[0].value, shares[str(pid)], pct_codi)
+            cobro = _charge_one(pey, key, monto, cliente.telefono_e164)
             if cobro is None:
                 result.fallidos.append(pid)
                 continue
             cobro.sesion_id, cobro.participante_id = sesion_id, pid
             session.add(cobro)
+            session.flush()
+            descuento_codi.registrar(session, cobro, descuento)
             result.cobros.append(cobro)
 
         if not result.cobros:
