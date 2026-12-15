@@ -375,3 +375,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797307801 | APY-066 | wait for human integrate | Why: gate smoke red: test_mesa whatsapp_inbound_join_publishes_participante_unido_once (candidate train, not my paths)
 - 1797307813 | APY-125 | APY-125 and APY-136 await review; APY-062 worktree already exists, APY-046 integrated | Why: reviews first per Dylan msg
 - 1797308156 | APY-066 | declined APY-125 review: cannot run Verify in review checkout (cd denied) | Why: headless perms
+- 1797309327 | APY-132 | left APY-132 for human merge | Why: gate smoke red, not mine to override

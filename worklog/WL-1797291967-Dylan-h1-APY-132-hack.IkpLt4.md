@@ -1,12 +1,12 @@
 # worklog/WL-1797291967-Dylan-h1-APY-132-hack.IkpLt4.md · APY-132
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py exit 0; ruff check on 3 task files passed; only delta vs approved fa55fe3 is RUF015 in the test · no red: lint-only fix after approval; red already disclosed
-- Decision: host/staff see all rows, other participants only own, others 403; no red step (disclosed)
-- Why: unblocks APY-076
-- Failing: none
-- Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py
-- Next: Humano: Smoke red or product unverified: Found 1 error. (log: /workspace/apunta_y_paga/.git/worktrees/apy-132/uak-out/gate-APY-132-smoke-1797309270.log)
+- Done: approved APY-125 as cross-account reviewer; APY-132 merge gate gave MERGE_HUMAN (smoke red 'Found 1 error')
+- Decision: left APY-132 for human merge
+- Why: gate smoke red, not mine to override
+- Failing: uak merge APY-132: Smoke red or product unverified: Found 1 error
+- Commands: uak merge APY-132
+- Next: human merges PR 82, then uak integrate APY-132; APY-076 resumes after
 
 ## History
 - 1797291967 | CLAIMED | Dylan-h1 | claim; next: claim, write the 3 tests, implement, PR, hand in to a Codex reviewer; then APY-076 (Dylan-h1) consumes it.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -34,3 +34,4 @@
 - 1797307750 | REVIEW | Dylan-cc5 | review; approve; SHA 831461705a1cb825fd925ede5f3f8fab86818da8; reviewer Dylan-cc5 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797309258 | REVIEW | Dylan-h1 | heartbeat; lease until 1797323658 | Harness: claude-code | Model: claude-default
 - 1797309270 | REVIEW | Dylan-h1 | merge rechazado; Smoke red or product unverified: Found 1 error. (log: /workspace/apunta_y_paga/.git/worktrees/apy-132/uak-out/gate-APY-132-smoke-1797309270.log) | Harness: claude-code | Model: claude-default
+- 1797309327 | REVIEW | Dylan-h1 | checkpoint; next: human merges PR 82, then uak integrate APY-132; APY-076 resumes after | Harness: claude-code | Model: claude-default
