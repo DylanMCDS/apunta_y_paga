@@ -1,7 +1,7 @@
 # worklog/WL-1797287563-Dylan-cc-APY-123-hack.yDPAFw.md · APY-123
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py exit 0 on 81a5627 · red at 672cf24: E   assert set() == {1, 2}
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py exit 0 on 81a5627; Paths amended by human #1603 · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2}
 - Decision: keep fixture hunk; ask human amend (extend refused, claim narrowed)
 - Why: reverting breaks test_barrido with router get_pey wiring authorized by #1560
 - Failing: none
@@ -41,3 +41,4 @@
 - 1797301891 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py exit 0 on 81a5627 (per Dylan-cx2 #1582 amended Verify passed); scope amended by human #1590 · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797302229 | REVIEW | Dylan-cc | heartbeat; lease until 1797316629 | Harness: claude-code | Model: claude-default
 - 1797303072 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py exit 0 on 81a5627 · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797304193 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py exit 0 on 81a5627; Paths amended by human #1603 · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
