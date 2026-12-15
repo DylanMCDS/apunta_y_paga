@@ -52,9 +52,47 @@ def _publish(session: Session, sesion: db.SesionT, tipo: str, participante: db.P
                 "topic": topic,
                 "sesion_id": sesion.id,
                 "estado": sesion.estado,
-                "detalle": {"participante_id": participante.id, "estado": participante.estado},
+                "detalle": {
+                    "participante_id": participante.id,
+                    "estado": participante.estado,
+                    "nombre": _nombre(session, participante),
+                },
             },
         )
+
+
+def _nombre(session: Session, participante: db.ParticipanteT) -> str | None:
+    cliente = session.get(db.ClienteT, participante.cliente_id)
+    return cliente.nombre_opcional if cliente else None
+
+
+def listar(
+    session: Session, sesion_id: int, cliente_id: int | None, staff_negocio_id: int | None
+) -> list[dict]:
+    """Only the session host and same-negocio staff may list; everyone else gets 403."""
+    sesion = _sesion(session, sesion_id)
+    _ensure_host(session, sesion)
+    negocio_id = _negocio_id(session, sesion)
+    full = staff_negocio_id == negocio_id or _is_host(session, sesion, cliente_id)
+    if not full:
+        raise Refused(403, "Solo el anfitrión o el personal ven la lista")
+    rows = session.exec(
+        select(db.ParticipanteT).where(db.ParticipanteT.sesion_id == sesion.id).order_by(col(db.ParticipanteT.id))
+    ).all()
+    out = []
+    for row in rows:
+        out.append(
+            {
+                "participante_id": row.id,
+                "nombre": _nombre(session, row),
+                "estado": row.estado,
+                "es_host": row.cliente_id == sesion.anfitrion_cliente_id,
+                "pendiente_desde": (
+                    since.isoformat() if row.estado == "pendiente" and (since := _pending_since(session, row, negocio_id)) else None
+                ),
+            }
+        )
+    return out
 
 
 def _ensure_host(session: Session, sesion: db.SesionT) -> None:

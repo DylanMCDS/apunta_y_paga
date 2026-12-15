@@ -11,7 +11,7 @@ import shutil
 import tempfile
 import threading
 import unicodedata
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from pydantic import AliasChoices, BaseModel, ConfigDict, Field
@@ -124,7 +124,7 @@ class EscaneoT(SQLModel, table=True):
     borrador: dict = SField(default_factory=dict, sa_column=Column(JSON))
     dudas: list = SField(default_factory=list, sa_column=Column(JSON))
     error: str | None = None
-    creado_en: datetime = SField(default_factory=lambda: datetime.now(timezone.utc))
+    creado_en: datetime = SField(default_factory=lambda: datetime.now(UTC))
 
 
 class EscaneoRefused(Exception):
@@ -180,7 +180,7 @@ class _RasterBudget:
         self.pixels = MAX_TOTAL_PIXELS
 
 
-_PDF_STREAM = re.compile(rb"stream\r?\n(.*?)\r?\nendstream", re.S)
+_PDF_STREAM = re.compile(rb"stream\r?\n(.*?)\r?\nendstream", re.DOTALL)
 
 
 def _pdf_pages(data: bytes, budget: _RasterBudget | None = None) -> list[bytes]:
@@ -226,7 +226,7 @@ def _pdf_pages_locked(data: bytes, budget: _RasterBudget | None = None) -> list[
             pdf.close()
     except EscaneoRefused:
         raise
-    except Exception:
+    except Exception:  # noqa: BLE001
         # Not a well-formed page tree: fall back to the JPEG streams embedded in the file.
         pages = [m for m in _PDF_STREAM.findall(data) if m.startswith(b"\xff\xd8\xff")]
         if not pages:
@@ -246,7 +246,7 @@ def _to_jpeg_pages(tipo: str, data: bytes, budget: _RasterBudget | None = None) 
         with Image.open(io.BytesIO(data)) as im:
             buf = io.BytesIO()
             im.convert("RGB").save(buf, "JPEG", quality=90)
-    except Exception:
+    except Exception:  # noqa: BLE001
         raise EscaneoRefused(422, "La imagen está dañada o no se puede leer") from None
     return [buf.getvalue()]
 

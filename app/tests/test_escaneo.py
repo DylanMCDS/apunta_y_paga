@@ -67,7 +67,7 @@ def run(api, response, names=("menu1.jpg",)):
 
 
 def test_scan_produces_draft_in_revision(api):
-    client, engine, state, negocio_id = api
+    client, engine, _state, negocio_id = api
     r = run(
         api,
         scan(
@@ -91,7 +91,7 @@ def test_scan_produces_draft_in_revision(api):
 
 
 def test_scan_rejects_bad_input_and_non_managers(api):
-    client, _, state, _ = api
+    client, _, _state, _ = api
     bad = {"archivos": [{"nombre": "x.exe", "tipo": "application/x-msdownload", "contenido_b64": b64(b"MZ")}]}
     assert client.post("/menu/escaneos", json=bad).status_code == 422
     assert client.post("/menu/escaneos", json={"archivos": []}).status_code == 422

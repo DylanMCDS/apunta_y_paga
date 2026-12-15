@@ -235,3 +235,41 @@ def test_concurrent_first_joins_keep_one_open_session(env):
         abiertas = s.exec(select(db.SesionT).where(db.SesionT.lugar_id == 4, db.SesionT.estado == "ABIERTA")).all()
         assert len(abiertas) == 1
         assert abiertas[0].anfitrion_cliente_id is not None
+
+
+def test_host_lists_participants_with_state(env):
+    join(1)
+    pid = join(2).json()["participante_id"]
+    for who in (customer(1), staff()):
+        body = who.get("/sesiones/1/participantes")
+        assert body.status_code == 200
+        rows = {r["participante_id"]: r for r in body.json()["participantes"]}
+        assert len(rows) == 2
+        assert rows[pid]["estado"] == "pendiente"
+        assert rows[pid]["es_host"] is False
+        assert rows[pid]["pendiente_desde"] is not None
+        assert "nombre" in rows[pid]
+        assert not any("telefono" in k for k in rows[pid])
+        assert next(r for r in rows.values() if r["es_host"])["estado"] == "activo"
+    assert customer(2).get("/sesiones/1/participantes").status_code == 403
+
+
+def test_non_member_gets_403(env):
+    join(1)
+    join(2)
+    assert customer(3).get("/sesiones/1/participantes").status_code == 403
+    assert staff(2, 2).get("/sesiones/1/participantes").status_code == 403
+    assert TestClient(app).get("/sesiones/1/participantes").status_code == 403
+
+
+def test_participante_event_includes_nombre(env):
+    with Session(env) as s:
+        c = s.get(db.ClienteT, 2)
+        c.nombre_opcional = "Ana"
+        s.add(c)
+        s.commit()
+    join(1)
+    sub = realtime.subscribe("sesion:1")
+    join(2)
+    assert sub.queue.get_nowait()["detalle"]["nombre"] == "Ana"
+    sub.close()
