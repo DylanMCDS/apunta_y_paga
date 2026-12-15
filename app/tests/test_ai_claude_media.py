@@ -74,3 +74,10 @@ def test_unknown_type_refused_without_provider_call():
     with pytest.raises(AIError):
         _ai({}, calls).structured("q", R, session_id="s", image=GIF)
     assert calls == []
+
+
+def test_unrecognised_bytes_refused_without_provider_call():
+    calls: list = []
+    with pytest.raises(AIError):
+        _ai({}, calls).structured("q", R, session_id="s", image=b"plain text")
+    assert calls == []
