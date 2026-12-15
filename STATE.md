@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797337618
+Updated: 1797337624
 AVAILABLE: (37; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 APY-081 APY-082 
 BLOCKED: -
@@ -15,18 +15,18 @@ APY-069 | CLAIMED | fer-1 | until 1797286649 (EXPIRED: release --expired --read-
 APY-077 | REVIEW | fer-1 | until 1797308609
 APY-078 | REVIEW | fer-1 | until 1797308586
 APY-079 | CLAIMED | fer-2 | until 1797285428 (EXPIRED: release --expired --read-summary TOKEN)
-APY-081 | CLAIMED | Dylan-cc5 | until 1797339941
+APY-081 | CLAIMED | Dylan-cc5 | until 1797340324
 APY-082 | CLAIMED | Dylan-cc | until 1797340311
 APY-083 | REVIEW | fer-1 | until 1797308589
 APY-087 | REVIEW | Dylan-cc5 | until 1797351657
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797330855 | APY-087 | Only first card has filled Aceptar; no DemoBadge (real API data) | Why: critic P1s: one primary, 390 overflow
 - 1797330880 | APY-071 | lint-only, no contract change | Why: smoke gate red on ruff
 - 1797332962 | APY-123 | uak merge APY-123 terminated (exit 143) by merge-train timeout | Why: train builds candidate incl. other tasks
 - 1797335268 | APY-081 | progress in localStorage alta:v1; pey key cleared after save, shows last4 | Why: no GET for resume; PUT /negocio/pey returns only last4
 - 1797337233 | APY-081 | screenshots blocked: no Playwright installed in web/ or main checkout | Why: design-critic needs .uak-shots/APY-081/1280.png+390.png
+- 1797337624 | APY-081 | screenshots need chrome/playwright approval; asked human | Why: design-critic needs 1280.png+390.png
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
