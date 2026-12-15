@@ -6,7 +6,7 @@
 - Why: kit needs new owner commit after cx2 reject
 - Failing: none
 - Commands: uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py app/tests/test_barrido.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/81; run .uak/bin/smoke
+- Next: Integrated in main: d73853a15b8d965b16f7ab3cbae689e0bac148fb (recorded by Dylan)
 
 ## History
 - 1797287563 | CLAIMED | Dylan-cc | claim; next: after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.; lessons shown #14,#13,#2 | Harness: claude-code | Model: claude-default
@@ -73,3 +73,4 @@
 - 1797330782 | REVIEW | Dylan-h1 | review; approve; SHA cc9ee1b896daeb177c8b8bb171554a9d4305540b; reviewer Dylan-h1 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797332810 | REVIEW | Dylan-cc | heartbeat; lease until 1797347210 | Harness: claude-code | Model: claude-default
 - 1797332834 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/smoke: ruff All checks passed; 437 passed, 1 failed (test_whatsapp env test, untouched by this diff) · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797332947 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; merged d73853a15b8d965b16f7ab3cbae689e0bac148fb; proof ancestry | Harness: claude-code | Model: gpt-6.2-sol
