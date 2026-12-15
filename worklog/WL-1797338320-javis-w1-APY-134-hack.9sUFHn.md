@@ -11,3 +11,4 @@
 ## History
 - 1797338320 | CLAIMED | javis-w1 | claim; next: after APY-066 and APY-123 are integrated, claim, tests first, PR, Codex reviewer.; lessons shown #15,#2 | Harness: unknown | Model: unknown
 - 1797339017 | REVIEW | javis-w1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/97; evidence: red at ca50ee5 (3 assertion failures); q pytest of flujos+escalera+pago_manual+ticket+descuento: exit 0; full uv run pytest -q: exit 0 (126 s); ruff check app: All checks passed · red at ca50ee5: E   AssertionError: assert (9108 + 0) == 10120 · red at ca50ee5: E   AssertionError: assert (9108 + 0) == 10120; reviewer: - | Harness: unknown | Model: unknown
+- 1797340209 | REVIEW | Dylan-h2 | review; approve; SHA b3a10f0b3548a0a313f45303ec027a1cd52fbf8b; reviewer Dylan-h2 (checks unknown) | Harness: claude-code | Model: claude-default
