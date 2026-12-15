@@ -30,7 +30,19 @@ def _day_start(now: datetime) -> datetime:
     return local.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(UTC)
 
 
-def barrer(session: Session, pey: PeyPort, now: datetime | None = None, pey_for=None) -> dict:
+def _client_for(session: Session, pey, pey_for, negocio_id: int):
+    """The client of the owning business (its own key), else the global one; None when neither exists."""
+    client = None
+    if pey_for is not None:
+        try:
+            client = pey_for(negocio_id)
+        except Exception:  # noqa: BLE001 - one business's key lookup must not abort the sweep
+            log.warning("sweep: key lookup failed for negocio %s", negocio_id)
+            return None
+    return client or pey
+
+
+def barrer(session: Session, pey: PeyPort | None, now: datetime | None = None, pey_for=None) -> dict:
     """Compare every cobro of the business day (and any still ENVIADO) with pey; fix via the ledger path.
 
     Idempotent: a fixed cobro leaves ENVIADO, so a second run finds nothing to change.
@@ -50,8 +62,15 @@ def barrer(session: Session, pey: PeyPort, now: datetime | None = None, pey_for=
         ):
             continue  # settled cobros of earlier days are not part of this sweep
         try:
-            charge = pey.get_charge(cobro.pey_referencia)
-        except Exception:  # noqa: BLE001 - pey down or unknown reference
+            sesion_c = session.get(db.SesionT, cobro.sesion_id)
+            lugar_c = session.get(db.LugarT, sesion_c.lugar_id) if sesion_c else None
+            client = (
+                _client_for(session, pey, pey_for, lugar_c.negocio_id) if lugar_c else pey
+            )  # no owning business known: the global client
+            if client is None:
+                raise LookupError("no pey client")
+            charge = client.get_charge(cobro.pey_referencia)
+        except Exception:  # noqa: BLE001 - pey down, unknown reference or key lookup failed
             log.warning("sweep: get_charge failed for cobro %s", cobro.id)
             out["sin_respuesta"] += 1
             continue
@@ -114,7 +133,7 @@ def barrer(session: Session, pey: PeyPort, now: datetime | None = None, pey_for=
     return out
 
 
-def _sweep_orphan_links(session: Session, pey: PeyPort, out: dict, pey_for=None) -> None:
+def _sweep_orphan_links(session: Session, pey: PeyPort | None, out: dict, pey_for=None) -> None:
     """A link created while its push settled has no cobro row, only a ledger marker: if pey says it
     was paid, apply_payment records the sobrepago (idempotent, so repeated sweeps add nothing)."""
     marks = session.exec(
@@ -126,8 +145,10 @@ def _sweep_orphan_links(session: Session, pey: PeyPort, out: dict, pey_for=None)
         sesion = session.get(db.SesionT, cobro.sesion_id)
         negocio_id = session.get(db.LugarT, sesion.lugar_id).negocio_id
         # the link was created under the owning business's key: look it up with that key
-        client = (pey_for(negocio_id) if pey_for is not None else None) or pey
+        client = _client_for(session, pey, pey_for, negocio_id)
         try:
+            if client is None:
+                raise LookupError("no pey client")
             charge = client.get_charge(ref)
         except Exception:  # noqa: BLE001 - pey down or unknown reference
             out["sin_respuesta"] += 1

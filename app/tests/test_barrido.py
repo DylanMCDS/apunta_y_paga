@@ -10,9 +10,11 @@ from sqlmodel import Session, SQLModel, create_engine, select
 from app import db
 from app.config import get_settings
 from app.main import app
+from app.routers import barrido as barrido_router
 from app.routers import reconcile
 from app.schemas import CobroEstado
 from app.services import barrido, realtime
+from app.services.pey import llaves
 from app.services.pey.fake import FakePey
 from app.services.pey.port import ChargeRequest
 
@@ -72,7 +74,9 @@ def env(monkeypatch):
             yield s
 
     app.dependency_overrides[reconcile.get_session] = override
-    app.dependency_overrides[reconcile.get_pey] = lambda: fake
+    app.dependency_overrides[barrido_router.get_pey] = lambda: fake
+    # no per-business client in these tests: the sweep falls back to the injected Fake
+    monkeypatch.setattr(llaves, "get_pey", lambda _s, _negocio_id: None)
     yield engine, fake, published
     app.dependency_overrides.clear()
     get_settings.cache_clear()

@@ -7,7 +7,6 @@ import json
 import time
 
 import pytest
-
 from fastapi.testclient import TestClient
 from sqlmodel import Session, select
 
@@ -338,3 +337,96 @@ def test_sweep_settles_orphan_link_with_business_key_only(env):  # noqa: F811
     with Session(engine) as s:
         movs = s.exec(select(db.MovimientoT).where(db.MovimientoT.tipo == "sobrepago")).all()
     assert len(movs) == 1
+
+
+def _orphan_with_business_client(engine, pey):
+    import pytest
+
+    from app.services.pey.webhook import Payment
+
+    send_pushes(engine, pey, age_s=escalera.EXPIRA_SEG + 5)
+    push = cobros_of(engine, 1)[0]
+
+    class PaidMidway(StatusPey):
+        def create_charge(self, req):
+            with Session(engine) as other:
+                assert escalera.apply_payment(other, 1, Payment(push.pey_referencia, push.monto))
+                other.commit()
+            return super().create_charge(req)
+
+    biz = PaidMidway()
+    biz.charges, biz.forced = pey.charges, pey.forced
+    with Session(engine) as s, pytest.raises(escalera.EscaleraRefused):
+        escalera.escalate(s, 1, 1, biz, FakeWhatsApp())
+    with Session(engine) as s:
+        mark = next(m for m in s.exec(select(db.MovimientoT)) if m.tipo.startswith("link_huerfano:"))
+    ref = mark.tipo.split(":", 1)[1]
+    key = next(k for k, c in biz.charges.items() if c.reference == ref)
+    biz.charges[key] = biz.charges[key].model_copy(update={"estado": CobroEstado.PAGADO})
+    return biz
+
+
+def test_scheduled_sweep_without_global_key_settles_orphan_link(env, monkeypatch):  # noqa: F811
+    from app.routers import barrido as router
+    from app.services.pey import llaves
+
+    engine, pey = env
+    biz = _orphan_with_business_client(engine, pey)
+    monkeypatch.delenv("PEY_API_KEY", raising=False)
+    get_settings.cache_clear()
+    monkeypatch.setattr(db, "get_engine", lambda: engine)
+    monkeypatch.setattr(barrido, "SWEEP_HOUR", 0)  # the sweep hour has arrived
+    monkeypatch.setattr(llaves, "get_pey", lambda _s, negocio_id: biz if negocio_id == 1 else None)
+    assert router._run_once(None) is not None
+    with Session(engine) as s:
+        movs = s.exec(select(db.MovimientoT).where(db.MovimientoT.tipo == "sobrepago")).all()
+    assert len(movs) == 1
+
+
+def test_manual_sweep_endpoint_works_without_global_key(env, monkeypatch):  # noqa: F811
+    from app.services.pey import llaves
+
+    engine, pey = env
+    biz = _orphan_with_business_client(engine, pey)
+    monkeypatch.delenv("PEY_API_KEY", raising=False)
+    get_settings.cache_clear()
+    monkeypatch.setattr(llaves, "get_pey", lambda _s, negocio_id: biz if negocio_id == 1 else None)
+    from app.routers import reconcile
+
+    def session_override():
+        with Session(engine) as s:
+            yield s
+
+    app.dependency_overrides[reconcile.get_session] = session_override
+    try:
+        res = TestClient(app).post("/internal/barrido")
+    finally:
+        app.dependency_overrides.pop(reconcile.get_session, None)
+    assert res.status_code == 200
+    with Session(engine) as s:
+        movs = s.exec(select(db.MovimientoT).where(db.MovimientoT.tipo == "sobrepago")).all()
+    assert len(movs) == 1
+
+
+def test_sweep_uses_owning_business_client_for_ordinary_rows(env):  # noqa: F811
+    engine, pey = env
+    send_pushes(engine, pey, age_s=60)
+    biz = StatusPey()
+    biz.charges = pey.charges
+    biz.forced = CobroEstado.PAGADO  # only the business client says paid
+    with Session(engine) as s:
+        out = barrido.barrer(s, StatusPey(), pey_for=lambda negocio_id: biz if negocio_id == 1 else None)
+    assert out["corregidos"] >= 1
+    assert all(c.estado == "PAGADO" for c in cobros_of(engine, 1))
+
+
+def test_sweep_survives_key_lookup_failure(env):  # noqa: F811
+    engine, pey = env
+    send_pushes(engine, pey, age_s=60)
+
+    def boom(_negocio_id):
+        raise RuntimeError("bad ciphertext")
+
+    with Session(engine) as s:
+        out = barrido.barrer(s, pey, pey_for=boom)
+    assert out["sin_respuesta"] >= 1 and out["corregidos"] == 0
