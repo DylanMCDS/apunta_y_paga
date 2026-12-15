@@ -11,6 +11,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -471,3 +472,29 @@
 1797296122	hook-inbox	-	0	-	1159	Dylan-cx2	codex
 1797296125	status	APY-066	0	-	1786	Dylan-cx2	codex
 1797296127	status	APY-133	0	-	212	Dylan-cx2	codex
+1797296153	bb	-	0	-	3094	Dylan-cx2	codex
+1797296165	hook-inbox	-	0	-	1216	Dylan-cx2	codex
+1797296190	review	APY-066	0	-	4993	Dylan-cx2	codex
+1797296193	hook-inbox	-	0	-	1234	Dylan-cx2	codex
+1797296199	checkpoint	APY-066	3	not-owner	1247	Dylan-cx2	codex
+1797296204	handoff	APY-066	3	not-owner	1230	Dylan-cx2	codex
+1797296206	pace	-	0	-	36	-	cursor
+1797296207	board	-	0	-	1243	-	cursor
+1797296209	inbox	-	0	-	1191	Dylan-cx2	codex
+1797296223	msg	-	0	-	3056	Dylan-cx2	codex
+1797296224	hook-inbox	-	0	-	1163	Dylan-cx2	codex
+1797296230	review	APY-125	0	-	3369	Dylan-cx2	codex
+1797296238	msg	-	0	-	3296	Dylan-cx2	codex
+1797296246	inbox	-	0	-	4171	Dylan-cx2	codex
+1797296248	hook-inbox	-	0	-	1196	Dylan-cx2	codex
+1797296327	pace	-	0	-	32	-	cursor
+1797296329	board	-	0	-	1291	-	cursor
+1797296330	tokens	-	0	-	1138	-	cursor
+1797296331	inbox	-	0	-	1161	Dylan-cc	cursor
+1797296332	board	-	0	-	1172	-	cursor
+1797296332	pace	-	0	-	30	Dylan-cc	claude-code
+1797296333	inbox	-	0	-	1147	Dylan-h2	cursor
+1797296334	board	-	0	-	1058	-	cursor
+1797296334	pace	-	0	-	31	Dylan-h2	claude-code
+1797296334	next	-	0	-	1534	Dylan-cc	claude-code
+1797296334	next	-	1	-	377	Dylan-h2	claude-code
