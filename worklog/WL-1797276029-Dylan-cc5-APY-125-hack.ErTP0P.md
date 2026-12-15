@@ -53,3 +53,4 @@
 - 1797310580 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797324980 | Harness: claude-code | Model: claude-default
 - 1797310593 | REVIEW | Dylan-cc5 | checkpoint; next: await amend/review | Harness: claude-code | Model: claude-default
 - 1797310607 | REVIEW | Dylan-cc5 | merge rechazado; Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR | Harness: claude-code | Model: claude-default
+- 1797310833 | REVIEW | Dylan-cc5 | merge rechazado; Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR | Harness: claude-code | Model: claude-default
