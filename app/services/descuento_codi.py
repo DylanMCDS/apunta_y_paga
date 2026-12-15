@@ -27,16 +27,18 @@ def aplicar(metodo: str, share: int, pct: float) -> tuple[int, int]:
     return share - descuento, descuento
 
 
-def repartir(shares: list[int], pct: float) -> list[int]:
-    """Discount per share (integer cents): floors, and the leftover cents go to the first
-    payer (the host) so the total discount is floor(total * pct) with no cents lost."""
+def repartir(shares: list[int], pct: float, host: int = 0) -> list[int]:
+    """Discount per share (integer cents): floors, and the leftover cents go to the payer at
+    index `host` first (then the rest in order) so the total discount is floor(total * pct)."""
     if pct <= 0:
         return [0] * len(shares)
     pct_d = Decimal(str(pct)) / 100
     pisos = [int((Decimal(s) * pct_d).to_integral_value(ROUND_FLOOR)) if s > 0 else 0 for s in shares]
     total = int((Decimal(sum(s for s in shares if s > 0)) * pct_d).to_integral_value(ROUND_FLOOR))
     resto = total - sum(pisos)
-    for i, s in enumerate(shares):
+    orden = [host, *(i for i in range(len(shares)) if i != host)] if 0 <= host < len(shares) else range(len(shares))
+    for i in orden:
+        s = shares[i]
         if resto <= 0:
             break
         extra = min(resto, max(s - 1 - pisos[i], 0))

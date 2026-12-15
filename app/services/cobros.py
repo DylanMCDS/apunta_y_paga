@@ -122,8 +122,16 @@ def charge_session(
         result = Result()
         pct_codi = descuento_codi.pct_negocio(session, lugar.negocio_id)
         pagadores = [pid for pid in activos if shares[str(pid)] > 0]
+        host_ids = [
+            p for p in pagadores if activos[p].cliente_id == sesion.anfitrion_cliente_id
+        ]
+        host_idx = pagadores.index(host_ids[0]) if host_ids else 0
         descuentos = dict(
-            zip(pagadores, descuento_codi.repartir([shares[str(p)] for p in pagadores], pct_codi), strict=True)
+            zip(
+                pagadores,
+                descuento_codi.repartir([shares[str(p)] for p in pagadores], pct_codi, host_idx),
+                strict=True,
+            )
         )
         existing = {
             c.idempotency_key: c

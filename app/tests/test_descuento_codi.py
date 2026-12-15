@@ -54,6 +54,10 @@ def test_split_discount_sums_to_floor_of_total_with_host_leftover():
     assert descuento_codi.repartir([101, 101], 50.0) == [51, 50]
 
 
+def test_split_leftover_goes_to_the_named_host():
+    assert descuento_codi.repartir([101, 101], 50.0, host=1) == [50, 51]
+
+
 def test_full_discount_never_leaves_a_zero_cent_charge():
     assert descuento_codi.repartir([100, 200], 100.0) == [99, 199]
     assert descuento_codi.aplicar("codi_push", 100, 100.0) == (1, 99)
