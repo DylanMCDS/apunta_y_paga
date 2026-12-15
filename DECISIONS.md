@@ -370,3 +370,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797302196 | APY-070 | own /api/mostrador/verificar instead of editing mesa.py | Why: mesa.py outside Paths, task in REVIEW cannot extend
 - 1797303009 | deadline lease/APY-067/1797302694 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797305679 | plan | Dylan/Dylan | tasks added: APY-136 | Why: backlog without PR (Plan-Channel: claims)
+- 1797305839 | APY-136 | no comment-gaming of tests-missing; asked human | Why: test pre-exists on main so done's tests-missing check cannot pass
