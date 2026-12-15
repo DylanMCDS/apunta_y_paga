@@ -284,7 +284,7 @@ export function Plano() {
                 />
                 <button
                   type="button"
-                  className="px-2 text-sm font-semibold text-accent underline-offset-2 hover:underline"
+                  className="px-2 text-sm font-semibold text-text-2 underline-offset-2 hover:underline"
                   onClick={() => {
                     const n = nombre.trim();
                     if (!n) return;
@@ -313,7 +313,7 @@ export function Plano() {
                   </label>
                 ))}
                 <div className="mt-3">
-                  <Button size="sm" onClick={() => void guardar(api(`/negocio/lugares/${mesa.lugar_id}/personal`, json("PUT", { personal_ids: elegidos })))}>
+                  <Button size="sm" variant="primary" onClick={() => void guardar(api(`/negocio/lugares/${mesa.lugar_id}/personal`, json("PUT", { personal_ids: elegidos })))}>
                     Guardar personal
                   </Button>
                 </div>
