@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797323573
+Updated: 1797323604
 AVAILABLE: (42; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-072 APY-079 APY-088 
 BLOCKED: -
@@ -19,16 +19,16 @@ APY-077 | REVIEW | fer-1 | until 1797308609
 APY-078 | REVIEW | fer-1 | until 1797308586
 APY-079 | CLAIMED | fer-2 | until 1797285428 (EXPIRED: release --expired --read-summary TOKEN)
 APY-083 | REVIEW | fer-1 | until 1797308589
-APY-088 | CLAIMED | Dylan-cc5 | until 1797326273
+APY-088 | CLAIMED | Dylan-cc5 | until 1797326304
 APY-123 | REVIEW | Dylan-cc | until 1797337805
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797318811 | APY-123 | no code change | Why: Paths amended by human #1695
 - 1797320933 | APY-076 | 403 on GET with own participanteId => waiting state | Why: pending joiner is refused the list
 - 1797323051 | APY-072 | start fresh session on this UI task | Why: session scope: one unit, context already used on review triage
 - 1797323475 | APY-072 | queue offline only when navigator.onLine is false; online network errors keep old retry behavior | Why: existing test reuses key on network failure; must n
 - 1797323510 | APY-076 | needs Paths amend for Mesa.test.tsx and Mesa.privacidad.test.tsx | Why: order-based fetch mocks lose a reply to the participantes slot GET
+- 1797323604 | APY-088 | cart in-memory per (sesion,participante); prices always from catalog; enviar reuses pedidos.crear | Why: no db.py change allowed in Paths
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
