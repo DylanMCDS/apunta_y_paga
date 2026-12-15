@@ -1,7 +1,7 @@
 # worklog/WL-1797292397-Dylan-h2-APY-066-hack.BUxerR.md · APY-066
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py exit 0, 27 passed at 13a5aca6; ruff check app/services/cobros.py: All checks passed · no red: lint-only fix (noqa/import order); red recorded earlier as written together · no red: lint-only fix (noqa/import order); red recorded earlier as written together
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py exit 0, 27 passed at 13a5aca6; ruff check app/services/cobros.py: All checks passed · no red: lint-only fix (noqa/import order); red recorded earlier as written together
 - Decision: repartir(host=) default 0, no contract change
 - Why: cx2 reject #1505 cobros.py:124
 - Failing: none
@@ -32,3 +32,4 @@
 - 1797296898 | REVIEW | Dylan-h2 | handoff; next: Humano: Smoke red or product unverified: Found 14 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-066-smoke-1797296356.log) | Harness: claude-code | Model: claude-default
 - 1797296941 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/83; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py exit 0, 27 passed at 13a5aca6; ruff check app/services/cobros.py: All checks passed · no red: lint-only fix (noqa/import order); red recorded earlier as written together · no red: lint-only fix (noqa/import order); red recorded earlier as written together; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797297226 | REVIEW | Dylan-cx2 | review; approve; SHA 13a5aca65ff219296a4e5771dc083a549af79143; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
+- 1797297243 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/83; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py exit 0, 27 passed at 13a5aca6; ruff check app/services/cobros.py: All checks passed · no red: lint-only fix (noqa/import order); red recorded earlier as written together; reviewer: - | Harness: claude-code | Model: claude-default
