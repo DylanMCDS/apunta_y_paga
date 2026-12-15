@@ -35,3 +35,4 @@
 - 1797299797 | REVIEW | Dylan-cc | heartbeat; lease until 1797314197 | Harness: claude-code | Model: claude-default
 - 1797299895 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py -> OK exit=0 · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797299905 | REVIEW | Dylan-cc | checkpoint; next: await Dylan-cx2 re-review; scope files go to human at merge | Harness: claude-code | Model: claude-default
+- 1797301073 | REVIEW | Dylan-cx2 | review; reject; SHA 81a5627ddfa61e534d7ffe8c75f660f616d5a216; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
