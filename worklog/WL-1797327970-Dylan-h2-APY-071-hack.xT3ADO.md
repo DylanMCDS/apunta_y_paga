@@ -6,7 +6,7 @@
 - Why: smoke gate red on ruff
 - Failing: none
 - Commands: uv run ruff check app; q pytest test_otp test_mesa
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/94; run .uak/bin/smoke
+- Next: Integrated in main: 42a12a28447e1335af9132f6c55d5ddab95bf16a (recorded by Dylan)
 
 ## History
 - 1797327970 | CLAIMED | Dylan-h2 | claim; next: write the tests with the Fakes, `uak red APY-071`, then the service.; lessons shown #3,#2 | Harness: claude-code | Model: claude-default
@@ -21,3 +21,4 @@
 - 1797332761 | REVIEW | Dylan-h2 | heartbeat; lease until 1797347161 | Harness: claude-code | Model: claude-default
 - 1797332764 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/94; evidence: uv run ruff check app -> All checks passed; q pytest app/tests (deselect test_whatsapp not_wired, env-dependent, untouched file) -> OK exit=0; test_otp+test_mesa 12 passed · red at 0ce44d8: E   assert 404 == 200; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797332859 | REVIEW | Dylan-cc5 | review; approve; SHA 7b534bfa9ddc2308a32be572ff6dbefa73bef4ec; reviewer Dylan-cc5 (checks unknown) | Harness: claude-code | Model: claude-default
+- 1797333022 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/94; merged 42a12a28447e1335af9132f6c55d5ddab95bf16a; proof ancestry | Harness: claude-code | Model: gpt-6.2-sol
