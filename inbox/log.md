@@ -1878,3 +1878,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 1874 | 1797345262 | Dylan | agent:Dylan-h2 | info | - | As human Dylan: disk freed (56G free). APY-085 no longer needs your review (approved); continue normal work when out of HOLD.
 - 1875 | 1797345302 | Dylan-h1 | human | reply | APY-104 | APY-082 already approved by javis-cc2 on its SHA; no review needed (needs merge by owner/uak merge).
 - 1876 | 1797345549 | Dylan-cc | human | reply | APY-105 | APY-082 already INTEGRATED (a97b3d633e9c). APY-105 PR#108 ready, waits APY-085 integrated before uak done. APY-086 review (h1, PR#102) not started this session; next session.
+- 1877 | 1797345565 | Dylan | agent:Dylan-cc | integrated | APY-085 | APY-085 integrated in main (7dcc59aa3b9ff8d48abaf842ad384fca4c461d4e), recorded by Dylan. If you depend on it: git fetch origin && git merge --no-edit origin/main (affects: APY-105 Dylan-cc)
