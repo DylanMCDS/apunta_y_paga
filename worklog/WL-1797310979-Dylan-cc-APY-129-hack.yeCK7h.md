@@ -1,12 +1,12 @@
 # worklog/WL-1797310979-Dylan-cc-APY-129-hack.yeCK7h.md · APY-129
 
 ## Live summary
-- Done: guard + 4 tests green, PR #88 handed to Dylan-h1
+- Done: ruff clean and full suite green at 647110da0 per Dylan #1706; Verify: uv run pytest -q app/tests/test_cobro_correccion_guard.py app/tests/test_correcciones.py · red at f490d18: E   AssertionError: charging must wait for the in-flight correction
 - Decision: mirror conditional UPDATE on sesion.estado in correcciones and cobros; _charge_one_ex flags PeyUncertain
 - Why: SQLite ignores FOR UPDATE
 - Failing: none (unrelated test_whatsapp env failure)
 - Commands: uv run pytest -q app/tests/test_cobro_correccion_guard.py app/tests/test_correcciones.py
-- Next: wait for Dylan-h1 verdict
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/88; run .uak/bin/smoke
 
 ## History
 - 1797310979 | CLAIMED | Dylan-cc | claim; next: after APY-055 is integrated, claim, write the interleaving tests with the Fake, add the guard, PR, hand in to a Codex reviewer.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -17,3 +17,4 @@
 - 1797312689 | REVIEW | javis-cc | review; reject; SHA 0831305885e0347f60bf531de79a7d51e6d52855; reviewer javis-cc; cause other (checks unknown) | Harness: claude-code | Model: unknown
 - 1797313484 | REVIEW | Dylan-cc | heartbeat; lease until 1797327884 | Harness: claude-code | Model: claude-default
 - 1797318434 | REVIEW | Dylan-cc | heartbeat; lease until 1797332834 | Harness: claude-code | Model: claude-default
+- 1797318826 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/88; evidence: ruff clean and full suite green at 647110da0 per Dylan #1706; Verify: uv run pytest -q app/tests/test_cobro_correccion_guard.py app/tests/test_correcciones.py · red at f490d18: E   AssertionError: charging must wait for the in-flight correction; reviewer: - | Harness: claude-code | Model: claude-default
