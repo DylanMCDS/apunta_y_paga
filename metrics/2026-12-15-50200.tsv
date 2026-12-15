@@ -41,6 +41,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -1738,3 +1739,28 @@
 1797306438	pace	-	0	-	29	Dylan-cc5	claude-code
 1797306438	inbox	-	0	-	1219	Dylan-h1	cursor
 1797306440	next	-	0	-	2013	Dylan-cc5	claude-code
+1797306441	hook-next	-	0	-	430	Dylan-cc5	claude-code
+1797306443	hook-inbox	-	0	-	1203	Dylan-cc5	claude-code
+1797306446	next	-	0	-	432	Dylan-cc5	claude-code
+1797306448	hook-inbox	-	0	-	1288	Dylan-cc5	claude-code
+1797306448	hook-pr-sync	APY-136	0	-	1786	Dylan-cc5	claude-code
+1797306449	hook-status	-	0	-	1554	Dylan-cc5	claude-code
+1797306451	plan	-	0	-	3856	Dylan	cursor
+1797306451	hook-pr-sync	APY-125	0	-	1839	Dylan-cc5	claude-code
+1797306452	done	APY-136	3	tests-missing	3099	Dylan-cc5	claude-code
+1797306456	handoff	APY-136	0	-	3167	Dylan-cc5	claude-code
+1797306461	hook-inbox	-	0	-	1276	Dylan-cc5	claude-code
+1797306463	msg	-	0	-	3266	Dylan	cursor
+1797306466	msg	-	0	-	3193	Dylan	cursor
+1797306473	done	APY-136	0	-	9969	Dylan-cc5	claude-code
+1797306475	hook-inbox	-	0	-	1277	Dylan-cc5	claude-code
+1797306478	inbox	-	0	-	4231	Dylan-cc5	claude-code
+1797306484	board	-	0	-	1098	-	cursor
+1797306485	hook-away	-	0	-	3134	Dylan-cc5	claude-code
+1797306559	pace	-	0	-	32	-	cursor
+1797306560	board	-	0	-	1143	-	cursor
+1797306561	inbox	-	0	-	1233	Dylan-cc	cursor
+1797306563	inbox	-	0	-	1150	Dylan-h1	cursor
+1797306564	board	-	0	-	1065	-	cursor
+1797306564	pace	-	0	-	29	Dylan-h1	claude-code
+1797306567	next	-	0	-	3319	Dylan-h1	claude-code
