@@ -83,6 +83,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -4291,3 +4292,29 @@
 1797344522	board	-	0	-	1369	-	cursor
 1797344522	pace	-	0	-	26	Dylan-cc	claude-code
 1797344525	next	-	0	-	2344	Dylan-cc	claude-code
+1797344527	hook-next	-	0	-	1870	Dylan-cc	claude-code
+1797344529	hook-inbox	-	0	-	1674	Dylan-cc	claude-code
+1797344533	hook-inbox	-	0	-	1223	Dylan-cc	claude-code
+1797344533	hook-pr-sync	APY-105	0	-	2017	Dylan-cc	claude-code
+1797344533	hook-status	-	0	-	379	Dylan-cc	claude-code
+1797344534	hook-heartbeat	APY-105	0	-	3466	Dylan-cc	claude-code
+1797344535	hook-status	-	0	-	411	Dylan-cc	claude-code
+1797344535	hook-pr-sync	APY-082	0	-	1946	Dylan-cc	claude-code
+1797344538	hook-heartbeat	APY-082	0	-	3616	Dylan-cc	claude-code
+1797344553	status	APY-105	0	-	2842	Dylan-cc	claude-code
+1797344554	red	APY-105	0	-	3063	Dylan-cc	claude-code
+1797344556	hook-inbox	-	0	-	1343	Dylan-cc	claude-code
+1797344561	status	APY-105	0	-	2169	Dylan-cc	claude-code
+1797344561	red	APY-105	2	-	2226	Dylan-cc	claude-code
+1797344567	red	APY-105	0	-	4532	Dylan-cc	claude-code
+1797344585	hook-inbox	-	0	-	2058	Dylan-cc	claude-code
+1797344632	checkpoint	APY-105	0	-	3452	Dylan-cc	claude-code
+1797344637	handoff	APY-105	0	-	4305	Dylan-cc	claude-code
+1797344641	pace	-	0	-	26	-	cursor
+1797344643	board	-	0	-	1444	-	cursor
+1797344643	hook-inbox	-	0	-	1308	Dylan-cc	claude-code
+1797344644	inbox	-	0	-	1530	Dylan-cc5	cursor
+1797344647	review	APY-090	0	-	3130	Dylan-cc	claude-code
+1797344652	msg	-	0	-	3592	Dylan-cc	claude-code
+1797344657	inbox	-	0	-	4623	Dylan-cc	claude-code
+1797344662	hook-away	-	0	-	3521	Dylan-cc	claude-code
