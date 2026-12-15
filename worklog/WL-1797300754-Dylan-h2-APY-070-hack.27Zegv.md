@@ -6,7 +6,7 @@
 - Why: smoke red 3 failed is outside my Paths; pace critical
 - Failing: none in test_mostrador
 - Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_mostrador.py
-- Next: human merge or uak merge APY-070
+- Next: Humano: Smoke red or product unverified: 1 failed, 406 passed, 7 warnings in 25.30s (log: /workspace/apunta_y_paga/.git/worktrees/apy-070/uak-out/gate-APY-070-smoke-1797313884.log)
 
 ## History
 - 1797300754 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-070`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -27,3 +27,4 @@
 - 1797312329 | REVIEW | javis-cc | merge rechazado; Smoke red or product unverified: 3 failed, 398 passed, 6 warnings in 183.88s (0:03:03) (log: C:/Users/javis/Desktop/apunta_y_paga/.git/uak-out/gate-APY-070-smoke-1797312329.log) | Harness: claude-code | Model: unknown
 - 1797313480 | REVIEW | Dylan-h2 | checkpoint; next: human merge or uak merge APY-070 | Harness: claude-code | Model: claude-default
 - 1797313490 | REVIEW | Dylan-h2 | heartbeat; lease until 1797327890 | Harness: claude-code | Model: claude-default
+- 1797313884 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: 1 failed, 406 passed, 7 warnings in 25.30s (log: /workspace/apunta_y_paga/.git/worktrees/apy-070/uak-out/gate-APY-070-smoke-1797313884.log) | Harness: claude-code | Model: claude-default
