@@ -1,0 +1,13 @@
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+1797310910	hook-digest	-	0	-	24547	-	claude-code
+1797310940	next	-	0	-	45826	-	claude-code
+1797310972	digest	-	0	-	30425	-	claude-code
+1797311002	digest	-	0	-	22425	-	claude-code
+1797311023	board	-	0	-	19563	-	claude-code
+1797311026	pace	-	0	-	1279	-	claude-code
+1797311027	clock	-	2	-	110	-	claude-code
+1797311078	hook-digest	-	0	-	22367	-	claude-code
+1797311270	hook-digest	-	0	-	26049	-	claude-code
+1797311301	next	-	0	-	50965	-	claude-code
+1797311470	graph	-	0	-	64825	javier-1	claude-code
+1797311519	status	APY-131	0	-	48686	javier-1	claude-code
