@@ -90,15 +90,19 @@ def charge_session(
     try:
         # Freeze the account before reading it: a correction (APY-055) locks this row and refuses
         # COBRANDO, so shares can no longer go stale between the snapshot and the charges.
-        sesion = session.exec(
-            select(db.SesionT).where(db.SesionT.id == sesion_id).with_for_update()
-        ).one()
+        # APY-129: atomic conditional flip (works on SQLite, which ignores FOR UPDATE). If a
+        # correction holds the write lock this waits for its commit; once flipped, corrections refuse.
+        flipped = (
+            session.execute(
+                update(db.SesionT)
+                .where(db.SesionT.id == sesion_id, db.SesionT.estado == "CUENTA_PEDIDA")
+                .values(estado=transition_sesion("CUENTA_PEDIDA", "COBRANDO"))
+            ).rowcount
+            == 1
+        )
+        session.commit()
+        sesion = session.get(db.SesionT, sesion_id)
         session.refresh(sesion)
-        flipped = sesion.estado == "CUENTA_PEDIDA"
-        if flipped:
-            sesion.estado = transition_sesion(sesion.estado, "COBRANDO")
-            session.add(sesion)
-            session.commit()
         # Shares come from the whole active table so a retry or a subset keeps the same amounts.
         todos = sorted(
             i
@@ -121,6 +125,7 @@ def charge_session(
         from app.services import descuento_codi
 
         result = Result()
+        incierto = False
         pct_codi = descuento_codi.pct_negocio(session, lugar.negocio_id)
         pagadores = [pid for pid in activos if shares[str(pid)] > 0]
         host_ids = [
@@ -149,9 +154,10 @@ def charge_session(
             # APY-066: every rung of the ladder is CoDi, so the CoDi discount applies to it.
             descuento = descuentos.get(pid, 0)
             monto = shares[str(pid)] - descuento
-            cobro = _charge_one(pey, key, monto, cliente.telefono_e164)
+            cobro, uncertain = _charge_one_ex(pey, key, monto, cliente.telefono_e164)
             if cobro is None:
                 result.fallidos.append(pid)
+                incierto = incierto or uncertain
                 continue
             cobro.sesion_id, cobro.participante_id = sesion_id, pid
             session.add(cobro)
@@ -160,7 +166,9 @@ def charge_session(
             result.cobros.append(cobro)
 
         if not result.cobros:
-            if flipped:  # nothing was charged: the account is open to corrections again
+            # Nothing was charged and pey surely sent nothing: open to corrections again. After a
+            # PeyUncertain the push may exist, so the account stays COBRANDO until reconciled.
+            if flipped and not incierto:
                 sesion.estado = "CUENTA_PEDIDA"
                 session.add(sesion)
                 session.commit()
@@ -190,7 +198,15 @@ def charge_session(
 
 
 def _charge_one(pey: PeyPort, key: str, amount: int, phone: str) -> db.CobroT | None:
-    """Walk the ladder. A timeout is uncertain (pey may have sent it): stop, do not fall back."""
+    return _charge_one_ex(pey, key, amount, phone)[0]
+
+
+def _charge_one_ex(
+    pey: PeyPort, key: str, amount: int, phone: str
+) -> tuple[db.CobroT | None, bool]:
+    """Walk the ladder. A timeout is uncertain (pey may have sent it): stop, do not fall back.
+
+    Returns (cobro, uncertain)."""
     for metodo in LADDER:
         try:
             charge = pey.create_charge(
@@ -202,7 +218,7 @@ def _charge_one(pey: PeyPort, key: str, amount: int, phone: str) -> db.CobroT | 
                 )
             )
         except PeyUncertain:
-            return None
+            return None, True
         except PeyError:
             continue
         cobro = db.CobroT(
@@ -214,8 +230,8 @@ def _charge_one(pey: PeyPort, key: str, amount: int, phone: str) -> db.CobroT | 
             pey_referencia=charge.reference,
             idempotency_key=key,
         )
-        return cobro
-    return None
+        return cobro, False
+    return None, False
 
 
 # pey's push expiration defaults to 360 s and we never send a longer one (docs/spikes/pey-codi.md);
