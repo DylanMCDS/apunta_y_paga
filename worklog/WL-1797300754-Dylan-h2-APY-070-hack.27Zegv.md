@@ -6,7 +6,7 @@
 - Why: mesa.py outside Paths, task in REVIEW cannot extend
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_mostrador.py
-- Next: await review; mesa.verify_otp mostrador branch needs human amend
+- Next: Humano: Smoke red or product unverified: Found 1 error. (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-070-smoke-1797307823.log)
 
 ## History
 - 1797300754 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-070`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -20,3 +20,4 @@
 - 1797302196 | REVIEW | Dylan-h2 | checkpoint; next: await review; mesa.verify_otp mostrador branch needs human amend | Harness: claude-code | Model: claude-default
 - 1797307733 | REVIEW | Dylan-h2 | heartbeat; lease until 1797322133 | Harness: claude-code | Model: claude-default
 - 1797307805 | REVIEW | Dylan-cc5 | review; approve; SHA 4b69bbd6e1178ecd1db4b018971bd61b5dc23803; reviewer Dylan-cc5 (checks unknown) | Harness: claude-code | Model: claude-default
+- 1797307823 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: Found 1 error. (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-070-smoke-1797307823.log) | Harness: claude-code | Model: claude-default
