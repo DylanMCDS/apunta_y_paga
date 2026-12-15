@@ -1,12 +1,12 @@
 # worklog/WL-1797337611-Dylan-cc-APY-082-hack.2fsDkd.md · APY-082
 
 ## Live summary
-- Done: Plano editor, walk mode, 3 design polish rounds, pushed 617e443; tests/build/design-lint green
+- Done: bash .uak/bin/q npm --prefix web test -- src/features/plano: OK exit=0; npm --prefix web run build: built; design-lint --changed: DESIGN_LINT_PASS; critic: VERDICT: SHIP 1c8092f · no red: red not recorded in earlier session; UI editor tests written alongside code
 - Decision: Stage stays an editable 2D grid (iso venue out of scope)
 - Why: critic gave FIX 3 times, each time a new hierarchy nit
 - Failing: critic 617e443: P1 Agregar mesa + Guardar personal both filled primary (make Agregar mesa outline when a mesa is selected); P2 390-sel card below fold (scrollIntoView already added, full-page shot does not show it)
 - Commands: bash .uak/bin/q npm --prefix web test -- src/features/plano; npm --prefix web run build; bash .uak/bin/design-lint --changed
-- Next: make Agregar mesa variant outline when sel!==null, re-shoot (python3 .uak-shots/shots.py .uak-shots/APY-082 with vite on 8921), critic once, then gh pr create + uak done APY-082 --to Dylan-cx2
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/104; run .uak/bin/smoke
 
 ## History
 - 1797337611 | CLAIMED | Dylan-cc | claim; next: write the tests, `uak red APY-082`, then the editor.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -17,3 +17,4 @@
 - 1797342536 | CLAIMED | Dylan-cc | heartbeat; lease until 1797345236 | Harness: claude-code | Model: claude-default
 - 1797342569 | CLAIMED | Dylan-cc | checkpoint; next: make Agregar mesa variant outline when sel!==null, re-shoot (python3 .uak-shots/shots.py .uak-shots/APY-082 with vite on 8921), critic once, then gh pr create + uak done APY-082 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797342573 | CLAIMED | Dylan-cc | handoff; next: make Agregar mesa variant outline when sel!==null, re-shoot (python3 .uak-shots/shots.py .uak-shots/APY-082 with vite on 8921), critic once, then gh pr create + uak done APY-082 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
+- 1797343006 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/104; evidence: bash .uak/bin/q npm --prefix web test -- src/features/plano: OK exit=0; npm --prefix web run build: built; design-lint --changed: DESIGN_LINT_PASS; critic: VERDICT: SHIP 1c8092f · no red: red not recorded in earlier session; UI editor tests written alongside code; reviewer: - | Harness: claude-code | Model: claude-default
