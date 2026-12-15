@@ -417,3 +417,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797342905 | APY-085 | cancelar/asignar returned as validated intent only; staff via X-Personal-Id like pedidos | Why: scope: tests name only draft, candidates, sold out, audio; staff-auth binding split by human
 - 1797344185 | APY-104 | start from APY-086 handed-in commit | Why: depends on 086
 - 1797344233 | APY-105 | start on APY-085 handed-in commit 7069a21 | Why: dependency in REVIEW allows ahead start
+- 1797344271 | APY-109 | none yet | Why: disk /workspace 100% full, cannot write files
