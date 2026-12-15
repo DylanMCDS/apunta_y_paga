@@ -130,9 +130,10 @@ def check(phone: str, code: str | None, captcha: CaptchaPort | None = None, capt
     """
     if not provider_configured():
         return code == OTP_DEMO_CODE
-    if _failures[phone] >= MAX_FAILURES:
-        if not (captcha_token and captcha is not None and captcha.verify(captcha_token)):
-            raise CaptchaRequired(phone)
+    if _failures[phone] >= MAX_FAILURES and not (
+        captcha_token and captcha is not None and captcha.verify(captcha_token)
+    ):
+        raise CaptchaRequired(phone)
     stored = _codes.get(phone)
     ok = (
         code is not None

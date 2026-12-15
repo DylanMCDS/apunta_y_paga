@@ -1,4 +1,5 @@
 import logging
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
@@ -40,8 +41,8 @@ def get_captcha() -> otp.CaptchaPort | None:
 def send_otp(
     body: Enviar,
     request: Request,
-    sms: otp.SmsPort | None = Depends(get_sms),
-    whatsapp: WhatsAppPort = Depends(get_whatsapp_sender),
+    sms: Annotated[otp.SmsPort | None, Depends(get_sms)],
+    whatsapp: Annotated[WhatsAppPort, Depends(get_whatsapp_sender)],
 ) -> dict:
     phone = mesa.normalize_phone(body.telefono)
     if phone is None:
@@ -61,7 +62,7 @@ def send_otp(
             whatsapp.send_template(phone, template, [code])
         else:
             sms.send_sms(phone, f"Tu código de Apunta y Paga es {code}. Caduca en 5 minutos.")
-    except Exception:  # noqa: BLE001 — a provider failure must not leak details or the code
+    except Exception:
         log.exception("otp send failed")
         raise HTTPException(status_code=503, detail="No se pudo enviar el código") from None
     return {"enviado": True, "expira_en": otp.CODE_TTL}
