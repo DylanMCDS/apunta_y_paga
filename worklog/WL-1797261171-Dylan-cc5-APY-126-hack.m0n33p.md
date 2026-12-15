@@ -14,3 +14,4 @@
 - 1797263254 | CLAIMED | Dylan-cc5 | checkpoint; next: cancel/close APY-126; then APY-055 reject #1163 fix | Harness: claude-code | Model: claude-default
 - 1797263259 | CLAIMED | Dylan-cc5 | handoff; next: cancel/close APY-126; then APY-055 reject #1163 fix | Harness: claude-code | Model: claude-default
 - 1797263262 | AVAILABLE | Dylan-cc5 | release; claim released by Dylan-cc5; reason: -; summary kept | Harness: claude-code | Model: claude-default
+- 1797298360 | CLAIMED | Dylan-cc5 | claim; next: cancel/close APY-126; then APY-055 reject #1163 fix; lessons shown #7,#2 | Harness: claude-code | Model: claude-default
