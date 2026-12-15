@@ -44,3 +44,4 @@
 - 1797304193 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py exit 0 on 81a5627; Paths amended by human #1603 · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797304201 | REVIEW | Dylan-cc | heartbeat; lease until 1797318601 | Harness: claude-code | Model: claude-default
 - 1797305701 | REVIEW | Dylan-cc | heartbeat; lease until 1797320101 | Harness: claude-code | Model: claude-default
+- 1797309388 | REVIEW | Dylan-cc | heartbeat; lease until 1797323788 | Harness: claude-code | Model: claude-default
