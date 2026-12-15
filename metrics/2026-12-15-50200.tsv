@@ -20,6 +20,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -964,3 +965,30 @@
 1797298807	board	-	0	-	1419	-	cursor
 1797298808	inbox	-	0	-	1209	Dylan-h1	cursor
 1797298810	inbox	-	0	-	1169	Dylan-h2	cursor
+1797299673	board	-	0	-	1538	-	cursor
+1797299675	digest	-	0	-	2077	Dylan	cursor
+1797299688	plan	-	0	-	4645	Dylan	cursor
+1797299688	status	APY-135	1	-	233	-	cursor
+1797299700	msg	-	2	error	1740	Dylan	cursor
+1797299703	msg	-	0	-	3459	Dylan	cursor
+1797299707	msg	-	0	-	3482	Dylan	cursor
+1797299715	msg	-	0	-	3482	Dylan	cursor
+1797299732	board	-	0	-	1452	-	cursor
+1797299732	pace	-	0	-	35	-	cursor
+1797299736	status	APY-126	0	-	3693	-	cursor
+1797299736	status	APY-135	0	-	243	-	cursor
+1797299737	status	APY-133	1	-	1400	-	cursor
+1797299738	status	APY-123	0	-	465	-	cursor
+1797299741	status	APY-135	0	-	205	-	cursor
+1797299745	timeline	APY-126	0	-	3411	-	cursor
+1797299747	digest	-	0	-	1924	-	cursor
+1797299760	timeline	APY-123	0	-	2780	-	cursor
+1797299763	pace	-	0	-	35	-	cursor
+1797299764	board	-	0	-	1040	-	cursor
+1797299765	status	APY-123	0	-	1664	-	cursor
+1797299766	inbox	-	0	-	1182	Dylan-cc	cursor
+1797299767	board	-	0	-	1112	-	cursor
+1797299767	pace	-	0	-	31	Dylan-cc	claude-code
+1797299767	digest	-	0	-	1499	-	cursor
+1797299767	inbox	-	0	-	1244	Dylan-cc5	cursor
+1797299767	next	-	1	-	363	Dylan-cc	claude-code
