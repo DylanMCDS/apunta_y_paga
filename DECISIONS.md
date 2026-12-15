@@ -422,3 +422,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797345267 | APY-104 | in-memory cart per (sesion,participante) | Why: no table in Paths
 - 1797345306 | APY-105 | round-2 design-critic on 09c27b3 running | Why: critic round1 P1s
 - 1797345532 | APY-105 | keep claim; uak done refused: APY-085 still REVIEW | Why: dependency not INTEGRATED
+- 1797345799 | APY-089 | list from /pedidos?estado=ACEPTADO and EN_PREPARACION, buttons preparar/entregar | Why: backend returns no items yet; component treats items/nota as optional
