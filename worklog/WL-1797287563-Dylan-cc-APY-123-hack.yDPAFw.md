@@ -1,12 +1,12 @@
 # worklog/WL-1797287563-Dylan-cc-APY-123-hack.yDPAFw.md · APY-123
 
 ## Live summary
-- Done: fix reject #1559: per-charge owning-business client, no-global-key scheduled+manual sweep, lookup failures isolated (81a5627)
-- Decision: barrido router get_pey optional; llaves.get_pey faked None in test_barrido
-- Why: human #1560 authorized barrido.py scheduler+endpoint edits
+- Done: reject #1582 analysed: only scope issue on test_barrido fixture
+- Decision: keep fixture hunk; ask human amend (extend refused, claim narrowed)
+- Why: reverting breaks test_barrido with router get_pey wiring authorized by #1560
 - Failing: none
-- Commands: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py
-- Next: await Dylan-cx2 re-review; scope files go to human at merge
+- Commands: uak msg human #1596
+- Next: await human amend for test_barrido.py + routers/barrido.py, then uak done --note
 
 ## History
 - 1797287563 | CLAIMED | Dylan-cc | claim; next: after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.; lessons shown #14,#13,#2 | Harness: claude-code | Model: claude-default
@@ -37,3 +37,4 @@
 - 1797299905 | REVIEW | Dylan-cc | checkpoint; next: await Dylan-cx2 re-review; scope files go to human at merge | Harness: claude-code | Model: claude-default
 - 1797301073 | REVIEW | Dylan-cx2 | review; reject; SHA 81a5627ddfa61e534d7ffe8c75f660f616d5a216; reviewer Dylan-cx2; cause process-left (checks unknown) | Harness: codex | Model: codex-default
 - 1797301117 | REVIEW | Dylan-cc | heartbeat; lease until 1797315517 | Harness: claude-code | Model: claude-default
+- 1797301881 | CLAIMED | Dylan-cc | checkpoint; next: await human amend for test_barrido.py + routers/barrido.py, then uak done --note | Harness: claude-code | Model: claude-default

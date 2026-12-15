@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797301876
+Updated: 1797301881
 AVAILABLE: (47; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 APY-123 
 BLOCKED: -
@@ -20,7 +20,7 @@ APY-077 | REVIEW | fer-1 | until 1797308609
 APY-078 | REVIEW | fer-1 | until 1797308586
 APY-079 | CLAIMED | fer-2 | until 1797285428 (EXPIRED: release --expired --read-summary TOKEN)
 APY-083 | REVIEW | fer-1 | until 1797308589
-APY-123 | CLAIMED | Dylan-cc | until 1797315517
+APY-123 | CLAIMED | Dylan-cc | until 1797304581
 APY-125 | REVIEW | Dylan-cc5 | until 1797314556
 APY-132 | REVIEW | Dylan-h1 | until 1797316134
 APY-133 | REVIEW | Dylan-cc | until 1797313126
@@ -28,11 +28,11 @@ APY-135 | REVIEW | Dylan-cc5 | until 1797314575
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797299989 | APY-067 | Handoff after reproducing browser worker script load failure across preview and standalone HTTP fixture, and across installed Chrome and Playwright Chromiu
 - 1797301034 | deadline decision/APY-067-1797299978/1797300878 | REVERSIBLE_AND_LOG | Option: Handoff the browser gate with a reproducible fixture and isolate classic worker script
 - 1797301715 | allow | Dylan | test change: APY-123 | Why: Dylan approves app/tests/test_barrido.py fixture edit (llaves.get_pey faked None) that follows the #1560 router change
 - 1797301720 | APY-070 | one sesion per queue entry at a tipo=mostrador lugar | Why: reuses charge_session unchanged
 - 1797301776 | plan --amend | Dylan/Dylan | amended: APY-123 Paths: app/routers/webhooks.py, app/services/barrido.py, app/db.py#CobroT, app/services/staff_auth.py, app/services/esc
+- 1797301881 | APY-123 | keep fixture hunk; ask human amend (extend refused, claim narrowed) | Why: reverting breaks test_barrido with router get_pey wiring authorized by #1560
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
