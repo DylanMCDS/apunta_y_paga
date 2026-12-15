@@ -25,6 +25,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797310910	hook-digest	-	0	-	24547	-	claude-code
 1797310940	next	-	0	-	45826	-	claude-code
 1797310972	digest	-	0	-	30425	-	claude-code
@@ -300,3 +301,15 @@
 1797364074	status	APY-105	0	-	26994	javis-rev	claude-code
 1797364103	status	APY-105	0	-	19031	-	claude-code
 1797364304	review	APY-105	0	-	27582	javis-rev	claude-code
+1797364783	review	APY-109	0	-	49431	javis-rev	claude-code
+1797364813	status	APY-109	0	-	26702	javis-rev	claude-code
+1797364863	status	APY-109	0	-	32448	-	claude-code
+1797364909	status	APY-109	0	-	21663	-	claude-code
+1797365004	review	APY-109	0	-	37832	javis-rev	claude-code
+1797365253	review	APY-098	0	-	23255	javis-rev	claude-code
+1797365272	review	APY-089	0	-	43865	javis-rev	claude-code
+1797365278	status	APY-098	0	-	21035	javis-rev	claude-code
+1797365300	status	APY-089	0	-	22842	javis-rev	claude-code
+1797365308	status	APY-098	0	-	16918	-	claude-code
+1797365328	status	APY-089	0	-	16455	-	claude-code
+1797365397	review	APY-098	0	-	30708	javis-rev	claude-code
