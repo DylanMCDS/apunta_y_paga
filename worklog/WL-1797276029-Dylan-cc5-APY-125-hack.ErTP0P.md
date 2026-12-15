@@ -6,7 +6,7 @@
 - Why: revert would break test; extend refused in REVIEW
 - Failing: none
 - Commands: uak msg human
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/70; run .uak/bin/smoke
+- Next: Humano: Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR
 
 ## History
 - 1797276029 | CLAIMED | Dylan-cc5 | claim; next: after APY-084 is integrated, claim, write red tests with the Fake transport, replace the hardcoded media type, open the PR and hand in.; lessons shown #2; ahead on APY-084's handed-in commit 3b46d1e | Harness: claude-code | Model: claude-default
@@ -56,3 +56,4 @@
 - 1797310833 | REVIEW | Dylan-cc5 | merge rechazado; Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR | Harness: claude-code | Model: claude-default
 - 1797310872 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/70; evidence: uv run ruff check app/tests/test_ai_claude_media.py -> All checks passed! (lint-only change 02d160b on approved 9af09b1) · red at 3b46d1e: E   AssertionError: assert ('image' == 'image'; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797310973 | REVIEW | Dylan-h2 | review; approve; SHA 02d160bc370258211fa33718c42cda9eba910a20; reviewer Dylan-h2 (checks unknown) | Harness: claude-code | Model: claude-default
+- 1797311338 | REVIEW | Dylan-cc5 | merge rechazado; Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR | Harness: claude-code | Model: claude-default
