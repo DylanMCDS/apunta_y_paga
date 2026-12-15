@@ -36,3 +36,4 @@
 - 1797297266 | REVIEW | Dylan-h2 | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
 - 1797297282 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: Found 12 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-066-smoke-1797297282.log) | Harness: claude-code | Model: claude-default
 - 1797297307 | REVIEW | Dylan-h2 | checkpoint; next: after APY-126 lands on main: uak merge APY-066 or uak integrate APY-066 | Harness: claude-code | Model: claude-default
+- 1797297311 | REVIEW | Dylan-h2 | handoff; next: after APY-126 lands on main: uak merge APY-066 or uak integrate APY-066 | Harness: claude-code | Model: claude-default
