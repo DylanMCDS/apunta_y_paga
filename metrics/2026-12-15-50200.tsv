@@ -40,6 +40,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -1713,3 +1714,27 @@
 1797305939	board	-	0	-	1159	-	cursor
 1797305939	pace	-	0	-	30	Dylan-h1	claude-code
 1797305941	next	-	0	-	1537	Dylan-h1	claude-code
+1797305942	hook-next	-	0	-	343	Dylan-h1	claude-code
+1797305943	hook-inbox	-	0	-	1167	Dylan-h1	claude-code
+1797305944	status	APY-132	0	-	825	Dylan-h1	claude-code
+1797305946	hook-pr-sync	APY-132	0	-	1621	Dylan-h1	claude-code
+1797305946	hook-inbox	-	0	-	1212	Dylan-h1	claude-code
+1797305948	hook-status	-	0	-	1594	Dylan-h1	claude-code
+1797305950	hook-pr-sync	APY-076	0	-	2155	Dylan-h1	claude-code
+1797305977	merge	APY-132	0	-	31263	Dylan-h1	claude-code
+1797305981	hook-inbox	-	0	-	1300	Dylan-h1	claude-code
+1797305995	merge	APY-132	3	-	2831	Dylan-h1	claude-code
+1797306001	done	APY-132	3	red-missing	3156	Dylan-h1	claude-code
+1797306010	done	APY-132	0	-	7566	Dylan-h1	claude-code
+1797306012	hook-inbox	-	0	-	1275	Dylan-h1	claude-code
+1797306018	hook-away	-	0	-	3132	Dylan-h1	claude-code
+1797306428	board	-	0	-	1329	-	cursor
+1797306429	digest	-	0	-	1461	-	cursor
+1797306433	pace	-	0	-	33	-	cursor
+1797306434	board	-	0	-	1158	-	cursor
+1797306436	inbox	-	0	-	1252	Dylan-cc	cursor
+1797306437	inbox	-	0	-	1161	Dylan-cc5	cursor
+1797306438	board	-	0	-	1161	-	cursor
+1797306438	pace	-	0	-	29	Dylan-cc5	claude-code
+1797306438	inbox	-	0	-	1219	Dylan-h1	cursor
+1797306440	next	-	0	-	2013	Dylan-cc5	claude-code
