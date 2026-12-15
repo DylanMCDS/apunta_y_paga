@@ -360,3 +360,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797299683 | plan | Dylan/Dylan | tasks added: APY-135 | Why: backlog without PR (Plan-Channel: claims)
 - 1797299814 | plan --amend | Dylan/Dylan | amended: APY-135 | Why: scope or criteria fixed before review
 - 1797299905 | APY-123 | barrido router get_pey optional; llaves.get_pey faked None in test_barrido | Why: human #1560 authorized barrido.py scheduler+endpoint edits
+- 1797299910 | APY-067 | Use a synthetic 960×720 camera stream and the real worker on /cobrar with a fixture map. | Why: Exercise downscaling, pose, reticle, tapping and foreign-marker UI in Chromium.

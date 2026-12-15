@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797299905
+Updated: 1797299910
 AVAILABLE: (48; last 12) ... APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 APY-135 
 BLOCKED: -
@@ -11,7 +11,7 @@ CANCELLED: APY-025 APY-126
 
 Claims (first 24; status --task ID shows detail):
 APY-066 | REVIEW | Dylan-h2 | until 1797312735
-APY-067 | CLAIMED | Dylan-cx | until 1797301243
+APY-067 | CLAIMED | Dylan-cx | until 1797302610
 APY-069 | CLAIMED | fer-1 | until 1797286649 (EXPIRED: release --expired --read-summary TOKEN)
 APY-074 | REVIEW | fer-2 | until 1797295998
 APY-076 | REVIEW | Dylan-h1 | until 1797314212
@@ -27,11 +27,11 @@ APY-135 | CLAIMED | Dylan-cc5 | until 1797302520
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797298497 | APY-067 | Preserved the existing five-second fallback and retained tapped markers while visible. | Why: Existing tests cover fallback and charge behavior. Pose uses 
 - 1797298535 | APY-067 | Manual marker choice persists while visible. The existing known-marker timeout remains in place. Staff position is estimated in meters relative to the 20 c
 - 1797299683 | plan | Dylan/Dylan | tasks added: APY-135 | Why: backlog without PR (Plan-Channel: claims)
 - 1797299814 | plan --amend | Dylan/Dylan | amended: APY-135 | Why: scope or criteria fixed before review
 - 1797299905 | APY-123 | barrido router get_pey optional; llaves.get_pey faked None in test_barrido | Why: human #1560 authorized barrido.py scheduler+endpoint edits
+- 1797299910 | APY-067 | Use a synthetic 960×720 camera stream and the real worker on /cobrar with a fixture map. | Why: Exercise downscaling, pose, reticle, tapping and foreign-m
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
