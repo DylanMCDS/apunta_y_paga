@@ -397,3 +397,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797323510 | APY-076 | needs Paths amend for Mesa.test.tsx and Mesa.privacidad.test.tsx | Why: order-based fetch mocks lose a reply to the participantes slot GET
 - 1797323604 | APY-088 | cart in-memory per (sesion,participante); prices always from catalog; enviar reuses pedidos.crear | Why: no db.py change allowed in Paths
 - 1797323684 | APY-088 | tab id pedir (not menu): built-in read-only Menú tab lives in MesaPage.tsx outside my Paths; cart GET returns negocio_id for /negocios/{id}/menu | Why: cannot edit MesaPage; slot discovery only adds tabs
+- 1797325668 | allow | Dylan | test change: APY-076 | Why: #1735: Mesa.test.tsx / Mesa.privacidad.test.tsx mocks become URL-aware (participantes slot GET steals call-order replies); no assertion removed
