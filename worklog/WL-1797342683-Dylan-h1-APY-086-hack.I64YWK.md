@@ -6,7 +6,7 @@
 - Why: Parallel work without touching the main checkout
 - Failing: No validation run yet
 - Commands: `uv run pytest -q app/tests/test_mesero_virtual.py`
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/102; run .uak/bin/smoke
+- Next: Humano: Smoke red or product unverified: 2 failed, 508 passed, 28 warnings in 144.05s (0:02:24) (log: C:/Users/javis/Desktop/apunta_y_paga/.git/uak-out/gate-APY-086-smoke-1797346627.log)
 
 ## History
 - 1797342683 | CLAIMED | Dylan-h1 | claim; next: write the tests with scripted Fake tool calls, `uak red APY-086`, then the agent loop.; lessons shown #17,#12,#2 | Harness: claude-code | Model: claude-default
@@ -17,3 +17,4 @@
 - 1797344164 | REVIEW | Dylan-h1 | heartbeat; lease until 1797358564 | Harness: claude-code | Model: claude-default
 - 1797345204 | REVIEW | Dylan-h1 | heartbeat; lease until 1797359604 | Harness: claude-code | Model: claude-default
 - 1797345929 | REVIEW | Dylan-cc | review; approve; SHA d06b65810470b64643867a4302c6eb4beecb691a; reviewer Dylan-cc (checks unknown) | Harness: claude-code | Model: claude-default
+- 1797346627 | REVIEW | javis-cc2 | merge rechazado; Smoke red or product unverified: 2 failed, 508 passed, 28 warnings in 144.05s (0:02:24) (log: C:/Users/javis/Desktop/apunta_y_paga/.git/uak-out/gate-APY-086-smoke-1797346627.log) | Harness: claude-code | Model: sonnet-5-5
