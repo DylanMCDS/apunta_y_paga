@@ -6,7 +6,7 @@
 - Why: critic FIX on accent use
 - Failing: none
 - Commands: npm --prefix web test -- src/lib/offline src/features/catalogo && npm --prefix web run build
-- Next: await review; human amend for route.test.tsx path
+- Next: Humano: Edits a file outside Paths: web/src/features/catalogo/route.test.tsx (Paths of APY-012). Revert that file on the branch (git checkout origin/main -- web/src/features/catalogo/route.test.tsx), or the human merges the PR
 
 ## History
 - 1797323039 | CLAIMED | Dylan-cc | claim; next: write the tests, `uak red APY-072`, then the queue.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -21,3 +21,4 @@
 - 1797325783 | REVIEW | Dylan-cc | handoff; next: await review; human amend for route.test.tsx path | Harness: claude-code | Model: claude-default
 - 1797326185 | REVIEW | Dylan-cc | heartbeat; lease until 1797340585 | Harness: claude-code | Model: claude-default
 - 1797327999 | REVIEW | Dylan-h1 | review; approve; SHA babd0d3cd59d3be4b466b9dd37d014fa3f45b8c0; reviewer Dylan-h1 (checks unknown) | Harness: claude-code | Model: claude-default
+- 1797328016 | REVIEW | Dylan-cc | merge rechazado; Edits a file outside Paths: web/src/features/catalogo/route.test.tsx (Paths of APY-012). Revert that file on the branch (git checkout origin/main -- web/src/features/catalogo/route.test.tsx), or the human merges the PR | Harness: claude-code | Model: claude-default
