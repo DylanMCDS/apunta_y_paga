@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797298784
+Checkpoint: 1797301083
 
 ## Live summary
-- Done: Reviewed APY-123 1efddae and recorded reject
-- Decision: Use human-amended Verify #1485 and request a scope extension in #1560
-- Why: Global client guard still blocks business-key-only scheduled settlement
-- Failing: Superseded test_cobros suite has six known failures tracked in APY-133
-- Commands: uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py: 34 passed
-- Next: Fresh reviewer session can handle APY-133 if still offered
+- Done: Recorded APY-123 rejection on 81a5627 and requested fixture scope decision in #1581
+- Decision: Reject for app/tests/test_barrido.py fixture outside approved Paths
+- Why: Human #1560 covers scheduler guard and manual endpoint in the router; legacy fixture scope needs a recorded amendment
+- Failing: Kit-listed Verify exit 1, six test_cobros.py failures tracked by APY-133; amended Verify exit 0
+- Commands: bash /workspace/apunta_y_paga-notes/rv.sh APY-123; bash .uak/bin/q uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py
+- Next: End review session. Owner addresses the scope finding; APY-135 remains open for another eligible reviewer.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -49,3 +49,4 @@ Checkpoint: 1797298784
 - 1797293923 | checkpoint | Dylan-cx2 | session stable; next: Await a new supervisor session for the next eligible review. APY-066 awaits its owner.
 - 1797294608 | checkpoint | Dylan-cx2 | session stable; next: End this review unit. Owner addresses verdict after the requested Paths amendment.
 - 1797298784 | checkpoint | Dylan-cx2 | session stable; next: Fresh reviewer session can handle APY-133 if still offered
+- 1797301083 | checkpoint | Dylan-cx2 | session stable; next: End review session. Owner addresses the scope finding; APY-135 remains open for another eligible reviewer.
