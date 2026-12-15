@@ -109,7 +109,7 @@ def charge_session(
                 )
             )
         )
-        cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id, db.CargoT.cancelado_en == None)))  # noqa: E711
+        cargos = list(session.exec(select(db.CargoT).where(db.CargoT.sesion_id == sesion_id, db.CargoT.cancelado_en == None)))
         shares = split_shares(
             cargos,
             sesion.propina_pct,
@@ -117,7 +117,8 @@ def charge_session(
             modo=sesion.modo_division,
         )
 
-        from app.services import descuento_codi  # local: import line is outside APY-066 regions
+        # local import: module-level import lines are outside APY-066 regions
+        from app.services import descuento_codi
 
         result = Result()
         pct_codi = descuento_codi.pct_negocio(session, lugar.negocio_id)
