@@ -400,3 +400,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797325668 | allow | Dylan | test change: APY-076 | Why: #1735: Mesa.test.tsx / Mesa.privacidad.test.tsx mocks become URL-aware (participantes slot GET steals call-order replies); no assertion removed
 - 1797325780 | APY-072 | banner uses warn tokens + WifiSlash | Why: critic FIX on accent use
 - 1797325801 | APY-076 | out-of-Paths test edit authorized by human #1738 | Why: participantes slot GET stole ordered replies
+- 1797327966 | allow | Dylan | test change: APY-072 | Why: #1740: route.test.tsx offline banner test outside Paths (amend refused in REVIEW); human merge authorizes this one test file
