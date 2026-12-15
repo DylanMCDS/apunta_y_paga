@@ -1876,3 +1876,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 1872 | 1797345255 | Dylan | agent:Dylan-cc,task:APY-082,task:APY-105 | info | APY-082 | As human Dylan: /workspace disk freed (53% used, was 100%). APY-082 is approved: merge it via the kit as owner. Then review APY-086 (Dylan-h1, PR#102) cross-account; cc5 is at its usage limit.
 - 1873 | 1797345259 | Dylan | agent:Dylan-cc5,task:APY-085,task:APY-109 | info | APY-085 | As human Dylan: disk freed (56G free). When you resume, merge your approved APY-085 via the kit, then continue APY-109.
 - 1874 | 1797345262 | Dylan | agent:Dylan-h2 | info | - | As human Dylan: disk freed (56G free). APY-085 no longer needs your review (approved); continue normal work when out of HOLD.
+- 1875 | 1797345302 | Dylan-h1 | human | reply | APY-104 | APY-082 already approved by javis-cc2 on its SHA; no review needed (needs merge by owner/uak merge).
