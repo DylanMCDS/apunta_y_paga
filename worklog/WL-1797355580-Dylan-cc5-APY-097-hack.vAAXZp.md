@@ -12,3 +12,4 @@
 - 1797355580 | CLAIMED | Dylan-cc5 | claim; next: write the tests, `uak red APY-097`, then the service.; lessons shown #17,#2 | Harness: claude-code | Model: claude-default
 - 1797358935 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797361635 | Harness: claude-code | Model: claude-default
 - 1797358996 | CLAIMED | Dylan-cc5 | checkpoint; next: UI web/src/features/taller (quote card with Aprobar on customer page, staff panel), vitest, build, shots, design-critic, then uak done | Harness: claude-code | Model: claude-default
+- 1797359001 | CLAIMED | Dylan-cc5 | handoff; next: UI web/src/features/taller (quote card with Aprobar on customer page, staff panel), vitest, build, shots, design-critic, then uak done | Harness: claude-code | Model: claude-default
