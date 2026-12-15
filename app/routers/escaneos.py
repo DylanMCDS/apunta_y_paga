@@ -39,7 +39,7 @@ def _out(e: escaneo.EscaneoT) -> dict:
 
 @router.post("/menu/escaneos", status_code=201)
 def crear(
-    data: EscaneoIn, session: Db, principal: Annotated[Principal, Manager], ai=Depends(get_ai_port)
+    data: EscaneoIn, session: Db, principal: Annotated[Principal, Manager], ai=Depends(get_ai_port)  # noqa: B008
 ) -> dict:
     try:
         return _out(escaneo.crear_escaneo(session, ai, principal, [a.model_dump() for a in data.archivos]))
