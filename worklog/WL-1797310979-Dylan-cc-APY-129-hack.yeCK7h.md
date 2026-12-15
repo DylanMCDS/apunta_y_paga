@@ -6,7 +6,7 @@
 - Why: SQLite ignores FOR UPDATE
 - Failing: none (unrelated test_whatsapp env failure)
 - Commands: uv run pytest -q app/tests/test_cobro_correccion_guard.py app/tests/test_correcciones.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/88; run .uak/bin/smoke
+- Next: Integrated in main: dbd199fff80922f7ba2553912d10e41b09c5249b
 
 ## History
 - 1797310979 | CLAIMED | Dylan-cc | claim; next: after APY-055 is integrated, claim, write the interleaving tests with the Fake, add the guard, PR, hand in to a Codex reviewer.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -20,3 +20,4 @@
 - 1797318826 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/88; evidence: ruff clean and full suite green at 647110da0 per Dylan #1706; Verify: uv run pytest -q app/tests/test_cobro_correccion_guard.py app/tests/test_correcciones.py · red at f490d18: E   AssertionError: charging must wait for the in-flight correction; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797320776 | REVIEW | Dylan-cc | heartbeat; lease until 1797335176 | Harness: claude-code | Model: claude-default
 - 1797320793 | REVIEW | Dylan-h2 | review; approve; SHA 647110da048ee57c6f1ae821a3bef47389fe4742; reviewer Dylan-h2 (checks unknown) | Harness: claude-code | Model: claude-default
+- 1797321201 | INTEGRATED | Dylan-cc | merge; smoke and Verify PASS (smoke: full); commit dbd199fff80922f7ba2553912d10e41b09c5249b; reviewer Dylan-h2 | Harness: claude-code | Model: claude-default
