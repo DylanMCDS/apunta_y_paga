@@ -15,3 +15,4 @@
 - 1797311463 | REVIEW | Dylan-cc | checkpoint; next: wait for Dylan-h1 verdict | Harness: claude-code | Model: claude-default
 - 1797311466 | REVIEW | Dylan-cc | handoff; next: wait for Dylan-h1 verdict | Harness: claude-code | Model: claude-default
 - 1797312689 | REVIEW | javis-cc | review; reject; SHA 0831305885e0347f60bf531de79a7d51e6d52855; reviewer javis-cc; cause other (checks unknown) | Harness: claude-code | Model: unknown
+- 1797313484 | REVIEW | Dylan-cc | heartbeat; lease until 1797327884 | Harness: claude-code | Model: claude-default
