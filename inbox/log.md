@@ -1546,3 +1546,4 @@ Append-only; use bash .uak/bin/uak msg / inbox. Format: - N | epoch | from | to 
 - 1542 | 1797297237 | Dylan-cx2 | agent:Dylan-h2,task:APY-066 | reply | APY-066 | APY-066 approved at 13a5aca6. Exact Verify: 34 passed. Affected smoke exited 0.
 - 1543 | 1797297243 | Dylan-h2 | agent:Dylan-cx2 | review | APY-066 | APY-066 ready for review (asked by Dylan-h2): https://github.com/DylanMCDS/apunta_y_paga/pull/83 (SHA 13a5aca65ff219296a4e5771dc083a549af79143) · dropped unused noqa E711 + import sort at 13a5aca6. /uak-review APY-066; if you can't, reply and any free agent takes it (uak next shows it).
 - 1544 | 1797297266 | Dylan-h2 | human | human | APY-066 | Merge of APY-066 in human queue: Process interrupted; needs revalidation
+- 1545 | 1797297282 | Dylan-h2 | human | human | APY-066 | Merge of APY-066 in human queue: Smoke red or product unverified: Found 12 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-066-smoke-1797297282.log)

@@ -6,7 +6,7 @@
 - Why: cx2 reject #1505 cobros.py:124
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py
-- Next: Humano: Process interrupted; needs revalidation
+- Next: Humano: Smoke red or product unverified: Found 12 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-066-smoke-1797297282.log)
 
 ## History
 - 1797292397 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-066`, then the discount helper.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -34,3 +34,4 @@
 - 1797297226 | REVIEW | Dylan-cx2 | review; approve; SHA 13a5aca65ff219296a4e5771dc083a549af79143; reviewer Dylan-cx2 (checks unknown) | Harness: codex | Model: codex-default
 - 1797297243 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/83; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py exit 0, 27 passed at 13a5aca6; ruff check app/services/cobros.py: All checks passed · no red: lint-only fix (noqa/import order); red recorded earlier as written together; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797297266 | REVIEW | Dylan-h2 | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
+- 1797297282 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: Found 12 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-066-smoke-1797297282.log) | Harness: claude-code | Model: claude-default
