@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import { api } from "../../lib/api";
 import { useRealtime } from "../../lib/realtime";
 
 /** A participant as the realtime events (sesion/{id}) describe them. */
@@ -30,14 +31,66 @@ export function aplicar(personas: Persona[], evento: Evento | null, ahora: numbe
   return previa ? personas.map((p) => (p.id === id ? persona : p)) : [...personas, persona];
 }
 
-/** Live participants of a table session, built from its websocket events. */
-export function usePersonas(sesionId: number | string | null): Persona[] {
+type Fila = { participante_id: number; nombre?: string | null; estado: string; pendiente_desde?: number | null };
+type Lista = { participantes?: Fila[]; participante_id?: number | null; es_anfitrion?: boolean };
+
+/** Pure: merge the authorized list into what live events already said (events newer than the read win). */
+export function sembrar(personas: Persona[], lista: Lista, vivos: ReadonlySet<number>, ahora: number): Persona[] {
+  const filas = Array.isArray(lista.participantes) ? lista.participantes : [];
+  const base = filas
+    .filter((f) => !vivos.has(f.participante_id))
+    .map<Persona>((f) => ({
+      id: f.participante_id,
+      estado: f.estado,
+      nombre: f.nombre ?? undefined,
+      desde: f.pendiente_desde != null ? f.pendiente_desde * 1000 : ahora,
+    }));
+  const ids = new Set(base.map((p) => p.id));
+  return [...base, ...personas.filter((p) => !ids.has(p.id))];
+}
+
+export type Personas = {
+  personas: Persona[];
+  /** Authoritative: the server says this caller is the host (null until the read answers). */
+  esAnfitrion: boolean | null;
+};
+
+/** Participants of a table session: seeded from the authorized read, reconciled with its live events. */
+export function usePersonas(sesionId: number | string | null, miId: number | null = null): Personas {
   const { last } = useRealtime<Evento>(sesionId == null ? null : `sesion/${sesionId}`);
   const [personas, setPersonas] = useState<Persona[]>([]);
+  const [esAnfitrion, setEsAnfitrion] = useState<boolean | null>(null);
+  const vivos = useRef(new Set<number>());
+
   useEffect(() => {
-    if (last) setPersonas((actual) => aplicar(actual, last, Date.now()));
+    if (sesionId == null) return;
+    let activo = true;
+    api<Lista>(`/sesiones/${sesionId}/participantes`)
+      .then((lista) => {
+        if (!activo) return;
+        setEsAnfitrion(lista?.es_anfitrion === true);
+        setPersonas((actual) => sembrar(actual, lista ?? {}, vivos.current, Date.now()));
+      })
+      .catch(() => {
+        // a joiner still waiting (or turned away) is refused the list: show the waiting state until an event says otherwise
+        if (!activo || miId == null) return;
+        setEsAnfitrion(false);
+        setPersonas((actual) =>
+          actual.some((p) => p.id === miId) ? actual : [...actual, { id: miId, estado: "pendiente", desde: Date.now() }],
+        );
+      });
+    return () => {
+      activo = false;
+    };
+  }, [sesionId, miId]);
+
+  useEffect(() => {
+    if (!last) return;
+    const id = last.detalle?.participante_id;
+    if (id != null) vivos.current.add(id);
+    setPersonas((actual) => aplicar(actual, last, Date.now()));
   }, [last]);
-  return personas;
+  return { personas, esAnfitrion };
 }
 
 export const nombreDe = (p: Persona) => p.nombre?.trim() || "Alguien";

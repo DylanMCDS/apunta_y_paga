@@ -7,7 +7,7 @@ import { nombreDe, usePersonas } from "./estado";
 
 /** Customer table page: the host decides on pending joiners live; a pending joiner sees the waiting state. */
 function Participantes({ sesionId, participanteId }: MesaCtx) {
-  const personas = usePersonas(sesionId);
+  const { personas, esAnfitrion } = usePersonas(sesionId, participanteId);
   const [error, setError] = useState("");
   const [enCurso, setEnCurso] = useState<number | null>(null);
 
@@ -43,7 +43,7 @@ function Participantes({ sesionId, participanteId }: MesaCtx) {
         </p>
       </Surface>
     );
-  if (pendientes.length === 0) return null;
+  if (esAnfitrion !== true || pendientes.length === 0) return null;
 
   return (
     <div className="flex flex-col gap-3" aria-label="Solicitudes para unirse">

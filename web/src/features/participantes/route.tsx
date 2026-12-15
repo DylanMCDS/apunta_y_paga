@@ -8,7 +8,7 @@ import { nombreDe, usePersonas, type Persona } from "./estado";
 const ESPERA_MS = 60_000;
 
 function Participantes({ sesionId }: { sesionId: string }) {
-  const personas = usePersonas(sesionId);
+  const { personas } = usePersonas(sesionId);
   const [ahora, setAhora] = useState(() => Date.now());
   const [confirmando, setConfirmando] = useState<number | null>(null);
   const [error, setError] = useState("");
