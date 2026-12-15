@@ -53,6 +53,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -2323,3 +2324,26 @@
 1797313828	board	-	0	-	1228	-	cursor
 1797313829	pace	-	0	-	66	Dylan-h2	claude-code
 1797313829	next	-	0	-	2053	Dylan-h1	claude-code
+1797313830	hook-next	-	0	-	529	Dylan-h1	claude-code
+1797313831	next	-	0	-	2137	Dylan-h2	claude-code
+1797313869	status	APY-131	0	-	1663	Dylan-h1	claude-code
+1797313870	hook-next	-	0	-	38316	Dylan-h2	claude-code
+1797313870	next	-	0	-	445	Dylan-h2	claude-code
+1797313871	hook-inbox	-	0	-	39924	Dylan-h1	claude-code
+1797313871	hook-inbox	-	0	-	1045	Dylan-h2	claude-code
+1797313871	hook-inbox	-	0	-	1111	Dylan-h1	claude-code
+1797313871	hook-pr-sync	APY-076	0	-	1733	Dylan-h1	claude-code
+1797313871	hook-inbox	-	0	-	1105	Dylan-h2	claude-code
+1797313872	hook-pr-sync	APY-070	0	-	1747	Dylan-h2	claude-code
+1797313872	hook-status	-	0	-	343	Dylan-h1	claude-code
+1797313873	hook-status	-	0	-	1311	Dylan-h2	claude-code
+1797313875	checkpoint	APY-076	0	-	3061	Dylan-h1	claude-code
+1797313877	inbox	-	0	-	1222	Dylan-h1	claude-code
+1797313881	handoff	APY-076	0	-	3837	Dylan-h1	claude-code
+1797313886	hook-inbox	-	0	-	1164	Dylan-h1	claude-code
+1797313891	hook-away	-	0	-	5630	Dylan-h1	claude-code
+1797313936	merge	APY-070	0	-	65025	Dylan-h2	claude-code
+1797313942	handoff	APY-070	0	-	3942	Dylan-h2	claude-code
+1797313944	hook-inbox	-	0	-	1198	Dylan-h2	claude-code
+1797313947	pace	-	0	-	28	-	cursor
+1797313949	board	-	0	-	1264	-	cursor
