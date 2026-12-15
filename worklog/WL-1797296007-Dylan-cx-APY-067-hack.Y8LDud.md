@@ -1,12 +1,12 @@
 # worklog/WL-1797296007-Dylan-cx-APY-067-hack.Y8LDud.md · APY-067
 
 ## Live summary
-- Done: Confirmed f39bcba5 is clean and pushed, built Chromium fixture and reran changed design lint (6 files passed).
-- Decision: Use a synthetic 960×720 camera stream and the real worker on /cobrar with a fixture map.
-- Why: Exercise downscaling, pose, reticle, tapping and foreign-marker UI in Chromium.
-- Failing: First Chromium preview run: importScripts could not load aruco-DGyNiCv6.js on localhost:8771.
-- Commands: bash .uak/bin/design-lint --changed; python3 /tmp/apy067_browser.py via with_server.py
-- Next: Check whether loopback host or browser routing caused the asset load failure; then capture both viewports, run critic and hand in.
+- Done: f39bcba5 is clean and pushed. Recorded Verify OK and confirmed changed design lint passed for 6 files. Created /tmp/apy067_browser.py with a 960×720, three-marker canvas stream, real worker instrumentation, local fixture HTTP server and reduced-motion browser assertions/screenshots for both widths.
+- Decision: Handoff after reproducing browser worker script load failure across preview and standalone HTTP fixture, and across installed Chrome and Playwright Chromium.
+- Why: Critical pace. Browser evidence exposed a possible real-worker issue beyond jsdom coverage.
+- Failing: Chromium reports Uncaught NetworkError: Failed to execute importScripts on WorkerGlobalScope for aruco-DGyNiCv6.js or aruco_4x4_1000-DHA_fXou.js, sometimes despite the server logging HTTP 200. No worker frame or screenshots captured.
+- Commands: python3 /tmp/apy067_browser.py; bash .uak/bin/design-lint --changed -> DESIGN_LINT_PASS files=6
+- Next: Isolate classic worker dependency loading in a minimal local browser probe or use a different browser runtime to distinguish environment from product. Rerun fixture, capture both widths, obtain critic and submit PR. Temporary server stops with the fixture process.
 
 ## History
 - 1797296007 | CLAIMED | Dylan-cx | claim; next: write the tests with recorded detections, `uak red APY-067`, then `detection.ts`.; lessons shown #2 | Harness: codex | Model: codex-default
@@ -20,3 +20,4 @@
 - 1797298543 | CLAIMED | Dylan-cx | handoff; next: At f39bcba5 use Chromium with a synthetic multi-marker camera frame and business map fixture; verify real worker results and capture reduced-motion 1280.png and 390.png. Run a genuine design-critic, then open PR and uak done routed to a Claude reviewer. | Harness: codex | Model: codex-default
 - 1797299910 | CLAIMED | Dylan-cx | checkpoint; next: Check whether loopback host or browser routing caused the asset load failure; then capture both viewports, run critic and hand in. | Harness: codex | Model: codex-default
 - 1797299978 | CLAIMED | Dylan-cx | pending decision APY-067-1797299978; option: Handoff the browser gate with a reproducible fixture and isolate classic worker script loading next; Why: Chromium repeatedly aborts classic-worker importScripts despite local HTTP 200; changing loopback host, local fixture server and Chromium binary did not resolve it. Current pace is critical. | Harness: codex | Model: codex-default
+- 1797299989 | CLAIMED | Dylan-cx | checkpoint; next: Isolate classic worker dependency loading in a minimal local browser probe or use a different browser runtime to distinguish environment from product. Rerun fixture, capture both widths, obtain critic and submit PR. Temporary server stops with the fixture process. | Harness: codex | Model: codex-default
