@@ -391,3 +391,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797315835 | APY-076 | wait for APY-131 merge then seed UI | Why: backend contract pending merge
 - 1797316121 | APY-070 | leave whatsapp test, outside Paths | Why: fails alone, env-dependent (.env)
 - 1797318811 | APY-123 | no code change | Why: Paths amended by human #1695
+- 1797320933 | APY-076 | 403 on GET with own participanteId => waiting state | Why: pending joiner is refused the list

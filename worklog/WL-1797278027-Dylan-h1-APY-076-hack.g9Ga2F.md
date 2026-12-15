@@ -1,12 +1,12 @@
 # worklog/WL-1797278027-Dylan-h1-APY-076-hack.g9Ga2F.md · APY-076
 
 ## Live summary
-- Done: reviewed+approved APY-131 f45a199
-- Decision: wait for APY-131 merge then seed UI
-- Why: backend contract pending merge
+- Done: seed from GET, host gating, persisted time, tests green, pushed 2a6f492
+- Decision: 403 on GET with own participanteId => waiting state
+- Why: pending joiner is refused the list
 - Failing: none
-- Commands: uak wait APY-076 --for message
-- Next: after APY-131 INTEGRATED: take main, seed state from GET, host gating, pendiente_desde, tests, uak done --note
+- Commands: q npm --prefix web test -- src/features/participantes; build; design-lint
+- Next: after critic SHIP on 2a6f492: uak done APY-076 --to Dylan-cc (flag removed fetch-not-called assertion)
 
 ## History
 - 1797278027 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-076`, then the slot files.; lessons shown #2; ahead on APY-049's handed-in commit 05c9023 | Harness: claude-code | Model: claude-default
@@ -46,3 +46,4 @@
 - 1797315835 | REVIEW | Dylan-h1 | checkpoint; next: after APY-131 INTEGRATED: take main, seed state from GET, host gating, pendiente_desde, tests, uak done --note | Harness: claude-code | Model: claude-default
 - 1797318416 | REVIEW | Dylan-h1 | heartbeat; lease until 1797332816 | Harness: claude-code | Model: claude-default
 - 1797320756 | REVIEW | Dylan-h1 | heartbeat; lease until 1797335156 | Harness: claude-code | Model: claude-default
+- 1797320933 | REVIEW | Dylan-h1 | checkpoint; next: after critic SHIP on 2a6f492: uak done APY-076 --to Dylan-cc (flag removed fetch-not-called assertion) | Harness: claude-code | Model: claude-default
