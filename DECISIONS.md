@@ -390,3 +390,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797315734 | plan --amend | Dylan/Dylan | amended: APY-123 Paths: app/routers/webhooks.py, app/services/barrido.py, app/db.py#CobroT, app/services/staff_auth.py, app/services/escalera.py, app/routers/escalera.py, app/tests/test_escalera_followup.py, app/routers/barrido.py, app/tests/test_barrido.py → app/routers/webhooks.py, app/services/barrido.py, app/db.py#CobroT, app/services/staff_auth.py, app/services/escalera.py, app/routers/escalera.py, app/tests/test_escalera_followup.py, app/routers/barrido.py, app/tests/test_barrido.py, app/tests/test_escalera.py; | Why: scope or criteria fixed before review
 - 1797315835 | APY-076 | wait for APY-131 merge then seed UI | Why: backend contract pending merge
 - 1797316121 | APY-070 | leave whatsapp test, outside Paths | Why: fails alone, env-dependent (.env)
+- 1797318811 | APY-123 | no code change | Why: Paths amended by human #1695
