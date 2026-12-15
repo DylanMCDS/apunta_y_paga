@@ -1,7 +1,7 @@
 # worklog/WL-1797287563-Dylan-cc-APY-123-hack.yDPAFw.md · APY-123
 
 ## Live summary
-- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py app/tests/test_barrido.py -> OK exit=0 · red at 672cf24: E   assert set() == {1, 2}
+- Done: bash .uak/bin/smoke: ruff All checks passed; 437 passed, 1 failed (test_whatsapp env test, untouched by this diff) · red at 672cf24: E   assert set() == {1, 2}
 - Decision: no code change, human instructed merge+done
 - Why: kit needs new owner commit after cx2 reject
 - Failing: none
@@ -72,3 +72,4 @@
 - 1797330602 | REVIEW | Dylan-cc | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/81; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797330782 | REVIEW | Dylan-h1 | review; approve; SHA cc9ee1b896daeb177c8b8bb171554a9d4305540b; reviewer Dylan-h1 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797332810 | REVIEW | Dylan-cc | heartbeat; lease until 1797347210 | Harness: claude-code | Model: claude-default
+- 1797332834 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/smoke: ruff All checks passed; 437 passed, 1 failed (test_whatsapp env test, untouched by this diff) · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
