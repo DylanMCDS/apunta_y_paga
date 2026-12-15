@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797340234
+Updated: 1797340375
 AVAILABLE: (36; last 12) ... APY-110 APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 APY-081 APY-082 
 BLOCKED: -
@@ -15,18 +15,18 @@ APY-069 | CLAIMED | fer-1 | until 1797286649 (EXPIRED: release --expired --read-
 APY-077 | REVIEW | fer-1 | until 1797308609
 APY-078 | REVIEW | fer-1 | until 1797308586
 APY-079 | CLAIMED | fer-2 | until 1797285428 (EXPIRED: release --expired --read-summary TOKEN)
-APY-081 | CLAIMED | Dylan-cc5 | until 1797342867
+APY-081 | CLAIMED | Dylan-cc5 | until 1797343075
 APY-082 | CLAIMED | Dylan-cc | until 1797342903
 APY-083 | REVIEW | fer-1 | until 1797308589
 APY-134 | REVIEW | javis-w1 | until 1797353417
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797335268 | APY-081 | progress in localStorage alta:v1; pey key cleared after save, shows last4 | Why: no GET for resume; PUT /negocio/pey returns only last4
 - 1797337233 | APY-081 | screenshots blocked: no Playwright installed in web/ or main checkout | Why: design-critic needs .uak-shots/APY-081/1280.png+390.png
 - 1797337624 | APY-081 | screenshots need chrome/playwright approval; asked human | Why: design-critic needs 1280.png+390.png
 - 1797340095 | allow | Dylan | test change: APY-087 | Why: #1821: Mapa.test.tsx / Mapa.slots.test.tsx fetch mocks made URL-aware (pedidos panel slot steals ordered replies); no ass
 - 1797340191 | APY-082 | positions in 0..100 units; caja saved via PUT /negocio/plano (ancho/alto 100); personal PUT replaces (no GET exists); walk mode has manual Dar un paso fall
+- 1797340375 | APY-081 | QR preview is placeholder labelled Vista previa | Why: critic P1 hero density
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
