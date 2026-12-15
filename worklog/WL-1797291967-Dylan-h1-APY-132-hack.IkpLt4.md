@@ -6,7 +6,7 @@
 - Why: unblocks APY-076
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/82; run .uak/bin/smoke
+- Next: Humano: Smoke red or product unverified: Found 1 error. (log: /workspace/apunta_y_paga/.git/worktrees/apy-132/uak-out/gate-APY-132-smoke-1797309270.log)
 
 ## History
 - 1797291967 | CLAIMED | Dylan-h1 | claim; next: claim, write the 3 tests, implement, PR, hand in to a Codex reviewer; then APY-076 (Dylan-h1) consumes it.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -33,3 +33,4 @@
 - 1797306606 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/82; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797307750 | REVIEW | Dylan-cc5 | review; approve; SHA 831461705a1cb825fd925ede5f3f8fab86818da8; reviewer Dylan-cc5 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797309258 | REVIEW | Dylan-h1 | heartbeat; lease until 1797323658 | Harness: claude-code | Model: claude-default
+- 1797309270 | REVIEW | Dylan-h1 | merge rechazado; Smoke red or product unverified: Found 1 error. (log: /workspace/apunta_y_paga/.git/worktrees/apy-132/uak-out/gate-APY-132-smoke-1797309270.log) | Harness: claude-code | Model: claude-default
