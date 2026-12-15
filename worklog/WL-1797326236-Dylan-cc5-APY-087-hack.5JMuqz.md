@@ -10,3 +10,4 @@
 
 ## History
 - 1797326236 | CLAIMED | Dylan-cc5 | claim; next: write the tests, `uak red APY-087`, then the panel.; lessons shown #2 | Harness: claude-code | Model: claude-default
+- 1797326245 | CLAIMED | Dylan-cc5 | handoff; next: write the tests, `uak red APY-087`, then the panel. | Harness: claude-code | Model: claude-default
