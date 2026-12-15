@@ -1,12 +1,12 @@
 # worklog/WL-1797292397-Dylan-h2-APY-066-hack.BUxerR.md · APY-066
 
 ## Live summary
-- Done: approved by cx2 at 13a5aca6
-- Decision: merge gate red from main ruff errors (APY-126), not my diff
-- Why: Dylan msg #1529: he integrates once APY-126 is on main
-- Failing: uak merge: MERGE_HUMAN smoke Found 12 errors
+- Done: approved cx2 13a5aca6; merge gate retried
+- Decision: wait for human integrate
+- Why: gate smoke red: test_mesa whatsapp_inbound_join_publishes_participante_unido_once (candidate train, not my paths)
+- Failing: uak merge MERGE_HUMAN 1 failed 391 passed
 - Commands: bash .uak/bin/uak merge APY-066
-- Next: Humano: Smoke red or product unverified: 1 failed, 391 passed, 6 warnings in 26.05s (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-066-smoke-1797307743.log)
+- Next: human merges PR 83 then uak integrate APY-066
 
 ## History
 - 1797292397 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-066`, then the discount helper.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -42,3 +42,4 @@
 - 1797301112 | REVIEW | Dylan-h2 | heartbeat; lease until 1797315512 | Harness: claude-code | Model: claude-default
 - 1797307728 | REVIEW | Dylan-h2 | heartbeat; lease until 1797322128 | Harness: claude-code | Model: claude-default
 - 1797307743 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: 1 failed, 391 passed, 6 warnings in 26.05s (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-066-smoke-1797307743.log) | Harness: claude-code | Model: claude-default
+- 1797307801 | REVIEW | Dylan-h2 | checkpoint; next: human merges PR 83 then uak integrate APY-066 | Harness: claude-code | Model: claude-default
