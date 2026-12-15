@@ -1,11 +1,11 @@
 # worklog/WL-1797292397-Dylan-h2-APY-066-hack.BUxerR.md · APY-066
 
 ## Live summary
-- Done: approved 13a5aca6; waiting human merge PR 83
-- Decision: declined APY-125 review: cannot run Verify in review checkout (cd denied)
-- Why: headless perms
-- Failing: none on my task
-- Commands: bash .uak/bin/uak merge APY-066
+- Done: approved APY-133 d3fa842 (cross-account)
+- Decision: waiting human merge PR 83
+- Why: gate smoke red not my paths
+- Failing: none
+- Commands: uv run --directory REVIEW_CHECKOUT works for Verify
 - Next: human merges PR 83 then uak integrate APY-066
 
 ## History
@@ -45,3 +45,4 @@
 - 1797307801 | REVIEW | Dylan-h2 | checkpoint; next: human merges PR 83 then uak integrate APY-066 | Harness: claude-code | Model: claude-default
 - 1797308156 | REVIEW | Dylan-h2 | checkpoint; next: human merges PR 83 then uak integrate APY-066 | Harness: claude-code | Model: claude-default
 - 1797309385 | REVIEW | Dylan-h2 | heartbeat; lease until 1797323785 | Harness: claude-code | Model: claude-default
+- 1797309420 | REVIEW | Dylan-h2 | checkpoint; next: human merges PR 83 then uak integrate APY-066 | Harness: claude-code | Model: claude-default
