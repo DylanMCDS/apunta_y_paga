@@ -1,12 +1,12 @@
 # worklog/WL-1797291967-Dylan-h1-APY-132-hack.IkpLt4.md · APY-132
 
 ## Live summary
-- Done: GET participantes + nombre in events, 3 tests green, PR #82 in REVIEW
+- Done: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 on fa55fe3e · no red: reject-fix to an already-green task; tests adjusted with the code · no red: reject-fix to an already-green task; tests adjusted with the code
 - Decision: host/staff see all rows, other participants only own, others 403; no red step (disclosed)
 - Why: unblocks APY-076
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py
-- Next: after APY-132 integrated: APY-076 seed state from GET (web/src/features/participantes), host gating, persisted timestamp, tests
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/82; run .uak/bin/smoke
 
 ## History
 - 1797291967 | CLAIMED | Dylan-h1 | claim; next: claim, write the 3 tests, implement, PR, hand in to a Codex reviewer; then APY-076 (Dylan-h1) consumes it.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -17,3 +17,4 @@
 - 1797292422 | REVIEW | Dylan-cx | review; reject; SHA e38e1e9e3bd5c40ef2ac6e2cbcde9c9994d9f6b2; reviewer Dylan-cx; cause protocol (checks unknown) | Harness: codex | Model: codex-default
 - 1797294368 | REVIEW | Dylan-h1 | heartbeat; lease until 1797308768 | Harness: claude-code | Model: claude-default
 - 1797295163 | REVIEW | Dylan-h1 | heartbeat; lease until 1797309563 | Harness: claude-code | Model: claude-default
+- 1797295989 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/82; evidence: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_participantes.py -> OK exit=0 on fa55fe3e · no red: reject-fix to an already-green task; tests adjusted with the code · no red: reject-fix to an already-green task; tests adjusted with the code; reviewer: - | Harness: claude-code | Model: claude-default
