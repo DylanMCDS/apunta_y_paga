@@ -1,12 +1,16 @@
 """Per-session charge lock (idea §6.6): one staff member charges a table at a time.
 
-In-process only; several instances need Redis (APY-068).
+In-process by default; with REDIS_URL the key lives in Redis with a TTL (SET NX EX), so several
+instances share it (APY-068).
 """
 
 import threading
 import time
 import uuid
 from collections.abc import Callable
+from math import ceil
+
+from app.services import redis_backend
 
 DEFAULT_TTL_S = 120  # longer than the pey ladder for a full table; a crashed holder frees it after this
 
@@ -23,6 +27,10 @@ class SessionLocks:
 
     def acquire(self, key: str, holder: str) -> str | None:
         """A token when the lock is taken for `holder`, None while someone else holds it."""
+        r = redis_backend.client()
+        if r is not None:
+            token = uuid.uuid4().hex
+            return token if r.set(key, f"{token}|{holder}", nx=True, ex=ceil(self.ttl_s)) else None
         with self._mutex:
             if self._live(key):
                 return None
@@ -31,12 +39,22 @@ class SessionLocks:
             return token
 
     def holder(self, key: str) -> str | None:
+        r = redis_backend.client()
+        if r is not None:
+            value = r.get(key)
+            return value.split("|", 1)[1] if value else None
         with self._mutex:
             held = self._live(key)
             return held[1] if held else None
 
     def release(self, key: str, token: str) -> None:
         """Only the token that took the lock frees it: an expired holder never frees the next one."""
+        r = redis_backend.client()
+        if r is not None:
+            value = r.get(key)
+            if value and value.split("|", 1)[0] == token:
+                r.delete(key)
+            return
         with self._mutex:
             held = self._held.get(key)
             if held and held[0] == token:

@@ -5,8 +5,8 @@ from fastapi.testclient import TestClient
 from sqlmodel import Session, create_engine, select
 
 from app import db
-from app.main import app
 from app.config import get_settings
+from app.main import app
 from app.routers.correcciones import get_session
 from app.services import staff_auth
 from app.services.seed import seed_database

@@ -52,9 +52,52 @@ def _publish(session: Session, sesion: db.SesionT, tipo: str, participante: db.P
                 "topic": topic,
                 "sesion_id": sesion.id,
                 "estado": sesion.estado,
-                "detalle": {"participante_id": participante.id, "estado": participante.estado},
+                "detalle": {
+                    "participante_id": participante.id,
+                    "estado": participante.estado,
+                    "nombre": _nombre(session, participante),
+                },
             },
         )
+
+
+def _nombre(session: Session, participante: db.ParticipanteT) -> str | None:
+    cliente = session.get(db.ClienteT, participante.cliente_id)
+    return cliente.nombre_opcional if cliente else None
+
+
+def listar(session: Session, sesion_id: int, cliente_id: int | None, staff_negocio_id: int | None) -> dict:
+    """Active participants (host included) and same-negocio staff may read; everyone else gets 403."""
+    sesion = _sesion(session, sesion_id)
+    _ensure_host(session, sesion)
+    negocio_id = _negocio_id(session, sesion)
+    me = None if cliente_id is None else mesa.participante_of(session, sesion.id, cliente_id)
+    if me is not None and me.estado != "activo":
+        me = None
+    if me is None and staff_negocio_id != negocio_id:
+        raise Refused(403, "Solo la mesa o el personal ven la lista")
+    rows = session.exec(
+        select(db.ParticipanteT).where(db.ParticipanteT.sesion_id == sesion.id).order_by(col(db.ParticipanteT.id))
+    ).all()
+    out = []
+    for row in rows:
+        since = _pending_since(session, row, negocio_id) if row.estado == "pendiente" else None
+        es_anfitrion = row.cliente_id == sesion.anfitrion_cliente_id
+        out.append(
+            {
+                "participante_id": row.id,
+                "nombre": _nombre(session, row),
+                "estado": row.estado,
+                "es_host": es_anfitrion,  # APY-132 name, kept for its consumers
+                "es_anfitrion": es_anfitrion,
+                "pendiente_desde": int(since.timestamp()) if since else None,
+            }
+        )
+    return {
+        "participantes": out,
+        "participante_id": me.id if me else None,
+        "es_anfitrion": _is_host(session, sesion, cliente_id),
+    }
 
 
 def _ensure_host(session: Session, sesion: db.SesionT) -> None:
@@ -105,8 +148,26 @@ def _announce(session: Session, sesion: db.SesionT, participante: db.Participant
     if participante.estado == "pendiente":
         _publish(session, sesion, "participante_pendiente", participante)
     else:
-        lugar = session.get(db.LugarT, sesion.lugar_id)
-        mesa._announce_joined(sesion, lugar, participante)
+        _announce_joined(session, sesion, participante)
+
+
+def _announce_joined(session: Session, sesion: db.SesionT, participante: db.ParticipanteT) -> None:
+    lugar = session.get(db.LugarT, sesion.lugar_id)
+    topic = f"negocio:{lugar.negocio_id}"
+    mesa._publish(
+        topic,
+        {
+            "tipo": "participante_unido",
+            "topic": topic,
+            "sesion_id": sesion.id,
+            "estado": sesion.estado,
+            "detalle": {
+                "lugar_id": lugar.id,
+                "participante_id": participante.id,
+                "nombre": _nombre(session, participante),
+            },
+        },
+    )
 
 
 def unirse(session: Session, sesion_id: int, cliente_id: int) -> db.ParticipanteT:
@@ -125,7 +186,7 @@ def unirse(session: Session, sesion_id: int, cliente_id: int) -> db.Participante
 
 
 def join_by_phone(
-    session: Session, lugar_id: int, phone: str
+    session: Session, lugar_id: int, phone: str, nickname: str | None = None
 ) -> tuple[db.ClienteT, db.ParticipanteT]:
     """Shared admission for the QR+OTP and WhatsApp entry points: one lock covers the
     session lookup/creation and the host assignment, so a table keeps one open session."""
@@ -138,6 +199,9 @@ def join_by_phone(
             session.add(cliente)
         if cliente.verificado_en is None:
             cliente.verificado_en = _now()
+        nickname = (nickname or "").strip()[:40]
+        if nickname:  # saved before the event, so it carries the name
+            cliente.nombre_opcional = nickname
         sesion = mesa.open_sesion(session, lugar_id)
         if sesion is None:
             sesion = db.SesionT(lugar_id=lugar_id, abierta_en=_now())
@@ -154,14 +218,7 @@ def _join_with_approval(
     session: Session, letrero: db.LetreroT, phone: str, nickname: str | None = None
 ) -> tuple[db.ClienteT, db.ParticipanteT]:
     """mesa.join (QR + OTP entry point) under the same approval rules as unirse."""
-    cliente, participante = join_by_phone(session, letrero.lugar_id, phone)
-    nickname = (nickname or "").strip()[:40]
-    if nickname:
-        cliente.nombre_opcional = nickname
-        session.add(cliente)
-        session.commit()
-        session.refresh(cliente)
-    return cliente, participante
+    return join_by_phone(session, letrero.lugar_id, phone, nickname)
 
 
 # mesa.py is not in this task's Paths: the QR/OTP join is routed through the approval rules here.

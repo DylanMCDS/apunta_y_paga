@@ -2,7 +2,7 @@
 
 from datetime import UTC, datetime
 
-from sqlalchemy import func
+from sqlalchemy import func, update
 from sqlmodel import Session, select
 
 from app import db
@@ -27,13 +27,23 @@ def cancelar_cargo(
     cargo = session.get(db.CargoT, cargo_id)
     if cargo is None:
         raise CorreccionRefused(404, "Cargo no encontrado")
-    cuenta = session.exec(
-        select(db.SesionT).where(db.SesionT.id == cargo.sesion_id).with_for_update()
-    ).one()
+    cuenta = session.get(db.SesionT, cargo.sesion_id)
     lugar = session.get(db.LugarT, cuenta.lugar_id)
     if lugar.negocio_id != personal.negocio_id:
         raise CorreccionRefused(403, "Solo el personal puede hacer esto")
-    if cuenta.estado not in (SesionEstado.ABIERTA, SesionEstado.CUENTA_PEDIDA):
+    # APY-129 guard: the state check IS a conditional write, so it takes the write lock even on
+    # SQLite (which ignores FOR UPDATE) and holds it until commit. Charging flips the account with
+    # the mirror conditional write: whichever runs first makes the other wait or be refused.
+    guard = session.execute(
+        update(db.SesionT)
+        .where(
+            db.SesionT.id == cuenta.id,
+            db.SesionT.estado.in_([SesionEstado.ABIERTA, SesionEstado.CUENTA_PEDIDA]),
+        )
+        .values(estado=db.SesionT.estado)
+    )
+    if guard.rowcount != 1:
+        session.rollback()
         raise CorreccionRefused(
             409, "La cuenta ya está en cobro: usa una devolución o un ajuste"
         )

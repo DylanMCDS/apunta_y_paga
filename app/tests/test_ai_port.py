@@ -187,7 +187,7 @@ def test_vision_request_does_not_force_a_named_tool_choice():
         )
 
     ai = ClaudeAI("k", client=httpx.Client(transport=httpx.MockTransport(handler)))
-    out = ai.structured("lee el menú", RespuestaMenu, session_id="s", image=b"test")
+    out = ai.structured("lee el menú", RespuestaMenu, session_id="s", image=b"\xff\xd8\xff\xe0test")
     assert out.value.respuesta == "x"
     assert seen["model"] == "claude-sonnet-5-5"
     assert seen["tool_choice"] == {"type": "auto"}

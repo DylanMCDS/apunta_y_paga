@@ -41,6 +41,21 @@ def unirse(
     return _out(_call(service.unirse, session, sesion_id, cliente_id))
 
 
+@router.get("/sesiones/{sesion_id}/participantes")
+@router.get("/api/sesiones/{sesion_id}/participantes", include_in_schema=False)
+def listar(
+    sesion_id: int,
+    session: Annotated[Session, Depends(get_session)],
+    apy_cliente: Annotated[str | None, Cookie()] = None,
+    apy_staff: Annotated[str | None, Cookie()] = None,
+) -> dict:
+    cliente_id = mesa.read_cookie(apy_cliente)
+    negocio_id = _staff_negocio(apy_staff)
+    if cliente_id is None and negocio_id is None:
+        raise HTTPException(403, "Solo la mesa o el personal ven la lista")
+    return _call(service.listar, session, sesion_id, cliente_id, negocio_id)
+
+
 def _decide(aprobar: bool):
     def endpoint(
         sesion_id: int,
