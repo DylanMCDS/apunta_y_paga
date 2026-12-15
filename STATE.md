@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797346243
+Updated: 1797346331
 AVAILABLE: (25; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-020 APY-067 
 CLAIMED: APY-069 APY-079 APY-089 APY-096 APY-104 
 BLOCKED: -
@@ -20,17 +20,17 @@ APY-089 | CLAIMED | Dylan-h2 | until 1797348511
 APY-090 | REVIEW | javis-w4 | until 1797357961
 APY-093 | REVIEW | javis-w5 | until 1797359179
 APY-096 | CLAIMED | javis-w6 | until 1797348307
-APY-104 | CLAIMED | Dylan-h1 | until 1797348879
+APY-104 | CLAIMED | Dylan-h1 | until 1797349031
 APY-105 | REVIEW | Dylan-cc | until 1797360628
 APY-109 | REVIEW | Dylan-cc5 | until 1797360189
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797344629 | APY-105 | audio via MediaRecorder base64 to /comandas/voz; confirm posts lineas to /sesiones/ID/cargos | Why: matches APY-085 API and cargos router
 - 1797345267 | APY-104 | in-memory cart per (sesion,participante) | Why: no table in Paths
 - 1797345306 | APY-105 | round-2 design-critic on 09c27b3 running | Why: critic round1 P1s
 - 1797345532 | APY-105 | keep claim; uak done refused: APY-085 still REVIEW | Why: dependency not INTEGRATED
 - 1797345799 | APY-089 | list from /pedidos?estado=ACEPTADO and EN_PREPARACION, buttons preparar/entregar | Why: backend returns no items yet; component treats items/nota as option
+- 1797346331 | APY-104 | wait for APY-086 integrated before PR | Why: 104 depends on 086; merge gate killed twice (exit 130)
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
