@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797297084
+Updated: 1797297089
 AVAILABLE: (49; last 12) ... APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-129 APY-130 APY-131 APY-134 APY-020 APY-126 
 CLAIMED: APY-067 APY-069 APY-079 APY-133 
 BLOCKED: -
@@ -22,15 +22,15 @@ APY-083 | REVIEW | fer-1 | until 1797308589
 APY-123 | REVIEW | Dylan-cc | until 1797311452
 APY-125 | REVIEW | Dylan-cc5 | until 1797311267
 APY-132 | REVIEW | Dylan-h1 | until 1797310399
-APY-133 | CLAIMED | Dylan-cc | until 1797299744
+APY-133 | CLAIMED | Dylan-cc | until 1797299789
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797296068 | APY-123 | applied human #1485 decisions | Why: human authorized out-of-Paths edits
 - 1797296848 | plan --amend | Dylan/Dylan | amended: APY-126 Paths: app/routers/ws.py, app/tests/test_sesiones.py → app/services/escaneo/service.py, app/tests/test_escaneo.py, ap
 - 1797296888 | plan --amend | Dylan/Dylan | amended: APY-126 Paths: app/services/escaneo/service.py, app/tests/test_escaneo.py, app/services/cuenta.py, app/tests/test_correcciones.
 - 1797296903 | plan --amend | Dylan/Dylan | amended: APY-126 Verify changed; | Why: scope or criteria fixed before review
 - 1797296992 | APY-067 | Used camera-level tests for selection, tapping, and the warning. The pose test covers the camera position in the sign coordinate frame. | Why: Critical pac
+- 1797297089 | APY-133 | autouse chdir-tmp fixture | Why: env_ignore_empty lets .env PEY_API_KEY override setenv('')
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
