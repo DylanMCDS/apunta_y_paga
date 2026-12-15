@@ -22,3 +22,4 @@
 - 1797345877 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/108; evidence: q npm --prefix web test -- src/features/voz: OK exit=0; design-lint pass; critic VERDICT: SHIP 18563b4 (rerun on merge of main; voz UI files unchanged) · red at 7069a21: AssertionError: expected [] to have a length of 1 but got +0; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797345889 | REVIEW | Dylan-cc | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/108; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797346228 | REVIEW | Dylan-cc | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/108; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
+- 1797355558 | REVIEW | Dylan-cc | heartbeat; lease until 1797369958 | Harness: claude-code | Model: claude-default
