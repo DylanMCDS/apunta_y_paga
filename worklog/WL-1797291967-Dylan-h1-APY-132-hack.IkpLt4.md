@@ -6,7 +6,7 @@
 - Why: gate smoke red, not mine to override
 - Failing: uak merge APY-132: Smoke red or product unverified: Found 1 error
 - Commands: uak merge APY-132
-- Next: human merges PR 82, then uak integrate APY-132; APY-076 resumes after
+- Next: Integrated in main: f490d187022c78d02f9e6d30b1d19a0fd2cd45e7 (recorded by Dylan)
 
 ## History
 - 1797291967 | CLAIMED | Dylan-h1 | claim; next: claim, write the 3 tests, implement, PR, hand in to a Codex reviewer; then APY-076 (Dylan-h1) consumes it.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -37,3 +37,4 @@
 - 1797309327 | REVIEW | Dylan-h1 | checkpoint; next: human merges PR 82, then uak integrate APY-132; APY-076 resumes after | Harness: claude-code | Model: claude-default
 - 1797309650 | REVIEW | Dylan-h1 | handoff; next: human merges PR 82, then uak integrate APY-132; APY-076 resumes after | Harness: claude-code | Model: claude-default
 - 1797310451 | REVIEW | Dylan-h1 | heartbeat; lease until 1797324851 | Harness: claude-code | Model: claude-default
+- 1797310683 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/82; merged f490d187022c78d02f9e6d30b1d19a0fd2cd45e7; proof ancestry | Harness: codex | Model: gpt-6.2-sol
