@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797332959
+Updated: 1797332962
 AVAILABLE: (39; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 
 BLOCKED: -
@@ -22,11 +22,11 @@ APY-087 | REVIEW | Dylan-cc5 | until 1797347264
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797327966 | allow | Dylan | test change: APY-072 | Why: #1740: route.test.tsx offline banner test outside Paths (amend refused in REVIEW); human merge authorizes this one test f
 - 1797328070 | APY-123 | no code change, human instructed merge+done | Why: kit needs new owner commit after cx2 reject
 - 1797328278 | APY-087 | Poll 5s + websocket refetch; modify posts items+motivo; duplicate chip from optional posible_duplicado/duplicado_de | Why: Backend GET /pedidos returns no 
 - 1797330855 | APY-087 | Only first card has filled Aceptar; no DemoBadge (real API data) | Why: critic P1s: one primary, 390 overflow
 - 1797330880 | APY-071 | lint-only, no contract change | Why: smoke gate red on ruff
+- 1797332962 | APY-123 | uak merge APY-123 terminated (exit 143) by merge-train timeout | Why: train builds candidate incl. other tasks
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

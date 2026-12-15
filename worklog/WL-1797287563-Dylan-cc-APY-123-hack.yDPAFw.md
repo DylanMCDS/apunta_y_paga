@@ -1,12 +1,12 @@
 # worklog/WL-1797287563-Dylan-cc-APY-123-hack.yDPAFw.md · APY-123
 
 ## Live summary
-- Done: bash .uak/bin/smoke: ruff All checks passed; 437 passed, 1 failed (test_whatsapp env test, untouched by this diff) · red at 672cf24: E   assert set() == {1, 2}
-- Decision: no code change, human instructed merge+done
-- Why: kit needs new owner commit after cx2 reject
-- Failing: none
-- Commands: uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py app/tests/test_barrido.py
-- Next: Integrated in main: d73853a15b8d965b16f7ab3cbae689e0bac148fb (recorded by Dylan)
+- Done: re-handed in after import removal; approved by Dylan-h1 at cc9ee1b
+- Decision: uak merge APY-123 terminated (exit 143) by merge-train timeout
+- Why: train builds candidate incl. other tasks
+- Failing: uak merge exit 143 Terminated
+- Commands: bash .uak/bin/uak merge APY-123
+- Next: any agent: uak merge APY-123 (approved cc9ee1b)
 
 ## History
 - 1797287563 | CLAIMED | Dylan-cc | claim; next: after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.; lessons shown #14,#13,#2 | Harness: claude-code | Model: claude-default
@@ -74,3 +74,4 @@
 - 1797332810 | REVIEW | Dylan-cc | heartbeat; lease until 1797347210 | Harness: claude-code | Model: claude-default
 - 1797332834 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/smoke: ruff All checks passed; 437 passed, 1 failed (test_whatsapp env test, untouched by this diff) · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797332947 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; merged d73853a15b8d965b16f7ab3cbae689e0bac148fb; proof ancestry | Harness: claude-code | Model: gpt-6.2-sol
+- 1797332962 | INTEGRATED | Dylan-cc | checkpoint; next: any agent: uak merge APY-123 (approved cc9ee1b) | Harness: claude-code | Model: claude-default

@@ -405,3 +405,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797328278 | APY-087 | Poll 5s + websocket refetch; modify posts items+motivo; duplicate chip from optional posible_duplicado/duplicado_de | Why: Backend GET /pedidos returns no items/cliente/duplicate; UI handles them as optional fields
 - 1797330855 | APY-087 | Only first card has filled Aceptar; no DemoBadge (real API data) | Why: critic P1s: one primary, 390 overflow
 - 1797330880 | APY-071 | lint-only, no contract change | Why: smoke gate red on ruff
+- 1797332962 | APY-123 | uak merge APY-123 terminated (exit 143) by merge-train timeout | Why: train builds candidate incl. other tasks
