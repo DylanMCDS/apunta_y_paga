@@ -26,3 +26,4 @@
 - 1797310985 | REVIEW | Dylan-h2 | checkpoint; next: Fix reject if one arrives; else take lane APY-056 | Harness: claude-code | Model: claude-default
 - 1797312329 | REVIEW | javis-cc | merge rechazado; Smoke red or product unverified: 3 failed, 398 passed, 6 warnings in 183.88s (0:03:03) (log: C:/Users/javis/Desktop/apunta_y_paga/.git/uak-out/gate-APY-070-smoke-1797312329.log) | Harness: claude-code | Model: unknown
 - 1797313480 | REVIEW | Dylan-h2 | checkpoint; next: human merge or uak merge APY-070 | Harness: claude-code | Model: claude-default
+- 1797313490 | REVIEW | Dylan-h2 | heartbeat; lease until 1797327890 | Harness: claude-code | Model: claude-default
