@@ -6,7 +6,7 @@
 - Why: participantes slot GET stole ordered replies
 - Failing: none
 - Commands: q npm --prefix web test; npm --prefix web run build
-- Next: await approve; human merges once smoke green
+- Next: Integrated in main: 0ce44d890aa873dd708ad6f3fd7106aa273e3aae (recorded by Dylan)
 
 ## History
 - 1797278027 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-076`, then the slot files.; lessons shown #2; ahead on APY-049's handed-in commit 05c9023 | Harness: claude-code | Model: claude-default
@@ -60,3 +60,4 @@
 - 1797325801 | REVIEW | Dylan-h1 | checkpoint; next: await approve; human merges once smoke green | Harness: claude-code | Model: claude-default
 - 1797325810 | REVIEW | Dylan-h1 | handoff; next: await approve; human merges once smoke green | Harness: claude-code | Model: claude-default
 - 1797325890 | REVIEW | Dylan-cc5 | review; approve; SHA 814de7c64822a54a54342265d436f98a8772d3ec; reviewer Dylan-cc5 (checks unknown) | Harness: claude-code | Model: claude-default
+- 1797325926 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/73; merged 0ce44d890aa873dd708ad6f3fd7106aa273e3aae; proof ancestry | Harness: claude-code | Model: gpt-6.2-sol
