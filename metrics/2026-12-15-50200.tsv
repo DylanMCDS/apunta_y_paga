@@ -26,6 +26,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -1227,3 +1228,42 @@
 1797301092	board	-	0	-	1218	-	cursor
 1797301092	pace	-	0	-	35	Dylan-cc	claude-code
 1797301092	inbox	-	0	-	1206	Dylan-h1	cursor
+1797301094	inbox	-	0	-	1271	Dylan-h2	cursor
+1797301095	board	-	0	-	1370	-	cursor
+1797301095	pace	-	0	-	76	Dylan-h2	claude-code
+1797301097	next	-	0	-	4388	Dylan-cc	claude-code
+1797301098	next	-	0	-	2624	Dylan-h2	claude-code
+1797301098	hook-next	-	0	-	630	Dylan-cc	claude-code
+1797301106	hook-next	-	0	-	7786	Dylan-h2	claude-code
+1797301107	hook-inbox	-	0	-	8046	Dylan-cc	claude-code
+1797301107	bb	-	0	-	13582	Dylan-cx2	codex
+1797301108	hook-inbox	-	0	-	1310	Dylan-h2	claude-code
+1797301108	status	APY-070	0	-	667	Dylan-h2	claude-code
+1797301109	next	-	0	-	426	Dylan-cc	claude-code
+1797301110	map	-	0	-	49	Dylan-h2	claude-code
+1797301110	hook-inbox	-	0	-	1274	Dylan-h2	claude-code
+1797301110	hook-inbox	-	0	-	1235	Dylan-cc	claude-code
+1797301110	hook-pr-sync	APY-070	0	-	2039	Dylan-h2	claude-code
+1797301111	status	APY-125	0	-	264	Dylan-cc	claude-code
+1797301111	hook-pr-sync	APY-123	0	-	2158	Dylan-cc	claude-code
+1797301111	hook-status	-	0	-	395	Dylan-h2	claude-code
+1797301111	hook-status	-	0	-	428	Dylan-cc	claude-code
+1797301111	hook-inbox	-	0	-	1015	Dylan-cx2	codex
+1797301112	hook-heartbeat	APY-070	0	-	3531	Dylan-h2	claude-code
+1797301112	hook-status	-	0	-	405	Dylan-h2	claude-code
+1797301113	hook-pr-sync	APY-066	0	-	1685	Dylan-h2	claude-code
+1797301114	review	APY-125	0	-	1357	Dylan-cc	claude-code
+1797301116	hook-heartbeat	APY-066	0	-	3100	Dylan-h2	claude-code
+1797301120	hook-inbox	-	0	-	1220	Dylan-cc	claude-code
+1797301120	hook-heartbeat	APY-123	0	-	11235	Dylan-cc	claude-code
+1797301122	extend	APY-123	3	conflict	1133	Dylan-cc	claude-code
+1797301127	msg	-	0	-	3393	Dylan-cc	claude-code
+1797301130	msg	-	0	-	3246	Dylan-cc	claude-code
+1797301132	hook-inbox	-	0	-	1170	Dylan-cc	claude-code
+1797301136	inbox	-	0	-	4266	Dylan-cc	claude-code
+1797301142	hook-away	-	0	-	3238	Dylan-cc	claude-code
+1797301145	hook-inbox	-	0	-	1188	Dylan-h2	claude-code
+1797301700	done	APY-070	3	red-missing	512732	Dylan-h2	claude-code
+1797301703	board	-	0	-	1366	-	cursor
+1797301703	pace	-	0	-	45	-	cursor
+1797301705	digest	-	0	-	1906	-	cursor
