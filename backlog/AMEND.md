@@ -532,3 +532,18 @@ Append-only; the last section of an ID replaces its section in the backlog. Why:
 - **Tests:** -
 - **Verify:** `uv run pytest -q app/tests/test_mesa.py`
 - **Next step:** claim now (P0), fix, PR, hand in to a reviewer of the OTHER Claude account (Codex is out of usage); merging unblocks every gate.
+## APY-123 · Payment ladder follow-up: timer trigger, webhook/sweep settlement through the ladder, durable link, GET authz
+
+- **Type:** feature
+- **Priority:** P1
+- **Rubric / Spec:** follow-up of APY-054 (split by human Dylan, decisions #921 and this note: findings outside APY-054 Paths move here)
+- **Suggested agent:** Dylan-cc
+- **Estimate:** 90 min
+- **Depends on:** APY-054
+- **Uses contract:** None
+- **Paths:** app/routers/webhooks.py, app/services/barrido.py, app/db.py#CobroT, app/services/staff_auth.py, app/services/escalera.py, app/routers/escalera.py, app/tests/test_escalera_followup.py, app/routers/barrido.py, app/tests/test_barrido.py, app/tests/test_escalera.py
+- **Freeze-Allowed:** no
+- **Acceptance:** (1) A pending push cobro auto-escalates on a configurable timer (90–180 s config) without a manual POST, and a replacement link cobro is issued only after provider expiry or confirmed cancellation. (2) Settlement from app/routers/webhooks.py and app/services/barrido.py goes through escalera.apply_payment, so a concurrent push settlement never orphans the provider link and a double payment records a sobrepago. (3) The link URL is persisted on CobroT (new nullable column) so GET /cobros/{id}/link is durable across restarts and keeps the late link reference. (4) GET /cobros/{id}/link requires authorization (staff via staff_auth, or the participant who owns the share); others get 403/404. Fake pey in tests only.
+- **Tests:** pending_push_auto_escalates_on_timer, webhook_settlement_goes_through_ladder, sweep_settlement_goes_through_ladder, link_url_survives_restart, get_link_requires_authorization
+- **Verify:** `uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py`
+- **Next step:** after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.
