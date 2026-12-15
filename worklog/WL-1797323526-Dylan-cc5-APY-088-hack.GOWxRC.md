@@ -6,7 +6,7 @@
 - Why: cannot edit MesaPage; slot discovery only adds tabs
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_carrito.py; bash .uak/bin/q npm --prefix web test -- src/features/menu-cliente; bash .uak/bin/q npm --prefix web run build; bash .uak/bin/design-lint
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/93; run .uak/bin/smoke
+- Next: Integrated in main: f6fe62535bd1393746211d2764e5dbbf7d0873db
 
 ## History
 - 1797323526 | CLAIMED | Dylan-cc5 | claim; next: write the tests, `uak red APY-088`, then the cart API and the tab.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -20,3 +20,4 @@
 - 1797327937 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797342337 | Harness: claude-code | Model: claude-default
 - 1797328166 | REVIEW | Dylan-h2 | review; approve; SHA 3591e4990c31f6b1040d589a86417b6b9eee05a5; reviewer Dylan-h2 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797328200 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797342600 | Harness: claude-code | Model: claude-default
+- 1797328384 | INTEGRATED | Dylan-cc5 | merge; smoke and Verify PASS (smoke: full); commit f6fe62535bd1393746211d2764e5dbbf7d0873db; reviewer Dylan-h2 | Harness: claude-code | Model: claude-default
