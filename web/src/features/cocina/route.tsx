@@ -5,7 +5,7 @@ import { Cocina } from "./Cocina";
 function CocinaPage() {
   return (
     <PageLayout
-      recipe="list"
+      recipe="detail"
       header={<PageHeader title="Cocina" subtitle="Comandas en orden de llegada: márcalas listas al salir" />}
     >
       <Cocina negocioId={null} />
