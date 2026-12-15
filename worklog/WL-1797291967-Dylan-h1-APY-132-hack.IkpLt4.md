@@ -35,3 +35,4 @@
 - 1797309258 | REVIEW | Dylan-h1 | heartbeat; lease until 1797323658 | Harness: claude-code | Model: claude-default
 - 1797309270 | REVIEW | Dylan-h1 | merge rechazado; Smoke red or product unverified: Found 1 error. (log: /workspace/apunta_y_paga/.git/worktrees/apy-132/uak-out/gate-APY-132-smoke-1797309270.log) | Harness: claude-code | Model: claude-default
 - 1797309327 | REVIEW | Dylan-h1 | checkpoint; next: human merges PR 82, then uak integrate APY-132; APY-076 resumes after | Harness: claude-code | Model: claude-default
+- 1797309650 | REVIEW | Dylan-h1 | handoff; next: human merges PR 82, then uak integrate APY-132; APY-076 resumes after | Harness: claude-code | Model: claude-default
