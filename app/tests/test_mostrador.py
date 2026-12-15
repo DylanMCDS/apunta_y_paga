@@ -135,7 +135,10 @@ def test_setup_creates_one_counter_and_otp_entry_joins_queue(env, monkeypatch):
     from app.services import staff_auth
     from app.services.staff_auth import Principal
 
-    monkeypatch.setattr(get_settings(), "session_secret", token_urlsafe(32))
+    # Pin one settings object for staff_auth: a cache_clear elsewhere in the suite
+    # would otherwise swap in a fresh Settings without the secret (401).
+    pinned = get_settings().model_copy(update={"session_secret": token_urlsafe(32)})
+    monkeypatch.setattr(staff_auth, "get_settings", lambda: pinned)
     with Session(env) as s:
         s.add(db.NegocioT(id=2, nombre="Puesto Nuevo", giro="puesto"))
         s.commit()
