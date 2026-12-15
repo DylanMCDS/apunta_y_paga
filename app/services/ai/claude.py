@@ -34,6 +34,23 @@ def strict_schema(node):
     return out
 
 
+def _media_block(data: bytes) -> dict:
+    """Pick the Messages API block from the file signature (PDF, PNG, WEBP, JPEG).
+    Anything else is refused locally, before any provider call."""
+    if data.startswith(b"%PDF-"):
+        kind, media = "document", "application/pdf"
+    elif data.startswith(b"\x89PNG\r\n\x1a\n"):
+        kind, media = "image", "image/png"
+    elif data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        kind, media = "image", "image/webp"
+    elif data.startswith(b"\xff\xd8\xff"):
+        kind, media = "image", "image/jpeg"
+    else:
+        raise AIError("Tipo de archivo no soportado: usa JPEG, PNG, WEBP o PDF")
+    source = {"type": "base64", "media_type": media, "data": base64.b64encode(data).decode()}
+    return {"type": kind, "source": source}
+
+
 class ClaudeAI:
     demo_data = False
     max_output_tokens = MAX_OUTPUT_TOKENS
@@ -74,10 +91,7 @@ class ClaudeAI:
         model = CHAT_MODEL
         if image is not None:
             model = VISION_MODEL
-            data = base64.b64encode(image).decode()
-            content.insert(
-                0, {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": data}}
-            )
+            content.insert(0, _media_block(image))
         tool = {"name": "responder", "description": "Responde con este esquema", "input_schema": strict_schema(schema.model_json_schema())}
         blocks, tokens = self._post(model, content, [tool], force="responder")
         raw = next((b["input"] for b in blocks if b.get("type") == "tool_use"), None)
