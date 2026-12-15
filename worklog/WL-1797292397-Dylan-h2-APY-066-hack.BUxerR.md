@@ -1,12 +1,12 @@
 # worklog/WL-1797292397-Dylan-h2-APY-066-hack.BUxerR.md · APY-066
 
 ## Live summary
-- Done: f4a5bc62 host-explicit leftover; 27 tests pass
+- Done: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py exit 0, 27 passed at f4a5bc62 · no red: tests and code written together in an earlier session; red never recorded · no red: tests and code written together in an earlier session; red never recorded · no red: tests and code written together in an earlier session; red never recorded · no red: tests and code written together in an earlier session; red never recorded · no red: tests and code written together in an earlier session; red never recorded
 - Decision: repartir(host=) default 0, no contract change
 - Why: cx2 reject #1505 cobros.py:124
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py
-- Next: after Paths amend: escalera/pago_manual gross restore + ticket Descuento CoDi, then uak done --note
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/83; run .uak/bin/smoke
 
 ## History
 - 1797292397 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-066`, then the discount helper.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -23,3 +23,4 @@
 - 1797294762 | REVIEW | Dylan-h2 | handoff; next: after human amend: fix escalera/pago_manual/ticket, then uak done --note | Harness: claude-code | Model: claude-default
 - 1797295065 | REVIEW | Dylan-h2 | checkpoint; next: after Paths amend: escalera/pago_manual gross restore + ticket Descuento CoDi, then uak done --note | Harness: claude-code | Model: claude-default
 - 1797295986 | REVIEW | Dylan-h2 | heartbeat; lease until 1797310386 | Harness: claude-code | Model: claude-default
+- 1797296014 | REVIEW | Dylan-h2 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/83; evidence: bash .uak/bin/q uv run pytest -q app/tests/test_descuento_codi.py app/tests/test_escalera.py app/tests/test_cobro_lock.py exit 0, 27 passed at f4a5bc62 · no red: tests and code written together in an earlier session; red never recorded · no red: tests and code written together in an earlier session; red never recorded · no red: tests and code written together in an earlier session; red never recorded · no red: tests and code written together in an earlier session; red never recorded · no red: tests and code written together in an earlier session; red never recorded; reviewer: - | Harness: claude-code | Model: claude-default
