@@ -14,3 +14,4 @@
 - 1797328196 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797330896 | Harness: claude-code | Model: claude-default
 - 1797328278 | CLAIMED | Dylan-cc5 | checkpoint; next: Capture .uak-shots/APY-087/1280.png+390.png with Playwright (mock /api/pedidos), design-lint --changed, design-critic on 47daf0e, then PR + uak done --to Dylan-h1 | Harness: claude-code | Model: claude-default
 - 1797328281 | CLAIMED | Dylan-cc5 | handoff; next: Capture .uak-shots/APY-087/1280.png+390.png with Playwright (mock /api/pedidos), design-lint --changed, design-critic on 47daf0e, then PR + uak done --to Dylan-h1 | Harness: claude-code | Model: claude-default
+- 1797330493 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797333193 | Harness: claude-code | Model: claude-default
