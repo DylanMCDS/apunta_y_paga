@@ -394,3 +394,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797320933 | APY-076 | 403 on GET with own participanteId => waiting state | Why: pending joiner is refused the list
 - 1797323051 | APY-072 | start fresh session on this UI task | Why: session scope: one unit, context already used on review triage
 - 1797323475 | APY-072 | queue offline only when navigator.onLine is false; online network errors keep old retry behavior | Why: existing test reuses key on network failure; must not break
+- 1797323510 | APY-076 | needs Paths amend for Mesa.test.tsx and Mesa.privacidad.test.tsx | Why: order-based fetch mocks lose a reply to the participantes slot GET

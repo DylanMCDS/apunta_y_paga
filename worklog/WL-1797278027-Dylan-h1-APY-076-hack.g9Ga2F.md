@@ -1,12 +1,12 @@
 # worklog/WL-1797278027-Dylan-h1-APY-076-hack.g9Ga2F.md · APY-076
 
 ## Live summary
-- Done: bash .uak/bin/q npm --prefix web test -- src/features/participantes => OK exit=0; npm --prefix web run build => built; DESIGN_LINT_PASS; critic VERDICT: SHIP 2a6f492 · no red: re-hand-in after reject: original tests were red-first in round 1; new tests added on top of seeded behaviour · no red: re-hand-in after reject: original tests were red-first in round 1; new tests added on top of seeded behaviour · no red: re-hand-in after reject: original tests were red-first in round 1; new tests added on top of seeded behaviour
-- Decision: 403 on GET with own participanteId => waiting state
-- Why: pending joiner is refused the list
-- Failing: none
-- Commands: q npm --prefix web test -- src/features/participantes; build; design-lint
-- Next: Humano: Smoke red or product unverified:       Tests  2 failed / 112 passed (114) (log: /workspace/apunta_y_paga/.git/worktrees/apy-076/uak-out/gate-APY-076-smoke-1797323400.log)
+- Done: merged origin/main; reproduced 2 red mesa tests
+- Decision: needs Paths amend for Mesa.test.tsx and Mesa.privacidad.test.tsx
+- Why: order-based fetch mocks lose a reply to the participantes slot GET
+- Failing: Mesa.test.tsx:58 fetch 3x vs 2; Mesa.privacidad Borramos tu número not found
+- Commands: q npm --prefix web test -- src/features/mesa
+- Next: after the human amends Paths: make both mocks URL-aware (participantes GET -> 403), rerun full web tests, re-hand-in to Dylan-cc5
 
 ## History
 - 1797278027 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-076`, then the slot files.; lessons shown #2; ahead on APY-049's handed-in commit 05c9023 | Harness: claude-code | Model: claude-default
@@ -54,3 +54,4 @@
 - 1797323112 | REVIEW | Dylan-cc5 | review; approve; SHA 2a6f4922f33a7ca59132358d8f60709878863abe; reviewer Dylan-cc5 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797323388 | REVIEW | Dylan-h1 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/73; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797323400 | REVIEW | Dylan-h1 | merge rechazado; Smoke red or product unverified:       Tests  2 failed / 112 passed (114) (log: /workspace/apunta_y_paga/.git/worktrees/apy-076/uak-out/gate-APY-076-smoke-1797323400.log) | Harness: claude-code | Model: claude-default
+- 1797323510 | REVIEW | Dylan-h1 | checkpoint; next: after the human amends Paths: make both mocks URL-aware (participantes GET -> 403), rerun full web tests, re-hand-in to Dylan-cc5 | Harness: claude-code | Model: claude-default
