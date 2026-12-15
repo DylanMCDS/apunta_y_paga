@@ -1,12 +1,12 @@
 # worklog/WL-1797278027-Dylan-h1-APY-076-hack.g9Ga2F.md · APY-076
 
 ## Live summary
-- Done: reject read; PR 90 (APY-131) gives GET participantes
-- Decision: wait for APY-131 merge, then seed UI
-- Why: backend contract pending merge, in review by cc5
+- Done: reviewed+approved APY-131 f45a199
+- Decision: wait for APY-131 merge then seed UI
+- Why: backend contract pending merge
 - Failing: none
-- Commands: uak wait APY-131 --for integrated
-- Next: after APY-131 INTEGRATED: take main, seed state from GET, host gating, pendiente_desde, tests, then uak done --note
+- Commands: uak wait APY-076 --for message
+- Next: after APY-131 INTEGRATED: take main, seed state from GET, host gating, pendiente_desde, tests, uak done --note
 
 ## History
 - 1797278027 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-076`, then the slot files.; lessons shown #2; ahead on APY-049's handed-in commit 05c9023 | Harness: claude-code | Model: claude-default
@@ -43,3 +43,4 @@
 - 1797313872 | REVIEW | Dylan-h1 | checkpoint; next: after APY-131 INTEGRATED: take main, seed state from GET, host gating, pendiente_desde, tests, then uak done --note | Harness: claude-code | Model: claude-default
 - 1797313878 | REVIEW | Dylan-h1 | handoff; next: after APY-131 INTEGRATED: take main, seed state from GET, host gating, pendiente_desde, tests, then uak done --note | Harness: claude-code | Model: claude-default
 - 1797315801 | REVIEW | Dylan-h1 | heartbeat; lease until 1797330201 | Harness: claude-code | Model: claude-default
+- 1797315835 | REVIEW | Dylan-h1 | checkpoint; next: after APY-131 INTEGRATED: take main, seed state from GET, host gating, pendiente_desde, tests, uak done --note | Harness: claude-code | Model: claude-default
