@@ -20,6 +20,16 @@ from app.services.pey.client import PeyClient, PeyError
 from app.services.pey.fake import FakePey
 
 
+@pytest.fixture(autouse=True)
+def _no_dotenv(tmp_path, monkeypatch):
+    """Settings uses env_ignore_empty, so PEY_API_KEY="" cannot mask a local .env key:
+    run from a dir without .env so these tests are hermetic (APY-133)."""
+    monkeypatch.chdir(tmp_path)
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
+
+
 class PushDownPey(FakePey):
     """Fake whose CoDi push always fails, to exercise the ladder."""
 
