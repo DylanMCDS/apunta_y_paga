@@ -1,12 +1,12 @@
 # worklog/WL-1797300754-Dylan-h2-APY-070-hack.27Zegv.md · APY-070
 
 ## Live summary
-- Done: merged origin/main, Verify green (6 passed), pushed 12f5ea0e5
-- Decision: stay in REVIEW, approved by cc5
-- Why: smoke red 3 failed is outside my Paths; pace critical
-- Failing: none in test_mostrador
-- Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_mostrador.py
-- Next: Humano: Smoke red or product unverified: 1 failed, 406 passed, 7 warnings in 25.30s (log: /workspace/apunta_y_paga/.git/worktrees/apy-070/uak-out/gate-APY-070-smoke-1797313884.log)
+- Done: mostrador test order-independent (79f4b15b8); full suite green except test_whatsapp cloud-adapter
+- Decision: leave whatsapp test, outside Paths
+- Why: fails alone, env-dependent (.env)
+- Failing: test_whatsapp.py:200 get_whatsapp() is CloudWhatsApp with empty env
+- Commands: bash .uak/bin/q uv run pytest -q --tb=line app/tests
+- Next: human merge
 
 ## History
 - 1797300754 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-070`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -30,3 +30,4 @@
 - 1797313884 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: 1 failed, 406 passed, 7 warnings in 25.30s (log: /workspace/apunta_y_paga/.git/worktrees/apy-070/uak-out/gate-APY-070-smoke-1797313884.log) | Harness: claude-code | Model: claude-default
 - 1797313938 | REVIEW | Dylan-h2 | handoff; next: Humano: Smoke red or product unverified: 1 failed, 406 passed, 7 warnings in 25.30s (log: /workspace/apunta_y_paga/.git/worktrees/apy-070/uak-out/gate-APY-070-smoke-1797313884.log) | Harness: claude-code | Model: claude-default
 - 1797315702 | REVIEW | Dylan-h2 | heartbeat; lease until 1797330102 | Harness: claude-code | Model: claude-default
+- 1797316121 | REVIEW | Dylan-h2 | checkpoint; next: human merge | Harness: claude-code | Model: claude-default
