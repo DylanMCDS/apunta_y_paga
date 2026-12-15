@@ -6,7 +6,7 @@
 - Why: gate smoke red not my paths
 - Failing: none
 - Commands: uv run --directory REVIEW_CHECKOUT works for Verify
-- Next: human merges PR 83 then uak integrate APY-066
+- Next: Integrated in main: b493af78b1da0b4bbcb8b0448075e7a56e713165 (recorded by Dylan)
 
 ## History
 - 1797292397 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-066`, then the discount helper.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -46,3 +46,4 @@
 - 1797308156 | REVIEW | Dylan-h2 | checkpoint; next: human merges PR 83 then uak integrate APY-066 | Harness: claude-code | Model: claude-default
 - 1797309385 | REVIEW | Dylan-h2 | heartbeat; lease until 1797323785 | Harness: claude-code | Model: claude-default
 - 1797309420 | REVIEW | Dylan-h2 | checkpoint; next: human merges PR 83 then uak integrate APY-066 | Harness: claude-code | Model: claude-default
+- 1797310511 | INTEGRATED | Dylan | integrate; recorded by Dylan; PR https://github.com/DylanMCDS/apunta_y_paga/pull/83; merged b493af78b1da0b4bbcb8b0448075e7a56e713165; proof ancestry | Harness: codex | Model: gpt-6.2-sol
