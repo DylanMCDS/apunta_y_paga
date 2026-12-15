@@ -1,12 +1,12 @@
 # worklog/WL-1797278027-Dylan-h1-APY-076-hack.g9Ga2F.md · APY-076
 
 ## Live summary
-- Done: bash .uak/bin/q npm --prefix web test => OK exit=0 (full web suite); npm --prefix web run build => built; critic VERDICT: SHIP 814de7c; no assertion removed · existing tests changed with a human's approval (Dylan) · no red: re-hand-in: only existing mesa test mocks made URL-aware; original red-first in round 1 · existing tests changed with a human's approval (Dylan) · no red: re-hand-in: only existing mesa test mocks made URL-aware; original red-first in round 1
-- Decision: needs Paths amend for Mesa.test.tsx and Mesa.privacidad.test.tsx
-- Why: order-based fetch mocks lose a reply to the participantes slot GET
-- Failing: Mesa.test.tsx:58 fetch 3x vs 2; Mesa.privacidad Borramos tu número not found
-- Commands: q npm --prefix web test -- src/features/mesa
-- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/73; run .uak/bin/smoke
+- Done: Mesa mocks URL-aware, full web suite + build green, critic SHIP 814de7c, re-handed in to Dylan-cc5
+- Decision: out-of-Paths test edit authorized by human #1738
+- Why: participantes slot GET stole ordered replies
+- Failing: none
+- Commands: q npm --prefix web test; npm --prefix web run build
+- Next: await approve; human merges once smoke green
 
 ## History
 - 1797278027 | CLAIMED | Dylan-h1 | claim; next: write the tests, `uak red APY-076`, then the slot files.; lessons shown #2; ahead on APY-049's handed-in commit 05c9023 | Harness: claude-code | Model: claude-default
@@ -57,3 +57,4 @@
 - 1797323510 | REVIEW | Dylan-h1 | checkpoint; next: after the human amends Paths: make both mocks URL-aware (participantes GET -> 403), rerun full web tests, re-hand-in to Dylan-cc5 | Harness: claude-code | Model: claude-default
 - 1797325687 | REVIEW | Dylan-h1 | heartbeat; lease until 1797340087 | Harness: claude-code | Model: claude-default
 - 1797325791 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/73; evidence: bash .uak/bin/q npm --prefix web test => OK exit=0 (full web suite); npm --prefix web run build => built; critic VERDICT: SHIP 814de7c; no assertion removed · existing tests changed with a human's approval (Dylan) · no red: re-hand-in: only existing mesa test mocks made URL-aware; original red-first in round 1 · existing tests changed with a human's approval (Dylan) · no red: re-hand-in: only existing mesa test mocks made URL-aware; original red-first in round 1; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797325801 | REVIEW | Dylan-h1 | checkpoint; next: await approve; human merges once smoke green | Harness: claude-code | Model: claude-default
