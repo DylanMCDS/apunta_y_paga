@@ -28,3 +28,4 @@
 - 1797313480 | REVIEW | Dylan-h2 | checkpoint; next: human merge or uak merge APY-070 | Harness: claude-code | Model: claude-default
 - 1797313490 | REVIEW | Dylan-h2 | heartbeat; lease until 1797327890 | Harness: claude-code | Model: claude-default
 - 1797313884 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: 1 failed, 406 passed, 7 warnings in 25.30s (log: /workspace/apunta_y_paga/.git/worktrees/apy-070/uak-out/gate-APY-070-smoke-1797313884.log) | Harness: claude-code | Model: claude-default
+- 1797313938 | REVIEW | Dylan-h2 | handoff; next: Humano: Smoke red or product unverified: 1 failed, 406 passed, 7 warnings in 25.30s (log: /workspace/apunta_y_paga/.git/worktrees/apy-070/uak-out/gate-APY-070-smoke-1797313884.log) | Harness: claude-code | Model: claude-default
