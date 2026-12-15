@@ -412,3 +412,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797340095 | allow | Dylan | test change: APY-087 | Why: #1821: Mapa.test.tsx / Mapa.slots.test.tsx fetch mocks made URL-aware (pedidos panel slot steals ordered replies); no assertion removed; human merge
 - 1797340191 | APY-082 | positions in 0..100 units; caja saved via PUT /negocio/plano (ancho/alto 100); personal PUT replaces (no GET exists); walk mode has manual Dar un paso fallback | Why: backend has no read of caja or assignments
 - 1797340375 | APY-081 | QR preview is placeholder labelled Vista previa | Why: critic P1 hero density
+- 1797342569 | APY-082 | Stage stays an editable 2D grid (iso venue out of scope) | Why: critic gave FIX 3 times, each time a new hierarchy nit
