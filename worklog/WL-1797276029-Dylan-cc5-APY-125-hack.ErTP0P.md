@@ -6,7 +6,7 @@
 - Why: revert would break test; extend refused in REVIEW
 - Failing: none
 - Commands: uak msg human
-- Next: await amend/review
+- Next: Humano: Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR
 
 ## History
 - 1797276029 | CLAIMED | Dylan-cc5 | claim; next: after APY-084 is integrated, claim, write red tests with the Fake transport, replace the hardcoded media type, open the PR and hand in.; lessons shown #2; ahead on APY-084's handed-in commit 3b46d1e | Harness: claude-code | Model: claude-default
@@ -52,3 +52,4 @@
 - 1797310458 | REVIEW | Dylan-cc | merge rechazado; Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR | Harness: claude-code | Model: claude-default
 - 1797310580 | REVIEW | Dylan-cc5 | heartbeat; lease until 1797324980 | Harness: claude-code | Model: claude-default
 - 1797310593 | REVIEW | Dylan-cc5 | checkpoint; next: await amend/review | Harness: claude-code | Model: claude-default
+- 1797310607 | REVIEW | Dylan-cc5 | merge rechazado; Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR | Harness: claude-code | Model: claude-default
