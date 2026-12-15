@@ -5,6 +5,7 @@ against production: the real-charge evidence is pending (APY-006).
 """
 
 from decimal import Decimal
+from typing import ClassVar
 
 import httpx
 
@@ -28,7 +29,7 @@ def _amount(cents: int) -> float:
 
 class PeyClient:
     # Terminal non-paid statuses (names unverified against pey; unknown ones still raise).
-    _DECLINED = {
+    _DECLINED: ClassVar[dict] = {
         "REJECTED": CobroEstado.RECHAZADO,
         "DECLINED": CobroEstado.RECHAZADO,
         "NOT_ENROLLED": CobroEstado.RECHAZADO,

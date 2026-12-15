@@ -54,7 +54,7 @@ def current_staff(request: Request):
 
 
 @router.get("/reportes/popularidad")
-def reporte(negocio_id: int, session: Db, staff=Depends(current_staff)) -> list[dict]:
+def reporte(negocio_id: int, session: Db, staff=Depends(current_staff)) -> list[dict]:  # noqa: B008
     """A principal only reads its own business; with STAFF_AUTH on, no principal means no report."""
     if staff is None and get_settings().staff_auth:
         raise HTTPException(status_code=401, detail="inicia sesión")
