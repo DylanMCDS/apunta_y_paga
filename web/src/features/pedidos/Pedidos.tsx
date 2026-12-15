@@ -142,6 +142,7 @@ export function Pedidos({ negocioId }: { negocioId: number | null }) {
   const cargar = useCallback(() => {
     api<Pedido[]>("/pedidos?estado=PENDIENTE")
       .then((lista) => {
+        if (!Array.isArray(lista)) throw new Error("respuesta inesperada");
         setPedidos(lista);
         setError(false);
       })
