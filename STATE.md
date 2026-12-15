@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797358796
+Updated: 1797358802
 AVAILABLE: (21; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-020 APY-067 
 CLAIMED: APY-069 APY-079 APY-095 APY-097 APY-104 APY-106 
 BLOCKED: -
@@ -21,18 +21,18 @@ APY-095 | CLAIMED | Dylan-h2 | until 1797361476
 APY-096 | REVIEW | javis-w6 | until 1797361043
 APY-097 | CLAIMED | Dylan-cc5 | until 1797358280 (EXPIRED: release --expired --read-summary TOKEN)
 APY-098 | REVIEW | javis-w7 | until 1797361760
-APY-104 | CLAIMED | Dylan-h1 | until 1797361485
+APY-104 | CLAIMED | Dylan-h1 | until 1797361502
 APY-105 | REVIEW | Dylan-cc | until 1797373098
 APY-106 | CLAIMED | Dylan-cc | until 1797358286 (EXPIRED: release --expired --read-summary TOKEN)
 APY-109 | REVIEW | Dylan-cc5 | until 1797373166
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797355586 | APY-106 | start fresh session in apy-106 | Why: one task per session
 - 1797358698 | deadline lease/APY-095/1797358141 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797358698 | deadline lease/APY-097/1797358280 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797358698 | deadline lease/APY-104/1797357956 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797358698 | deadline lease/APY-106/1797358286 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1797358802 | APY-104 | wait APY-086 | Why: 104 depends on 086; 086 gate smoke red (zz_mesero words=() at d06b658, fix uncommitted in apy-086 worktree)
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.

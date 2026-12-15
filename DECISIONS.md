@@ -434,3 +434,4 @@ Why: a reversible option after 15 min keeps work moving.
 - 1797358698 | deadline lease/APY-097/1797358280 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797358698 | deadline lease/APY-104/1797357956 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
 - 1797358698 | deadline lease/APY-106/1797358286 | REQUIRES_RECOVERY | Claim kept; read the summary and use release --expired --read-summary. No work is deleted.
+- 1797358802 | APY-104 | wait APY-086 | Why: 104 depends on 086; 086 gate smoke red (zz_mesero words=() at d06b658, fix uncommitted in apy-086 worktree)
