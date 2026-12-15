@@ -28,3 +28,4 @@
 - 1797305631 | REVIEW | Dylan-cc5 | review; approve; SHA fa55fe3e7a16fd7e1ea6b72bb88a6b6ad9225660; reviewer Dylan-cc5 (checks unknown) | Harness: claude-code | Model: claude-default
 - 1797305952 | REVIEW | Dylan-h1 | merge rechazado; Smoke red or product unverified: Found 2 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-132/uak-out/gate-APY-132-smoke-1797305952.log) | Harness: claude-code | Model: claude-default
 - 1797306003 | REVIEW | Dylan-h1 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/82; evidence: uv run ruff check on the 3 task files: All checks passed · no red: lint-only fix after approval; red already disclosed; reviewer: - | Harness: claude-code | Model: claude-default
+- 1797306578 | REVIEW | Dylan-h1 | heartbeat; lease until 1797320978 | Harness: claude-code | Model: claude-default
