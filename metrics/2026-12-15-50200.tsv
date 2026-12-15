@@ -42,6 +42,7 @@
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 # ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
+# ledger: epoch, command, task, exit, code, ms, agent, harness (exit - = ended in an exec; #sum rows = older lines, counted)
 1797292621	hook-next	-	0	-	334	Dylan-h1	claude-code
 1797292623	hook-inbox	-	0	-	1373	Dylan-h1	claude-code
 1797292624	status	APY-076	0	-	1045	Dylan-h1	claude-code
@@ -1764,3 +1765,33 @@
 1797306564	board	-	0	-	1065	-	cursor
 1797306564	pace	-	0	-	29	Dylan-h1	claude-code
 1797306567	next	-	0	-	3319	Dylan-h1	claude-code
+1797306568	hook-next	-	0	-	364	Dylan-h1	claude-code
+1797306569	hook-inbox	-	0	-	1209	Dylan-h1	claude-code
+1797306572	merge	APY-132	3	-	2911	Dylan-h1	claude-code
+1797306578	msg	-	0	-	3004	Dylan-h1	claude-code
+1797306579	hook-inbox	-	0	-	1056	Dylan-h1	claude-code
+1797306580	hook-pr-sync	APY-132	0	-	1797	Dylan-h1	claude-code
+1797306581	hook-heartbeat	APY-132	0	-	3041	Dylan-h1	claude-code
+1797306581	hook-status	-	0	-	1535	Dylan-h1	claude-code
+1797306583	hook-status	-	0	-	1602	Dylan-h1	claude-code
+1797306583	hook-pr-sync	APY-076	0	-	1635	Dylan-h1	claude-code
+1797306585	inbox	-	0	-	6446	Dylan-h1	claude-code
+1797306586	done	APY-132	2	error	73	Dylan-h1	claude-code
+1797306589	hook-heartbeat	APY-076	0	-	6673	Dylan-h1	claude-code
+1797306591	status	APY-132	0	-	799	Dylan-h1	claude-code
+1797306596	done	APY-132	3	red-missing	3351	Dylan-h1	claude-code
+1797306605	done	APY-132	0	-	7168	Dylan-h1	claude-code
+1797306606	hook-inbox	-	0	-	1259	Dylan-h1	claude-code
+1797306609	handoff	APY-132	0	-	3590	Dylan-h1	claude-code
+1797306616	hook-inbox	-	0	-	1215	Dylan-h1	claude-code
+1797306619	hook-away	-	0	-	2917	Dylan-h1	claude-code
+1797306683	pace	-	0	-	34	-	cursor
+1797306684	board	-	0	-	1239	-	cursor
+1797306685	inbox	-	0	-	1227	Dylan-cc	cursor
+1797306806	pace	-	0	-	35	-	cursor
+1797306807	board	-	0	-	1132	-	cursor
+1797306808	inbox	-	0	-	1250	Dylan-cc	cursor
+1797306929	pace	-	0	-	37	-	cursor
+1797306930	board	-	0	-	1185	-	cursor
+1797306932	inbox	-	0	-	1264	Dylan-cc	cursor
+1797306933	inbox	-	0	-	1320	Dylan-h1	cursor
