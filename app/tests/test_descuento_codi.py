@@ -48,3 +48,12 @@ def test_discount_is_recorded_as_ajuste(env):  # noqa: F811
         ajustes = list(s.exec(select(db.MovimientoT).where(db.MovimientoT.tipo == "ajuste")))
     assert [a.monto for a in ajustes] == [1012, 1012]
     assert {a.actor for a in ajustes} == {"descuento_codi"}
+
+
+def test_split_discount_sums_to_floor_of_total_with_host_leftover():
+    assert descuento_codi.repartir([101, 101], 50.0) == [51, 50]
+
+
+def test_full_discount_never_leaves_a_zero_cent_charge():
+    assert descuento_codi.repartir([100, 200], 100.0) == [99, 199]
+    assert descuento_codi.aplicar("codi_push", 100, 100.0) == (1, 99)

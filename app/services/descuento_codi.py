@@ -23,7 +23,26 @@ def aplicar(metodo: str, share: int, pct: float) -> tuple[int, int]:
     if metodo not in CODI or pct <= 0 or share <= 0:
         return share, 0
     descuento = int((Decimal(share) * Decimal(str(pct)) / 100).to_integral_value(ROUND_FLOOR))
+    descuento = min(descuento, share - 1)  # pey never gets a zero-cent charge: keep 1 cent
     return share - descuento, descuento
+
+
+def repartir(shares: list[int], pct: float) -> list[int]:
+    """Discount per share (integer cents): floors, and the leftover cents go to the first
+    payer (the host) so the total discount is floor(total * pct) with no cents lost."""
+    if pct <= 0:
+        return [0] * len(shares)
+    pct_d = Decimal(str(pct)) / 100
+    pisos = [int((Decimal(s) * pct_d).to_integral_value(ROUND_FLOOR)) if s > 0 else 0 for s in shares]
+    total = int((Decimal(sum(s for s in shares if s > 0)) * pct_d).to_integral_value(ROUND_FLOOR))
+    resto = total - sum(pisos)
+    for i, s in enumerate(shares):
+        if resto <= 0:
+            break
+        extra = min(resto, max(s - 1 - pisos[i], 0))
+        pisos[i] += extra
+        resto -= extra
+    return [min(d, s - 1) if s > 0 else 0 for d, s in zip(pisos, shares, strict=True)]
 
 
 def registrar(session: Session, cobro: db.CobroT, descuento: int) -> None:

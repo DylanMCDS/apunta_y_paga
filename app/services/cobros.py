@@ -121,6 +121,10 @@ def charge_session(
 
         result = Result()
         pct_codi = descuento_codi.pct_negocio(session, lugar.negocio_id)
+        pagadores = [pid for pid in activos if shares[str(pid)] > 0]
+        descuentos = dict(
+            zip(pagadores, descuento_codi.repartir([shares[str(p)] for p in pagadores], pct_codi), strict=True)
+        )
         existing = {
             c.idempotency_key: c
             for c in session.exec(select(db.CobroT).where(db.CobroT.sesion_id == sesion_id))
@@ -134,7 +138,8 @@ def charge_session(
                 continue
             cliente = session.get(db.ClienteT, part.cliente_id)
             # APY-066: every rung of the ladder is CoDi, so the CoDi discount applies to it.
-            monto, descuento = descuento_codi.aplicar(LADDER[0].value, shares[str(pid)], pct_codi)
+            descuento = descuentos.get(pid, 0)
+            monto = shares[str(pid)] - descuento
             cobro = _charge_one(pey, key, monto, cliente.telefono_e164)
             if cobro is None:
                 result.fallidos.append(pid)
