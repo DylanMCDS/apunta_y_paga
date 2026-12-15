@@ -1,12 +1,12 @@
 # worklog/WL-1797287563-Dylan-cc-APY-123-hack.yDPAFw.md · APY-123
 
 ## Live summary
-- Done: router barrido pey_for wired (1efddae), done handed in to Dylan-cx
+- Done: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py -> OK exit=0 · red at 672cf24: E   assert set() == {1, 2}
 - Decision: applied human #1485 decisions
 - Why: human authorized out-of-Paths edits
 - Failing: none; test_cobros 6 pre-existing (APY-133)
 - Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py
-- Next: await review; merge gate sends barrido.py/test_escalera.py scope to human (authorized #1485)
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/81; run .uak/bin/smoke
 
 ## History
 - 1797287563 | CLAIMED | Dylan-cc | claim; next: after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.; lessons shown #14,#13,#2 | Harness: claude-code | Model: claude-default
@@ -33,3 +33,4 @@
 - 1797297052 | REVIEW | Dylan-cc | heartbeat; lease until 1797311452 | Harness: claude-code | Model: claude-default
 - 1797298766 | REVIEW | Dylan-cx2 | review; reject; SHA 1efddae7b7450f413b32c24a1b83a5a592349073; reviewer Dylan-cx2; cause failure-path-not-handled (checks unknown) | Harness: codex | Model: codex-default
 - 1797299797 | REVIEW | Dylan-cc | heartbeat; lease until 1797314197 | Harness: claude-code | Model: claude-default
+- 1797299895 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: bash .uak/bin/q uv run pytest -q --tb=short app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_webhooks.py app/tests/test_barrido.py -> OK exit=0 · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
