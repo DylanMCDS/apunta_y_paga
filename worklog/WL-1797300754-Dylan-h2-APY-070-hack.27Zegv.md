@@ -6,7 +6,7 @@
 - Why: pace critical
 - Failing: none
 - Commands: bash .uak/bin/q uv run pytest -q --tb=short -x app/tests/test_mostrador.py
-- Next: Fix reject if one arrives; else take lane APY-056
+- Next: Humano: Smoke red or product unverified: 3 failed, 398 passed, 6 warnings in 183.88s (0:03:03) (log: C:/Users/javis/Desktop/apunta_y_paga/.git/uak-out/gate-APY-070-smoke-1797312329.log)
 
 ## History
 - 1797300754 | CLAIMED | Dylan-h2 | claim; next: write the tests, `uak red APY-070`, then the service.; lessons shown #2 | Harness: claude-code | Model: claude-default
@@ -24,3 +24,4 @@
 - 1797309400 | REVIEW | Dylan-cc | merge rechazado; Process interrupted; needs revalidation | Harness: claude-code | Model: claude-default
 - 1797310577 | REVIEW | Dylan-h2 | heartbeat; lease until 1797324977 | Harness: claude-code | Model: claude-default
 - 1797310985 | REVIEW | Dylan-h2 | checkpoint; next: Fix reject if one arrives; else take lane APY-056 | Harness: claude-code | Model: claude-default
+- 1797312329 | REVIEW | javis-cc | merge rechazado; Smoke red or product unverified: 3 failed, 398 passed, 6 warnings in 183.88s (0:03:03) (log: C:/Users/javis/Desktop/apunta_y_paga/.git/uak-out/gate-APY-070-smoke-1797312329.log) | Harness: claude-code | Model: unknown
