@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797293923
+Checkpoint: 1797294608
 
 ## Live summary
-- Done: APY-066 b6889332 review recorded as changes requested and author notified
-- Decision: Reject on payment behavior and missing UI, independently of Verify failures
-- Why: Link/cash use discounted amount, host rounding and 100% edge are incomplete, customer/ticket label missing
-- Failing: Verify exit 1 with six test_cobros.py failures; smoke exit 0 but skipped protocol suite and reported product unverified
-- Commands: uak brief APY-066 --for review, rv.sh APY-066, smoke --affected, uak review APY-066 --sha b6889332 --verdict reject
-- Next: Await a new supervisor session for the next eligible review. APY-066 awaits its owner.
+- Done: Reviewed and rejected APY-066 at d7929274
+- Decision: Link/cash retain net CoDi amount, discount label missing, host remainder depends on request order
+- Why: Acceptance requires full link/cash shares, visible discount and host rounding
+- Failing: Smoke reports PRODUCT_UNVERIFIED in package-only mode
+- Commands: Exact Verify via q: 33 passed. smoke --affected: exit 0; 890 tracked files scanned
+- Next: End this review unit. Owner addresses verdict after the requested Paths amendment.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -47,3 +47,4 @@ Checkpoint: 1797293923
 - 1797288179 | checkpoint | Dylan-cx2 | session stable; next: Fresh dedicated review session: run uak next; APY-057 and APY-084 were pending at inbox acknowledgment
 - 1797288981 | checkpoint | Dylan-cx2 | session stable; next: Owner revises; Dylan resolves the legacy-test conflict from message #1451
 - 1797293923 | checkpoint | Dylan-cx2 | session stable; next: Await a new supervisor session for the next eligible review. APY-066 awaits its owner.
+- 1797294608 | checkpoint | Dylan-cx2 | session stable; next: End this review unit. Owner addresses verdict after the requested Paths amendment.
