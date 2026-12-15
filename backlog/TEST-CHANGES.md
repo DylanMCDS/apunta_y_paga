@@ -3,3 +3,4 @@
 Append-only. Format: - ID | epoch | human | reason. Why: a test is a spec; changing one is a human decision.
 
 - APY-041 | 1797253486 | Dylan | APY-047 staff auth returns 401 instead of the temporary 503; PDF fixtures need staff login (msg #1080)
+- APY-123 | 1797301715 | Dylan | Dylan approves app/tests/test_barrido.py fixture edit (llaves.get_pey faked None) that follows the #1560 router change
