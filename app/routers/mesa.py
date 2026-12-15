@@ -7,8 +7,7 @@ from pydantic import BaseModel
 from sqlmodel import Session
 
 from app.routers.webhooks import get_session
-from app.routers.otp import get_captcha
-from app.services import mesa, otp
+from app.services import mesa
 
 router = APIRouter(tags=["mesa"])
 
@@ -56,10 +55,14 @@ def verify_otp(
     request: Request,
     response: Response,
     session: Annotated[Session, Depends(get_session)],
-    captcha: Annotated[otp.CaptchaPort | None, Depends(get_captcha)],
     apy_cliente: Annotated[str | None, Cookie()] = None,
 ) -> dict:
     from app.db import ClienteT  # local: keeps the change inside verify_otp
+    from app.routers.otp import get_captcha
+    from app.services import otp
+
+    # Resolved by hand (honoring overrides): a Depends() would edit the module header, outside this task's region.
+    captcha = request.app.dependency_overrides.get(get_captcha, get_captcha)()
 
     letrero = mesa.active_letrero(session, body.qr_token)
     if letrero is None:
