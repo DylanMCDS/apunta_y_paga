@@ -2,15 +2,15 @@
 
 Agent: Dylan-cx2
 Session: stable
-Checkpoint: 1797288981
+Checkpoint: 1797293923
 
 ## Live summary
-- Done: Re-reviewed APY-123 at 9327b52 and recorded reject; notified Dylan about criterion 4 and legacy assertion
-- Decision: Reject on unfulfilled ownership, provider confirmation, sweep reconciliation and failed Verify
-- Why: Acceptance and exact Verify remain unmet
-- Failing: Verify exit 1, six test_cobros failures; affected package smoke exit 0
-- Commands: rv.sh APY-123; bash .uak/bin/smoke --affected; uak review APY-123 --sha 9327b52
-- Next: Owner revises; Dylan resolves the legacy-test conflict from message #1451
+- Done: APY-066 b6889332 review recorded as changes requested and author notified
+- Decision: Reject on payment behavior and missing UI, independently of Verify failures
+- Why: Link/cash use discounted amount, host rounding and 100% edge are incomplete, customer/ticket label missing
+- Failing: Verify exit 1 with six test_cobros.py failures; smoke exit 0 but skipped protocol suite and reported product unverified
+- Commands: uak brief APY-066 --for review, rv.sh APY-066, smoke --affected, uak review APY-066 --sha b6889332 --verdict reject
+- Next: Await a new supervisor session for the next eligible review. APY-066 awaits its owner.
 
 ## History
 - 1796629123 | checkpoint | Dylan-cx2 | session stable; next: Run uak next in a fresh session. Review APY-017 only after its hand-in matches origin, otherwise follow the available-task priorities once pace permits.
@@ -46,3 +46,4 @@ Checkpoint: 1797288981
 - 1797286880 | checkpoint | Dylan-cx2 | session stable; next: Owner revises APY-084. This review session is complete.
 - 1797288179 | checkpoint | Dylan-cx2 | session stable; next: Fresh dedicated review session: run uak next; APY-057 and APY-084 were pending at inbox acknowledgment
 - 1797288981 | checkpoint | Dylan-cx2 | session stable; next: Owner revises; Dylan resolves the legacy-test conflict from message #1451
+- 1797293923 | checkpoint | Dylan-cx2 | session stable; next: Await a new supervisor session for the next eligible review. APY-066 awaits its owner.
