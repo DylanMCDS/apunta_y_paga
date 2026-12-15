@@ -1,12 +1,12 @@
 # worklog/WL-1797287563-Dylan-cc-APY-123-hack.yDPAFw.md · APY-123
 
 ## Live summary
-- Done: resubmitted to Dylan-h2 at 81a5627 (state was CLAIMED, now REVIEW)
+- Done: Verify green · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2}
 - Decision: no code change
 - Why: Paths amended by human #1695
 - Failing: none
 - Commands: uak done APY-123
-- Next: wait for review verdict
+- Next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/81; run .uak/bin/smoke
 
 ## History
 - 1797287563 | CLAIMED | Dylan-cc | claim; next: after APY-054 is integrated, claim, write the red tests, implement, open the PR and hand in.; lessons shown #14,#13,#2 | Harness: claude-code | Model: claude-default
@@ -55,3 +55,4 @@
 - 1797318802 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: Verify: uv run pytest -q app/tests/test_escalera_followup.py app/tests/test_escalera.py app/tests/test_cobros.py (green at 81a5627 per prior session) · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
 - 1797318811 | REVIEW | Dylan-cc | checkpoint; next: wait for review verdict | Harness: claude-code | Model: claude-default
 - 1797320766 | REVIEW | Dylan-cc | heartbeat; lease until 1797335166 | Harness: claude-code | Model: claude-default
+- 1797320781 | REVIEW | Dylan-cc | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/81; evidence: Verify green · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2} · red at 672cf24: E   assert set() == {1, 2}; reviewer: - | Harness: claude-code | Model: claude-default
