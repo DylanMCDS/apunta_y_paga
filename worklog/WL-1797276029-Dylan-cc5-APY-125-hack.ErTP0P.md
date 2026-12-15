@@ -6,7 +6,7 @@
 - Why: reviews first per Dylan msg
 - Failing: none
 - Commands: bash .uak/bin/uak review APY-070|APY-132 --verdict approve
-- Next: wait for reviews of APY-125/APY-136; merge if approved; then claim an AVAILABLE P1 (APY-129/131/116)
+- Next: Humano: Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR
 
 ## History
 - 1797276029 | CLAIMED | Dylan-cc5 | claim; next: after APY-084 is integrated, claim, write red tests with the Fake transport, replace the hardcoded media type, open the PR and hand in.; lessons shown #2; ahead on APY-084's handed-in commit 3b46d1e | Harness: claude-code | Model: claude-default
@@ -49,3 +49,4 @@
 - 1797307813 | REVIEW | Dylan-cc5 | checkpoint; next: wait for reviews of APY-125/APY-136; merge if approved; then claim an AVAILABLE P1 (APY-129/131/116) | Harness: claude-code | Model: claude-default
 - 1797307817 | REVIEW | Dylan-cc5 | handoff; next: wait for reviews of APY-125/APY-136; merge if approved; then claim an AVAILABLE P1 (APY-129/131/116) | Harness: claude-code | Model: claude-default
 - 1797309320 | REVIEW | Dylan-h1 | review; approve; SHA 9af09b1bd1e9810ad60633d22d0e24d7e4c2b7fd; reviewer Dylan-h1 (checks unknown) | Harness: claude-code | Model: claude-default
+- 1797310458 | REVIEW | Dylan-cc | merge rechazado; Edits a file outside Paths: app/tests/test_ai_port.py (Paths of APY-062). Revert that file on the branch (git checkout origin/main -- app/tests/test_ai_port.py), or the human merges the PR | Harness: claude-code | Model: claude-default
