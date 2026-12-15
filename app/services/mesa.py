@@ -201,29 +201,3 @@ def join(
         lugar = session.get(db.LugarT, letrero.lugar_id)
         _announce_joined(sesion, lugar, participante)
     return cliente, participante
-
-
-def _announce_whatsapp_joins() -> None:
-    """Wrap port.process_inbound so a join by WhatsApp publishes participante_unido like join()."""
-    from app.services.whatsapp import port
-
-    original = port.process_inbound
-    if getattr(original, "_announces_joins", False):
-        return
-
-    def process_inbound(session: Session, payload: dict) -> list[tuple[str, str]]:
-        before = set(session.exec(select(db.ParticipanteT.id)).all())
-        replies = original(session, payload)
-        for participante in session.exec(select(db.ParticipanteT)).all():
-            if participante.id in before:
-                continue
-            sesion = session.get(db.SesionT, participante.sesion_id)
-            lugar = session.get(db.LugarT, sesion.lugar_id)
-            _announce_joined(sesion, lugar, participante)
-        return replies
-
-    process_inbound._announces_joins = True  # type: ignore[attr-defined]
-    port.process_inbound = process_inbound
-
-
-_announce_whatsapp_joins()
