@@ -3,10 +3,11 @@
 from datetime import UTC, datetime
 from typing import Literal
 
+from sqlalchemy import func
 from sqlmodel import Session, select, update
 
 from app import db
-from app.services import auditoria, cuenta, ledger
+from app.services import auditoria, cuenta, descuento_codi, ledger
 from app.services.states import transition_sesion
 
 
@@ -14,6 +15,28 @@ class PagoManualRefused(ValueError):
     def __init__(self, status: int, detail: str):
         super().__init__(detail)
         self.status = status
+
+
+def codi_discount(session: Session, cobro_ids: list[int]) -> int:
+    """CoDi discount (cents) the ledger still counts on these cobros; reversals net it out."""
+    total = session.exec(
+        select(func.coalesce(func.sum(db.MovimientoT.monto), 0)).where(
+            db.MovimientoT.cobro_id.in_(cobro_ids),
+            db.MovimientoT.tipo == "ajuste",
+            db.MovimientoT.actor == descuento_codi.ACTOR,
+        )
+    ).one()
+    return int(total)
+
+
+def reverse_codi_discount(session: Session, cobro_id: int, descuento: int) -> None:
+    """APY-134: the share leaves CoDi, so its discount no longer applies. Caller commits."""
+    if descuento > 0:
+        session.add(
+            db.MovimientoT(
+                cobro_id=cobro_id, tipo="ajuste", monto=-descuento, actor=descuento_codi.ACTOR
+            )
+        )
 
 
 def mark_paid(
@@ -60,6 +83,9 @@ def mark_paid(
 
     now = datetime.now(UTC)
     estado_previo = cobro.estado
+    # APY-134: cash and terminal are not CoDi, so a share that carried the CoDi discount pays full.
+    descuento = codi_discount(session, [cobro_id])
+    bruto = cobro.monto + descuento
     # A local share (CREADO, never sent) or a pey request that can no longer be paid
     # (EXPIRADO, RECHAZADO, ERROR) becomes PAGADO on the same row, so every settlement
     # path (ledger included) sees one cobro per participant.
@@ -74,6 +100,7 @@ def mark_paid(
         .values(
             estado="PAGADO",
             metodo=metodo,
+            monto=bruto,
             pagado_en=now,
             creado_por_personal_id=personal_id,
         )
@@ -82,7 +109,8 @@ def mark_paid(
         raise PagoManualRefused(409, "el cobro no se puede marcar pagado")
 
     actor = f"personal:{personal_id}"
-    monto = cobro.monto + cobro.propina
+    reverse_codi_discount(session, cobro.id, descuento)
+    monto = bruto + cobro.propina
     detalle = {
         "cobro_id": cobro.id,
         "participante_id": cobro.participante_id,
