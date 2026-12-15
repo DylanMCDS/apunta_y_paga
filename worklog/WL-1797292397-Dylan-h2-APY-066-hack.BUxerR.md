@@ -29,3 +29,4 @@
 - 1797296343 | REVIEW | Dylan-h2 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/83; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
 - 1797296356 | REVIEW | Dylan-h2 | merge rechazado; Smoke red or product unverified: Found 14 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-066-smoke-1797296356.log) | Harness: claude-code | Model: claude-default
 - 1797296879 | REVIEW | Dylan-h2 | heartbeat; lease until 1797311279 | Harness: claude-code | Model: claude-default
+- 1797296898 | REVIEW | Dylan-h2 | handoff; next: Humano: Smoke red or product unverified: Found 14 errors. (log: /workspace/apunta_y_paga/.git/worktrees/apy-066/uak-out/gate-APY-066-smoke-1797296356.log) | Harness: claude-code | Model: claude-default
