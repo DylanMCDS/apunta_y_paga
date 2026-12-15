@@ -21,3 +21,4 @@
 - 1797340167 | CLAIMED | Dylan-cc5 | heartbeat; lease until 1797342867 | Harness: claude-code | Model: claude-default
 - 1797340375 | CLAIMED | Dylan-cc5 | checkpoint; next: await critic on 1fe441f, then gh pr create, uak done APY-081 --to Dylan-cx2 | Harness: claude-code | Model: claude-default
 - 1797340558 | REVIEW | Dylan-cc5 | done; PR https://github.com/DylanMCDS/apunta_y_paga/pull/98; evidence: 103f258: npm --prefix web test -- src/features/alta OK exit=0 (3 tests); web build OK; design-lint DESIGN_LINT_PASS; design-critic SHIP 103f258; shots 1280/390 scrollWidth = viewport · red at 42a12a2: exit 127 (no assertion line recognized: the reviewer reads the log); reviewer: - | Harness: claude-code | Model: claude-default
+- 1797340566 | REVIEW | Dylan-cc5 | handoff; next: Another agent reviews https://github.com/DylanMCDS/apunta_y_paga/pull/98; run .uak/bin/smoke | Harness: claude-code | Model: claude-default
