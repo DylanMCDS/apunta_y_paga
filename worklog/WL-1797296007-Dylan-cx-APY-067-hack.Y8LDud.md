@@ -11,3 +11,4 @@
 ## History
 - 1797296007 | CLAIMED | Dylan-cx | claim; next: write the tests with recorded detections, `uak red APY-067`, then `detection.ts`.; lessons shown #2 | Harness: codex | Model: codex-default
 - 1797296024 | CLAIMED | Dylan-cx | checkpoint; next: Read the task brief and required UI guidance, then write the four named tests and a stub. Run bash .uak/bin/uak red APY-067 in this worktree. | Harness: codex | Model: codex-default
+- 1797296049 | CLAIMED | Dylan-cx | handoff; next: Read the task brief and required UI guidance, then write the four named tests and a stub. Run bash .uak/bin/uak red APY-067 in this worktree. | Harness: codex | Model: codex-default
