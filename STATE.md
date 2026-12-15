@@ -1,7 +1,7 @@
 # STATE
 
 Phase: execution
-Updated: 1797313956
+Updated: 1797314438
 AVAILABLE: (45; last 12) ... APY-111 APY-112 APY-113 APY-114 APY-115 APY-116 APY-117 APY-118 APY-119 APY-130 APY-134 APY-020 
 CLAIMED: APY-067 APY-069 APY-079 
 BLOCKED: -
@@ -26,11 +26,11 @@ APY-137 | REVIEW | javier-1 | until 1797327947
 
 Blockers: BLOCKED tasks; use status --task ID --summary.
 Current decisions (last 5):
-- 1797311756 | APY-137 | follow-up of APY-001 by javier-1: SPA fallback keeps 404 for api/assets on Windows (os.sep in StaticFiles path) | Why: same Paths, no scope change
 - 1797313429 | APY-131 | delta over APY-132 | Why: criteria
 - 1797313480 | APY-070 | stay in REVIEW, approved by cc5 | Why: smoke red 3 failed is outside my Paths; pace critical
 - 1797313547 | APY-137 | Path(path).parts | Why: os.sep on Windows
 - 1797313872 | APY-076 | wait for APY-131 merge, then seed UI | Why: backend contract pending merge, in review by cc5
+- 1797314438 | deadline decision/APY-131-1797313084/1797313984 | REVERSIBLE_AND_LOG | Option: Delta over APY-132: active participants may read the list; es_host kept beside es_anfi
 
 Global next step: available P0; else review PRs, tests, demo, rehearsal.
 Why: bounded snapshot to resume without rereading history.
