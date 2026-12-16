@@ -91,7 +91,7 @@ export function Landing() {
 
       <section id="demo" className="scroll-mt-4 border-t border-line">
         <div className="mx-auto max-w-[1200px] px-6 py-12">
-          <h2 className="text-lg font-semibold">Mira cómo funciona (48 s)</h2>
+          <h2 className="text-lg font-semibold">Mira cómo funciona (56 s)</h2>
           <video
             className="mt-6 block h-auto w-full rounded-[var(--radius-lg)] border border-line bg-black"
             controls
