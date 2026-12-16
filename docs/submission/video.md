@@ -4,10 +4,10 @@
 
 | Item | Value |
 |---|---|
-| Main video (≤ 3 min) | PENDING: paste public or by-link URL |
+| Main video (≤ 3 min) | https://apunta-y-paga.onrender.com/#demo (48 s, file `/landing/demo.mp4`; Remotion + Kokoro voice `ef_dora`) |
 | Plan-B video (≤ 3 min) | PENDING: paste URL. It must still contain a real charge |
-| Recorded on | PENDING |
-| Real charge reference (last 4 chars only) | PENDING |
+| Recorded on | 2026-12-15 (app screens are demo data; CoDi captures are the real 2026-12-06 charge, name/CLABE/folio blurred) |
+| Real charge reference (last 4 chars only) | `…K8D1` (see `docs/evidence/codi-charge.md`) |
 
 ## Shot list
 

@@ -89,6 +89,25 @@ export function Landing() {
         </figure>
       </section>
 
+      <section id="demo" className="scroll-mt-4 border-t border-line">
+        <div className="mx-auto max-w-[1200px] px-6 py-12">
+          <h2 className="text-lg font-semibold">Mira cómo funciona (48 s)</h2>
+          <video
+            className="mt-6 block h-auto w-full rounded-[var(--radius-lg)] border border-line bg-black"
+            controls
+            preload="metadata"
+            playsInline
+            poster="/landing/demo-poster.jpg"
+            src="/landing/demo.mp4"
+            aria-label="Video demo de Apunta y Cobra: escanear, ordenar, apuntar, cobrar con CoDi real y confirmar el pago."
+          />
+          <p className="mt-3 text-sm text-text-2">
+            Pantallas de la app con datos de demostración y capturas del cobro CoDi real de $0.10 hecho con pey
+            (datos personales difuminados). Voz sintética: Kokoro.
+          </p>
+        </div>
+      </section>
+
       <section className="border-t border-line">
         <div className="mx-auto max-w-[1200px] px-6 py-12">
           <h2 className="text-lg font-semibold">Qué es</h2>
