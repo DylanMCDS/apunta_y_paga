@@ -10,11 +10,9 @@
 
 Point your phone at a table and charge it. A CoDi request lands in the customer's bank app and the table flips to "pagado" live, confirmed by the pey webhook. Built for Hackatón México 2026.
 
-> **Status: draft.** A real CoDi charge through pey production is recorded in `docs/evidence/codi-charge.md`. Screenshots are PENDING.
+> **Status: draft.** A real CoDi charge through pey production is recorded in `docs/evidence/codi-charge.md`.
 
 ## Screenshots
-
-PENDING: to be added under `docs/screenshots/` once the UI screens are locked.
 
 <!-- docfiel:begin screenshots -->
 ![The Cobrar screen: the camera frames the marker of Mesa 4, next to a charge card for $202.40 split between Ana and Luis](web/public/landing/cobrar-mesa4-1024.png)
