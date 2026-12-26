@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "sections": [
+    {
+      "id": "cover",
+      "file": "README.md",
+      "content_hash": "69428ac414a6a7da9c79ad5036feeab32ddd6d41c5c0d2244978c6b32dbb5b94",
+      "facts": {}
+    },
+    {
+      "id": "screenshots",
+      "file": "README.md",
+      "content_hash": "5f635f6098480a2a9c7450476b6e48dc48c1dda89f7ca884fe90b3e50e1c46d3",
+      "facts": {}
+    },
+    {
+      "id": "flow",
+      "file": "README.md",
+      "content_hash": "343a7d0fe573921f826d25e4b111cb813beb2731a68552d43e3b2cbf37fa3c68",
+      "facts": {}
+    },
+    {
+      "id": "architecture",
+      "file": "README.md",
+      "content_hash": "6e64b760f32fca523dc7e1b6b4c731b093376b2974cbaa25771c5f45512114c8",
+      "facts": {
+        "framework:pyproject.toml:fastapi": "b8d281cffae86cdcde4859e80f654c2d1fc8235ef9b9f07117e42f2c33c35865",
+        "dependency:pyproject.toml:anthropic": "fe7fd2bc03db20e2a6520a83ce183247927c17583cf3738b4572ef0e7274c7fd"
+      }
+    },
+    {
+      "id": "components",
+      "file": "README.md",
+      "content_hash": "86cf682c03699ab0e7a54865f0d138d62d2782e44f610dc065a7bb1879ccb5af",
+      "facts": {
+        "language:pyproject.toml:python": "a3c2a253bc3e438c942cb68aa28e03c8d04e6c9a1b90a5525a618a48e9886ad1",
+        "framework:pyproject.toml:fastapi": "b8d281cffae86cdcde4859e80f654c2d1fc8235ef9b9f07117e42f2c33c35865",
+        "framework:web/package.json:react": "54146d2e05b3134b85918bd42addc980fafdc88a258a09de4c9e446ad9617dd8",
+        "framework:web/package.json:vite": "1faca9201b07798bfd95f14cecbe69ae716c9cf0008ed54a8cd2df2420ab3028",
+        "language:web/src/App.test.tsx:typescript": "6d7c0e09470ad1a58d2535236dbd76a81fe02e41c8dcbf3b248d582eea24f686"
+      }
+    },
+    {
+      "id": "install",
+      "file": "README.md",
+      "content_hash": "b04612b8c84f08fe6961ffe7388d0798a8e7f7088f31247505a67b1f07cfe10c",
+      "facts": {
+        "runtime:.python-version:python==3.12.*": "cd5319164885b88d67073c9d346f6d9c264536a1577e4eb66365a7d35a07ee95",
+        "package_manager:uv.lock:uv": "12a80f003c72487aa667ab9a4d9fcf19b3f38aca675bc2e4877f81054a2a8cf5",
+        "package_manager:web/package-lock.json:npm": "1fe58dc6ff5135ec6f93b3f37a0f8c493b55839c3eb233e4d8947c2c9a3d19e3",
+        "env_var:app/config.py:DEMO_MODE": "6d3db658aed92918413d542b9e81404d7bf37c063bc80d69a04077bd7ed9d224",
+        "env_var:app/config.py:SEED_DEMO": "090887971ae7e633b034d4ffb3e4ebc24b38bb67a1fd2f0936443badc5f006f7"
+      }
+    },
+    {
+      "id": "run-one",
+      "file": "README.md",
+      "content_hash": "189bf3c2f20c0af867dce09b32827e73ec7b95a860e7a7ffa288455c5c78ff1c",
+      "facts": {
+        "script:web/package.json:dev": "c21bc406ec8cb1661ea570e9e08ecb279dfdba0c6259eaac85caa9af5fae417a"
+      }
+    },
+    {
+      "id": "tests",
+      "file": "README.md",
+      "content_hash": "527c27c34c5844bd6fbdadfaa427c2f1a5a1142f4373b5adf29c3cc263222a67",
+      "facts": {
+        "script:web/package.json:test": "3ff7395e8c1d8a56f3ddfbaecec348c7f2e951001532e04424f7d61a80aa9bf7",
+        "script:web/package.json:lint": "1ffc32b866650506ddc775cb9f9d1406effa23b9e89e91cd184821567021284d"
+      }
+    },
+    {
+      "id": "deployment",
+      "file": "README.md",
+      "content_hash": "3b874018030d1f6d4bb0c90f607123d2263ad0a4284e2f56c2c71d1ab9118c74",
+      "facts": {}
+    },
+    {
+      "id": "overview",
+      "file": "docs/architecture.md",
+      "content_hash": "eae67c038ce5b2111a43ab901d2a14d03e290d68d483c2d181c5c69811ad612c",
+      "facts": {
+        "framework:pyproject.toml:fastapi": "b8d281cffae86cdcde4859e80f654c2d1fc8235ef9b9f07117e42f2c33c35865"
+      }
+    },
+    {
+      "id": "code-map",
+      "file": "docs/architecture.md",
+      "content_hash": "bd7db8ef23c115c50cc6cbd341afba20f93e9a716e29c7710c4967b5f7e8ae3d",
+      "facts": {}
+    },
+    {
+      "id": "charge",
+      "file": "docs/architecture.md",
+      "content_hash": "51cbfb4096dd5f571d1222e0a6d91e6e88514b6fe88fc33cc11e61b43a96aab3",
+      "facts": {}
+    },
+    {
+      "id": "states",
+      "file": "docs/architecture.md",
+      "content_hash": "ef6cd165ce522cdecb38ccbc89b4dfbdef44c7664175c78df9d488c5bef69992",
+      "facts": {}
+    },
+    {
+      "id": "unpaid",
+      "file": "docs/architecture.md",
+      "content_hash": "67fad382eb26810a91827c13351badd8286733c13ef2ccc071351683760a5deb",
+      "facts": {}
+    },
+    {
+      "id": "live-updates",
+      "file": "docs/architecture.md",
+      "content_hash": "32d0b40280d1dc05c2a35c5a3ef6850ead35722bbf4e6de3e9df1903aff37e3d",
+      "facts": {
+        "env_var:app/config.py:REDIS_URL": "94afefc622ee3b469337dff12ba5c91457970a6624ab7f6570ecd5768c75ab01"
+      }
+    },
+    {
+      "id": "overview",
+      "file": "docs/configuration.md",
+      "content_hash": "ed342746541f4510d659c5ec01b3b017e8fc6e652a14390ae4a03b3e991c4511",
+      "facts": {}
+    },
+    {
+      "id": "core",
+      "file": "docs/configuration.md",
+      "content_hash": "37d0e58b5bf637e26b27658c7b533c74b5baf4f1e062add034d07ef8876144b0",
+      "facts": {
+        "env_var:app/config.py:DATABASE_URL": "ef83d8a49c6218fc714c264ba15885c964afa1d53fcff941f4c3e58cb598e2ec",
+        "env_var:app/config.py:DEMO_MODE": "6d3db658aed92918413d542b9e81404d7bf37c063bc80d69a04077bd7ed9d224",
+        "env_var:app/config.py:SEED_DEMO": "090887971ae7e633b034d4ffb3e4ebc24b38bb67a1fd2f0936443badc5f006f7",
+        "env_var:app/config.py:PUBLIC_BASE_URL": "497fbafccf192f6c66aee66234d312411d4ff2941fecc1cc192b1b3a7e9ee7a6",
+        "env_var:app/config.py:REDIS_URL": "94afefc622ee3b469337dff12ba5c91457970a6624ab7f6570ecd5768c75ab01"
+      }
+    },
+    {
+      "id": "payments",
+      "file": "docs/configuration.md",
+      "content_hash": "3825438f92bf78047089186ef2c73dfd9c8016ffe64d3b04acec8381963c3283",
+      "facts": {
+        "env_var:app/config.py:PEY_API_KEY": "833b863fe35f6733ea6ca718a15f3973c23cda1fb5f46a03d105214a6333246c",
+        "env_var:app/config.py:PEY_WEBHOOK_SECRET": "b07420cf03f15b304c425ced7e5bce5237edbff2124a7f2d617a6e3d9333c9ce",
+        "env_var:app/config.py:PEY_BASE_URL": "e5ccbe4102e456b17d24a011539587c2311327bb043a266a20fdabfec46c7722",
+        "env_var:app/config.py:ENCRYPTION_KEY": "9ff67fb15d4fa8dcc47e860c3d9409f03022d11534127e21a54e674fcd2f3f9e",
+        "env_var:app/services/escalera.py:ESCALERA_TIMER_S": "97d3731427453757a2a15d05a6ca017d39e87befd146af13de2391fac65084f3"
+      }
+    },
+    {
+      "id": "messages",
+      "file": "docs/configuration.md",
+      "content_hash": "3c79b9de376c9ff2078c6ce916627b7adaa8bddbe36951ba7cad04be2bd34cd7",
+      "facts": {
+        "env_var:app/config.py:WHATSAPP_TOKEN": "e3a79abb43e731f44df72b871ef0e20b2b6cf6e9e9c53d893f94ba96c7daf953",
+        "env_var:app/config.py:WHATSAPP_PHONE_NUMBER_ID": "c65440dafe04f4a29cfe253af351689368f1158012f234a4af5601d772d5af46",
+        "env_var:app/config.py:WHATSAPP_VERIFY_TOKEN": "405fc7e7598d05509eacd7161d7af7001b3c207cfe05d80d3398d76e45d02233",
+        "env_var:app/config.py:WHATSAPP_APP_SECRET": "d213adebb25535eaeacbf7d46422515b3caa680296215f2e8669f889e041c538",
+        "env_var:app/config.py:WHATSAPP_PUBLIC_NUMBER": "242c87a0e420ee781e55a63920cb0b2266d6983a0552e6ec966426402196a1a0",
+        "env_var:app/config.py:WHATSAPP_OTP_TEMPLATE": "0d4690744199c5398ec4ee2af52ee1fb45dde79c41f1499ecb6adb1c7ffd3ff2",
+        "env_var:app/config.py:SMS_PROVIDER": "ed33b488c9909e68bf264abd5b0806ecbaca8ac928d41d24c2d8e61891b53a7a",
+        "env_var:app/config.py:SMS_API_KEY": "47b1cce45f0acd596381004c6065e6a5b91f239a86292bea8e9125fc08c30011",
+        "env_var:app/config.py:CAPTCHA_SECRET": "2e74fc8b9c5c5162f69177021db08e9a51218735516e19c1121cb179e6757596"
+      }
+    },
+    {
+      "id": "staff",
+      "file": "docs/configuration.md",
+      "content_hash": "8798fde54f71368df37825b6b75eabe37c653c26a158087b821c8fa035f5a81b",
+      "facts": {
+        "env_var:app/config.py:STAFF_AUTH": "09ac2338e052d73f6037fa4429ed0cee5d79134ffaffd98d476b4d9f79c0ac28",
+        "env_var:app/config.py:SESSION_SECRET": "bceb37b745a04413b1236fb70cb28017970a082615d5c9156fcc94c1c18f206d"
+      }
+    },
+    {
+      "id": "ai",
+      "file": "docs/configuration.md",
+      "content_hash": "b3f502472737c48578a036c607a354ae526ac95a0a724f2ee89087d34e28d611",
+      "facts": {
+        "env_var:app/config.py:ANTHROPIC_API_KEY": "37a26686d3e3bb79c99d990515b14ac5f45f55111d97d3ecb4b84cff15d07196",
+        "env_var:app/config.py:STT_PROVIDER": "49a0b82326d0e53a3beef3259d0ff835e1d55a3b69ca7a7d715949f15d3329cd",
+        "env_var:app/config.py:STT_API_KEY": "5255448ac3e923d4f3f328e5b4d9a0323fd52c761fd0858a34c5cbb5b49fb4ce",
+        "env_var:app/config.py:PAC_PROVIDER": "15b633eaff0afb83842dda7c07a5fa1fd699286c6937d633c12ce57084a77892"
+      }
+    },
+    {
+      "id": "unused",
+      "file": "docs/configuration.md",
+      "content_hash": "72d9fe178e08d8188fe4630985fa88271fe4cfc11ab4ba428356262a4f2b271f",
+      "facts": {
+        "env_var:app/config.py:SMTP_URL": "f08b195f9e107b3e1558a1523a7b3cb55e9e9d46b08ce59743773da262685ba0",
+        "env_var:app/config.py:SMS_SENDER": "460ec4d0db97a8a43eadcd8fbe354024c55690b43bad35467f7d028cadcd06e0",
+        "env_var:app/config.py:CAPTCHA_SITE_KEY": "92c5f7adab5a1276773b748b8bfa934987b8defb17b85ef677f6679a86e2754f",
+        "env_var:app/config.py:PAC_USER": "c4de36015e3a39cbb146239ae0b31316284b97eb08bff3b51d81823c4278fbc7",
+        "env_var:app/config.py:PAC_PASSWORD": "2ae678c0b3f6234ba5bb8bee0aa8087a2398ee6c05de6a750119f1e4ab56997f"
+      }
+    },
+    {
+      "id": "mobile",
+      "file": "docs/configuration.md",
+      "content_hash": "a6d88aa7e58506082a840176cd26f0e8328cf797d2bed64b48c92fc633a6d95f",
+      "facts": {}
+    },
+    {
+      "id": "image",
+      "file": "docs/deployment.md",
+      "content_hash": "0c95d6c31c9bf099cebead9579491e9f4268a5032168806c92dbeaa58bc19f09",
+      "facts": {
+        "package_manager:uv.lock:uv": "12a80f003c72487aa667ab9a4d9fcf19b3f38aca675bc2e4877f81054a2a8cf5",
+        "route:app/main.py:GET /api/health": "c33ae4e009287c58c56d745592fc596da8c38621e5330d92fbf3881784f11b8a"
+      }
+    },
+    {
+      "id": "render",
+      "file": "docs/deployment.md",
+      "content_hash": "00de8a6345eaf4dcd326441693ef85920f9b056d48f6fbd0d49177eca83d321d",
+      "facts": {
+        "env_var:app/config.py:PEY_API_KEY": "833b863fe35f6733ea6ca718a15f3973c23cda1fb5f46a03d105214a6333246c",
+        "env_var:app/config.py:PEY_WEBHOOK_SECRET": "b07420cf03f15b304c425ced7e5bce5237edbff2124a7f2d617a6e3d9333c9ce",
+        "env_var:app/config.py:PEY_BASE_URL": "e5ccbe4102e456b17d24a011539587c2311327bb043a266a20fdabfec46c7722",
+        "env_var:app/config.py:DATABASE_URL": "ef83d8a49c6218fc714c264ba15885c964afa1d53fcff941f4c3e58cb598e2ec",
+        "env_var:app/config.py:DEMO_MODE": "6d3db658aed92918413d542b9e81404d7bf37c063bc80d69a04077bd7ed9d224"
+      }
+    },
+    {
+      "id": "before-opening",
+      "file": "docs/deployment.md",
+      "content_hash": "20570198fb4d9c2f09171da4543717898dcdc91ee27808ecd1cf85a3b161217a",
+      "facts": {
+        "env_var:app/config.py:STAFF_AUTH": "09ac2338e052d73f6037fa4429ed0cee5d79134ffaffd98d476b4d9f79c0ac28",
+        "env_var:app/config.py:SESSION_SECRET": "bceb37b745a04413b1236fb70cb28017970a082615d5c9156fcc94c1c18f206d"
+      }
+    }
+  ]
+}
